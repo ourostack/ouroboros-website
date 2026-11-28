@@ -439,6 +439,9 @@
     "near-miss": [
       "1px apart: more than 0 and under the 10px minimum gap, so neither touching nor clearly apart",
       "1px apart: more than 0 and under the 8px minimum gap, so neither touching nor clearly apart"
+    ],
+    "cut-off-edge": [
+      "content is clipped at the right into the same surface: use a step between theme surface tokens"
     ]
   }
 }
