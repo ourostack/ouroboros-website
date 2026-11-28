@@ -123,6 +123,6 @@ test('section seams: a view whose page cannot answer says so, with the step it w
   try {
     const { code, out } = await check(`http://localhost:${server.address().port}`, '/busy/', { SEAMS_VIEW_TIMEOUT_MS: '5000' });
     assert.notEqual(code, 0, out);
-    assert.match(out, /did not finish in 5 s; last step: [a-z ]+ \(the page did not answer in 3 s\)/);
+    assert.match(out, /did not finish in 5 s; last step: [a-z0-9= ]+ \(the page did not answer in 3 s\)/);
   } finally { server.close(); }
 });
