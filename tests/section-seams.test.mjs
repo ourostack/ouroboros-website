@@ -35,6 +35,10 @@ const pages = {
   // reads the page at another size (website#562: the meadow drawn 12 rows below where it was
   // measured). The page marks a change of viewport with a seam, so a check that resizes it fails
   // every time, not only on a slow machine.
+  // A picture that never arrives, so the view outlasts a short view limit.
+  '/never/': page('<img class="cover" alt="" data-src="/never.svg">', '.cover{position:absolute;left:0;top:1100px;width:100%;height:200px;display:block}').replace('</body>', '<script>addEventListener("load",()=>{for(const i of document.querySelectorAll("img[data-src]"))i.src=i.dataset.src})</script></body>'),
+  // A page whose main thread is busy for longer than the view limit, so it cannot answer.
+  '/busy/': page('').replace('</body>', '<script>addEventListener("load",()=>setTimeout(()=>{const t=Date.now();while(Date.now()-t<20000);},300))</script></body>'),
   '/viewport/': `<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:rgb(16,16,16)} main{position:relative} main>section{height:120vh;background:rgb(16,16,16)} .moved main>.b{background:rgb(56,56,56)} .cover{position:absolute;left:0;top:calc(120vh - 15vh);width:100%;height:30vh;display:block} footer{height:300px;background:rgb(16,16,16)}</style></head><body><main><section class="a"></section><section class="b"></section><div class="story-scene cover"><img alt="" data-src="/slow-gradient.svg" style="display:block;width:100%;height:100%"></div></main><footer></footer><script>addEventListener("resize",()=>document.body.classList.add("moved"));addEventListener("load",()=>{for(const i of document.querySelectorAll("img[data-src]"))i.src=i.dataset.src})</script></body></html>`,
 };
 
@@ -42,6 +46,7 @@ async function serve() {
   const server = createServer((req, res) => {
     const path = new URL(req.url, 'http://x').pathname;
     if (path === '/gradient.svg') { res.writeHead(200, { 'content-type': 'image/svg+xml' }); res.end(gradient); return; }
+    if (path === '/never.svg') return;
     if (path === '/slow-gradient.svg') {
       setTimeout(() => { res.writeHead(200, { 'content-type': 'image/svg+xml' }); res.end(gradient); }, 2500);
       return;
@@ -53,9 +58,9 @@ async function serve() {
   return server;
 }
 
-function check(base, path) {
+function check(base, path, env = {}) {
   return new Promise((resolve) => {
-    execFile(process.execPath, [script, '--base', base, '--pages', path], { env: process.env, timeout: 120_000 }, (error, stdout, stderr) => resolve({ code: error ? error.code ?? 1 : 0, out: stdout + stderr }));
+    execFile(process.execPath, [script, '--base', base, '--pages', path], { env: { ...process.env, ...env }, timeout: 120_000 }, (error, stdout, stderr) => resolve({ code: error ? error.code ?? 1 : 0, out: stdout + stderr }));
   });
 }
 
@@ -101,5 +106,23 @@ test('section seams: the page is read at its own viewport, never stretched for a
     const { code, out } = await check(`http://localhost:${server.address().port}`, '/viewport/');
     assert.equal(code, 0, out);
     assert.match(out, / 0 seams over 6/);
+  } finally { server.close(); }
+});
+
+test('section seams: a view that outlasts its limit names the settle step and the picture that had not arrived', async () => {
+  const server = await serve();
+  try {
+    const { code, out } = await check(`http://localhost:${server.address().port}`, '/never/', { SEAMS_VIEW_TIMEOUT_MS: '6000' });
+    assert.notEqual(code, 0, out);
+    assert.match(out, /did not finish in 6 s; last step: waiting for pictures to settle \(settle step "waiting for pictures to arrive and decode", visible, scrolled to 0 of \d+, pictures not arrived: [^)]*\/never\.svg\)/);
+  } finally { server.close(); }
+});
+
+test('section seams: a view whose page cannot answer says so, with the step it was on', async () => {
+  const server = await serve();
+  try {
+    const { code, out } = await check(`http://localhost:${server.address().port}`, '/busy/', { SEAMS_VIEW_TIMEOUT_MS: '5000' });
+    assert.notEqual(code, 0, out);
+    assert.match(out, /did not finish in 5 s; last step: [a-z0-9= ]+ \(the page did not answer in 3 s\)/);
   } finally { server.close(); }
 });

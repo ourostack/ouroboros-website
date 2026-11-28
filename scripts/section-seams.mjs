@@ -101,8 +101,11 @@ async function settle(limit, FRAME_MS) {
   // A page Chromium holds back as hidden never runs requestAnimationFrame, so a frame is never waited for longer than FRAME_MS.
   let timedOut = 0;
   const frame = () => new Promise((resolve) => { const t = setTimeout(() => { timedOut++; resolve(); }, FRAME_MS); requestAnimationFrame(() => { clearTimeout(t); resolve(); }); });
+  // What the page was doing, for the error a hung view raises (see read()).
+  const at = (window.__seamsSettle = { step: 'scrolling to the foot' });
   for (const img of document.images) if (img.loading === 'lazy') img.loading = 'eager';
-  for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight) { scrollTo(0, y); await frame(); }
+  for (let y = 0; y < document.documentElement.scrollHeight && Date.now() < until; y += innerHeight) { scrollTo(0, y); await frame(); }
+  at.step = 'bringing in pictures set later';
   scrollTo(0, 0);
   await frame();
   const left = () => Math.max(0, until - Date.now());
@@ -110,16 +113,18 @@ async function settle(limit, FRAME_MS) {
   // A picture whose src the page sets later (data-src, once an observer sees it) is brought into view until it has one.
   const pending = () => [...document.querySelectorAll('img[data-src]:not([src])')].filter((img) => img.getClientRects().length);
   while (pending().length && left() > 0) {
-    for (const img of pending()) { img.scrollIntoView({ block: 'center' }); await frame(); }
+    for (const img of pending()) { if (left() === 0) break; img.scrollIntoView({ block: 'center' }); await frame(); }
     await new Promise((resolve) => setTimeout(resolve, 50));
   }
   scrollTo(0, 0);
   await frame();
+  at.step = 'waiting for pictures to arrive and decode';
   const arrived = (img) => img.complete && (!img.currentSrc || img.naturalWidth > 0);
   await within(Promise.all([...document.images].map(async (img) => {
     if (!arrived(img)) await new Promise((resolve) => { img.addEventListener('load', resolve, { once: true }); img.addEventListener('error', resolve, { once: true }); });
     if (img.currentSrc) await img.decode().catch(() => {});
   })));
+  at.step = 'waiting for background pictures';
   const urls = new Set();
   for (const el of document.querySelectorAll('*')) {
     for (const pseudo of [null, '::before', '::after']) {
@@ -133,10 +138,18 @@ async function settle(limit, FRAME_MS) {
     img.src = url;
     try { await img.decode(); } catch { late.push(`background ${url}`); }
   })));
+  at.step = 'last frames';
   await frame();
   await frame();
+  at.step = 'done';
   for (const img of document.images) if (img.getClientRects().length && ((img.dataset.src && !img.getAttribute('src')) || !arrived(img))) late.push(`img ${img.currentSrc || img.dataset.src || img.getAttribute('src')}`);
   return { late, timedOut };
+}
+
+// Runs in the page of a hung view: where settle() was and which pictures had not arrived.
+function whereSettleWas() {
+  const stuck = [...document.images].filter((img) => !(img.complete && (!img.currentSrc || img.naturalWidth > 0))).slice(0, 5).map((img) => img.currentSrc || img.dataset.src || img.getAttribute('src'));
+  return `settle step "${window.__seamsSettle?.step ?? 'not started'}", ${document.visibilityState}, scrolled to ${Math.round(scrollY)} of ${document.documentElement.scrollHeight}, ${stuck.length ? `pictures not arrived: ${stuck.join(', ')}` : 'every picture arrived'}`;
 }
 
 // Runs in the page: every section change, and the scene images to skip.
@@ -208,7 +221,8 @@ const result = { base, pages: pages.length, checked: 0, worst: 0, failures: [], 
 const tasks = pages.flatMap((page) => VIEWPORTS.flatMap(([width, height]) => ['light', 'dark'].map((scheme) => ({ page, width, height, scheme }))));
 // One view takes a few seconds; a view that takes this long has hung, and the
 // error names it and the step it was on instead of leaving the run to be killed silently.
-const VIEW_TIMEOUT_MS = 60_000;
+// SEAMS_VIEW_TIMEOUT_MS shortens it for the check's own test of that error.
+const VIEW_TIMEOUT_MS = Number(process.env.SEAMS_VIEW_TIMEOUT_MS) || 60_000;
 async function read(task) {
   const { page, width, height, scheme } = task;
   const tag = `${width}${scheme[0]} ${page}`;
@@ -217,7 +231,11 @@ async function read(task) {
   console.log(`start  ${tag}`);
   let timer;
   const hung = new Promise((_, reject) => {
-    timer = setTimeout(() => reject(new Error(`${tag} did not finish in ${VIEW_TIMEOUT_MS / 1000} s; last step: ${state.step}`)), VIEW_TIMEOUT_MS);
+    timer = setTimeout(async () => {
+      // Asked of the page with a short bound of its own: a page that does not answer is itself the finding.
+      const where = state.page ? await Promise.race([state.page.evaluate(`(${whereSettleWas.toString()})()`).catch((e) => `the page's answer failed: ${e.message.split('\n')[0]}`), new Promise((resolve) => setTimeout(() => resolve('the page did not answer in 3 s'), 3_000))]) : 'no page yet';
+      reject(new Error(`${tag} did not finish in ${VIEW_TIMEOUT_MS / 1000} s; last step: ${state.step} (${where})`));
+    }, VIEW_TIMEOUT_MS);
   });
   try {
     const out = await Promise.race([readView(task, state), hung]);
@@ -233,6 +251,7 @@ async function readView({ page, width, height, scheme }, state) {
   state.step = 'opening the page';
   await ctx.addInitScript((t) => { try { localStorage.setItem('theme', t); } catch {} }, scheme);
   const p = await ctx.newPage();
+  state.page = p;
   await p.goto(base + page, { waitUntil: 'load' });
   state.step = 'waiting for pictures to settle';
   // A view is read in a page that is in front, so Chromium never throttles its frames as a hidden one's.
