@@ -18,11 +18,11 @@ const tryIt = 'npm install --save-dev github:ourostack/flow-review#v0.6.3 && npx
 const demo = 'git clone https://github.com/ourostack/flow-review && cd flow-review\nnpm ci && npx playwright install --only-shell chromium\nnode bin/flow-review.mjs run examples/lantern-bakery/order.flow.json --filmstrip'
 
 const here = [
-  ['Every cell of the matrix', 'Each flow runs across Chromium, WebKit and Edge, at the viewports and themes you list, with and without reduced motion. Every finding names the cell it came from.'],
-  ['Checks that do not change their mind', 'Accessibility with axe, keyboard and focus, contrast, target size, overflow, dead space, repeated sentences, layout shift and jank. Each has a threshold you set once, and a run measures the same way every time.'],
+  ['Every cell of the matrix', 'Each flow runs at the viewports and themes you list, with and without reduced motion, and on Chromium, WebKit and Edge when you name them with --engine. Every finding names the cell it came from.'],
+  ['Fixed checks', 'Accessibility with axe, keyboard and focus, contrast, target size, overflow, dead space, repeated sentences, layout shift and jank. Where a check has a threshold, you set it once, and a run measures the same way every time.'],
   ['Findings an agent can read', 'One JSON report, with a small cropped picture of each failure and the failing box drawn in red. A person opens the picture; an agent reads the file.'],
   ['The filmstrip', 'With --filmstrip it photographs the page every 100 ms through a transition and for a second after it settles, and flags content that moves after the page looked done.'],
-  ['Shards and merges', 'Splits a big matrix across CI jobs, balances them by recorded time, and merges the reports. A shard that never ran fails the merge instead of passing quietly.'],
+  ['Shards and merges', 'Splits a big matrix across CI jobs, balances them by recorded time, and merges the reports. For flows that gate, a shard that never ran fails the merge instead of passing quietly.'],
   ['A GitHub Action', 'The same run in CI, with the install done for you.'],
 ]
 ---
