@@ -56,20 +56,16 @@ const here = [
       <h2 id="bakery-heading" class="heading-section">One made-up bakery, <span class="text-scale">two honest bugs</span></h2>
       <p class="mt-6 text-lg text-mist leading-relaxed">The repository carries a small bakery page that nobody has ever bought bread from. It has a faint “Sold out” line, and a pickup note that hops down half a second after the basket opens. These pictures are one real run of it.</p>
       <h3 class="does-name mt-10">The faint line</h3>
-      <p class="mt-4 text-lg text-mist leading-relaxed">The contrast check measured the “Sold out for today” text at 1.82:1, where it needs 4.5:1, and cropped the page with the culprit boxed in red.</p>
-      <figure class="mt-6">
-        <div class="product-media media-shot shot-light-only" style="width: min(100%, 18rem)"><img src="/images/workshop/flow-review-contrast.png" width="144" height="54" loading="lazy" decoding="async" alt="A crop of the bakery menu with the faint “Sold out for today” line boxed in red" /></div>
-        <figcaption class="night-caption"><span class="caption-note">Real run</span> <span>The crop flow-review kept for the contrast finding.</span></figcaption>
-      </figure>
+      <p class="mt-4 text-lg text-mist leading-relaxed">The contrast check measured the “Sold out for today” text at 1.82:1, where it needs 4.5:1, and kept a crop of the page with the culprit boxed in red.</p>
       <h3 class="does-name mt-10">The hop</h3>
       <p class="mt-4 text-lg text-mist leading-relaxed">A screenshot taken after the animation shows a tidy page. The filmstrip shows the basket slide in, then the pickup note drop 44 px about half a second after the click.</p>
       <figure class="mt-6">
         <div class="product-media media-shot shot-light-only"><img src="/images/workshop/flow-review-filmstrip.webp" width="1280" height="880" loading="lazy" decoding="async" alt="A contact sheet of fourteen numbered frames of the bakery page: the basket slides in, then the pickup note drops lower partway through" /></div>
         <figcaption class="night-caption"><span class="caption-note">Real run</span> <span>The run’s own contact sheet. Frame timing shifts a few tens of milliseconds from run to run.</span></figcaption>
       </figure>
-      <p class="mt-8 text-lg text-mist leading-relaxed">The <code class="model-code">post-settle-jump</code> finding names the container that moved, the 44 px and the frame, and crops the frame it happened in.</p>
+      <p class="mt-8 text-lg text-mist leading-relaxed">The <code class="model-code">post-settle-jump</code> finding names the container that moved, the 44 px and the frame, and crops the frame it happened in. The crop is drawn at half size here, so it stays sharp on a phone.</p>
       <figure class="mt-6">
-        <div class="product-media media-shot shot-light-only" style="width: min(100%, 24rem)"><img src="/images/workshop/flow-review-jump.png" width="390" height="739" loading="lazy" decoding="async" alt="The bakery page at phone width, the frame flow-review kept for the layout-jump finding, with the moved note boxed in red" /></div>
+        <div class="product-media media-shot shot-light-only" style="width: min(100%, 12rem)"><img src="/images/workshop/flow-review-jump.png" width="390" height="739" loading="lazy" decoding="async" alt="The bakery page at phone width, the frame flow-review kept for the layout-jump finding, with the moved note boxed in red" /></div>
         <figcaption class="night-caption"><span class="caption-note">Real run</span> <span>The frame kept for the layout-jump finding.</span></figcaption>
       </figure>
     </div>
