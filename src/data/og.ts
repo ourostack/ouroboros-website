@@ -95,6 +95,11 @@ export const pageOg: Record<string, OgEntry> = {
     tag: 'Ouro Shepherd',
     mark: 'shepherd',
   },
+  '/flow-review': {
+    title: 'flow-review: see what your users would see, before you merge.',
+    subtitle: 'Real browsers, every size and theme, fixed checks, and a cropped picture of each failure. A filmstrip catches what one screenshot misses.',
+    tag: 'flow-review',
+  },
   '/ouro-md': {
     title: 'Ouro MD: Markdown that renders as you type.',
     subtitle: 'A native Markdown editor for macOS 15 or later. Live updates, quiet marks where your agent changed things.',
