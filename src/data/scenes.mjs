@@ -85,7 +85,7 @@ export const scenes = {
 // Each product's own scene. Every page of a product (the product page, its
 // download page, any /<product>/* page) opens on it and sets its share card in
 // it (Ari's ruling on taste review r19); tests/storybook.test.mjs checks.
-export const productScenes = { '/desk': 'desk', '/ouro-md': 'ouro-md', '/butler': 'butler', '/housesitter': 'housesitter', '/shepherd': 'shepherd' }
+export const productScenes = { '/desk': 'desk', '/ouro-md': 'ouro-md', '/butler': 'butler', '/housesitter': 'housesitter', '/shepherd': 'shepherd', '/flow-review': 'flow-review' }
 
 // Route (no trailing slash; '/' for home) → scenes. `hero: null` means the page
 // opens on its words, with the scene only on its share card.
@@ -118,6 +118,7 @@ const pages = {
   '/butler': { hero: 'butler', content: true, product: true },
   '/housesitter': { hero: 'housesitter', content: true, product: true },
   '/shepherd': { hero: 'shepherd', content: true, product: true },
+  '/flow-review': { hero: 'flow-review', content: true, product: true },
   '/blog': { hero: 'gatefold' },
   // The conductor lifts a fallen branch off its own line: an agent fixing its own course, nobody called.
   '/blog/tell-the-agent': { hero: 'garden-line' },

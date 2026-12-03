@@ -1,0 +1,100 @@
+---
+import Layout from '../layouts/Layout.astro'
+import PageHero from '../components/PageHero.astro'
+import { ogPathFor } from '../data/og'
+import { labelFor, entry } from '../data/readiness.mjs'
+import { Button } from '../components/ouro/button/button'
+
+// flow-review: every claim is sourced from ourostack/flow-review (its README and the bakery demo in examples/).
+// The pictures are one real run of that demo, a made-up page. Filmstrip capture is on main and not yet in a tagged release,
+// so the demo runs from a checkout; the install line below is the tagged release.
+const title = 'flow-review: see what your users would see, before you merge | Ouro'
+const description = 'flow-review plays your flows across browser engines, viewports, themes and reduced motion, measures every screen with fixed checks, and writes JSON findings with a cropped picture of each failure. A frame-by-frame filmstrip catches what a single screenshot misses.'
+const link = 'text-scale underline underline-offset-4 decoration-scale/40 hover:text-glow hover:decoration-current hover:decoration-2 transition-colors'
+const status = labelFor('flow-review')
+const statusDetail = entry('flow-review').detail
+const repo = 'https://github.com/ourostack/flow-review'
+const tryIt = 'npm install --save-dev github:ourostack/flow-review#v0.6.3 && npx playwright install --only-shell chromium\nnpx flow-review run'
+const demo = 'git clone https://github.com/ourostack/flow-review && cd flow-review\nnpm ci && npx playwright install --only-shell chromium\nnode bin/flow-review.mjs run examples/lantern-bakery/order.flow.json --filmstrip'
+
+const here = [
+  ['Every cell of the matrix', 'Each flow runs across Chromium, WebKit and Edge, at the viewports and themes you list, with and without reduced motion. Every finding names the cell it came from.'],
+  ['Checks that do not change their mind', 'Accessibility with axe, keyboard and focus, contrast, target size, overflow, dead space, repeated sentences, layout shift and jank. Each has a threshold you set once, and a run measures the same way every time.'],
+  ['Findings an agent can read', 'One JSON report, with a small cropped picture of each failure and the failing box drawn in red. A person opens the picture; an agent reads the file.'],
+  ['The filmstrip', 'With --filmstrip it photographs the page every 100 ms through a transition and for a second after it settles, and flags content that moves after the page looked done.'],
+  ['Shards and merges', 'Splits a big matrix across CI jobs, balances them by recorded time, and merges the reports. A shard that never ran fails the merge instead of passing quietly.'],
+  ['A GitHub Action', 'The same run in CI, with the install done for you.'],
+]
+---
+
+<Layout title={title} description={description} ogImage={ogPathFor('/flow-review')} canonical="https://ouroboros.bot/flow-review/">
+  <PageHero>
+    <span slot="eyebrow" class="flex flex-wrap items-center gap-x-3 gap-y-1"><span class={`tag ${status.tone}`}>{status.label}</span><span>{statusDetail}.</span></span>
+    <span slot="title">flow-review</span>
+    <Fragment slot="description">
+      <p class="product-lede" data-hero-lede>flow-review sees what your users would see, before you merge. It plays your flows in real browsers, at every size, theme and motion setting you list, measures each screen, and hands back findings with a picture of each failure.</p>
+      <div class="mt-6 btn-row" data-primary-action>
+        <a href="#try" class="btn-primary">Try it</a>
+      </div>
+    </Fragment>
+  </PageHero>
+
+  <section class="px-6 md:px-12 lg:px-16 py-12 md:py-16 border-t border-canopy/20" aria-labelledby="here-heading">
+    <div class="max-w-6xl mx-auto">
+      <h2 id="here-heading" class="heading-section">What it does <span class="text-scale">today</span></h2>
+      <p class="mt-6 text-lg text-mist leading-relaxed">Everything here is merged on main. The filmstrip is not in a tagged release yet, so it runs from a checkout.</p>
+      <ul class="does">
+        {here.map(([name, body]) => (
+          <li><h3 class="does-name">{name}</h3><p>{body}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="px-6 md:px-12 lg:px-16 py-12 md:py-16 border-t border-canopy/20 bg-deep/40" aria-labelledby="bakery-heading">
+    <div class="max-w-6xl mx-auto">
+      <h2 id="bakery-heading" class="heading-section">One made-up bakery, <span class="text-scale">two honest bugs</span></h2>
+      <p class="mt-6 text-lg text-mist leading-relaxed">The repository carries a small bakery page that nobody has ever bought bread from. It has a faint “Sold out” line, and a pickup note that hops down half a second after the basket opens. These pictures are one real run of it.</p>
+      <h3 class="does-name mt-10">The faint line</h3>
+      <p class="mt-4 text-lg text-mist leading-relaxed">The contrast check measured the “Sold out for today” text at 1.82:1, where it needs 4.5:1, and cropped the page with the culprit boxed in red.</p>
+      <figure class="mt-6">
+        <div class="product-media media-shot shot-light-only" style="width: min(100%, 18rem)"><img src="/images/workshop/flow-review-contrast.png" width="144" height="54" loading="lazy" decoding="async" alt="A crop of the bakery menu with the faint “Sold out for today” line boxed in red" /></div>
+        <figcaption class="night-caption"><span class="caption-note">Real run</span> <span>The crop flow-review kept for the contrast finding.</span></figcaption>
+      </figure>
+      <h3 class="does-name mt-10">The hop</h3>
+      <p class="mt-4 text-lg text-mist leading-relaxed">A screenshot taken after the animation shows a tidy page. The filmstrip shows the basket slide in, then the pickup note drop 44 px about half a second after the click.</p>
+      <figure class="mt-6">
+        <div class="product-media media-shot shot-light-only"><img src="/images/workshop/flow-review-filmstrip.webp" width="1280" height="880" loading="lazy" decoding="async" alt="A contact sheet of fourteen numbered frames of the bakery page: the basket slides in, then the pickup note drops lower partway through" /></div>
+        <figcaption class="night-caption"><span class="caption-note">Real run</span> <span>The run’s own contact sheet. Frame timing shifts a few tens of milliseconds from run to run.</span></figcaption>
+      </figure>
+      <p class="mt-8 text-lg text-mist leading-relaxed">The <code class="model-code">post-settle-jump</code> finding names the container that moved, the 44 px and the frame, and crops the frame it happened in.</p>
+      <figure class="mt-6">
+        <div class="product-media media-shot shot-light-only" style="width: min(100%, 24rem)"><img src="/images/workshop/flow-review-jump.png" width="390" height="739" loading="lazy" decoding="async" alt="The bakery page at phone width, the frame flow-review kept for the layout-jump finding, with the moved note boxed in red" /></div>
+        <figcaption class="night-caption"><span class="caption-note">Real run</span> <span>The frame kept for the layout-jump finding.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="try" class="px-6 md:px-12 lg:px-16 py-12 md:py-16 pb-20 border-t border-canopy/20 scroll-mt-16" aria-labelledby="try-heading">
+    <div class="max-w-6xl mx-auto">
+      <h2 id="try-heading" class="heading-section">Try <span class="text-scale">it</span></h2>
+      <p class="mt-4 text-lg text-mist leading-relaxed">Needs Node 22.18 or newer. From your product repository, with flows in <code class="model-code">flows/</code>:</p>
+      <pre id="flow-review-try" class="install"><code>{tryIt}</code></pre>
+      <div class="mt-3"><Button variant="outline" data-copy-target="flow-review-try" className="btn-ghost !h-auto !py-2 text-sm"><span data-copy-label>Copy</span></Button></div>
+      <p class="mt-8 text-lg text-mist leading-relaxed">To rerun the bakery yourself, from a checkout:</p>
+      <pre id="flow-review-demo" class="install"><code>{demo}</code></pre>
+      <div class="mt-3"><Button variant="outline" data-copy-target="flow-review-demo" className="btn-ghost !h-auto !py-2 text-sm"><span data-copy-label>Copy</span></Button></div>
+      <h3 class="does-name mt-10">For agents</h3>
+      <p class="mt-4 text-lg text-mist leading-relaxed">The report is JSON, and <code class="model-code">flow-review schema report</code> prints its schema, with the finding and flow schemas beside it. The <a href={repo} class={link}>README &#8599;</a> has the flow format, every check and the Action.</p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .does { display: grid; gap: 1.75rem 3rem; margin-top: 2rem; }
+  @media (min-width: 768px) { .does { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .does li { display: grid; align-content: start; gap: 0.4rem; padding-top: 1rem; border-top: 1px solid color-mix(in srgb, var(--color-canopy) 60%, transparent); color: var(--color-mist); line-height: 1.6; font-size: 1rem; }
+  .does-name { font-family: var(--font-display); font-size: 1.5rem; line-height: 1.2; color: var(--color-bone); }
+  .install { margin-top: 1.25rem; padding: 1rem 1.25rem; white-space: pre-wrap; overflow-wrap: anywhere; border-radius: calc(0.75rem * var(--site-corner-fallback, 1)); background: var(--color-deep); border: 1px solid color-mix(in srgb, var(--color-canopy) 60%, transparent); color: var(--color-bone); font-family: var(--font-mono); font-size: 0.875rem; line-height: 1.7; }
+  @media (max-width: 479.98px) { .install { font-size: 0.75rem; } }
+</style>
