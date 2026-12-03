@@ -15,6 +15,7 @@ export const pageHeroRoutes = [
   /^\/ouro-md(\/download)?\/?$/,
   /^\/housesitter\/?$/,
   /^\/shepherd\/?$/,
+  /^\/flow-review\/?$/,
   /^\/404(\.html)?\/?$/,
 ]
 

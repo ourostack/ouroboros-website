@@ -30,6 +30,7 @@ export const tools = [
   { name: 'Desk', route: '/desk/' },
   { name: 'Ouro MD', route: '/ouro-md/', readiness: 'ouro-md' },
   { name: 'Ouro Shepherd', route: '/shepherd/', readiness: 'shepherd' },
+  { name: 'flow-review', route: '/flow-review/', readiness: 'flow-review' },
   { name: 'Ouro Butler', route: '/butler/', readiness: 'butler' },
   { name: 'housesitter', route: '/housesitter/', readiness: 'housesitter' },
   { name: 'Apps', route: '/apps/' },
