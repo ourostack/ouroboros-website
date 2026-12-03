@@ -58,16 +58,13 @@ const here = [
       <h3 class="does-name mt-10">The faint line</h3>
       <p class="mt-4 text-lg text-mist leading-relaxed">The contrast check measured the “Sold out for today” text at 1.82:1, where it needs 4.5:1, and kept a crop of the page with the culprit boxed in red.</p>
       <h3 class="does-name mt-10">The hop</h3>
-      <p class="mt-4 text-lg text-mist leading-relaxed">A screenshot taken after the animation shows a tidy page. The filmstrip shows the basket slide in, then the pickup note drop 44 px about half a second after the click.</p>
-      <figure class="mt-6">
-        <div class="product-media media-shot shot-light-only"><img src="/images/workshop/flow-review-filmstrip.webp" width="1280" height="880" loading="lazy" decoding="async" alt="A contact sheet of fourteen numbered frames of the bakery page: the basket slides in, then the pickup note drops lower partway through" /></div>
-        <figcaption class="night-caption"><span class="caption-note">Real run</span> <span>The run’s own contact sheet. Frame timing shifts a few tens of milliseconds from run to run.</span></figcaption>
-      </figure>
-      <p class="mt-8 text-lg text-mist leading-relaxed">The <code class="model-code">post-settle-jump</code> finding names the container that moved, the 44 px and the frame, and crops the frame it happened in. The crop is drawn at half size here, so it stays sharp on a phone.</p>
-      <figure class="mt-6">
-        <div class="product-media media-shot shot-light-only" style="width: min(100%, 12rem)"><img src="/images/workshop/flow-review-jump.png" width="390" height="739" loading="lazy" decoding="async" alt="The bakery page at phone width, the frame flow-review kept for the layout-jump finding, with the moved note boxed in red" /></div>
-        <figcaption class="night-caption"><span class="caption-note">Real run</span> <span>The frame kept for the layout-jump finding.</span></figcaption>
-      </figure>
+      <p class="mt-4 text-lg text-mist leading-relaxed">A screenshot taken after the animation shows a tidy page. The filmstrip photographs it every 100 ms, and three of its frames show the hop: the page before the click, the basket still sliding in, and the page at +547 ms, where the note below the basket has dropped 44 px.</p>
+      <ol class="hop mt-6">
+        <li><figure><div class="product-media media-shot shot-light-only"><img src="/images/workshop/hop-1-before.png" width="780" height="640" loading="lazy" decoding="async" alt="The bakery page before the click: the Ember rye row, then the note “Collect at the blue door on Wick Lane.”" /></div><figcaption class="night-caption"><span class="caption-note">Before the click</span> <span>The note sits under the menu.</span></figcaption></figure></li>
+        <li><figure><div class="product-media media-shot shot-light-only"><img src="/images/workshop/hop-2-sliding.png" width="780" height="640" loading="lazy" decoding="async" alt="At +246 ms the basket has slid in above the note and is still fading in" /></div><figcaption class="night-caption"><span class="caption-note">+246 ms</span> <span>The basket is still sliding in.</span></figcaption></figure></li>
+        <li><figure><div class="product-media media-shot shot-light-only"><img src="/images/workshop/hop-3-dropped.png" width="780" height="640" loading="lazy" decoding="async" alt="At +547 ms the note has dropped 44 px below where it was, marked with a dashed red line and a bracket" /></div><figcaption class="night-caption"><span class="caption-note">+547 ms</span> <span>The note has dropped 44 px. The red marks are drawn on the frame.</span></figcaption></figure></li>
+      </ol>
+      <p class="mt-8 text-lg text-mist leading-relaxed">The <code class="model-code">post-settle-jump</code> finding names the container that moved, the 44 px and the frame, and keeps a crop of that frame. These are crops of one real run; frame timing shifts a few tens of milliseconds from run to run. The whole run is <a href="/images/workshop/flow-review-filmstrip.webp" class={link}>one contact sheet of fourteen frames &#8599;</a>.</p>
     </div>
   </section>
 
@@ -90,6 +87,8 @@ const here = [
   .does { display: grid; gap: calc(var(--spacing) * 7) calc(var(--spacing) * 12); margin-top: calc(var(--spacing) * 8); }
   @media (min-width: 768px) { .does { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .does li { display: grid; align-content: start; gap: calc(var(--spacing) * 2); padding-top: calc(var(--spacing) * 4); border-top: 1px solid color-mix(in srgb, var(--color-canopy) 60%, transparent); color: var(--color-mist); line-height: 1.6; font-size: 1rem; }
+  .hop { display: grid; gap: calc(var(--spacing) * 6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
+  .hop figure { width: min(100%, 20rem); }
   .does-name { font-family: var(--font-display); font-size: 1.5rem; line-height: 1.2; color: var(--color-bone); }
   .install { margin-top: calc(var(--spacing) * 5); padding: calc(var(--spacing) * 4) calc(var(--spacing) * 5); white-space: pre-wrap; overflow-wrap: anywhere; border-radius: calc(0.75rem * var(--site-corner-fallback, 1)); background: var(--color-deep); border: 1px solid color-mix(in srgb, var(--color-canopy) 60%, transparent); color: var(--color-bone); font-family: var(--font-mono); font-size: 0.875rem; line-height: 1.7; }
   @media (max-width: 479.98px) { .install { font-size: 0.75rem; } }
