@@ -93,6 +93,8 @@ interface DesignOptions {
   cornerShape?: boolean;
   /** The radius, in CSS pixels, under which a circle's arc and a squircle's look alike. */
   squirclePx?: number;
+  /** Keep the original nested-frame corner finding; the runner uses corners-nest instead. */
+  legacyCorners?: boolean;
 }
 
 interface CornerMedia {
@@ -118,7 +120,7 @@ interface CornerReading {
   corners: string[];
 }
 
-function findDesignIssues({ pictureShare = 0.55, pictureRatio = 1.25, pictureMin = 240, headingRoom = 0.5, hugPx = 6, maxSizes = 10, maxWeights = 3, maxShadows = 5, readingPx = 24, cornerShape = CSS.supports("corner-shape", "squircle"), squirclePx = 4, lineGapPx = 6, badgeSlackPx = 0.75, textSlackPx = 2.5, fieldSlackPx = 1.5, inkSlackPx = 1 }: DesignOptions = {}): PageIssue[] {
+function findDesignIssues({ pictureShare = 0.55, pictureRatio = 1.25, pictureMin = 240, headingRoom = 0.5, hugPx = 6, maxSizes = 10, maxWeights = 3, maxShadows = 5, readingPx = 24, cornerShape = CSS.supports("corner-shape", "squircle"), squirclePx = 4, lineGapPx = 6, badgeSlackPx = 0.75, textSlackPx = 2.5, fieldSlackPx = 1.5, legacyCorners = true, inkSlackPx = 1 }: DesignOptions = {}): PageIssue[] {
   const issues: PageIssue[] = [];
   const counter = window as unknown as { __ouroCheckRef?: number };
   const ref = (el: Element) => {
@@ -510,7 +512,7 @@ function findDesignIssues({ pictureShare = 0.55, pictureRatio = 1.25, pictureMin
     const r = el.getBoundingClientRect();
     return Math.min(px(getComputedStyle(el).borderTopLeftRadius), r.width / 2, r.height / 2);
   };
-  for (const outer of visible) {
+  for (const outer of legacyCorners ? visible : []) {
     const os = getComputedStyle(outer);
     const radius = radiusOf(outer);
     // Only a corner people see: a visible frame or fill, which doesn't clip what is in it, around a child near enough
@@ -518,7 +520,7 @@ function findDesignIssues({ pictureShare = 0.55, pictureRatio = 1.25, pictureMin
     if (radius < 6 || /hidden|clip/.test(os.overflow) || !filled(outer) || optedOut(outer, "nested-frame")) continue;
     const o = outer.getBoundingClientRect();
     for (const inner of outer.children) {
-      if (reported.has(inner) || isLayer(inner) || !shown(inner) || !edged(inner)) continue;
+      if (reported.has(inner) || isLayer(inner) || optedOut(inner, "nested-frame") || !shown(inner) || !edged(inner)) continue;
       const i = inner.getBoundingClientRect();
       const inset = Math.max(0, Math.min(i.top - o.top, i.left - o.left));
       if (inset >= radius / 2) continue;
@@ -573,6 +575,31 @@ function findDesignIssues({ pictureShare = 0.55, pictureRatio = 1.25, pictureMin
       if (x < r.left || x >= r.right || y < r.top || y >= r.bottom) return true;
     }
     return false;
+  };
+  // Whether `top` paints above `el`: the z-order of the two branches under their nearest shared ancestor, a later
+  // sibling winning a tie. A bar the line's own layer sits above hides nothing, however its box lies on the page.
+  const paintsAbove = (top: Element, el: Element): boolean => {
+    const chain = (n: Element) => { const up: Element[] = []; for (let c: Element | null = n; c; c = c.parentElement) up.push(c); return up; };
+    const [a, b] = [chain(top), chain(el)];
+    const shared = a.find((n) => b.includes(n));
+    /* istanbul ignore next @preserve -- both are inside body, which they share */
+    if (!shared) return true;
+    const level = (up: Element[]) => {
+      const branch = up.slice(0, up.indexOf(shared));
+      let key = -0.5;
+      for (const n of branch) {
+        const s = getComputedStyle(n);
+        const positioned = s.position !== "static";
+        const z = s.zIndex === "auto" ? NaN : Number(s.zIndex);
+        const context = (positioned && !Number.isNaN(z)) || s.position === "fixed" || s.position === "sticky" || s.opacity !== "1" || s.isolation === "isolate";
+        if (context) key = Number.isNaN(z) ? 0 : z;
+        else if (positioned && key === -0.5) key = 0;
+      }
+      return { key, node: branch[branch.length - 1]! };
+    };
+    const [x, y] = [level(a), level(b)];
+    if (x.key !== y.key) return x.key > y.key;
+    return !!(y.node.compareDocumentPosition(x.node) & Node.DOCUMENT_POSITION_FOLLOWING);
   };
   // A hairline under 2px is too thin for `visible`, which wants a box a person can see whole, so it is found on its own.
   const thin = all.filter((el) => {
@@ -633,15 +660,20 @@ function findDesignIssues({ pictureShare = 0.55, pictureRatio = 1.25, pictureMin
             const [x, y] = tries[0]!;
             const under = bars.find((bar) => {
               const r = bar.getBoundingClientRect();
-              return !bar.contains(l.el) && x > r.left && x < r.right && y >= r.top && y < r.bottom;
+              return !bar.contains(l.el) && paintsAbove(bar, l.el) && x > r.left && x < r.right && y >= r.top && y < r.bottom;
             });
-            if (under) return !clippedAway(l.el, x, y) && !opaqueCover(under);
             const offScreen = x < 0 || y < 0 || x >= innerWidth || y >= innerHeight;
+            // A translucent first bar may have an opaque layer above it.
+            if (under && (offScreen || opaqueCover(under))) return !clippedAway(l.el, x, y) && !opaqueCover(under);
             return (
               offScreen ||
               tries.some(([hx, hy]) => {
                 const hit = document.elementFromPoint(hx, hy);
-                return hit !== null && (l.el.contains(hit) || (!clippedAway(l.el, hx, hy) && !opaqueCover(hit)));
+                // A pointer-pass-through line can hit its painted ancestor, not a cover.
+                return hit !== null && (
+                  l.el.contains(hit) ||
+                  (!clippedAway(l.el, hx, hy) && (!opaqueCover(hit) || (under !== undefined && hit.contains(l.el))))
+                );
               })
             );
           });
@@ -739,6 +771,12 @@ function findDesignIssues({ pictureShare = 0.55, pictureRatio = 1.25, pictureMin
         const inside = document.elementFromPoint(ix, iy);
         const outside = document.elementFromPoint(ox, oy);
         if (!inside || !el.contains(inside) || !outside || el.contains(outside)) return false;
+        const opposite = side === "top" ? "bottom" : side === "bottom" ? "top" : side === "left" ? "right" : "left";
+        for (let neighbour: Element | null = outside; neighbour && !neighbour.contains(el); neighbour = neighbour.parentElement) {
+          const r = neighbour.getBoundingClientRect();
+          const border = side === "top" ? r.bottom : side === "bottom" ? r.top : side === "left" ? r.right : r.left;
+          if (Math.abs(border - edge) <= 1 && visibleBorder(neighbour, opposite, surfaceOf(neighbour) ?? surface)) return false;
+        }
         let painted: Element = inside;
         while (painted !== el) {
           const r = painted.getBoundingClientRect();
@@ -1121,6 +1159,20 @@ function findDesignIssues({ pictureShare = 0.55, pictureRatio = 1.25, pictureMin
         add(line.left - m.actualBoundingBoxLeft * scale, baseline - m.actualBoundingBoxAscent * scale, line.left + m.actualBoundingBoxRight * scale, baseline + m.actualBoundingBoxDescent * scale);
       }
     }
+    if (!hasWords) {
+      hasWords = [el, ...el.querySelectorAll("*")].some((n) => drawn(n) && ["::before", "::after"].some((pseudo) => {
+        const style = getComputedStyle(n, pseudo);
+        if (style.display === "none" || style.visibility !== "visible" || Number(style.opacity) <= 0
+          || /^(absolute|fixed)$/.test(style.position)) return false;
+        const content = style.content.match(/^(?:"(?:[^"\\]|\\.)*"\s*)+/)?.[0];
+        if (!content) return false;
+        // Computed content is CSS text; a slash's alternative label is not painted.
+        const text = content.replace(/\\([0-9a-f]{1,6})\s?|\\(.)/gi, (_escape, hex: string | undefined, char: string | undefined) => {
+          return hex ? String.fromCodePoint(Number.parseInt(hex, 16)) : char!;
+        });
+        return /[\p{L}\p{N}\p{Extended_Pictographic}]/u.test(text);
+      }));
+    }
     if (hasWords) continue;
     for (const svg of el.querySelectorAll("svg")) {
       if (svg.parentElement?.closest("svg") || !drawn(svg)) continue;
@@ -1226,6 +1278,24 @@ function findDesignIssues({ pictureShare = 0.55, pictureRatio = 1.25, pictureMin
         detail: `${Math.round(mine)}px, larger than the ${describe(above)}${quoted(above)} it sits under at ${Math.round(theirs)}px`,
       });
     }
+  }
+
+  // person-shape: a person's picture, a presence dot, an agent's mark and a group's "+N" chip each take the avatar's standard squircle, read from the
+  // computed radius against the shorter side (a circle is a half; the avatar's squircle is 0.44 for a person and 0.24 for a team or an agent).
+  for (const el of document.querySelectorAll<HTMLElement>("[data-ouro-avatar-surface], [data-ouro-avatar-presence], [data-ouro-avatar-agent], [data-ouro-avatar-more], [data-ouro-person-shape]")) {
+    const box = el.getBoundingClientRect();
+    if (box.width <= 0 || box.height <= 0 || !el.checkVisibility({ visibilityProperty: true }) || optedOut(el, "person-shape")) continue;
+    // A presence dot the Avatar draws as its own squircle path has no radius to measure.
+    if (el.hasAttribute("data-ouro-avatar-presence") && el.querySelector("[data-ouro-presence-shape]") !== null) continue;
+    const owner = el.closest<HTMLElement>('[data-ouro="avatar"]');
+    const team = owner !== null && ["square", "agent"].includes(owner.dataset["shape"] ?? "") && el.hasAttribute("data-ouro-avatar-surface");
+    const wanted = team ? 0.24 : 0.44;
+    const s = getComputedStyle(el);
+    const side = Math.min(box.width, box.height);
+    const ratio = Math.max(...[s.borderTopLeftRadius, s.borderTopRightRadius, s.borderBottomRightRadius, s.borderBottomLeftRadius].map((value) => (value.endsWith("%") ? parseFloat(value) / 100 : px(value) / side)));
+    if (Math.abs(ratio - wanted) <= 0.03) continue;
+    const what = ratio >= 0.49 ? "a circle" : `a radius of ${(ratio * 100).toFixed(0)}% of its side`;
+    issues.push({ ref: ref(el), rule: "person-shape", element: `${describe(el)}${quoted(el)}`, detail: `${what} where the avatar's squircle is ${(wanted * 100).toFixed(0)}%: take the Avatar component's corner shape (rounded-[${(wanted * 100).toFixed(0)}%] with corner-shape: squircle), not rounded-full or a radius of its own` });
   }
 
   // squircle-missing: only where the engine can't draw corner-shape itself.
