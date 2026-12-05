@@ -26,6 +26,8 @@ import { RouterLink } from "@/lib/ouro/router-link";
 import { TouchTarget } from "@/lib/ouro/touch-target";
 import { useDevWarnings } from "@/lib/ouro/use-dev-messages";
 import { toneWarning } from "@/lib/ouro/tones";
+import { oneText } from "@/lib/ouro/one-text";
+import { visibleAnimation } from "@/lib/ouro/visible-animation";
 
 /** An icon component, such as one from `lucide-react` or `@heroicons/react`. */
 export type ButtonIcon = ComponentType<SVGProps<SVGSVGElement>>;
@@ -248,14 +250,10 @@ const base =
   "no-underline select-none touch-manipulation [-webkit-tap-highlight-color:transparent] " +
   "outline-ring outline-offset-2 focus-visible:outline-2 focus-visible:outline-solid " +
   // A state layer in the text color: a light wash on hover, a deeper one while pressed.
-  "before:pointer-events-none before:absolute before:-inset-px before:rounded-[inherit] before:[corner-shape:inherit] before:bg-current " +
-  "before:opacity-0 before:transition-opacity before:duration-(--ouro-duration-fast) before:ease-[ease] " +
-  // Stryker disable next-line StringLiteral: a class string in a class position; test/state-hovers.test.tsx reads its tokens, outside this file's tests
-  "not-data-disabled:not-active:pointer-fine:hover:before:opacity-[var(--ouro-state-hover,8%)] not-data-disabled:active:before:opacity-[var(--ouro-state-pressed,14%)] " +
-  // Where corner-shape is missing, the surface slot paints the background, border and state layer instead (see ouro-base.css).
-  "bg-(--ouro-bg) border-(--ouro-bd) " +
+  // The state layer (ouro-base.css) paints the hover and pressed wash on the control itself and its border colour from --ouro-bd.
+  "bg-(--ouro-bg) state-layer " +
   // Stryker disable next-line StringLiteral: a class string in a class position, which no test reads
-  "not-data-disabled:not-active:pointer-fine:hover:[--ouro-state:var(--ouro-state-hover,8%)] not-data-disabled:active:[--ouro-state:var(--ouro-state-pressed,14%)] " +
+  "not-data-disabled:not-active:pointer-fine:hover:[--ouro-state:var(--ouro-state-hover,8%)] not-data-disabled:active:[--ouro-state:var(--ouro-state-pressed,14%)] not-data-disabled:pointer-fine:hover:state-wash not-data-disabled:active:state-wash " +
   // Press feedback: scale only when motion is allowed and the button is enabled.
   "motion-safe:not-data-disabled:active:scale-(--ouro-press-scale) " +
   // `data-ouro-off` is set only when `disabledReason` turns the button off, so a loading button (also data-disabled) keeps its own look.
@@ -289,7 +287,7 @@ const glass =
   "[--ouro-glass-h:calc(var(--spacing)*10)] [--ouro-bd:var(--ouro-glass-rim)] [--ouro-bg:color-mix(in_oklab,var(--ouro-glass)_var(--ouro-glass-tint),transparent)] " +
   "[--ouro-control-radius:9999px] [--ouro-control-corner-shape:superellipse(1.05)] " +
   "[--ouro-button-h:var(--ouro-glass-h)] " +
-  "shadow-(--shadow-sm) backdrop-blur-xl aria-expanded:[--ouro-state:var(--ouro-state-pressed,14%)] aria-expanded:before:opacity-[var(--ouro-state-pressed,14%)] " +
+  "shadow-(--shadow-sm) backdrop-blur-xl aria-expanded:[--ouro-state:var(--ouro-state-pressed,14%)] aria-expanded:state-wash " +
   // Stryker disable next-line StringLiteral: a test cannot emulate reduced transparency (Playwright has no option for it)
   "[@media(prefers-reduced-transparency:reduce)]:[--ouro-bg:var(--ouro-glass-solid)] [@media(prefers-reduced-transparency:reduce)]:[--ouro-bd:var(--ouro-glass-edge)] [@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none " +
   "contrast-more:[--ouro-bg:var(--ouro-glass-solid)] contrast-more:[--ouro-bd:currentColor] contrast-more:backdrop-blur-none";
@@ -309,7 +307,7 @@ const glass =
 // shares one pair of generated rules instead of one pair per tone per component.
 const softToneClass =
   "[--ouro-bd:transparent] [--ouro-bg:color-mix(in_oklab,var(--ouro-tone)_10%,transparent)] text-[color-mix(in_oklab,var(--ouro-tone)_80%,var(--foreground))] contrast-more:[--ouro-bd:currentColor]";
-const outlineToneClass = "[--ouro-bd:color-mix(in_oklab,var(--ouro-tone)_45%,transparent)] [--ouro-bg:transparent]";
+const outlineToneClass = "bdw";
 const looks = {
   solid: {
     primary:
@@ -333,7 +331,7 @@ const looks = {
   },
   outline: {
     primary: `${outlineToneClass} [--ouro-tone:var(--primary)] text-foreground`,
-    secondary: "[--ouro-bd:var(--border)] [--ouro-bg:transparent] text-foreground",
+    secondary: `${outlineToneClass} [--ouro-tone:var(--foreground)] text-foreground`,
     destructive: `${outlineToneClass} [--ouro-tone:var(--destructive)] text-destructive`,
     success: `${outlineToneClass} [--ouro-tone:var(--success)] text-success`,
     warning: `${outlineToneClass} [--ouro-tone:var(--warning)] text-warning`,
@@ -412,6 +410,7 @@ function Spinner({ fadeIn }: { fadeIn: boolean }): JSX.Element {
     >
       <svg
         data-slot="button-spinner-icon"
+        ref={visibleAnimation}
         data-ouro-spinner=""
         viewBox="0 0 24 24"
         fill="none"
@@ -611,13 +610,13 @@ export function Button(props: ButtonProps): JSX.Element {
         data-slot="button-label"
         data-ouro-label=""
         // The label takes the room a wider button has, aligned as the button aligns it (centred, or the app's
-        // justify-start), so an end icon after it sits at the end.
-        className={cn("inline-flex grow items-center gap-[inherit] [justify-content:inherit]", fade)}
+        // justify-start), so an end icon after it sits at the end. Its text is trimmed to the cap height, so it sits at the middle of the button.
+        className={cn("inline-flex min-w-0 grow items-center gap-[inherit] [justify-content:inherit]", fade)}
       >
         {StartIcon && <StartIcon aria-hidden="true" className={cn(iconClass, "-ms-0.5")} />}
-        {children}
+        {oneText(children)}
       </span>
-      {EndIcon && <EndIcon aria-hidden="true" className={cn(iconClass, fade, "-me-0.5")} />}
+      {EndIcon && <EndIcon aria-hidden="true" className={cn(iconClass, fade, "shrink-0 -me-0.5")} />}
       {loading && <Spinner fadeIn={!initialLoading} />}
     </>
   );

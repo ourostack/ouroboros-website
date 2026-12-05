@@ -442,6 +442,14 @@
     ],
     "cut-off-edge": [
       "content is clipped at the right into the same surface: use a step between theme surface tokens"
+    ],
+    "hidden-animation": [
+      "an invisible element has a running endless animation: remove the animation or set animation-play-state: paused while hidden, and resume it when shown"
+    ],
+    "squircle-paint": [
+      "paint shows outside the bottom left squircle corner at (160, 75)",
+      "paint shows outside the top left squircle corner at (0, 5)",
+      "paint shows outside the top left squircle corner at (4, 1)"
     ]
   }
 }
