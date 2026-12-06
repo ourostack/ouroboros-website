@@ -793,7 +793,7 @@ html, body { overflow-x: clip; }
    column's space-y-16 and left the getting-started caption 4px above the next
    h2 (taste review r19). */
 .product-figure { margin-top: 0; margin-inline: 0; display: flex; flex-direction: column; gap: var(--caption-gap); }
-.product-media { aspect-ratio: 3 / 2; overflow: hidden; background: var(--color-undergrowth); border-radius: calc(var(--radius-2xl) * var(--site-corner-fallback, 1)); box-shadow: 0 22px 48px -30px color-mix(in srgb, var(--color-amber) 60%, transparent), 0 0 0 1px color-mix(in srgb, var(--color-canopy) 45%, transparent); }
+.product-media { aspect-ratio: 3 / 2; overflow: hidden; background: var(--color-undergrowth); border-radius: calc(var(--radius-2xl) * 0.9 * var(--site-corner-fallback, 1)); box-shadow: 0 22px 48px -30px color-mix(in srgb, var(--color-amber) 60%, transparent), 0 0 0 1px color-mix(in srgb, var(--color-canopy) 45%, transparent); }
 .product-media.media-terminal { background: var(--color-deep); aspect-ratio: auto; flex: 1 1 auto; }
 .product-media.media-shot { aspect-ratio: auto; background: #1b1b26; }
 /* The Ouro MD recordings are the app's whole window, 840x630 captured at 1x,
