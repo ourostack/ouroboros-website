@@ -7,35 +7,29 @@
 // ourostack/desk); the tracks, dates and steps are a dramatization.
 import { deskSetupUrl } from './principles.mjs'
 
-/** How to install Desk, one tab per host. `status` is a readiness id (src/data/readiness.mjs). */
+/** How to install Desk, one tab per host. A host that isn't ready to use today names its readiness id
+    (src/data/readiness.mjs), and its note is that entry's own detail. */
 export const installs = [
-  {
-    value: 'any',
-    label: 'Any agent',
-    title: 'Give your agent',
-    code: `${deskSetupUrl}\nset this up`,
-    note: 'Paste this into the agent you already use. It reads the setup guide, asks you one question, and sets up the rest.',
-  },
   {
     value: 'claude',
     label: 'Claude Code',
-    title: 'In a terminal',
-    code: 'claude plugin marketplace add ourostack/desk\nclaude plugin install desk@ourostack',
-    note: 'Then start a new session. Desk finds your desk, or offers to make one.',
+    title: 'Give your agent',
+    code: `${deskSetupUrl}\nset this up`,
+    note: 'Paste this into Claude Code. It installs Desk, sets Claude’s defaults, asks where your desk should live, and checks that it works.',
   },
   {
     value: 'copilot',
     label: 'Copilot CLI',
     title: 'In a terminal',
-    code: 'copilot plugin marketplace add ourostack/desk\ncopilot plugin install desk@ourostack',
-    note: 'Then start Copilot with copilot --agent desk:worker.',
+    code: 'copilot plugin marketplace add ourostack/desk\ncopilot plugin install desk@ourostack\ncopilot --agent desk:worker',
+    note: 'Desk sets Copilot’s defaults in that first session and helps you find or make your desk.',
   },
   {
     value: 'openclaw',
     label: 'OpenClaw',
     title: 'In a terminal',
     code: 'openclaw plugins install desk --marketplace ourostack/desk',
-    note: "Experimental. Desk ships a native OpenClaw plugin, and we haven't tested this install end to end yet.",
+    status: 'desk-openclaw',
   },
 ]
 
@@ -170,23 +164,24 @@ export const decisionDiff = [
   green('+confirmed a December 10 delivery, so we keep the date.'),
 ].join('\n')
 
-/** The rungs from one person to a team. A rung that isn't ready to use today names its readiness id. */
+/** The steps from one person to a team. A step that isn't ready to use today names its readiness id. */
 export const ladder = [
   {
-    title: 'On your machine',
-    body: 'Plain Markdown in a Git repository on your disk. No account and no server, and Desk is open source under the MIT license.',
+    title: 'Start on your own machine',
+    body: 'Desk makes your desk: a Git repository on your disk. No account and no server, and Desk is open source under the MIT license.',
   },
   {
-    title: 'In the harnesses you use',
-    body: 'Claude Code and GitHub Copilot CLI every day, with OpenClaw and Ouroboros experimental. Desk adds nineteen tools, so your agent’s context window stays free for your work.',
+    title: 'Push it anywhere',
+    body: 'Push the repository to GitHub or any Git host, and every machine and harness you work from reads the same desk.',
   },
   {
-    title: 'With your team',
-    body: 'Crew turns one repository into a workspace for several people and their agents: a desk each, shared tracks, and decisions anyone can find.',
+    title: 'Bring your team',
+    body: 'Add the Crew plugin, crew@ourostack, and one repository on GitHub becomes a workspace for several people and their agents.',
+    link: { href: 'https://github.com/ourostack/desk/blob/main/plugins/crew/README.md', text: 'The Crew guide' },
   },
   {
     status: 'desk-hosted',
-    title: 'From a web chat',
-    body: 'Hosted Desk lets claude.ai work in your desk over MCP. It works from your own Git repository, so you can leave whenever you like.',
+    title: 'Reach it from a web chat',
+    body: 'Hosted Desk lets claude.ai work in your desk over MCP, from your own repository, so you can leave whenever you like.',
   },
 ]

@@ -2180,7 +2180,7 @@
  {
   "page": "desk",
   "was": "Copilot CLI Tested daily Use today, alpha Codex Runs, not yet proven in daily use Experimental Hosted Desk on claude.ai No sign-up yet Not open yet Known limits today Desk's own browser starts signed out, and on macOS it can steal focus.",
-  "now": "GitHub Copilot CLI Use today Tested daily. Codex Experimental Runs, and hasn't been proven in daily use yet. OpenClaw Experimental Ships a native OpenClaw plugin; its install hasn't been tested end to end yet.",
+  "now": "GitHub Copilot CLI Use today Tested daily. OpenClaw Experimental Ships a native OpenClaw plugin; its install hasn't been tested end to end yet.",
   "why": "copy deck round 2: readiness labels; Known limits moves under the copy box (copy deck round 2: /desk); root ruling M3 (2026-10-11): Codex detail; root final ruling F12 (2026-10-11): readiness details have no trailing period; root final ruling F14: the H2 becomes \"What a new session looks like\"; then (Desk + Crew handoff, 2026-10-15): core Desk + Crew is opt-in and not branded alpha; each host keeps its own evidence; Hosted Desk sign-in is by invitation. Then (2026-10-20) the page reads top to bottom with no boxes: Where it runs and Known limits are their own sections under the hero, each status tag follows its host's name, and each detail ends with a full stop.; round two (2026-11-09): the setup note and the factory's status follow the hosts, and Known limits sits beside them; Desk's one flagship page moved to desk.ouroboros.bot and speaks to the visitor (Ari, 2026-12-08)"
  },
  {
@@ -2852,7 +2852,7 @@
  {
   "page": "desk attributes",
   "was": "Desk keeps the principles in the setup: your agent’s work lives in a Git repository you own, every job starts with one alignment conversation, and done means evidence. Opt-in alpha on Claude Code.",
-  "now": "Desk keeps your agents’ work as plain Markdown in a Git repository you own, so any agent in any harness picks up where the last one stopped, and a job is done when you’ve seen it work. For Claude Code and GitHub Copilot CLI, with Crew for teams.",
+  "now": "Desk keeps your agents’ work as plain Markdown in a Git repository you own, so the next session picks up where the last one stopped, and a job is done when you’ve seen it work. For Claude Code and GitHub Copilot CLI, with Crew for teams.",
   "why": "copy deck: Desk readiness, \"an alpha for Claude Code and GitHub Copilot CLI\"; copy deck round 2: \"…and a job is done when you've seen it work.\"; then (Desk + Crew handoff, 2026-10-15): core Desk + Crew is opt-in and not branded alpha; each host keeps its own evidence; Hosted Desk sign-in is by invitation.; Desk's one flagship page moved to desk.ouroboros.bot and speaks to the visitor (Ari, 2026-12-08)"
  },
  {
@@ -2912,7 +2912,7 @@
  {
   "page": "share card /desk",
   "was": "Give your agent one link and say \"set this up\". Opt-in alpha on Claude Code.",
-  "now": "Desk keeps their work as plain Markdown in Git you own. Any harness, any machine, alone or with a team on Crew.",
+  "now": "Desk keeps their work as plain Markdown in Git you own, for Claude Code and Copilot CLI, alone or with a team on Crew.",
   "why": "copy deck: Desk readiness, \"an alpha for Claude Code and GitHub Copilot CLI\"; then (Desk + Crew handoff, 2026-10-15): core Desk + Crew is opt-in and not branded alpha; each host keeps its own evidence; Hosted Desk sign-in is by invitation.; Desk's one flagship page moved to desk.ouroboros.bot and speaks to the visitor (Ari, 2026-12-08)"
  },
  {
@@ -4166,7 +4166,7 @@
  {
   "page": "desk",
   "was": "Give your agent https://github.com/ourostack/desk/blob/main/SETUP.md set this up Copy In words: give your agent https://github.com/ourostack/desk/blob/main/SETUP.md and say \"set this up\".",
-  "now": "Give your agent https:/ / github.com/ ourostack/ desk/ blob/ main/ SETUP.md set this up Copy Paste this into the agent you already use.",
+  "now": "Give your agent https:/ / github.com/ ourostack/ desk/ blob/ main/ SETUP.md set this up Copy Paste this into Claude Code.",
   "why": "taste review r5 (2026-11-06): the setup URL carries a <wbr> after each slash so it breaks cleanly at 320px; the copy is unchanged, the test text extractor reads each <wbr> as a space; Desk's one flagship page moved to desk.ouroboros.bot and speaks to the visitor (Ari, 2026-12-08)"
  },
  {

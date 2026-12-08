@@ -116,7 +116,7 @@ test('homepage tools pair media and prose, each with one strong visual and its l
     'Dramatization I plan the recipe import in Claude Code. The next morning, on another Mac, I ask Copilot CLI where we were, and it knows.',
     `Desk keeps my agents' work in a Git repository: every track, task, decision, and lesson. I can open any harness on any of my machines, ask "where were we?", and the agent knows.`,
     // Desk's own page, desk.ouroboros.bot (Ari, 2026-12-08): the card says why the files are portable.
-    "It's all plain Markdown, so any Git host can keep it and any agent or editor can read it. A host has to win my desk by being fast, reliable and easy for agents to use.",
+    "It's all plain Markdown, so any Git host can keep it and any agent or editor can read it.",
     'An agent fills in its test results, and a bar in the margin marks what changed.',
     'My agents write their plans and reports in Markdown. Ouro MD is a Mac editor made for reading them: it renders as you type, and marks exactly what changed when an agent edits.',
     'The doctor, giving an archive its checkup.',

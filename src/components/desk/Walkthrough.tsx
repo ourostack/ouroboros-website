@@ -98,7 +98,7 @@ export default function Walkthrough({ handoff }: { handoff?: ReactNode }) {
         <div className="desk-view">
           <div className="desk-view-text">
             <h3 className="heading-sub">Start in one harness, finish in another</h3>
-            <p>The agent picks up from the card, so it doesn’t matter which harness or machine you open next. The job ends with proof you can check and one plain question.</p>
+            <p>The agent picks up from the card, so it doesn’t matter which harness or machine you open next.</p>
           </div>
           <div className="desk-handoff">
             <div className="desk-handoff-play">{handoff}</div>

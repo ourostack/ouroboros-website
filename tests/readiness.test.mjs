@@ -7,12 +7,12 @@ import { readDist, textOf, hrefsOf, listHtmlFiles, distDir, distExists, withoutN
 
 const allowed = ['Alpha', 'Use today', 'Experimental', 'Not open yet', 'Under construction', 'Coming soon'];
 
-test('Desk readiness splits Copilot CLI, tested daily, from Codex, still experimental', async () => {
+test('Desk readiness: Copilot CLI tested daily, OpenClaw experimental, and no Codex row', async () => {
   const { entry } = await import('../src/data/readiness.mjs');
   assert.deepEqual([entry('desk-copilot-cli').name, entry('desk-copilot-cli').label, entry('desk-copilot-cli').detail], ['GitHub Copilot CLI', 'Use today', 'Tested daily']); // root misses ruling 2.17; Desk + Crew handoff 2026-10-15: not branded alpha
-  // root final ruling F12: readiness details have no trailing period.
-  assert.deepEqual([entry('desk-codex').name, entry('desk-codex').label, entry('desk-codex').detail], ['Codex', 'Experimental', "Runs, and hasn't been proven in daily use yet"]);
-  assert.ok(!readiness.some((item) => item.name === 'Copilot CLI and Codex'));
+  assert.deepEqual([entry('desk-openclaw').name, entry('desk-openclaw').label], ['OpenClaw', 'Experimental']);
+  // Desk's own setup guide says it does not support Codex and ships no Codex manifests (2026-12-08).
+  assert.ok(!readiness.some((item) => item.id === 'desk-codex' || item.name === 'Copilot CLI and Codex'));
 });
 
 test('readiness labels come only from the approved vocabulary', () => {
@@ -33,7 +33,7 @@ test('the Desk page shows every host with an honest label', () => {
     ['Claude Code', 'macOS: tested daily. Linux and Windows: the full test suite runs on both in CI', 'Use today'],
     // Ari uses Copilot CLI every day as his primary harness, with Desk underneath (2026-10-11).
     ['Copilot CLI', 'Tested daily', 'Use today'],
-    ['Codex', "Runs, and hasn't been proven in daily use yet", 'Experimental'],
+    ['OpenClaw', "Ships a native OpenClaw plugin; its install hasn't been tested end to end yet", 'Experimental'],
     ['Hosted Desk on claude.ai', 'Sign-in by invitation', 'Not open yet'],
   ]) {
     const at = text.indexOf(host);
@@ -123,14 +123,15 @@ test('the Desk page leads with its claim, the install line for every host, and t
   const text = textOf(html);
   // desk.ouroboros.bot (Ari, 2026-12-08): the page speaks to the visitor, and opens on the claim.
   assert.match(html, /<h1\b[\s\S]*?Your agents’ context belongs to you[\s\S]*?<\/h1>/);
-  assert.ok(text.includes('Desk keeps your agents’ work as plain Markdown in a Git repository you own. Open any harness on any machine, ask “where were we?”, and the agent knows.'));
+  assert.ok(text.includes('Desk keeps your agents’ work as plain Markdown in a Git repository you own. Open Claude Code or Copilot CLI on any of your machines, ask “where were we?”, and the agent knows.'));
   assert.match(html, /<meta name="description" content="[^"]*a job is done when you’ve seen it work\./);
   assert.match(html, /<meta name="description" content="[^"]*For Claude Code and GitHub Copilot CLI, with Crew for teams\."/);
   // One install line per host, every one in the page (a hidden tab is still there for an agent).
-  for (const line of ['claude plugin install desk@ourostack', 'copilot plugin install desk@ourostack', 'openclaw plugins install desk --marketplace ourostack/']) {
+  for (const line of ['SETUP.md set this up', 'copilot plugin install desk@ourostack', 'copilot --agent desk:worker', 'openclaw plugins install desk --marketplace ourostack/desk']) {
     assert.ok(text.replace(/\/ /g, '/').includes(line), `the install tabs carry ${line}`);
   }
-  assert.ok(text.includes("we haven't tested this install end to end yet"), 'the OpenClaw line says it is untested');
+  assert.match(text, /OpenClaw[\s\S]*Experimental Ships a native OpenClaw plugin; its install hasn't been tested end to end yet\./, 'the OpenClaw tab carries its readiness');
+  assert.doesNotMatch(text, /Codex/, "Desk's setup guide says it doesn't support Codex");
   assert.doesNotMatch(html, /aka\.ms|agency (?:plugin|copilot)/i, 'no Microsoft-internal install path on a public page');
   assert.match(html, /data-desk-playback/);
   assert.ok(html.indexOf('data-desk-playback') < html.indexOf('Where it runs'), 'The playback comes before Where it runs');
@@ -147,7 +148,7 @@ test('the Desk page shows its task list once, links the factory once, its label 
   assert.ok(text.includes('- spoonjoy/recipe-import'));
   assert.doesNotMatch(html, /class="desk-boot/);
   assert.equal(hrefsOf(html).filter((href) => href === 'https://ourostack.github.io/factory/').length, 1 + (hrefsOf(html.match(/<footer\b[\s\S]*?<\/footer>/)[0]).includes('https://ourostack.github.io/factory/') ? 1 : 0), 'The factory is linked once outside the footer');
-  assert.ok(text.replace(/\s+([.,])/g, '$1').includes("Desk asks once whether you'd like to send your sessions' timings to the public factory. It sends timings and sizes, and never transcript text, prompts, file contents, or names."));
+  assert.ok(text.replace(/\s+([.,;])/g, '$1').includes("Desk asks once whether you'd like to send your sessions' timings to the public factory. It never sends transcript text, prompts, file contents, or names; the privacy page lists what it does send."));
   assert.ok(text.replace(/\s+([.,])/g, '$1').includes("Setup also installs Superpowers, Jesse Vincent's skill set for coding agents."));
   // root misses ruling 3.5: the Desk page points at the principles it encodes.
   assert.ok(text.replace(/\s+([.,])/g, '$1').includes('Every job starts with one conversation and a go, and ends with evidence you accept or send back, the way How I work lays it out.'));
@@ -172,7 +173,8 @@ test('the Desk page shows one file two ways, and where a desk can live', () => {
   assert.ok(text.includes('Keep your desk wherever Git goes'));
   for (const name of ['AGENTS.md', 'SKILL.md', 'Agent Plugins', 'MCP', 'Markdown', 'YAML frontmatter']) assert.ok(text.includes(name), name);
   // The ladder names Hosted Desk's real state, never a date or a price.
-  assert.ok(text.includes('Start alone this weekend, bring your team later'));
+  assert.ok(text.includes('Start alone, bring your team later'));
+  assert.ok(hrefsOf(html).includes('https://github.com/ourostack/desk/blob/main/plugins/crew/README.md'), 'a team can find how to add Crew');
   assert.doesNotMatch(text, /\$\d|per month|waitlist/i);
 });
 

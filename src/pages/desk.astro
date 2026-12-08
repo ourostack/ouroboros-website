@@ -14,7 +14,7 @@ import { decision, installs, ladder } from '../data/desk.mjs'
 import { pageUrl } from '../data/hosts.mjs'
 
 const title = 'Desk: your agents’ context belongs to you | Ouro'
-const description = 'Desk keeps your agents’ work as plain Markdown in a Git repository you own, so any agent in any harness picks up where the last one stopped, and a job is done when you’ve seen it work. For Claude Code and GitHub Copilot CLI, with Crew for teams.'
+const description = 'Desk keeps your agents’ work as plain Markdown in a Git repository you own, so the next session picks up where the last one stopped, and a job is done when you’ve seen it work. For Claude Code and GitHub Copilot CLI, with Crew for teams.'
 const status = labelFor('desk-claude-code-macos')
 const factoryStatus = labelFor('factory')
 const factoryEntry = entry('factory')
@@ -30,11 +30,11 @@ const keptIn = [
   { name: 'Hosted Desk', note: 'For web chats, over MCP', status: labelFor('desk-hosted') },
 ]
 const readBy = [
-  { name: 'Your agents', note: 'Claude Code, Copilot CLI, OpenClaw, Ouroboros' },
+  { name: 'Your agents', note: 'In Claude Code and Copilot CLI' },
   { name: 'You', note: 'Obsidian, Ouro MD, any editor' },
   { name: 'Your team', note: 'One repository, a desk each, with Crew' },
 ]
-const formats = ['Markdown', 'YAML frontmatter', 'Obsidian Bases', 'JSON Canvas']
+const formats = ['Markdown', 'YAML frontmatter', 'Git']
 const standards = ['AGENTS.md', 'SKILL.md', 'Agent Plugins', 'MCP']
 ---
 
@@ -45,13 +45,12 @@ const standards = ['AGENTS.md', 'SKILL.md', 'Agent Plugins', 'MCP']
     <span slot="eyebrow" class="desk-eyebrow"><img src="/brand/desk-render.webp" srcset="/brand/desk-render-128.webp 128w, /brand/desk-render-256.webp 256w, /brand/desk-render.webp 1024w" sizes="40px" width="40" height="40" alt="" class="mark-render" /><span class="desk-eyebrow-name">Desk</span><span class={`tag ${status.tone}`}>{status.label}</span></span>
     <Fragment slot="title">Your agents’ context belongs to you</Fragment>
     <Fragment slot="description">
-      <p class="product-lede" data-hero-lede>Desk keeps your agents’ work as plain Markdown in a Git repository you own. Open any harness on any machine, ask “where were we?”, and the agent knows.</p>
+      <p class="product-lede" data-hero-lede>Desk keeps your agents’ work as plain Markdown in a Git repository you own. Open Claude Code or Copilot CLI on any of your machines, ask “where were we?”, and the agent knows.</p>
       <div id="install" class="mt-6 desk-install-wrap" data-primary-action>
         <InstallTabs client:load>
-          <InstallPanel slot="any" install={installs[0]} />
-          <InstallPanel slot="claude" install={installs[1]} />
-          <InstallPanel slot="copilot" install={installs[2]} />
-          <InstallPanel slot="openclaw" install={installs[3]} />
+          <InstallPanel slot="claude" install={installs[0]} />
+          <InstallPanel slot="copilot" install={installs[1]} />
+          <InstallPanel slot="openclaw" install={installs[2]} />
         </InstallTabs>
       </div>
     </Fragment>
@@ -59,7 +58,7 @@ const standards = ['AGENTS.md', 'SKILL.md', 'Agent Plugins', 'MCP']
 
   <section id="day-one" class="px-6 md:px-12 lg:px-16 pt-12 pb-14 md:py-16 border-t border-canopy/15 scroll-mt-16">
     <div class="max-w-6xl mx-auto grid gap-8">
-      <h2 class="heading-section">What your agents can do on day one</h2>
+      <h2 class="heading-section">Three views of one desk</h2>
       <Walkthrough client:visible>
         <DeskMedia slot="handoff" />
       </Walkthrough>
@@ -70,7 +69,7 @@ const standards = ['AGENTS.md', 'SKILL.md', 'Agent Plugins', 'MCP']
     <div class="max-w-6xl mx-auto grid gap-8">
       <div class="desk-section-head">
         <h2 class="heading-section">The page you read is the file your agent reads</h2>
-        <p class="text-lg text-mist leading-relaxed">There is no export and no sync. Edit either one and you’ve edited both, because there is only one file, and Git remembers every change to it.</p>
+        <p class="text-lg text-mist leading-relaxed">Open a decision in Ouro MD, Obsidian or on GitHub and you read a page. Your agent reads the same file, and Git keeps every change to it.</p>
       </div>
       <div class="desk-twin">
         <div class="desk-twin-side">
@@ -130,7 +129,7 @@ const standards = ['AGENTS.md', 'SKILL.md', 'Agent Plugins', 'MCP']
 
   <section id="ladder" class="px-6 md:px-12 lg:px-16 py-14 md:py-16 border-t border-canopy/15 scroll-mt-16">
     <div class="max-w-6xl mx-auto grid gap-10">
-      <h2 class="heading-section">Start alone this weekend, bring your team later</h2>
+      <h2 class="heading-section">Start alone, bring your team later</h2>
       <ol class="desk-ladder">
         {ladder.map((rung, i) => {
           const rungStatus = rung.status && labelFor(rung.status)
@@ -139,7 +138,7 @@ const standards = ['AGENTS.md', 'SKILL.md', 'Agent Plugins', 'MCP']
               <span class="desk-rung-n" aria-hidden="true">{i + 1}</span>
               <h3 class="heading-sub">{rung.title}</h3>
               {rungStatus && <p><span class={`tag ${rungStatus.tone}`}>{rungStatus.label}</span></p>}
-              <p class="text-mist">{rung.body}</p>
+              <p class="text-mist">{rung.body}{rung.link && <> <a href={rung.link.href} class={link}>{rung.link.text}</a> has the steps.</>}</p>
             </li>
           )
         })}
@@ -152,10 +151,6 @@ const standards = ['AGENTS.md', 'SKILL.md', 'Agent Plugins', 'MCP']
       <h2 class="heading-section">What Desk does differently</h2>
       <div class="desk-differences">
         <div class="desk-difference">
-          <h3 class="heading-sub">In the Git you already use</h3>
-          <p class="text-mist">Desk writes ordinary Markdown into a repository you already know how to back up, review and move. Nothing in it needs Desk to be read.</p>
-        </div>
-        <div class="desk-difference">
           <h3 class="heading-sub"><span class="t-ph">Agreement first,</span> <span class="t-ph">proof last</span></h3>
           <p class="text-mist">Every job starts with one conversation and a go, and ends with evidence you accept or send back, the way <a href="/approach/" class={link}>How I work</a> lays it out. The full design is in <a href={rfcUrl} class={link}>Desk's design doc</a>.</p>
         </div>
@@ -165,7 +160,7 @@ const standards = ['AGENTS.md', 'SKILL.md', 'Agent Plugins', 'MCP']
         </div>
         <div class="desk-difference">
           <h3 class="heading-sub">Measured in public</h3>
-          <p class="text-mist">Desk asks once whether you'd like to send your sessions' timings to the public <a href={factoryUrl} class={link}>factory</a>. It sends timings and sizes, and never transcript text, prompts, file contents, or names.</p>
+          <p class="text-mist">Desk asks once whether you'd like to send your sessions' timings to the public <a href={factoryUrl} class={link}>factory</a>. It never sends transcript text, prompts, file contents, or names; the <a href="/privacy/" class={link}>privacy page</a> lists what it does send.</p>
           <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-mist"><span class={`tag ${factoryStatus.tone}`}>{factoryStatus.label}</span> {factoryEntry.name}: {factoryEntry.detail}</p>
         </div>
       </div>
@@ -244,7 +239,7 @@ const standards = ['AGENTS.md', 'SKILL.md', 'Agent Plugins', 'MCP']
   .desk-install-line { display: grid; gap: calc(var(--spacing) * 2); }
   /* From 1024px the Copy button sits beside the lines it copies. */
   @media (min-width: 1024px) { .desk-install-line { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: calc(var(--spacing) * 3); } }
-  .desk-install-note { font-size: 0.875rem; line-height: 1.5; color: var(--muted-foreground); }
+  .desk-install-note { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--spacing) * 2); font-size: 0.875rem; line-height: 1.5; color: var(--muted-foreground); }
 
   .desk-section-head { display: grid; gap: calc(var(--spacing) * 4); }
   @media (min-width: 1024px) { .desk-section-head { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: end; column-gap: calc(var(--spacing) * 16); } }
@@ -376,8 +371,8 @@ const standards = ['AGENTS.md', 'SKILL.md', 'Agent Plugins', 'MCP']
   .desk-rung-n { font-family: var(--font-display); font-size: 2.5rem; line-height: 1; color: var(--primary); }
 
   .desk-differences { display: grid; gap: calc(var(--spacing) * 10); }
-  @media (min-width: 768px) { .desk-differences { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(var(--spacing) * 16); } }
+  @media (min-width: 1024px) { .desk-differences { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: calc(var(--spacing) * 12); } }
   .desk-difference { display: grid; gap: calc(var(--spacing) * 3); align-content: start; padding-top: calc(var(--spacing) * 5); border-top: 1px solid var(--border); }
   .desk-difference > * { margin: 0; }
-  .desk-difference > p.text-mist { font-size: 1.125rem; line-height: 1.65; }
+  .desk-difference > p.text-mist:not(.text-sm) { font-size: 1.125rem; line-height: 1.65; }
 </style>

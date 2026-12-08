@@ -74,7 +74,7 @@ export const pageOg: Record<string, OgEntry> = {
   },
   '/desk': {
     title: 'Your agents’ context belongs to you.',
-    subtitle: 'Desk keeps their work as plain Markdown in Git you own. Any harness, any machine, alone or with a team on Crew.',
+    subtitle: 'Desk keeps their work as plain Markdown in Git you own, for Claude Code and Copilot CLI, alone or with a team on Crew.',
     tag: 'Desk',
     mark: 'desk',
   },
