@@ -70,5 +70,5 @@ test('an ouro-current-full-run event runs only the Ouro check shards, on the com
   const check = workflow.slice(workflow.indexOf('\n  ouro-check:\n'), workflow.indexOf('\n  site-checks:\n'));
   assert.doesNotMatch(check.split('\n    steps:')[0], /repository_dispatch/, 'the Ouro check shards do run');
   assert.match(check, /- uses: actions\/checkout@v4\n        with:\n          ref: \$\{\{ github\.event\.client_payload\.sha \|\| '' \}\}\n/);
-  assert.match(check, /name: ouro-check-\$\{\{ matrix\.shard \}\}-of-6\$\{\{ github\.event\.client_payload\.sha && format\('-full-\{0\}', github\.event\.client_payload\.sha\) \|\| '' \}\}\n/);
+  assert.match(check, /name: ouro-check-\$\{\{ matrix\.shard \}\}-of-8\$\{\{ github\.event\.client_payload\.sha && format\('-full-\{0\}', github\.event\.client_payload\.sha\) \|\| '' \}\}\n/);
 });
