@@ -6,7 +6,10 @@ import { useState, type ReactNode } from 'react'
 import { CodeBlock } from '@/components/ouro/code-block/code-block'
 import { SegmentedControl } from '@/components/ouro/segmented-control/segmented-control'
 import { TabsIndicator, TabsList, TabsPanel, TabsRoot, TabsTab } from '@/components/ouro/tabs/tabs-parts'
-import { board, crewAnswers, crewPeople, crewTree, signoff } from '../../data/desk.mjs'
+import { board, crewAnswers, crewPeople, crewTree, pickup, signoff } from '../../data/desk.mjs'
+
+const mdbasePack = 'https://github.com/ourostack/desk/tree/release/plugins/desk/templates/mdbase'
+const link = 'text-scale underline underline-offset-4 decoration-scale/40 hover:text-glow hover:decoration-current hover:decoration-2 transition-colors'
 
 const tasks = board.flatMap((column) => column.tasks)
 
@@ -89,7 +92,7 @@ export default function Walkthrough({ handoff }: { handoff?: ReactNode }) {
         <div className="desk-view">
           <div className="desk-view-text">
             <h3 className="heading-sub">A board made of files</h3>
-            <p>Every task is a folder with a <code className="model-code">task.md</code> card. Its status lives in the card’s frontmatter, so this board is a view over plain files, and any editor that reads frontmatter, Obsidian’s Bases among them, can draw the same one.</p>
+            <p>Every task is a folder with a <code className="model-code">task.md</code> card, its status in the card’s frontmatter. Desk ships this board as an Obsidian Bases view, <a href={mdbasePack} className={link}>desk-board.base, with an mdbase schema</a> for the cards, so Obsidian draws it from the same files. Your agent asks <code className="model-code">desk_ready</code> for the same queue, ranked by what is ready to move.</p>
           </div>
           <Board />
         </div>
@@ -98,11 +101,12 @@ export default function Walkthrough({ handoff }: { handoff?: ReactNode }) {
         <div className="desk-view">
           <div className="desk-view-text">
             <h3 className="heading-sub">Start in one harness, finish in another</h3>
-            <p>The agent picks up from the card, so it doesn’t matter which harness or machine you open next.</p>
+            <p>The agent picks up from the card, so it doesn’t matter which harness or machine you open next. One <code className="model-code">desk_context</code> call hands it the card, its track and the lessons that apply, inside a token budget you set.</p>
           </div>
           <div className="desk-handoff">
             <div className="desk-handoff-play">{handoff}</div>
             <div className="desk-handoff-report">
+              <CodeBlock code={pickup} title="What it reads first" copy={false} wrap data-copy-exempt="a sample tool call to read" />
               <CodeBlock code={signoff} title="How the job ends" copy={false} wrap data-copy-exempt="a sample report to read" />
             </div>
           </div>
@@ -112,7 +116,7 @@ export default function Walkthrough({ handoff }: { handoff?: ReactNode }) {
         <div className="desk-view">
           <div className="desk-view-text">
             <h3 className="heading-sub">One repository for a whole team</h3>
-            <p>Everyone reads everything. Each person’s agents write only in that person’s desk, and changes to shared folders go through a pull request, so nobody’s work lands on top of someone else’s. Ask about the team and the answer says whose it is.</p>
+            <p>Everyone reads everything. Each person’s agents write only in that person’s desk, and changes to shared folders go through a pull request, so nobody’s work lands on top of someone else’s. When two agents update one card, Desk merges their changes field by field and turns back an update made from an out-of-date copy. Ask about the team and the answer says whose it is.</p>
           </div>
           <Crew />
         </div>
