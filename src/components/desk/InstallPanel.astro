@@ -10,7 +10,7 @@ const { install } = Astro.props
 const id = `desk-install-${install.value}`
 // A host that isn't ready to use today shows its label and its readiness detail, from one place.
 const status = install.status ? labelFor(install.status) : null
-const note = install.status ? `${entry(install.status).detail}.` : install.note
+const note = [install.status && `${entry(install.status).detail}.`, install.note].filter(Boolean).join(' ')
 ---
 <div class="desk-install-panel">
   <p class="caption-mono">{install.title}</p>

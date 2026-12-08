@@ -28,10 +28,30 @@ export const installs = [
     value: 'openclaw',
     label: 'OpenClaw',
     title: 'In a terminal',
-    code: 'openclaw plugins install desk --marketplace ourostack/desk',
+    code: 'git clone --branch release https://github.com/ourostack/desk.git ~/.local/share/desk-plugin',
+    note: 'Then add ~/.local/share/desk-plugin/plugins/desk to your OpenClaw plugin config, with your desk as its workspaceDir.',
     status: 'desk-openclaw',
   },
+  {
+    value: 'mcp',
+    label: 'Any MCP client',
+    title: 'In a terminal',
+    code: 'git clone --branch release https://github.com/ourostack/desk.git ~/.local/share/desk-plugin\nnode ~/.local/share/desk-plugin/plugins/desk/mcp/bootstrap.cjs --root ~/desk',
+    note: 'Point your client’s MCP config at that command: Cursor, Windsurf, Codex or your own harness. It gets every Desk tool, without the hooks and agent a plugin brings.',
+  },
 ]
+
+/** What the agent reads when it picks a task back up: one desk_context call, in the shape of its bundle. */
+export const pickup = [
+  '⏺ desk_context',
+  '  spoonjoy/recipe-import',
+  '  token_budget 4000',
+  '  ⎿ task.md: run the test recipes',
+  '  ⎿ track.md: Spoonjoy’s scope',
+  '  ⎿ log.md: the last 3 entries',
+  '  ⎿ 2 lessons that apply',
+  '  ⎿ the card’s revision',
+].join('\n')
 
 const card = ({ title, status, track, created, updated, extra = '', heading, next, body = '' }) =>
   `---\nschema_version: 1\ntitle: "${title}"\nstatus: ${status}\ncreated: "${created}"\nupdated: "${updated}"\ntrack: ${track}${extra}\n---\n\n# ${heading}\n\n**Next step:** ${next}\n${body}`
@@ -182,6 +202,6 @@ export const ladder = [
   {
     status: 'desk-hosted',
     title: 'Reach it from a web chat',
-    body: 'Hosted Desk lets claude.ai work in your desk over MCP, from your own repository, so you can leave whenever you like.',
+    body: 'Hosted Desk lets claude.ai work in your desk over MCP, from your own repository, so you can leave whenever you like. It runs on Cloudflare and sleeps while no one is using it.',
   },
 ]

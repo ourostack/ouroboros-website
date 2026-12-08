@@ -27,14 +27,14 @@ const link = 'text-scale underline underline-offset-4 decoration-scale/40 hover:
 const keptIn = [
   { name: 'Your laptop', note: 'Works offline' },
   { name: 'GitHub', note: 'Or any Git host: GitLab, your own server' },
-  { name: 'Hosted Desk', note: 'For web chats, over MCP', status: labelFor('desk-hosted') },
+  { name: 'Hosted Desk', note: 'For web chats, over MCP, on Cloudflare', status: labelFor('desk-hosted') },
 ]
 const readBy = [
-  { name: 'Your agents', note: 'In Claude Code and Copilot CLI' },
-  { name: 'You', note: 'Obsidian, Ouro MD, any editor' },
+  { name: 'Your agents', note: 'Claude Code, Copilot CLI, OpenClaw, any MCP client' },
+  { name: 'You', note: 'Obsidian Bases, Ouro MD, any editor' },
   { name: 'Your team', note: 'One repository, a desk each, with Crew' },
 ]
-const formats = ['Markdown', 'YAML frontmatter', 'Git']
+const formats = ['Markdown', 'YAML frontmatter', 'mdbase', '.base', 'Git']
 const standards = ['AGENTS.md', 'SKILL.md', 'Agent Plugins', 'MCP']
 ---
 
@@ -51,6 +51,7 @@ const standards = ['AGENTS.md', 'SKILL.md', 'Agent Plugins', 'MCP']
           <InstallPanel slot="claude" install={installs[0]} />
           <InstallPanel slot="copilot" install={installs[1]} />
           <InstallPanel slot="openclaw" install={installs[2]} />
+          <InstallPanel slot="mcp" install={installs[3]} />
         </InstallTabs>
       </div>
     </Fragment>
@@ -277,6 +278,7 @@ const standards = ['AGENTS.md', 'SKILL.md', 'Agent Plugins', 'MCP']
   .desk-card-note[data-tone="blocked"] { color: var(--destructive); }
 
   .desk-handoff { display: grid; gap: calc(var(--spacing) * 10); }
+  .desk-handoff-report { display: grid; gap: calc(var(--spacing) * 6); align-content: start; min-width: 0; }
   @media (min-width: 1024px) { .desk-handoff { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); column-gap: calc(var(--spacing) * 12); align-items: start; } }
 
   .desk-crew { display: grid; gap: calc(var(--spacing) * 10); }
