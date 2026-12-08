@@ -5,7 +5,11 @@
 //  - a directory path serves its index.html, a page path without its slash
 //    gets a 307 to the slash, like Cloudflare's asset layer;
 //  - any unknown path serves dist/404.html with status 404
-//    ("not_found_handling": "404-page" in wrangler-worker.jsonc).
+//    ("not_found_handling": "404-page" in wrangler-worker.jsonc);
+//  - a page that lives at its own address (src/data/hosts.mjs, such as Desk's)
+//    is served at its path, as a preview serves it, and sitemap-0.xml lists it,
+//    so every check that reads the sitemap checks it too. The production
+//    sitemap leaves it out, since there its path is a 301 to its own host.
 //
 //   npm run build && node scripts/serve-dist.mjs [--port 4321]
 //
@@ -16,6 +20,7 @@ import { createServer } from 'node:http';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { redirectFor } from '../src/worker/redirects.mjs';
+import { SITE, ownHosts } from '../src/data/hosts.mjs';
 
 const DIST = fileURLToPath(new URL('../dist', import.meta.url));
 const types = {
@@ -58,7 +63,11 @@ export async function serveDist({ port = 4321, host = '127.0.0.1' } = {}) {
       status = 404;
       file = join(DIST, '404.html');
     }
-    const body = await readFile(file);
+    let body = await readFile(file);
+    if (path === '/sitemap-0.xml') {
+      const own = Object.keys(ownHosts).map((route) => `<url><loc>${SITE}${route}</loc></url>`).join('');
+      body = Buffer.from(body.toString('utf8').replace('</urlset>', `${own}</urlset>`));
+    }
     res.writeHead(status, { 'content-type': types[extname(file)] || 'application/octet-stream', 'content-length': body.length });
     res.end(req.method === 'HEAD' ? undefined : body);
   }

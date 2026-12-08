@@ -73,8 +73,8 @@ export const pageOg: Record<string, OgEntry> = {
     subtitle: 'Five principles for working with agents, written for your agent to read. No install.',
   },
   '/desk': {
-    title: 'Desk: where agents keep their work.',
-    subtitle: 'Give your agent one link and say "set this up". For Claude Code and GitHub Copilot CLI, with Crew for teams.',
+    title: 'Your agents’ context belongs to you.',
+    subtitle: 'Desk keeps their work as plain Markdown in Git you own, for Claude Code and Copilot CLI, alone or with a team on Crew.',
     tag: 'Desk',
     mark: 'desk',
   },

@@ -22,6 +22,7 @@ import { toMarkdown } from 'mdast-util-to-markdown';
 // Tables only: the rest of GFM escapes ":" in URLs, "@" and "~" in plain text.
 import { gfmTableToMarkdown } from 'mdast-util-gfm-table';
 import { SITE, twinRoutes } from '../data/agent-map.mjs';
+import { pageUrl } from '../data/hosts.mjs';
 import { writeAgentFiles } from './llms.mjs';
 
 export { SITE };
@@ -32,8 +33,10 @@ export const MARKDOWN_PAGES = Object.fromEntries(twinRoutes.filter((route) => ro
 const DROP = new Set(['script', 'style', 'noscript', 'template', 'button', 'source', 'svg', 'wbr', 'link', 'meta']);
 
 const classes = (node) => [node.properties?.className ?? []].flat().map(String);
+// A link within the page resolves on the page's own address (src/data/hosts.mjs); any other
+// root-relative link is a page of this site.
 const absolute = (url, route) => {
-  try { return new URL(url, SITE + route).href; } catch { return url; }
+  try { return new URL(url, url.startsWith('#') ? pageUrl(route) : SITE + route).href; } catch { return url; }
 };
 
 function dropped(node) {
@@ -41,7 +44,8 @@ function dropped(node) {
   if (node.type !== 'element') return false;
   const p = node.properties ?? {};
   if (DROP.has(node.tagName)) return true;
-  if (p.hidden != null && p.hidden !== false) return true;
+  // A tab panel that isn't showing is still part of the page: an agent reads every tab.
+  if (p.hidden != null && p.hidden !== false && p.dataOuroPart !== 'panel') return true;
   if (String(p.ariaHidden) === 'true') return true;
   // A picture drawn in both themes says it once, by day.
   if (p.dataScheme === 'dark' || classes(node).includes('theme-dark-only')) return true;

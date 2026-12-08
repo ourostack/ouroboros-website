@@ -4,6 +4,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { runInNewContext } from 'node:vm';
 import { getModelReviewClaims } from '../src/lib/model-review-claims.mjs';
+import { ownHosts, pageUrl } from '../src/data/hosts.mjs';
 
 const distDir = path.join(process.cwd(), 'dist');
 const sitemapPath = path.join(distDir, 'sitemap-0.xml');
@@ -138,7 +139,9 @@ test('sitemap emits trailing-slash URLs for sampled routes', () => {
 
   for (const [route] of routes) {
     const expectedUrl = `https://ouroboros.bot${route}`;
-    assert.match(sitemap, new RegExp(`<loc>${expectedUrl}</loc>`));
+    // A page at its own address (src/data/hosts.mjs) 301s here, so this sitemap leaves it out.
+    if (ownHosts[route]) assert.doesNotMatch(sitemap, new RegExp(`<loc>${expectedUrl}</loc>`));
+    else assert.match(sitemap, new RegExp(`<loc>${expectedUrl}</loc>`));
   }
 });
 
@@ -146,7 +149,7 @@ test('sampled built pages emit trailing-slash canonical metadata', async (t) => 
   for (const [route, filePath] of routes) {
     await t.test(route, () => {
       const html = readDistFile(filePath);
-      const expectedUrl = `https://ouroboros.bot${route}`;
+      const expectedUrl = pageUrl(route);
 
       assert.equal(extractCanonical(html), expectedUrl);
       assert.equal(extractOgUrl(html), expectedUrl);

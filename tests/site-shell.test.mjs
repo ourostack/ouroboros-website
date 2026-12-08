@@ -115,6 +115,8 @@ test('homepage tools pair media and prose, each with one strong visual and its l
     "Each began with something my agents or I kept running into. Then I watched agents use it and asked them what got in the way. That's Agent Experience.",
     'Dramatization I plan the recipe import in Claude Code. The next morning, on another Mac, I ask Copilot CLI where we were, and it knows.',
     `Desk keeps my agents' work in a Git repository: every track, task, decision, and lesson. I can open any harness on any of my machines, ask "where were we?", and the agent knows.`,
+    // Desk's own page, desk.ouroboros.bot (Ari, 2026-12-08): the card says why the files are portable.
+    "It's all plain Markdown, so any Git host can keep it and any agent or editor can read it.",
     'An agent fills in its test results, and a bar in the margin marks what changed.',
     'My agents write their plans and reports in Markdown. Ouro MD is a Mac editor made for reading them: it renders as you type, and marks exactly what changed when an agent edits.',
     'The doctor, giving an archive its checkup.',
@@ -122,12 +124,12 @@ test('homepage tools pair media and prose, each with one strong visual and its l
     "m365crawl is in maintenance mode now, because something new is on its way. I can't say what yet. Until it lands, m365crawl keeps working.",
     'My mushroom risotto in Spoonjoy, one tap from cook mode.',
     "Spoonjoy is my recipe app, and where I work out what an app's interface is for once an agent is in the loop. The easy things stay in the app. Writing up a recipe or importing one from a messy webpage goes to an agent that uses the same operations the app does. Eventually, the app will draw its own interface for everything in between.",
-    'Desk →', 'Ouro MD →', 'm365crawl on GitHub ↗', 'Spoonjoy, from the start ↗', 'spoonjoy.app ↗',
+    'Meet Desk ↗', 'Ouro MD →', 'm365crawl on GitHub ↗', 'Spoonjoy, from the start ↗', 'spoonjoy.app ↗',
   ]);
   assert.doesNotMatch(text, /Aronnax|Things I've built|tested in real browsers/);
   const tools = [...html.matchAll(/<article class="tool"[^>]*id="([^"]+)"/g)].map(([, id]) => id);
   assert.deepEqual(tools, ['ouro-ui', 'desk', 'ouro-md', 'm365crawl', 'spoonjoy']);
-  for (const href of ['/ouro-md/', '/desk/', '/blog/what-is-agent-experience/', 'https://mendelow.me/#spoonjoy-story', 'https://spoonjoy.app', 'https://github.com/ourostack/m365crawl']) assert.ok(hrefsOf(html).includes(href), `Missing ${href}`);
+  for (const href of ['/ouro-md/', 'https://desk.ouroboros.bot/', '/blog/what-is-agent-experience/', 'https://mendelow.me/#spoonjoy-story', 'https://spoonjoy.app', 'https://github.com/ourostack/m365crawl']) assert.ok(hrefsOf(html).includes(href), `Missing ${href}`);
   const outside = html.replace(/<article\b[^>]*id="m365crawl"[\s\S]*?<\/article>/, '');
   assert.doesNotMatch(outside, /Microsoft 365/, 'Microsoft 365 is named only in the m365crawl entry');
   assert.equal((html.match(/<span class="caption-note"[^>]*>Dramatization<\/span>/g) || []).length, 2, 'Ouro MD and Desk are labelled Dramatization');
@@ -341,7 +343,7 @@ test('homepage ends with ways in, by what the reader wants, each one link', () =
     'Want to understand agents from the inside? Grow one from scratch →',
     'Want to follow along? Read the essays →',
     "Fix what's in your way",
-    'Does every agent session start from zero? Set up Desk →',
+    'Does every agent session start from zero? Set up Desk ↗',
     'Do your agents write more than you can read? Get Ouro MD →',
     'Want one agent that knows you everywhere? Start with Ouroboros →',
     'Is your agent locked out of Teams and Outlook? Try m365crawl ↗',
@@ -349,7 +351,7 @@ test('homepage ends with ways in, by what the reader wants, each one link', () =
   const start = html.match(/<section id="try"[\s\S]*?<\/section>/)?.[0];
   assert.ok(start, 'Where to start keeps the #try anchor the nav links to');
   const rows = [...start.matchAll(/<a href="([^"]+)" class="start"/g)].map(([, href]) => href);
-  assert.deepEqual(rows, ['/brief/', '/blog/build-ai-agent-from-scratch/', '/blog/', '/desk/', '/ouro-md/', '/lab/docs/getting-started/', 'https://github.com/ourostack/m365crawl']);
+  assert.deepEqual(rows, ['/brief/', '/blog/build-ai-agent-from-scratch/', '/blog/', 'https://desk.ouroboros.bot/#install', '/ouro-md/', '/lab/docs/getting-started/', 'https://github.com/ourostack/m365crawl']);
   for (const href of rows.filter((h) => h.startsWith('/'))) assert.ok(distExists(`${href.replace(/^\//, '')}index.html`), `${href} exists`);
   assert.doesNotMatch(start, /class="btn-/, 'Rows, not buttons');
   assert.doesNotMatch(text, /\bfree\b/i, 'No App Store listing says free');

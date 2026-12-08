@@ -15,9 +15,13 @@ Built with [Astro](https://astro.build) and [Tailwind CSS v4](https://tailwindcs
 - [Homepage](https://ouroboros.bot/)
 - [The approach](https://ouroboros.bot/approach/)
 - [Hand this to your agent](https://ouroboros.bot/brief/) ([plain text](https://ouroboros.bot/brief.md))
-- [Desk](https://ouroboros.bot/desk/) and [Ouro MD](https://ouroboros.bot/ouro-md/)
+- [Desk](https://desk.ouroboros.bot/) and [Ouro MD](https://ouroboros.bot/ouro-md/)
 - [The story](https://ouroboros.bot/lab/story/) and [the Lab](https://ouroboros.bot/lab/)
 - [Blog](https://ouroboros.bot/blog/)
+
+## Desk's page lives at desk.ouroboros.bot
+
+Desk's one page is built here (`src/pages/desk.astro`) and served at [desk.ouroboros.bot](https://desk.ouroboros.bot/) by its own Worker (`src/worker/desk.mjs`, `wrangler-desk.jsonc`), which reads the site's Worker over a service binding, so the two hosts never drift. `ouroboros.bot/desk/` sends visitors there with a 301; a preview or a local build still serves the page at `/desk/`.
 
 ## Moved: Ouro HX's page
 

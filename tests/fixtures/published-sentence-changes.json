@@ -1532,8 +1532,8 @@
  {
   "page": "desk",
   "was": "Desk: where my agents keep their work | Ouroboros Use today, alpha Desk My agents' work lives in a Git repository: tasks, decisions and lessons, so the next session picks up where the last one left off.",
-  "now": "Desk: where my agents keep their work | Ouro Use today Desk Desk keeps my agents' work in a Git repository: every track, task, decision, and lesson.",
-  "why": "copy deck: /desk leads with the card copy; copy deck round 2: readiness labels; then (Desk + Crew handoff, 2026-10-15): core Desk + Crew is opt-in and not branded alpha; each host keeps its own evidence; Hosted Desk sign-in is by invitation; then Ari, 2026-10-16: the title suffix is the brand, Ouro (one suffix site-wide, ruling 2.13); then taste review r20 (2026-11-07): the readiness tag sits beside the h1, so the setup line follows the lede in the first view. Ouro HX Hero (2026-11-14): the Hero has no slot beside the title, and a tag inside the h1 breaks its lines, so the tag is the eyebrow above the title; the setup line still follows the lede in the first view"
+  "now": "Desk: your agents’ context belongs to you | Ouro Desk Use today Your agents’ context belongs to you Desk keeps your agents’ work as plain Markdown in a Git repository you own.",
+  "why": "copy deck: /desk leads with the card copy; copy deck round 2: readiness labels; then (Desk + Crew handoff, 2026-10-15): core Desk + Crew is opt-in and not branded alpha; each host keeps its own evidence; Hosted Desk sign-in is by invitation; then Ari, 2026-10-16: the title suffix is the brand, Ouro (one suffix site-wide, ruling 2.13); then taste review r20 (2026-11-07): the readiness tag sits beside the h1, so the setup line follows the lede in the first view. Ouro HX Hero (2026-11-14): the Hero has no slot beside the title, and a tag inside the h1 breaks its lines, so the tag is the eyebrow above the title; the setup line still follows the lede in the first view; Desk's one flagship page moved to desk.ouroboros.bot and speaks to the visitor (Ari, 2026-12-08)"
  },
  {
   "page": "desk",
@@ -2018,8 +2018,8 @@
  {
   "page": "privacy",
   "was": "Ouro MD Builds from the installer or the download page send anonymous usage telemetry to PostHog, on by default: launches, update steps, and documents opened, saved, renamed or exported, with app and macOS version and a random install id.",
-  "now": "Ouro MD Builds from the installer or the download page send anonymous usage telemetry to PostHog, on by default: launches, update steps, and documents opened, saved, renamed, or exported, with app and macOS version and a random install id.",
-  "why": "rulings: the factory list is bulleted; Oxford commas"
+  "now": "Ouro MD Builds from the installer or the download page can send anonymous usage telemetry to PostHog, off by default: launches, update steps, and documents opened, saved, renamed, or exported, with app and macOS version and a random install id.",
+  "why": "rulings: the factory list is bulleted; Oxford commas; Ouro MD telemetry became opt-in, off by default (ourostack/ouro-md#249, 2026-12-08)"
  },
  {
   "page": "privacy",
@@ -2180,8 +2180,8 @@
  {
   "page": "desk",
   "was": "Copilot CLI Tested daily Use today, alpha Codex Runs, not yet proven in daily use Experimental Hosted Desk on claude.ai No sign-up yet Not open yet Known limits today Desk's own browser starts signed out, and on macOS it can steal focus.",
-  "now": "GitHub Copilot CLI Use today Tested daily. Codex Experimental Runs, and hasn't been proven in daily use yet. Hosted Desk on claude.ai Not open yet Sign-in by invitation.",
-  "why": "copy deck round 2: readiness labels; Known limits moves under the copy box (copy deck round 2: /desk); root ruling M3 (2026-10-11): Codex detail; root final ruling F12 (2026-10-11): readiness details have no trailing period; root final ruling F14: the H2 becomes \"What a new session looks like\"; then (Desk + Crew handoff, 2026-10-15): core Desk + Crew is opt-in and not branded alpha; each host keeps its own evidence; Hosted Desk sign-in is by invitation. Then (2026-10-20) the page reads top to bottom with no boxes: Where it runs and Known limits are their own sections under the hero, each status tag follows its host's name, and each detail ends with a full stop.; round two (2026-11-09): the setup note and the factory's status follow the hosts, and Known limits sits beside them"
+  "now": "GitHub Copilot CLI Use today Tested daily. OpenClaw Experimental Ships a native OpenClaw plugin; its install hasn't been tested end to end yet.",
+  "why": "copy deck round 2: readiness labels; Known limits moves under the copy box (copy deck round 2: /desk); root ruling M3 (2026-10-11): Codex detail; root final ruling F12 (2026-10-11): readiness details have no trailing period; root final ruling F14: the H2 becomes \"What a new session looks like\"; then (Desk + Crew handoff, 2026-10-15): core Desk + Crew is opt-in and not branded alpha; each host keeps its own evidence; Hosted Desk sign-in is by invitation. Then (2026-10-20) the page reads top to bottom with no boxes: Where it runs and Known limits are their own sections under the hero, each status tag follows its host's name, and each detail ends with a full stop.; round two (2026-11-09): the setup note and the factory's status follow the hosts, and Known limits sits beside them; Desk's one flagship page moved to desk.ouroboros.bot and speaks to the visitor (Ari, 2026-12-08)"
  },
  {
   "page": "desk",
@@ -2852,8 +2852,8 @@
  {
   "page": "desk attributes",
   "was": "Desk keeps the principles in the setup: your agent’s work lives in a Git repository you own, every job starts with one alignment conversation, and done means evidence. Opt-in alpha on Claude Code.",
-  "now": "Desk keeps the principles in the setup: your agent’s work lives in a Git repository you own, every job starts with one alignment conversation, and a job is done when you’ve seen it work. For Claude Code and GitHub Copilot CLI, with Crew for teams.",
-  "why": "copy deck: Desk readiness, \"an alpha for Claude Code and GitHub Copilot CLI\"; copy deck round 2: \"…and a job is done when you've seen it work.\"; then (Desk + Crew handoff, 2026-10-15): core Desk + Crew is opt-in and not branded alpha; each host keeps its own evidence; Hosted Desk sign-in is by invitation."
+  "now": "Desk keeps your agents’ work as plain Markdown in a Git repository you own, so the next session picks up where the last one stopped, and a job is done when you’ve seen it work. For Claude Code and GitHub Copilot CLI, with Crew for teams.",
+  "why": "copy deck: Desk readiness, \"an alpha for Claude Code and GitHub Copilot CLI\"; copy deck round 2: \"…and a job is done when you've seen it work.\"; then (Desk + Crew handoff, 2026-10-15): core Desk + Crew is opt-in and not branded alpha; each host keeps its own evidence; Hosted Desk sign-in is by invitation.; Desk's one flagship page moved to desk.ouroboros.bot and speaks to the visitor (Ari, 2026-12-08)"
  },
  {
   "page": "lab attributes",
@@ -2912,8 +2912,8 @@
  {
   "page": "share card /desk",
   "was": "Give your agent one link and say \"set this up\". Opt-in alpha on Claude Code.",
-  "now": "Give your agent one link and say \"set this up\". For Claude Code and GitHub Copilot CLI, with Crew for teams.",
-  "why": "copy deck: Desk readiness, \"an alpha for Claude Code and GitHub Copilot CLI\"; then (Desk + Crew handoff, 2026-10-15): core Desk + Crew is opt-in and not branded alpha; each host keeps its own evidence; Hosted Desk sign-in is by invitation."
+  "now": "Desk keeps their work as plain Markdown in Git you own, for Claude Code and Copilot CLI, alone or with a team on Crew.",
+  "why": "copy deck: Desk readiness, \"an alpha for Claude Code and GitHub Copilot CLI\"; then (Desk + Crew handoff, 2026-10-15): core Desk + Crew is opt-in and not branded alpha; each host keeps its own evidence; Hosted Desk sign-in is by invitation.; Desk's one flagship page moved to desk.ouroboros.bot and speaks to the visitor (Ari, 2026-12-08)"
  },
  {
   "page": "share card /lab",
@@ -3812,8 +3812,8 @@
  {
   "page": "desk attributes",
   "was": "Desk: where my agents keep their work | Ouroboros",
-  "now": "Desk: where my agents keep their work | Ouro",
-  "why": "Ari, 2026-10-16: the title suffix is the brand, Ouro (one suffix site-wide, ruling 2.13), and the home link's name matches the ouro wordmark"
+  "now": "Desk: your agents’ context belongs to you | Ouro",
+  "why": "Ari, 2026-10-16: the title suffix is the brand, Ouro (one suffix site-wide, ruling 2.13), and the home link's name matches the ouro wordmark; Desk's one flagship page moved to desk.ouroboros.bot and speaks to the visitor (Ari, 2026-12-08)"
  },
  {
   "page": "desk attributes",
@@ -3974,8 +3974,8 @@
  {
   "page": "share card /desk",
   "was": "Desk: where my agents keep their work.",
-  "now": "Desk: where agents keep their work.",
-  "why": "Ari, 2026-10-16 cringe pass: every share card shows the Ouro character, so a card never speaks in the first person (it reads as the snake talking) or calls the essays the serpent's"
+  "now": "Your agents’ context belongs to you.",
+  "why": "Ari, 2026-10-16 cringe pass: every share card shows the Ouro character, so a card never speaks in the first person (it reads as the snake talking) or calls the essays the serpent's; Desk's one flagship page moved to desk.ouroboros.bot and speaks to the visitor (Ari, 2026-12-08)"
  },
  {
   "page": "share card /blog",
@@ -4166,8 +4166,8 @@
  {
   "page": "desk",
   "was": "Give your agent https://github.com/ourostack/desk/blob/main/SETUP.md set this up Copy In words: give your agent https://github.com/ourostack/desk/blob/main/SETUP.md and say \"set this up\".",
-  "now": "Give your agent https:/ / github.com/ ourostack/ desk/ blob/ main/ SETUP.md set this up Copy In words: give your agent https://github.com/ourostack/desk/blob/main/SETUP.md and say \"set this up\".",
-  "why": "taste review r5 (2026-11-06): the setup URL carries a <wbr> after each slash so it breaks cleanly at 320px; the copy is unchanged, the test text extractor reads each <wbr> as a space"
+  "now": "Give your agent https:/ / github.com/ ourostack/ desk/ blob/ main/ SETUP.md set this up Copy Paste this into Claude Code.",
+  "why": "taste review r5 (2026-11-06): the setup URL carries a <wbr> after each slash so it breaks cleanly at 320px; the copy is unchanged, the test text extractor reads each <wbr> as a space; Desk's one flagship page moved to desk.ouroboros.bot and speaks to the visitor (Ari, 2026-12-08)"
  },
  {
   "page": "lab/model-reviews/anthropic",
@@ -5704,5 +5704,17 @@
   "was": "Docs for the Ouroboros TypeScript AI agent harness: setup, continuity, psyche files, architecture, and prompts for humans and agents.",
   "now": "Docs for the Ouroboros AI agent harness (v1 TypeScript runtime and v2 Rust engine): setup, continuity, psyche files, architecture, and prompts for humans and agents.",
   "why": "Ouroboros v2 Rust engine (2026-12-08): the docs cover both the v1 TypeScript runtime and the v2 Rust engine under engine/ on main"
+ },
+ {
+  "page": "privacy",
+  "was": "Turn it off in Settings &rsaquo; Telemetry.",
+  "now": "Turn it on, or off again, in Settings &rsaquo; Telemetry.",
+  "why": "Ouro MD telemetry became opt-in, off by default (ourostack/ouro-md#249, 2026-12-08)"
+ },
+ {
+  "page": "ouro-md",
+  "was": "Builds from the installer or the download page send anonymous usage telemetry (you can turn it off in Settings).",
+  "now": "Builds from the installer or the download page send anonymous usage telemetry only if you turn it on in Settings.",
+  "why": "Ouro MD telemetry became opt-in, off by default (ourostack/ouro-md#249, 2026-12-08)"
  }
 ]

@@ -99,6 +99,15 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           command: deploy --config wrangler-https.jsonc
 
+      # desk.ouroboros.bot: Desk's page, served from the site's Worker over a service binding
+      # (src/worker/desk.mjs), so it deploys after the site it reads from.
+      - name: Deploy the desk.ouroboros.bot Worker
+        if: steps.head.outputs.current == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          command: deploy --config wrangler-desk.jsonc
+
       - name: Notify search engines (IndexNow)
         if: steps.head.outputs.current == 'true'
         run: |

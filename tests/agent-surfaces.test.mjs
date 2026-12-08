@@ -31,9 +31,11 @@ test('brief.md is plain text an agent can read, under 6,000 characters', () => {
 
 test('llms.txt points agents at the method pages', () => {
   const llms = readDist('llms.txt');
-  for (const twin of ['/approach/index.md', '/brief.md', '/desk/index.md', '/ouro-md/index.md', '/blog/index.md', '/lab/story/index.md']) {
+  for (const twin of ['/approach/index.md', '/brief.md', '/ouro-md/index.md', '/blog/index.md', '/lab/story/index.md']) {
     assert.ok(llms.includes(`(https://ouroboros.bot${twin})`), `llms.txt is missing ${twin}`);
   }
+  // Desk's page lives at its own address (src/data/hosts.mjs), and so does its twin.
+  assert.ok(llms.includes('(https://desk.ouroboros.bot/index.md)'), 'llms.txt is missing Desk\'s twin at desk.ouroboros.bot');
   assert.doesNotMatch(llms, /<[a-z][^>]*>/i);
   assert.doesNotMatch(llms, /Every page is written for people and for the agents/);
   assert.doesNotMatch(llms, /a real prompt and an agent note for each principle/, 'Principle 3 has an exhibit, not a prompt');

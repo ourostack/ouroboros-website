@@ -11,6 +11,7 @@ import { select } from 'hast-util-select';
 import { distDir, readDist } from './support/dist.mjs';
 import { labelFor } from '../src/data/readiness.mjs';
 import { tools } from '../src/data/agent-map.mjs';
+import { ownHosts, twinUrl } from '../src/data/hosts.mjs';
 
 const SITE = 'https://ouroboros.bot';
 const llms = () => readDist('llms.txt');
@@ -148,7 +149,7 @@ test('each tool is one line: its page\'s own description, then its readiness lab
     const line = byName.get(tool.name);
     assert.ok(line, `Tools is missing ${tool.name}`);
     if (tool.route) {
-      assert.equal(line.url, `${SITE}${twinOf(tool.route)}`);
+      assert.equal(line.url, ownHosts[tool.route] ? twinUrl(tool.route) : `${SITE}${twinOf(tool.route)}`);
       assert.ok(line.notes.startsWith(pageDescription(tool.route)), `${tool.name} restates its page instead of quoting its description`);
     } else {
       assert.equal(line.url, tool.href);
