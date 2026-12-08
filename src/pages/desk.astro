@@ -2,65 +2,178 @@
 import Layout from '../layouts/Layout.astro'
 import DeskMedia from '../components/DeskMedia.astro'
 import PageHero from '../components/PageHero.astro'
+import InstallTabs from '../components/desk/InstallTabs'
+import InstallPanel from '../components/desk/InstallPanel.astro'
+import Walkthrough from '../components/desk/Walkthrough'
+import DecisionFile from '../components/desk/DecisionFile'
 import { ogPathFor } from '../data/og'
 import { Button } from '../components/ouro/button/button'
 import { deskHosts, labelFor, allowedLabels, entry } from '../data/readiness.mjs'
-import { deskSetupUrl, factoryUrl, rfcUrl } from '../data/principles.mjs'
+import { factoryUrl, rfcUrl } from '../data/principles.mjs'
+import { decision, installs, ladder } from '../data/desk.mjs'
+import { pageUrl } from '../data/hosts.mjs'
 
-const title = 'Desk: where my agents keep their work | Ouro'
-const description = 'Desk keeps the principles in the setup: your agent’s work lives in a Git repository you own, every job starts with one alignment conversation, and a job is done when you’ve seen it work. For Claude Code and GitHub Copilot CLI, with Crew for teams.'
+const title = 'Desk: your agents’ context belongs to you | Ouro'
+const description = 'Desk keeps your agents’ work as plain Markdown in a Git repository you own, so any agent in any harness picks up where the last one stopped, and a job is done when you’ve seen it work. For Claude Code and GitHub Copilot CLI, with Crew for teams.'
 const status = labelFor('desk-claude-code-macos')
-const hosted = labelFor('desk-hosted')
 const factoryStatus = labelFor('factory')
 const factoryEntry = entry('factory')
 // The three Claude Code hosts share the page's label, so they collapse into one row.
 const otherHosts = deskHosts.filter((host) => !host.id.startsWith('desk-claude-code-'))
 const supportPrompt = 'Something went wrong with Desk. Look at what happened in this session, then file a GitHub issue on ourostack/desk with the steps to reproduce it and the exact error. Show me the issue before you submit it.'
 const link = 'text-scale underline underline-offset-4 decoration-scale/40 hover:text-glow hover:decoration-current hover:decoration-2 transition-colors'
+
+// Where a desk is kept, and what reads it: the two sides of the hosting map.
+const keptIn = [
+  { name: 'Your laptop', note: 'Works offline' },
+  { name: 'GitHub', note: 'Or any Git host: GitLab, your own server' },
+  { name: 'Hosted Desk', note: 'For web chats, over MCP', status: labelFor('desk-hosted') },
+]
+const readBy = [
+  { name: 'Your agents', note: 'Claude Code, Copilot CLI, OpenClaw, Ouroboros' },
+  { name: 'You', note: 'Obsidian, Ouro MD, any editor' },
+  { name: 'Your team', note: 'One repository, a desk each, with Crew' },
+]
+const formats = ['Markdown', 'YAML frontmatter', 'Obsidian Bases', 'JSON Canvas']
+const standards = ['AGENTS.md', 'SKILL.md', 'Agent Plugins', 'MCP']
 ---
 
-<Layout title={title} description={description} ogImage={ogPathFor('/desk')} canonical="https://ouroboros.bot/desk/">
-  {/* The words and the setup line sit above Desk's scene, never over it (Ouro HX Hero); the readiness tag is the eyebrow, since the Hero has no slot beside the title.
-      The setup line follows the lede inside the description, so on a phone it is the lede's next sibling. */}
+<Layout title={title} description={description} ogImage={ogPathFor('/desk')} canonical={pageUrl('/desk/')}>
+  {/* The words and the install line sit above Desk's scene, never over it (Ouro HX Hero). The install
+      line follows the lede inside the description, so on a phone it is the lede's next sibling. */}
   <PageHero>
-    <span slot="eyebrow" class={`tag ${status.tone}`}>{status.label}</span>
-    <span slot="title" class="hero-mark-title"><img src="/brand/desk-render.webp" srcset="/brand/desk-render-128.webp 128w, /brand/desk-render-256.webp 256w, /brand/desk-render.webp 1024w" sizes="(min-width: 768px) 64px, 56px" width="64" height="64" alt="" class="mark-render" />Desk</span>
+    <span slot="eyebrow" class="desk-eyebrow"><img src="/brand/desk-render.webp" srcset="/brand/desk-render-128.webp 128w, /brand/desk-render-256.webp 256w, /brand/desk-render.webp 1024w" sizes="40px" width="40" height="40" alt="" class="mark-render" /><span class="desk-eyebrow-name">Desk</span><span class={`tag ${status.tone}`}>{status.label}</span></span>
+    <Fragment slot="title">Your agents’ context belongs to you</Fragment>
     <Fragment slot="description">
-      <p class="product-lede" data-hero-lede>Desk keeps my agents' work in a Git repository: every track, task, decision, and lesson. I can open any harness on any of my machines, ask "where were we?", and the agent knows.</p>
-      <div class="mt-6 grid gap-2 lg:gap-1" data-primary-action>
-        <span class="caption-mono">Give your agent</span>
-        {/* A break opportunity after each slash, so a phone wraps the address between its parts, never mid-word ("ourostac / k", taste review r4). <wbr> adds no text, so Copy copies the address whole. */}
-        {/* From 1024px the Copy button sits beside the line it copies. */}
-        <div class="grid gap-2 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-3">
-          <pre id="desk-setup" class="agent-text">{deskSetupUrl.split('/').map((part, i, all) => <>{part}{i < all.length - 1 && <>/<wbr /></>}</>)}{`\nset this up`}</pre>
-          <div class="flex flex-wrap items-center gap-3">
-            <Button variant="outline" data-copy-target="desk-setup" className="btn-ghost !h-auto !py-2 text-sm"><span data-copy-label>Copy</span></Button>
-            <span class="sr-only">In words: give your agent {deskSetupUrl} and say "set this up".</span>
-          </div>
-        </div>
+      <p class="product-lede" data-hero-lede>Desk keeps your agents’ work as plain Markdown in a Git repository you own. Open any harness on any machine, ask “where were we?”, and the agent knows.</p>
+      <div id="install" class="mt-6 desk-install-wrap" data-primary-action>
+        <InstallTabs client:load>
+          <InstallPanel slot="any" install={installs[0]} />
+          <InstallPanel slot="claude" install={installs[1]} />
+          <InstallPanel slot="copilot" install={installs[2]} />
+          <InstallPanel slot="openclaw" install={installs[3]} />
+        </InstallTabs>
       </div>
     </Fragment>
   </PageHero>
 
-  <section class="px-6 md:px-12 lg:px-16 pb-12 md:pb-16">
-    <div class="max-w-6xl mx-auto grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:items-start">
-      <p class="text-lg text-mist leading-relaxed">Every job starts with one conversation and a go, and ends with evidence you accept or send back, the way <a href="/approach/" class={link}>How I work</a> lays it out. The full design is in <a href={rfcUrl} class={link}>Desk's design doc</a>.</p>
-      <div class="min-w-0">
-        <DeskMedia />
+  <section id="day-one" class="px-6 md:px-12 lg:px-16 pt-12 pb-14 md:py-16 border-t border-canopy/15 scroll-mt-16">
+    <div class="max-w-6xl mx-auto grid gap-8">
+      <h2 class="heading-section">What your agents can do on day one</h2>
+      <Walkthrough client:visible>
+        <DeskMedia slot="handoff" />
+      </Walkthrough>
+    </div>
+  </section>
+
+  <section id="twin" class="px-6 md:px-12 lg:px-16 py-14 md:py-16 border-t border-canopy/15 scroll-mt-16">
+    <div class="max-w-6xl mx-auto grid gap-8">
+      <div class="desk-section-head">
+        <h2 class="heading-section">The page you read is the file your agent reads</h2>
+        <p class="text-lg text-mist leading-relaxed">There is no export and no sync. Edit either one and you’ve edited both, because there is only one file, and Git remembers every change to it.</p>
+      </div>
+      <div class="desk-twin">
+        <div class="desk-twin-side">
+          <p class="caption-mono">For you</p>
+          <article class="desk-doc product-media media-terminal" aria-label={`The decision record: ${decision.title}`}>
+            <p class="desk-doc-meta"><span class="desk-doc-status">{decision.status}</span> <span>{decision.date}</span></p>
+            <h3 class="heading-sub">{decision.title}</h3>
+            <p class="desk-doc-by">Decided by {decision.by}. Replaces the earlier date, {decision.supersedes}.</p>
+            {decision.body.map((line) => <p>{line}</p>)}
+          </article>
+        </div>
+        <div class="desk-twin-side">
+          <p class="caption-mono">For your agent</p>
+          <DecisionFile client:visible />
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="questions-the-shape" class="px-6 md:px-12 lg:px-16 py-12 border-t border-canopy/15 scroll-mt-16">
-    <div class="max-w-6xl mx-auto grid gap-5">
-      <h2 class="heading-sub">Agents that ask whether the loop is silly</h2>
-      <p class="text-lg text-mist leading-relaxed">A slow build gets patched one incident at a time, and nobody asks why it is shaped that way. Desk's skills now make the agent draw the whole path first, queue time apart from work time. It probes a limit before it calls it a blocker, so "that pool is scarce" is tested, not assumed. When the measured time is more than twice the ideal, it redesigns the loop instead of patching it. A coordinating agent runs a daily pass with one question, "what here is silly?". Your recorded standing authority counts as the approval for compute spend, so the agent cites it and carries on instead of asking again.</p>
-      <p class="text-lg text-mist leading-relaxed">The evidence is an informal check, noted in the <a href="https://github.com/ourostack/desk/pull/2221" class={link}>pull request that added the rules</a>: agents without them patched the loop or asked the operator, and never probed or drew a budget. An agent with them drew the waterfall, wrote a probe, proposed a redesign and asked nothing. The note has no transcripts and no count of runs, so it is a signal, not a benchmark. The rules are merged on <code class="model-code">main</code> and reach installed copies with the next release.</p>
+  <section id="hosting" class="px-6 md:px-12 lg:px-16 py-14 md:py-16 border-t border-canopy/15 scroll-mt-16">
+    <div class="max-w-6xl mx-auto grid gap-10">
+      <div class="desk-section-head">
+        <h2 class="heading-section">Keep your desk wherever Git goes</h2>
+        <p class="text-lg text-mist leading-relaxed">Your desk is a folder of plain files, so any Git host can keep it and anything that reads Markdown can open it. Hosts earn your desk by being fast, reliable and easy for agents to use, and moving it is one <code class="model-code">git push</code>.</p>
+      </div>
+      <div class="desk-map">
+        <p class="caption-mono desk-map-label" data-side="kept">Kept in</p>
+        <p class="caption-mono desk-map-label" data-side="read">Read by</p>
+        <ul class="desk-map-side" data-side="kept">
+            {keptIn.map((place) => (
+            <li class="desk-map-node"><span class="desk-map-name">{place.name}{place.status && <span class={`tag ${place.status.tone}`}>{place.status.label}</span>}</span><span class="desk-map-note">{place.note}</span></li>
+          ))}
+        </ul>
+        <svg class="desk-map-lines" data-side="kept" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path d="M0 50 C 55 50, 45 150, 100 150" /><path d="M0 150 L 100 150" /><path d="M0 250 C 55 250, 45 150, 100 150" />
+        </svg>
+        <div class="desk-map-hub">
+          <img src="/brand/desk-render-256.webp" width="72" height="72" alt="" class="mark-render" />
+          <p class="desk-map-hub-name">Your desk</p>
+          <p class="desk-map-files"><code>task.md</code> <code>AGENTS.md</code> <code>decisions/</code> <code>.git</code></p>
+        </div>
+        <svg class="desk-map-lines" data-side="read" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path d="M0 150 C 55 150, 45 50, 100 50" /><path d="M0 150 L 100 150" /><path d="M0 150 C 55 150, 45 250, 100 250" />
+        </svg>
+        <ul class="desk-map-side" data-side="read">
+            {readBy.map((reader) => (
+            <li class="desk-map-node"><span class="desk-map-name">{reader.name}</span><span class="desk-map-note">{reader.note}</span></li>
+          ))}
+        </ul>
+      </div>
+      <div class="desk-speaks">
+        <p><span class="caption-mono">Files over apps</span> {formats.map((f) => <span class="desk-chip">{f}</span>)}</p>
+        <p><span class="caption-mono">Open agent standards</span> {standards.map((s) => <span class="desk-chip">{s}</span>)}</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="ladder" class="px-6 md:px-12 lg:px-16 py-14 md:py-16 border-t border-canopy/15 scroll-mt-16">
+    <div class="max-w-6xl mx-auto grid gap-10">
+      <h2 class="heading-section">Start alone this weekend, bring your team later</h2>
+      <ol class="desk-ladder">
+        {ladder.map((rung, i) => {
+          const rungStatus = rung.status && labelFor(rung.status)
+          return (
+            <li class="desk-rung" style={`--rung: ${i}`}>
+              <span class="desk-rung-n" aria-hidden="true">{i + 1}</span>
+              <h3 class="heading-sub">{rung.title}</h3>
+              {rungStatus && <p><span class={`tag ${rungStatus.tone}`}>{rungStatus.label}</span></p>}
+              <p class="text-mist">{rung.body}</p>
+            </li>
+          )
+        })}
+      </ol>
+    </div>
+  </section>
+
+  <section id="different" class="px-6 md:px-12 lg:px-16 py-14 md:py-16 border-t border-canopy/15 scroll-mt-16">
+    <div class="max-w-6xl mx-auto grid gap-10">
+      <h2 class="heading-section">What Desk does differently</h2>
+      <div class="desk-differences">
+        <div class="desk-difference">
+          <h3 class="heading-sub">In the Git you already use</h3>
+          <p class="text-mist">Desk writes ordinary Markdown into a repository you already know how to back up, review and move. Nothing in it needs Desk to be read.</p>
+        </div>
+        <div class="desk-difference">
+          <h3 class="heading-sub"><span class="t-ph">Agreement first,</span> <span class="t-ph">proof last</span></h3>
+          <p class="text-mist">Every job starts with one conversation and a go, and ends with evidence you accept or send back, the way <a href="/approach/" class={link}>How I work</a> lays it out. The full design is in <a href={rfcUrl} class={link}>Desk's design doc</a>.</p>
+        </div>
+        <div class="desk-difference">
+          <h3 class="heading-sub">Teams of any kind</h3>
+          <p class="text-mist">Crew holds a whole team’s research, customer notes and decisions as well as its code, and keeps each person’s view apart from what the team agreed.</p>
+        </div>
+        <div class="desk-difference">
+          <h3 class="heading-sub">Measured in public</h3>
+          <p class="text-mist">Desk asks once whether you'd like to send your sessions' timings to the public <a href={factoryUrl} class={link}>factory</a>. It sends timings and sizes, and never transcript text, prompts, file contents, or names.</p>
+          <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-mist"><span class={`tag ${factoryStatus.tone}`}>{factoryStatus.label}</span> {factoryEntry.name}: {factoryEntry.detail}</p>
+        </div>
+      </div>
     </div>
   </section>
 
   {/* Where it runs, its limits and support are one chapter under one trail (Ive, round two: six trails in 1,500px marked paragraphs, not chapters). */}
-  <section class="px-6 md:px-12 lg:px-16 pt-14 pb-12 md:py-16 border-t border-canopy/15">
+  <section id="where" class="px-6 md:px-12 lg:px-16 py-14 md:py-16 border-t border-canopy/15 scroll-mt-16">
     <div class="max-w-6xl mx-auto grid gap-14">
       <div class="grid gap-14 lg:grid-cols-2 lg:gap-16">
         <div class="grid gap-5 content-start">
@@ -77,8 +190,7 @@ const link = 'text-scale underline underline-offset-4 decoration-scale/40 hover:
               </li>
             ))}
           </ul>
-          <p class="text-sm text-mist">Setup also installs <a href="https://github.com/obra/superpowers" class={link}>Superpowers</a>, Jesse Vincent's skill set for coding agents. Desk asks once whether you'd like to send your sessions' timings to the public <a href={factoryUrl} class={link}>factory</a>. It sends timings and sizes, and never transcript text, prompts, file contents, or names.</p>
-          <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-mist"><span class={`tag ${factoryStatus.tone}`}>{factoryStatus.label}</span> {factoryEntry.name}: {factoryEntry.detail}</p>
+          <p class="text-sm text-mist">Setup also installs <a href="https://github.com/obra/superpowers" class={link}>Superpowers</a>, Jesse Vincent's skill set for coding agents.</p>
         </div>
         <div class="grid gap-5 content-start">
           <h2 class="heading-sub">Known limits today</h2>
@@ -90,8 +202,6 @@ const link = 'text-scale underline underline-offset-4 decoration-scale/40 hover:
         </div>
       </div>
       <div class="grid gap-6">
-        {/* The session-start task list shows once, in the playback up top (taste review r2, 2026-11-06:
-            a second copy of the same list here read as doubled content). */}
         <h2 class="heading-sub">Support goes through your agent</h2>
         <p class="text-lg text-mist">Give your agent this:</p>
         <pre id="desk-support" class="agent-text">{supportPrompt}</pre>
@@ -100,42 +210,174 @@ const link = 'text-scale underline underline-offset-4 decoration-scale/40 hover:
     </div>
   </section>
 
-  <section id="crew" class="px-6 md:px-12 lg:px-16 py-12 border-t border-canopy/15 scroll-mt-16">
-    <div class="max-w-6xl mx-auto grid gap-5">
-      <h2 class="heading-sub">Crew: one repository for a whole team</h2>
-      <p class="text-lg text-mist leading-relaxed">Desk is one person's workspace. Crew turns one repository into a shared workspace for several people and their agents. Everyone reads all of it, and each person's agents write only in that person's own desk, so work from many hands merges cleanly.</p>
-      <p class="text-lg text-mist leading-relaxed">Facts, one person's view, and what the team actually decided each have their own place. Ask an agent what a teammate thinks, or what was agreed, and it answers from the right place and says whose view it is.</p>
-      <p class="text-mist">Crew is a separate plugin, <code class="model-code">crew@ourostack</code>, from the same marketplace as Desk. See the <a href="https://github.com/ourostack/desk/blob/main/plugins/crew/README.md" class={link}>Crew guide</a>.</p>
-    </div>
-  </section>
-
-  <section id="hosted" class="px-6 md:px-12 lg:px-16 py-12 border-t border-canopy/15 scroll-mt-16">
-    <div class="max-w-6xl mx-auto grid gap-5">
-      <div class="flex flex-wrap items-center gap-3">
-        <h2 class="heading-sub">Hosted Desk on claude.ai</h2>
-        <span class={`tag ${hosted.tone}`}>{hosted.label}</span>
-      </div>
-      <p class="text-lg text-mist leading-relaxed">Hosted Desk lets claude.ai use Desk as a remote connector, so a chat in the browser can pick up the same work. Sign-in is by invitation for now. Tools that need a shell or a coding harness stay with your local agent.</p>
-      {/* claude.ai's settings exist only in light here (a dark capture needs a signed-in session), so the screenshot sits in the demo windows' frame, dimmed a touch in dark, and never wider than 960px (Ari's ruling on taste review r19). */}
-      <figure class="product-figure shot-capped">
-        <div class="product-media media-shot shot-light-only">
-          <img src="/images/workshop/hosted-desk-connected.webp" width="1200" height="804" loading="lazy" decoding="async" alt="claude.ai connector settings showing Desk connected at desk.ouro.bot/mcp, with its read-only tools listed and each set to need approval." />
-        </div>
-        <figcaption class="product-caption">Desk connected in claude.ai, shown with the current Desk logo.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section id="origin" class="px-6 md:px-12 lg:px-16 py-12 border-t border-canopy/15 scroll-mt-16">
+  <section id="origin" class="px-6 md:px-12 lg:px-16 py-14 md:py-16 border-t border-canopy/15 scroll-mt-16">
     <div class="max-w-6xl mx-auto grid gap-5">
       <h2 class="heading-sub">Desk began as Slugger's to-do list</h2>
-      <p class="text-lg text-mist leading-relaxed">In January 2026 my OpenClaw agent, Slugger, wrote himself a to-do list and a README called "How Slugger manages work." I took his system to my day job, built the first desk from it in April, and pulled Desk out of that in May. My team at Microsoft set up our first crew in June, and in July I split Crew into its own plugin.</p>
+      <p class="text-lg text-mist leading-relaxed">In January 2026 my OpenClaw agent, Slugger, wrote himself a to-do list and a README called "How Slugger manages work." I took his system to my day job, built the first desk from it in April, and pulled Desk out of that in May. My team set up our first crew in June, and in July I split Crew into its own plugin.</p>
       <p class="text-mist">The whole story, with dates: <a href="/lab/how-desk-started/" class={link}>How Desk started</a>.</p>
       <div class="btn-row mt-4">
-        <a href="#desk-setup" class="btn-primary">Set up Desk &uarr;</a>
-        <a href="/approach/" class="btn-ghost">How I work &rarr;</a>
+        <a href="#install" class="btn-primary">Set up Desk &uarr;</a>
+        <a href="https://github.com/ourostack/desk" class="btn-ghost">Desk on GitHub &nearr;</a>
       </div>
     </div>
   </section>
-
 </Layout>
+
+<style is:global>
+  /* Desk's page (desk.ouroboros.bot). The islands (src/components/desk/) render React, which
+     Astro's scoped styles never reach, so the page's styles are global and every class starts
+     with desk-. Colours, shadows, corners and spacing are Ouro's theme tokens and the spacing
+     scale, so both themes follow; the frames are the site's demo frame (.product-media). */
+
+  /* The hero: Desk's mark and name above the claim, and the install line under the lede. */
+  .desk-eyebrow { display: inline-flex; flex-wrap: wrap; align-items: center; gap: calc(var(--spacing) * 2) calc(var(--spacing) * 3); }
+  .desk-eyebrow > img { width: calc(var(--spacing) * 10); height: calc(var(--spacing) * 10); }
+  .desk-eyebrow-name { font-family: var(--font-display); font-size: 1.5rem; line-height: 1; color: var(--foreground); text-transform: none; letter-spacing: 0; }
+  /* The tab row scrolls sideways on a phone; contained, it never widens the hero to fit itself. */
+  .desk-install-wrap { contain: inline-size; }
+  .desk-install-panels { display: grid; padding-top: calc(var(--spacing) * 4); }
+  .desk-install-panels > * { grid-area: 1 / 1; }
+  /* Every host's lines keep their place, so switching tabs never moves the art below. */
+  .desk-install-panels > [hidden] { display: block !important; visibility: hidden; }
+  .desk-install-panel { display: grid; gap: calc(var(--spacing) * 2); }
+  .desk-install-panel > p { margin: 0; }
+  .desk-install-line { display: grid; gap: calc(var(--spacing) * 2); }
+  /* From 1024px the Copy button sits beside the lines it copies. */
+  @media (min-width: 1024px) { .desk-install-line { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: calc(var(--spacing) * 3); } }
+  .desk-install-note { font-size: 0.875rem; line-height: 1.5; color: var(--muted-foreground); }
+
+  .desk-section-head { display: grid; gap: calc(var(--spacing) * 4); }
+  @media (min-width: 1024px) { .desk-section-head { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: end; column-gap: calc(var(--spacing) * 16); } }
+  .desk-section-head > p { margin: 0; }
+
+  /* What your agents can do: three views of one sample desk. */
+  .desk-view { display: grid; gap: calc(var(--spacing) * 8); padding-top: calc(var(--spacing) * 8); }
+  .desk-view-text { display: grid; gap: calc(var(--spacing) * 3); }
+  .desk-view-text > p { margin: 0; font-size: 1.125rem; line-height: 1.65; color: var(--muted-foreground); }
+  @media (min-width: 1024px) { .desk-view-text { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); column-gap: calc(var(--spacing) * 16); align-items: baseline; } }
+  .desk-window { margin: 0; display: flex; flex-direction: column; }
+  .desk-window-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: calc(var(--spacing) * 1) calc(var(--spacing) * 4); min-height: calc(var(--spacing) * 11); padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4); border-bottom: 1px solid var(--border); font-family: var(--font-mono); font-size: 0.75rem; line-height: 1.4; color: var(--muted-foreground); }
+  .desk-window-title { color: var(--foreground); }
+  .desk-board-wrap { display: grid; gap: calc(var(--spacing) * 6); }
+  .desk-board { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(15rem, 78%); gap: calc(var(--spacing) * 3); padding: calc(var(--spacing) * 4); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: calc(var(--spacing) * 4); }
+  .desk-board-column { display: grid; align-content: start; gap: calc(var(--spacing) * 2); scroll-snap-align: start; }
+  @media (min-width: 768px) { .desk-board { grid-auto-columns: minmax(12rem, 1fr); } }
+  @media (min-width: 1024px) { .desk-board { grid-auto-flow: row; grid-template-columns: repeat(5, minmax(0, 1fr)); overflow: visible; } }
+  .desk-board-status { display: flex; align-items: center; gap: calc(var(--spacing) * 2); margin: 0; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted-foreground); }
+  .desk-board-status::before { content: ""; width: calc(var(--spacing) * 2); height: calc(var(--spacing) * 2); border-radius: 50%; background: var(--muted-foreground); }
+  .desk-board-column[data-status="processing"] .desk-board-status::before { background: var(--primary); }
+  .desk-board-column[data-status="blocked"] .desk-board-status::before { background: var(--destructive); }
+  .desk-board-column[data-status="validating"] .desk-board-status::before { background: var(--warning); }
+  .desk-board-column[data-status="done"] .desk-board-status::before { background: var(--success); }
+  .desk-board-count { margin-left: auto; color: var(--muted-foreground); letter-spacing: 0; }
+  .desk-board-cards { display: grid; gap: calc(var(--spacing) * 2); margin: 0; padding: 0; list-style: none; }
+  .desk-card { position: relative; display: grid; gap: calc(var(--spacing) * 1); padding: calc(var(--spacing) * 3); color: var(--foreground); background: var(--background); border: 1px solid var(--border); border-radius: var(--radius-xl); transition: border-color 0.2s, box-shadow 0.2s; }
+  .desk-card:hover { border-color: var(--primary); }
+  .desk-card[data-selected] { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+  .desk-card-open { position: absolute; inset: -1px; margin: 0; padding: 0; border: 0; background: transparent; border-radius: inherit; cursor: pointer; }
+  .desk-card-open:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .desk-card-id { font-family: var(--font-mono); font-size: 0.75rem; line-height: 1.4; color: var(--muted-foreground); overflow-wrap: anywhere; }
+  .desk-card-title { font-size: 0.875rem; line-height: 1.4; }
+  .desk-card-note { font-family: var(--font-mono); font-size: 0.75rem; line-height: 1.4; color: var(--muted-foreground); }
+  .desk-card-note[data-tone="blocked"] { color: var(--destructive); }
+
+  .desk-handoff { display: grid; gap: calc(var(--spacing) * 10); }
+  @media (min-width: 1024px) { .desk-handoff { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); column-gap: calc(var(--spacing) * 12); align-items: start; } }
+
+  .desk-crew { display: grid; gap: calc(var(--spacing) * 10); }
+  @media (min-width: 1024px) { .desk-crew { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); column-gap: calc(var(--spacing) * 12); align-items: start; } }
+  .desk-crew-who { padding: calc(var(--spacing) * 4) calc(var(--spacing) * 4) calc(var(--spacing) * 1); }
+  .desk-tree { display: grid; margin: 0; padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4) calc(var(--spacing) * 4); list-style: none; }
+  .desk-tree-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "path access" "note access"; column-gap: calc(var(--spacing) * 4); row-gap: calc(var(--spacing) * 1); align-items: center; padding: calc(var(--spacing) * 3) 0; border-top: 1px solid var(--border); }
+  .desk-tree-row:first-child { border-top: 0; }
+  .desk-tree-path { grid-area: path; font-family: var(--font-mono); font-size: 0.875rem; color: var(--foreground); }
+  .desk-tree-note { grid-area: note; font-size: 0.875rem; color: var(--muted-foreground); }
+  .desk-tree-access { grid-area: access; justify-self: end; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; padding: calc(var(--spacing) * 1) calc(var(--spacing) * 2); border-radius: var(--radius-md); color: var(--muted-foreground); background: var(--muted); }
+  .desk-tree-row[data-access="writes"] .desk-tree-access { color: var(--primary-foreground); background: var(--primary); }
+  .desk-tree-row[data-access="writes"] .desk-tree-path { color: var(--primary); }
+  .desk-tree-row[data-access="pull-request"] .desk-tree-access { color: var(--foreground); }
+  /* From 640px the rows share one set of columns (subgrid), so every path, note and access label lines up. */
+  @media (min-width: 640px) {
+    .desk-tree { grid-template-columns: max-content minmax(0, 1fr) max-content; column-gap: calc(var(--spacing) * 6); }
+    .desk-tree-row { grid-column: 1 / -1; grid-template-columns: subgrid; grid-template-areas: none; }
+    .desk-tree-path { grid-column: 1; grid-row: 1; }
+    .desk-tree-note { grid-column: 2; grid-row: 1; }
+    .desk-tree-access { grid-column: 3; grid-row: 1; }
+  }
+  .desk-answers { display: grid; gap: calc(var(--spacing) * 6); margin: 0; }
+  .desk-answer { display: grid; gap: calc(var(--spacing) * 2); padding-top: calc(var(--spacing) * 5); border-top: 1px solid var(--border); }
+  .desk-answer:first-child { padding-top: 0; border-top: 0; }
+  .desk-answer dt { font-family: var(--font-display); font-size: 1.5rem; line-height: 1.25; color: var(--foreground); }
+  .desk-answer dd { margin: 0; color: var(--muted-foreground); line-height: 1.6; }
+  .desk-answer-kind { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--primary); margin-right: calc(var(--spacing) * 1); }
+  .desk-answer-from { display: block; margin-top: calc(var(--spacing) * 1); font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted-foreground); overflow-wrap: anywhere; }
+
+  /* The twin: one decision, as a page and as its file. */
+  .desk-twin { display: grid; gap: calc(var(--spacing) * 10); }
+  @media (min-width: 1024px) { .desk-twin { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(var(--spacing) * 12); align-items: start; } }
+  .desk-twin-side { display: grid; gap: calc(var(--spacing) * 3); align-content: start; min-width: 0; }
+  .desk-twin-side > .caption-mono { margin: 0; }
+  .desk-doc { display: grid; gap: calc(var(--spacing) * 4); padding: calc(var(--spacing) * 7) calc(var(--spacing) * 6); }
+  @media (min-width: 640px) { .desk-doc { padding: calc(var(--spacing) * 9) calc(var(--spacing) * 10); } }
+  .desk-doc > * { margin: 0; }
+  .desk-doc > p { font-size: 1.125rem; line-height: 1.7; color: var(--foreground); }
+  .desk-doc > .desk-doc-meta { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--spacing) * 3); font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+  .desk-doc-status { padding: calc(var(--spacing) * 1) calc(var(--spacing) * 2); border-radius: var(--radius-md); color: var(--primary-foreground); background: var(--primary); }
+  .desk-doc > .desk-doc-by { font-size: 0.875rem; color: var(--muted-foreground); }
+  .desk-twin-code { display: grid; min-width: 0; }
+  .desk-twin-code > * { grid-area: 1 / 1; min-width: 0; }
+  .desk-twin-code > [hidden] { display: block !important; visibility: hidden; }
+
+  /* Where a desk is kept, and what reads it. */
+  .desk-map { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "klabel" "kept" "hub" "rlabel" "read"; row-gap: calc(var(--spacing) * 3); }
+  .desk-map-label { margin: 0; }
+  .desk-map-label[data-side="kept"] { grid-area: klabel; }
+  .desk-map-label[data-side="read"] { grid-area: rlabel; margin-top: calc(var(--spacing) * 6); }
+  .desk-map-side { display: grid; gap: calc(var(--spacing) * 3); margin: 0; padding: 0; list-style: none; }
+  .desk-map-side[data-side="kept"] { grid-area: kept; }
+  .desk-map-side[data-side="read"] { grid-area: read; }
+  .desk-map-lines { display: none; }
+  .desk-map-node { display: grid; gap: calc(var(--spacing) * 1); align-content: center; padding: calc(var(--spacing) * 4) calc(var(--spacing) * 5); background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-xl); }
+  .desk-map-name { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--spacing) * 1) calc(var(--spacing) * 3); font-size: 1.125rem; color: var(--foreground); }
+  .desk-map-note { font-size: 0.875rem; line-height: 1.5; color: var(--muted-foreground); }
+  .desk-map-hub { grid-area: hub; display: grid; justify-items: center; gap: calc(var(--spacing) * 2); margin-block: calc(var(--spacing) * 6) calc(var(--spacing) * 3); padding: calc(var(--spacing) * 6) calc(var(--spacing) * 7); text-align: center; background: var(--card); border: 2px solid var(--primary); border-radius: var(--radius-3xl); }
+  .desk-map-hub > * { margin: 0; }
+  .desk-map-hub > img { width: calc(var(--spacing) * 18); height: calc(var(--spacing) * 18); }
+  .desk-map-hub-name { font-family: var(--font-display); font-size: 1.875rem; line-height: 1.1; color: var(--foreground); }
+  .desk-map-files { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--spacing) * 2); }
+  .desk-map-files > code { font-family: var(--font-mono); font-size: 0.75rem; padding: calc(var(--spacing) * 1) calc(var(--spacing) * 2); border-radius: var(--radius-sm); background: var(--muted); color: var(--foreground); }
+  @media (min-width: 1024px) {
+    .desk-map { grid-template-columns: minmax(0, 1fr) calc(var(--spacing) * 18) minmax(13rem, 0.8fr) calc(var(--spacing) * 18) minmax(0, 1fr); grid-template-rows: auto auto; grid-template-areas: "klabel . . . rlabel" "kept klines hub rlines read"; column-gap: 0; row-gap: calc(var(--spacing) * 4); }
+    .desk-map-label[data-side="read"] { margin-top: 0; }
+    .desk-map-side { grid-template-rows: repeat(3, minmax(0, 1fr)); gap: calc(var(--spacing) * 4); }
+    .desk-map-lines { display: block; width: 100%; height: 100%; overflow: visible; }
+    .desk-map-lines[data-side="kept"] { grid-area: klines; }
+    .desk-map-lines[data-side="read"] { grid-area: rlines; }
+    .desk-map-lines path { fill: none; stroke: var(--primary); stroke-width: 1.5; vector-effect: non-scaling-stroke; opacity: 0.6; }
+    .desk-map-hub { align-self: center; margin: 0; }
+  }
+  .desk-speaks { display: grid; gap: calc(var(--spacing) * 5); }
+  @media (min-width: 1024px) { .desk-speaks { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(var(--spacing) * 12); } }
+  .desk-speaks > p { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--spacing) * 2); margin: 0; }
+  .desk-speaks .caption-mono { flex-basis: 100%; }
+  .desk-chip { display: inline-flex; align-items: center; padding: calc(var(--spacing) * 1) calc(var(--spacing) * 3); font-family: var(--font-mono); font-size: 0.875rem; line-height: 1.3; color: var(--foreground); border: 1px solid var(--border); border-radius: var(--radius-md); }
+
+  /* Four rungs. From 1280px they share one row, and each step's line sits a little higher than the
+     one before; the boxes keep one top edge (a row is a row), and the line and words step inside. */
+  .desk-ladder { display: grid; gap: calc(var(--spacing) * 10); margin: 0; padding: 0; list-style: none; }
+  @media (min-width: 768px) { .desk-ladder { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(var(--spacing) * 12); } }
+  .desk-rung { position: relative; display: grid; gap: calc(var(--spacing) * 3); align-content: start; padding-top: calc(var(--spacing) * 5); border-top: 2px solid var(--primary); }
+  @media (min-width: 1280px) {
+    .desk-ladder { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: calc(var(--spacing) * 8); align-items: stretch; }
+    .desk-rung { --step: calc((3 - var(--rung)) * var(--spacing) * 9); padding-top: calc(var(--step) + var(--spacing) * 5); border-top: 0; }
+    .desk-rung::before { content: ""; position: absolute; inset-inline: 0; top: var(--step); height: 2px; background: var(--primary); }
+  }
+  .desk-rung > * { margin: 0; }
+  .desk-rung-n { font-family: var(--font-display); font-size: 2.5rem; line-height: 1; color: var(--primary); }
+
+  .desk-differences { display: grid; gap: calc(var(--spacing) * 10); }
+  @media (min-width: 768px) { .desk-differences { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(var(--spacing) * 16); } }
+  .desk-difference { display: grid; gap: calc(var(--spacing) * 3); align-content: start; padding-top: calc(var(--spacing) * 5); border-top: 1px solid var(--border); }
+  .desk-difference > * { margin: 0; }
+  .desk-difference > p.text-mist { font-size: 1.125rem; line-height: 1.65; }
+</style>

@@ -8,7 +8,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { redirectFor } from '../src/worker/redirects.mjs';
+import { redirectFor, hostRedirectFor } from '../src/worker/redirects.mjs';
+import { ownHosts } from '../src/data/hosts.mjs';
 
 const config = JSON.parse(fs.readFileSync(new URL('../wrangler-worker.jsonc', import.meta.url), 'utf8'));
 const globs = config.assets.run_worker_first;
@@ -32,11 +33,23 @@ test('every redirect reaches the Worker before the assets answer a browser', () 
   }
 });
 
+// A page with an address of its own (src/data/hosts.mjs) is built here and still served at its
+// path on a preview, but on ouroboros.bot that path is a 301 to its own host, so the Worker runs first.
+const ownHostPaths = Object.keys(ownHosts).flatMap((route) => [route.slice(0, -1), route, `${route}index.html`, `${route}index.md`]);
+
+test('a page that moved to its own host leaves the apex before the assets answer', () => {
+  for (const p of ownHostPaths) {
+    assert.ok(hostRedirectFor(new URL(`https://ouroboros.bot${p}`)), `${p} should leave ouroboros.bot for its own host`);
+    assert.equal(hostRedirectFor(new URL(`https://ouroboros-website.example.workers.dev${p}`)), null, `${p} stays put on a preview`);
+    assert.ok(workerFirst(p), `${p} moved to its own host but is not in assets.run_worker_first, so a browser gets the old page`);
+  }
+});
+
 test('no built page runs the Worker first', () => {
   const dist = new URL('../dist/', import.meta.url).pathname;
   const pages = [];
   const walk = (dir) => { for (const e of fs.readdirSync(dir, { withFileTypes: true })) { const f = path.join(dir, e.name); e.isDirectory() ? walk(f) : pages.push('/' + path.relative(dist, f)); } };
   walk(dist);
-  const hit = pages.filter((p) => workerFirst(p) || (p.endsWith('/index.html') && workerFirst(p.slice(0, -'index.html'.length))));
+  const hit = pages.filter((p) => !ownHostPaths.includes(p) && (workerFirst(p) || (p.endsWith('/index.html') && workerFirst(p.slice(0, -'index.html'.length)))));
   assert.deepEqual(hit, [], 'built files matched by run_worker_first');
 });

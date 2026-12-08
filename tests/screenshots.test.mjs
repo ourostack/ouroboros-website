@@ -34,14 +34,6 @@ test('every product screenshot comes in both themes, or stands framed as the one
   assert.ok(count >= 8, `found ${count} screenshots`);
 });
 
-test('the Hosted Desk screenshot stands in the demo frame, capped below the screen width, dimmed in dark', () => {
-  const html = fs.readFileSync(path.join(distDir, 'desk/index.html'), 'utf8');
-  assert.match(html, /<figure class="product-figure shot-capped"[^>]*>\s*<div class="product-media media-shot shot-light-only"[^>]*>\s*<img src="\/images\/workshop\/hosted-desk-connected\.webp"/);
-  const css = fs.readdirSync(path.join(distDir, '_astro')).filter((f) => f.endsWith('.css')).map((f) => fs.readFileSync(path.join(distDir, '_astro', f), 'utf8')).join('\n');
-  assert.match(css, /\.shot-capped\{max-width:960px\}/);
-  assert.match(css, /:root:not\(\[data-theme=light\]\) \.shot-light-only img\{filter:brightness\(\.8\d*\)\}/);
-});
-
 // The housesitter clips are real captures and terminal recordings, too small to fill their columns on a 2x
 // screen and not fit for AI upscaling, so each is held to half its natural width until it is re-recorded at 2x.
 test('each housesitter clip is held to half its natural width', () => {

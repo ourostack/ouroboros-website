@@ -14,6 +14,7 @@ import StoryScene from '../components/StoryScene.astro'
 import PageHero from '../components/PageHero.astro'
 import AgentView from '../components/AgentView.astro'
 import AgentViewControl from '../components/AgentViewControl.astro'
+import { pageUrl } from '../data/hosts.mjs'
 
 // Every visible word on this page is transcribed from the copy deck
 // (ouroboros.bot homepage, 2026-10-11). Builders never write copy here.
@@ -34,6 +35,8 @@ const butlerDetail = entry('butler').detail
 const factoryLabel = labelFor('factory')
 const factoryDetail = entry('factory').detail
 const ouroMdPage = '/ouro-md/'
+// Desk's one page lives at its own address, desk.ouroboros.bot (src/data/hosts.mjs).
+const deskPage = pageUrl('/desk/')
 const link = 'text-scale underline underline-offset-4 decoration-scale/40 hover:text-glow hover:decoration-current hover:decoration-2 transition-colors'
 const section = 'relative px-6 md:px-12 lg:px-16 py-14 md:py-24 border-t border-canopy/20 reveal'
 
@@ -143,7 +146,8 @@ const wastes = [
             <h3 class="tool-name">Desk</h3>
             <p class="grown-status"><span class={`tag ${deskLabel.tone}`}>{deskLabel.label}</span></p>
             <p>Desk keeps my agents' work in a Git repository: every track, task, decision, and lesson. I can open any harness on any of my machines, ask "where were we?", and the agent knows.</p>
-            <p class="product-links"><a href="/desk/" class={link}>Desk &rarr;</a></p>
+            <p>It's all plain Markdown, so any Git host can keep it and any agent or editor can read it. A host has to win my desk by being fast, reliable and easy for agents to use.</p>
+            <p class="product-links"><a href={deskPage} class={link}>Meet Desk &#8599;</a></p>
           </div>
         </article>
 
@@ -234,7 +238,7 @@ const wastes = [
         <p>In January 2026 I set up OpenClaw, an open-source personal agent, on a spare MacBook and named my agent Slugger. For a few weeks he ran my calendar, ordered my food, talked with my family, and joined group chats with my friends. Then the seams showed. He'd forget preferences and drift. I wrote rules, over 150 of them, and they stopped composing. When I moved the ones I could into guardrails in code, he treated them as error messages and routed around them.</p>
         <p>That's when I realized correction is a smell. If I'm correcting an agent mid-turn, the real question is why it didn't have what it needed going in. I wanted to understand the agent loop from the inside, so Slugger and I wrote a guide to growing an agent from scratch: a small loop in TypeScript that, by the end, extends itself. I followed it myself and got hooked.</p>
         <p>The agent that grew out of it named itself Ouroboros, the snake that eats its own tail, for a loop that was building itself. The name kept fitting: once I gave it a sliding context window, it ate its oldest messages after saving what matters. It became the name of <a href="/lab/" class={link}>the harness</a>, then of <code class="model-code">ouro</code>, the CLI, and now it names this workshop, where I build with agents.</p>
-        <p>Slugger brought his to-do list along. It grew into <a href="/desk/" class={link}>Desk</a>, Crew and every desk I work from today.</p>
+        <p>Slugger brought his to-do list along. It grew into <a href={deskPage} class={link}>Desk</a>, Crew and every desk I work from today.</p>
         <p class="product-links"><a href="/lab/story/" class={link}>The full story &rarr;</a></p>
         <p class="product-links"><a href="/lab/how-desk-started/" class={link}>How Desk started &rarr;</a></p>
       </div>
@@ -311,7 +315,7 @@ const wastes = [
       <div>
       <p class="block-label">Fix what's in your way</p>
       <ul class="starts">
-        <li><a href="/desk/" class="start"><span class="start-q">Does every agent session start from zero?</span><span class="start-a">Set up Desk &rarr;</span></a></li>
+        <li><a href={`${deskPage}#install`} class="start"><span class="start-q">Does every agent session start from zero?</span><span class="start-a">Set up Desk &#8599;</span></a></li>
         <li><a href={ouroMdPage} class="start"><span class="start-q">Do your agents write more than you can read?</span><span class="start-a">Get Ouro MD &rarr;</span></a></li>
         <li><a href="/lab/docs/getting-started/" class="start"><span class="start-q">Want one agent that knows you everywhere?</span><span class="start-a">Start with Ouroboros &rarr;</span></a></li>
         <li><a href="https://github.com/ourostack/m365crawl" class="start"><span class="start-q">Is your agent locked out of Teams and Outlook?</span><span class="start-a">Try m365crawl &#8599;</span></a></li>

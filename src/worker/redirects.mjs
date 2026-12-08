@@ -1,3 +1,5 @@
+import { ownHosts } from '../data/hosts.mjs'
+
 // Old URLs sent to their new homes with a 301. Published posts keep their
 // /blog/ URLs; the harness pages moved under /lab/. The /essays/ paths only
 // ever existed on a preview, so they fold back into /blog/.
@@ -30,10 +32,26 @@ export function redirectFor(pathname) {
   return null
 }
 
+// A page with an address of its own (src/data/hosts.mjs) leaves the apex for it: its page, the page
+// with index.html, and its Markdown twin. Only on ouroboros.bot itself, so a preview or a local
+// build still serves the page at its path, where the checks read it.
+const ownPage = /^(\/[^/]+\/)(index\.html|index\.md)?$|^(\/[^/]+)$/
+
+/** The page's own address for an apex path that moved to its own host, or null. */
+export function hostRedirectFor(url) {
+  if (url.hostname !== 'ouroboros.bot') return null
+  const match = url.pathname.match(ownPage)
+  if (!match) return null
+  const route = match[1] ?? `${match[3]}/`
+  const home = ownHosts[route]
+  if (!home) return null
+  return match[2] === 'index.md' ? `${home}index.md` : home
+}
+
 /** A 301 to the new home, keeping the query string, or null to fall through. */
 export function redirectResponse(request) {
   const url = new URL(request.url)
-  const moved = redirectFor(url.pathname)
+  const moved = hostRedirectFor(url) ?? redirectFor(url.pathname)
   if (!moved) return null
   const target = new URL(moved, url)
   target.search = url.search

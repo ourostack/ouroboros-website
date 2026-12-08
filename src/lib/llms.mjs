@@ -13,6 +13,7 @@ import { fromHtml } from 'hast-util-from-html';
 import { select } from 'hast-util-select';
 import { SITE, pageSections, tools, twinFor, twinRoutes } from '../data/agent-map.mjs';
 import { labelFor } from '../data/readiness.mjs';
+import { ownHosts, pageUrl, twinUrl } from '../data/hosts.mjs';
 
 const dataDir = fileURLToPath(new URL('../data/', import.meta.url));
 const textOf = (node) => (node.type === 'text' ? node.value : (node.children ?? []).map(textOf).join(''));
@@ -26,6 +27,9 @@ export function pageMeta(dist, route) {
   return { title, description };
 }
 
+// A page's twin as llms.txt links it: on the page's own host where it has one.
+const twinAddress = (route) => (ownHosts[route] ? twinUrl(route) : SITE + twinFor(route));
+
 const line = (name, url, notes) => `- [${name}](${url})${notes ? `: ${notes}` : ''}`;
 const section = (heading, lines) => [`## ${heading}`, '', ...lines].join('\n');
 
@@ -34,13 +38,13 @@ export function llmsText(dist) {
   const sections = [
     ...pageSections.map(({ heading, routes }) => section(heading, routes.map((route) => {
       const { title, description } = pageMeta(dist, route);
-      return line(title, SITE + twinFor(route), description);
+      return line(title, twinAddress(route), description);
     }))),
     section('Tools', tools.map((tool) => {
       const notes = tool.route ? pageMeta(dist, tool.route).description : tool.note;
       const label = tool.readiness && labelFor(tool.readiness).label;
       const status = label && !notes.includes(label) ? ` Status: ${label}.` : '';
-      return line(tool.name, tool.route ? SITE + twinFor(tool.route) : tool.href, notes + status);
+      return line(tool.name, tool.route ? twinAddress(tool.route) : tool.href, notes + status);
     })),
     section('The Ouro family', family.map((link) => line(link.label, link.href))),
     section('Support', [
@@ -56,8 +60,13 @@ export function llmsText(dist) {
   return template.replace('{{sections}}', sections.join('\n\n'));
 }
 
-/** Every Markdown file llms.txt links on this site, in its order. */
-const linkedTwins = (llms) => [...llms.matchAll(/^- \[[^\]]+\]\((https:\/\/ouroboros\.bot\/[^)\s]+\.md)\)/gm)].map((m) => new URL(m[1]).pathname);
+// A twin on a page's own host (src/data/hosts.mjs) is built here, at the page's path.
+const builtTwin = new Map(Object.keys(ownHosts).map((route) => [twinUrl(route), twinFor(route)]));
+
+/** Every Markdown file llms.txt links that this site builds, in its order. */
+const linkedTwins = (llms) => [...llms.matchAll(/^- \[[^\]]+\]\((https:\/\/[^)\s]+\.md)\)/gm)]
+  .map((m) => builtTwin.get(m[1]) ?? (m[1].startsWith(`${SITE}/`) ? new URL(m[1]).pathname : null))
+  .filter(Boolean);
 
 export function llmsFullText(dist, llms) {
   const parts = linkedTwins(llms).map((twin) => fs.readFileSync(path.join(dist, twin), 'utf8').trim());
@@ -74,7 +83,7 @@ export function headerRules(dist) {
   for (const route of twinRoutes) {
     const twin = twinFor(route);
     rules.push(`${route}\n  Link: <${twin}>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"`);
-    rules.push(`${twin}\n  Content-Type: text/markdown; charset=utf-8\n  Link: <${SITE}${route}>; rel="canonical", </llms.txt>; rel="describedby"`);
+    rules.push(`${twin}\n  Content-Type: text/markdown; charset=utf-8\n  Link: <${pageUrl(route)}>; rel="canonical", </llms.txt>; rel="describedby"`);
   }
   // The other Markdown files, such as the harness skills, say they are UTF-8 too.
   const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]));

@@ -196,7 +196,8 @@ src/
     index.astro          ← /
     approach.astro       ← /approach
     brief.astro          ← /brief (shows public/brief.md)
-    desk.astro, ouro-md.astro ← /desk, /ouro-md
+    desk.astro           ← Desk's page, served at desk.ouroboros.bot (its islands are in components/desk/)
+    ouro-md.astro        ← /ouro-md
     ouro-md/download.astro ← /ouro-md/download, Ouro MD's download page (moved here from ouro.bot)
     apps.astro           ← /apps (the shelf), moved here from ouro.bot
     blog/                ← /blog index and every post, at the URLs they were published under
@@ -210,6 +211,7 @@ src/
     index.ts             ← Cloudflare Worker: redirects, then static assets with cache headers
     redirects.mjs        ← the old-URL map (/docs, /why, /story, ... → /lab; preview-only /essays → /blog)
     https.mjs            ← the ouroboros-website-https Worker (wrangler-https.jsonc): plain HTTP and www → https://ouroboros.bot
+    desk.mjs             ← the ouroboros-desk Worker (wrangler-desk.jsonc): desk.ouroboros.bot, read from the site over a service binding
   og/
     fonts/               ← TTFs for Satori OG generation
 lib/
@@ -240,6 +242,15 @@ Every page opens with Ouro HX's `FamilyBar` above the nav and closes with its `F
 ## Ouro HX's page moved to ui.ouroboros.bot
 
 On 2026-11-07 Ouro HX's page (`/ouro-hx/`) moved to [ui.ouroboros.bot](https://ui.ouroboros.bot/), the Ouro UI site in ourostack/ouro-ui (`site/`), which is the one home for Ouro UI, HX and AX (Ari: "let's unify? i trust you"). `src/worker/redirects.mjs` sends `/ouro-hx`, `/ouro-hx/` and `/ouro-hx/index.html` there with a 301 that keeps the query. **Rule for new work:** pages and copy about HX, UI or AX are written in ourostack/ouro-ui `site/`; this site only links to them.
+
+## Desk's page lives at desk.ouroboros.bot
+
+On 2026-12-08 Desk's page moved to its own address, [desk.ouroboros.bot](https://desk.ouroboros.bot/) (Ari: one flagship Desk page, the public surface the other sites point to). It is still built here, once, from `src/pages/desk.astro`; nothing is copied.
+
+- `src/data/hosts.mjs` lists the pages that live at an address of their own (`ownHosts`), and gives a page's public address (`pageUrl`) and its twin's (`twinUrl`). The page's canonical and share URLs, llms.txt's Desk line, the twin's `Link` header and the homepage's Desk links all read it.
+- The `ouroboros-desk` Worker (`src/worker/desk.mjs`, `wrangler-desk.jsonc`, route `desk.ouroboros.bot/*`) serves the page at `/` and its twin at `/index.md` from the site's own Worker over a service binding (`SITE`), and the files the page loads at their usual paths. Every other path is the main site's and gets a 301 there; the page's root-relative links are rewritten to full ouroboros.bot addresses on the way through (HTMLRewriter), and plain HTTP goes to HTTPS with HSTS. `deploy.yml` deploys it after the site.
+- On ouroboros.bot itself, `/desk`, `/desk/`, `/desk/index.html` and `/desk/index.md` get a 301 to desk.ouroboros.bot (`hostRedirectFor` in `src/worker/redirects.mjs`, listed in `run_worker_first`). A preview or a local build keeps serving `/desk/`, so every check still reads the page there, and `scripts/serve-dist.mjs` adds it to the sitemap it serves; the production sitemap leaves it out.
+- `tests/desk-host.test.mjs` holds all of this.
 
 ## HTTPS only
 

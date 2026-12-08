@@ -6,6 +6,7 @@ import react from '@astrojs/react';
 import codeWrap from './src/lib/code-wrap.mjs';
 import pageMarkdown from './src/lib/page-markdown.mjs';
 import { squircleCorners } from './src/lib/ouro/squircle-corners';
+import { ownHosts } from './src/data/hosts.mjs';
 
 export default defineConfig({
   site: 'https://ouroboros.bot',
@@ -15,7 +16,9 @@ export default defineConfig({
   // pageMarkdown writes each page /llms.txt lists as a Markdown twin from its
   // built HTML, after codeWrap has finished with it; src/lib/llms.mjs then
   // writes llms.txt, llms-full.txt and the twins' _headers rules.
-  integrations: [sitemap(), codeWrap(), pageMarkdown(), react()],
+  // A page with an address of its own (src/data/hosts.mjs) is listed by that host's sitemap, not
+  // this one, since its path here is a 301.
+  integrations: [sitemap({ filter: (page) => !Object.keys(ownHosts).some((route) => page === `https://ouroboros.bot${route}`) }), codeWrap(), pageMarkdown(), react()],
   redirects: {
     '/origin': '/blog/build-ai-agent-from-scratch/',
   },

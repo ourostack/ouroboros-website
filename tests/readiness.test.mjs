@@ -100,7 +100,9 @@ test('the Ouro MD page leads with the card copy and one clip, with no second dem
   assert.ok(html.indexOf(`href="${dmg}"`) > 0 && html.indexOf(`href="${dmg}"`) < html.indexOf('ouro-md-install.sh'), 'The download comes before the terminal install');
   assert.ok(hrefsOf(html).includes('/ouro-md/download/'), 'The page still leads to the download page');
   const text = textOf(html);
-  assert.match(text, /you can turn it off in Settings/);
+  // Ouro MD's telemetry is opt-in from 0.9.155 (ourostack/ouro-md#249): off until you turn it on.
+  assert.match(text, /only if you turn it on in Settings/);
+  assert.doesNotMatch(text, /turn it off in Settings/);
   assert.doesNotMatch(text, /principles 3 and 5/);
 });
 
@@ -116,43 +118,62 @@ test('each tool page has exactly one way to report a problem through your agent'
   assert.doesNotMatch(md, /Found a problem\?/);
 });
 
-test('the Desk page leads with the card copy and the playback, and links the RFC', () => {
-  const html = readDist('desk/index.html');
-  // Copy deck (2026-10-11): /desk/ leads with the homepage card's copy and the same media.
-  assert.ok(textOf(html).includes(`Desk keeps my agents' work in a Git repository: every track, task, decision, and lesson. I can open any harness on any of my machines, ask "where were we?", and the agent knows.`));
-  assert.ok(textOf(html).replace(/\s+([.,])/g, '$1').includes("The full design is in Desk's design doc."));
-  assert.match(html, /<meta name="description" content="[^"]*a job is done when you’ve seen it work\./);
-  assert.match(html, /data-desk-playback/);
-  assert.ok(html.indexOf('data-desk-playback') < html.indexOf('Where it runs'), 'The playback leads the right column');
-  assert.match(html, /<meta name="description" content="[^"]*For Claude Code and GitHub Copilot CLI, with Crew for teams\."/);
-  assert.doesNotMatch(html, /An alpha for/);
-  assert.ok(hrefsOf(html).includes('https://github.com/ourostack/desk/blob/main/plugins/desk/docs/agentic-engineering-v2-rfc.md'));
-});
-
-test('the Desk page shows its task list once, links the factory once, its label once, and limits in plain words', () => {
+test('the Desk page leads with its claim, the install line for every host, and the playback, and links the RFC', () => {
   const html = readDist('desk/index.html');
   const text = textOf(html);
-  // The playback up top is the one task list on the page (taste review r2, 2026-11-06: the
-  // session-start preview under it repeated the same list, so it went).
+  // desk.ouroboros.bot (Ari, 2026-12-08): the page speaks to the visitor, and opens on the claim.
+  assert.match(html, /<h1\b[\s\S]*?Your agents’ context belongs to you[\s\S]*?<\/h1>/);
+  assert.ok(text.includes('Desk keeps your agents’ work as plain Markdown in a Git repository you own. Open any harness on any machine, ask “where were we?”, and the agent knows.'));
+  assert.match(html, /<meta name="description" content="[^"]*a job is done when you’ve seen it work\./);
+  assert.match(html, /<meta name="description" content="[^"]*For Claude Code and GitHub Copilot CLI, with Crew for teams\."/);
+  // One install line per host, every one in the page (a hidden tab is still there for an agent).
+  for (const line of ['claude plugin install desk@ourostack', 'copilot plugin install desk@ourostack', 'openclaw plugins install desk --marketplace ourostack/']) {
+    assert.ok(text.replace(/\/ /g, '/').includes(line), `the install tabs carry ${line}`);
+  }
+  assert.ok(text.includes("we haven't tested this install end to end yet"), 'the OpenClaw line says it is untested');
+  assert.doesNotMatch(html, /aka\.ms|agency (?:plugin|copilot)/i, 'no Microsoft-internal install path on a public page');
+  assert.match(html, /data-desk-playback/);
+  assert.ok(html.indexOf('data-desk-playback') < html.indexOf('Where it runs'), 'The playback comes before Where it runs');
+  assert.ok(text.replace(/\s+([.,])/g, '$1').includes("The full design is in Desk's design doc."));
+  assert.ok(hrefsOf(html).includes('https://github.com/ourostack/desk/blob/main/plugins/desk/docs/agentic-engineering-v2-rfc.md'));
+  assert.doesNotMatch(html, /An alpha for/);
+});
+
+test('the Desk page shows its task list once, links the factory once, its label once per host, and limits in plain words', () => {
+  const html = readDist('desk/index.html');
+  const text = textOf(html);
+  // The playback is the one session list on the page (taste review r2, 2026-11-06).
   assert.equal((text.match(/Active tasks \(4\):/g) || []).length, 1, 'one task list');
   assert.ok(text.includes('- spoonjoy/recipe-import'));
   assert.doesNotMatch(html, /class="desk-boot/);
   assert.equal(hrefsOf(html).filter((href) => href === 'https://ourostack.github.io/factory/').length, 1 + (hrefsOf(html.match(/<footer\b[\s\S]*?<\/footer>/)[0]).includes('https://ourostack.github.io/factory/') ? 1 : 0), 'The factory is linked once outside the footer');
-  assert.ok(text.replace(/\s+([.,])/g, '$1').includes("Setup also installs Superpowers, Jesse Vincent's skill set for coding agents. Desk asks once whether you'd like to send your sessions' timings to the public factory. It sends timings and sizes, and never transcript text, prompts, file contents, or names."));
+  assert.ok(text.replace(/\s+([.,])/g, '$1').includes("Desk asks once whether you'd like to send your sessions' timings to the public factory. It sends timings and sizes, and never transcript text, prompts, file contents, or names."));
+  assert.ok(text.replace(/\s+([.,])/g, '$1').includes("Setup also installs Superpowers, Jesse Vincent's skill set for coding agents."));
   // root misses ruling 3.5: the Desk page points at the principles it encodes.
   assert.ok(text.replace(/\s+([.,])/g, '$1').includes('Every job starts with one conversation and a go, and ends with evidence you accept or send back, the way How I work lays it out.'));
-  // The page reads top to bottom with no boxes (2026-10-20): Known limits is its own section right after Where it runs.
   assert.ok(html.indexOf('Where it runs') < html.indexOf('Known limits today') && html.indexOf('Known limits today') < html.indexOf('Support goes through your agent'), 'Known limits follows Where it runs');
-  assert.doesNotMatch(html, /rounded-2xl border border-canopy\/40 bg-deep\/70/, 'No boxed cards on the Desk page');
-  assert.doesNotMatch(text, /See what it does in practice/);
   // Once for the page, once on the Claude Code row and once on the Copilot CLI row; Desk itself is never branded alpha.
   assert.equal((text.match(/\bUse today\b/g) || []).length, 3, 'The Use today label shows for the page, Claude Code and Copilot CLI');
   assert.doesNotMatch(text, /\bAlpha\b/);
-  assert.doesNotMatch(text, /Use today, alpha/);
   assert.ok(text.includes('macOS: tested daily. Linux and Windows: the full test suite runs on both in CI'));
   assert.ok(text.includes("We haven't yet tested a first install on a brand-new Mac account."));
   assert.ok(text.includes("Desk's own browser starts signed out, and on macOS it can steal focus."));
   assert.doesNotMatch(text, /friction-to-fix|Its browser|fresh user profile/);
+});
+
+test('the Desk page shows one file two ways, and where a desk can live', () => {
+  const html = readDist('desk/index.html');
+  const text = textOf(html);
+  // The twin: the decision as a page, and the same decision as its Markdown file and its last change.
+  assert.ok(text.includes('The page you read is the file your agent reads'));
+  assert.ok(text.includes('_shared/decisions/2026-11-30-launch-date.md'));
+  assert.ok(text.includes('decided_by: [maya, theo, ari]'));
+  // Hosting: any Git host keeps a desk, and the readiness of Hosted Desk comes from readiness.mjs.
+  assert.ok(text.includes('Keep your desk wherever Git goes'));
+  for (const name of ['AGENTS.md', 'SKILL.md', 'Agent Plugins', 'MCP', 'Markdown', 'YAML frontmatter']) assert.ok(text.includes(name), name);
+  // The ladder names Hosted Desk's real state, never a date or a price.
+  assert.ok(text.includes('Start alone this weekend, bring your team later'));
+  assert.doesNotMatch(text, /\$\d|per month|waitlist/i);
 });
 
 test('the Take the agent\'s seat essay no longer cites a checklist TTFA never had', () => {

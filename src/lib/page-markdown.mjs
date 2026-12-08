@@ -41,7 +41,8 @@ function dropped(node) {
   if (node.type !== 'element') return false;
   const p = node.properties ?? {};
   if (DROP.has(node.tagName)) return true;
-  if (p.hidden != null && p.hidden !== false) return true;
+  // A tab panel that isn't showing is still part of the page: an agent reads every tab.
+  if (p.hidden != null && p.hidden !== false && p.dataOuroPart !== 'panel') return true;
   if (String(p.ariaHidden) === 'true') return true;
   // A picture drawn in both themes says it once, by day.
   if (p.dataScheme === 'dark' || classes(node).includes('theme-dark-only')) return true;

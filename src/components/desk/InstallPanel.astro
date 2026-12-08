@@ -1,0 +1,20 @@
+---
+// One host's install lines in the hero's tabs (InstallTabs): the lines with the site's Copy
+// button, and what happens next.
+import { Button } from '../ouro/button/button'
+import { deskSetupUrl } from '../../data/principles.mjs'
+
+interface Props { install: { value: string; title: string; code: string; note: string } }
+const { install } = Astro.props
+const id = `desk-install-${install.value}`
+---
+<div class="desk-install-panel">
+  <p class="caption-mono">{install.title}</p>
+  {/* A break opportunity after each slash, so a phone wraps an address between its parts, never mid-word ("ourostac / k", taste review r4). <wbr> adds no text, so Copy copies the lines whole. */}
+  <div class="desk-install-line">
+    <pre id={id} class="agent-text">{install.code.split('/').map((part, i, all) => <>{part}{i < all.length - 1 && <>/<wbr /></>}</>)}</pre>
+    <Button variant="outline" data-copy-target={id} className="btn-ghost !h-auto !py-2 text-sm justify-self-start"><span data-copy-label>Copy</span></Button>
+  </div>
+  <p class="desk-install-note">{install.note}</p>
+  {install.value === 'any' && <span class="sr-only">In words: give your agent {deskSetupUrl} and say "set this up".</span>}
+</div>
