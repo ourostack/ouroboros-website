@@ -34,7 +34,15 @@ const pieces = [
   ['/blog/build-ai-agent-from-scratch', 'Tutorial'],
   ['/lab/model-reviews', 'Experimental'],
   ['/lab/docs', 'Experimental'],
+  ['/blog/ouroboros-v2', 'Field note'],
 ].map(([route, kind]) => ({ href: `${route}/`, kind, title: pageOg[route].title, summary: pageOg[route].subtitle }))
+
+const v2Stats = [
+  { value: '9.9 MB', label: 'Idle wired daemon RSS', note: 'Measured 9.8–9.9 MB in main CI with SQLite WAL, sense host, and 3 senses (budget <= 35 MB).' },
+  { value: '16 ms', label: 'Cold daemon boot p95', note: 'Measured 15.5–17.0 ms in main CI through status and doctor (budget <= 150 ms).' },
+  { value: '8.9 MB', label: 'Stripped ouro-v2 binary', note: '13.4 MB distroless nonroot container with zero exposed ports.' },
+  { value: '2,400', label: 'Fault-injection runs', note: '400 deterministic seeds across 6 scenarios on main.' },
+]
 ---
 
 <Layout title={title} description={description} ogImage={ogPathFor('/lab')} canonical="https://ouroboros.bot/lab/">
@@ -162,6 +170,42 @@ const pieces = [
           </p>
           <p class="font-mono text-scale text-xs uppercase tracking-[0.22em] mt-6">The tail is consumed. The self survives.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ V2 RUST ENGINE ═══════════════ -->
+  <section id="v2" class="divider-top relative px-6 md:px-12 lg:px-16 py-24 sm:py-32 reveal scroll-mt-16" aria-labelledby="v2-heading">
+    <div class="relative max-w-6xl mx-auto">
+      <span class="font-mono text-xs text-scale uppercase tracking-[0.25em] block mb-6">Engine v2</span>
+      <h2 id="v2-heading" class="heading-section">
+        Now rebuilt <span class="t-ph text-scale">in Rust.</span>
+      </h2>
+      <p class="mt-6 text-lg md:text-xl text-mist leading-relaxed">
+        On <code class="model-code">ourostack/ouroboros</code> <code class="model-code">main</code>, <code class="model-code">engine/</code> replaces the Node floor with a 22-crate acyclic Rust workspace while keeping 100% compatibility with existing <code class="model-code">.ouro</code> bundles: idempotent SQLite WAL migration (<code class="model-code">ouro-v2 migrate-arc</code>) with deterministic <code class="model-code">arc/</code> JSON snapshots for Git sync, seven co-equal senses over authenticated Sense Protocol v1 (native AHP <code class="model-code">1.0.0</code>, Teams, iMessage, Telegram, hosted mail with zero cleartext SMTP, voice, and signed Ed25519/X25519 A2A), fail-closed OS sandboxing, MCP <code class="model-code">2025-11-25</code> plus ACP, pinned Agent Plugins 1.0, and native Apple SwiftUI and Windows WinUI 3 companions.
+      </p>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 mt-10">
+        {v2Stats.map((item) => (
+          <div class="grid content-start gap-1 pt-4 border-t border-border">
+            <div class="font-display text-3xl md:text-4xl leading-none text-scale">{item.value}</div>
+            <div class="font-mono text-xs tracking-[0.14em] uppercase text-bone">{item.label}</div>
+            <p class="mt-1 text-sm leading-relaxed text-mist text-pretty">{item.note}</p>
+          </div>
+        ))}
+      </div>
+
+      <p class="mt-8 text-sm md:text-base text-mist leading-relaxed">
+        <code class="model-code">npx ouro.bot@latest</code> continues to run the v1 Node 22 harness today; <code class="model-code">ouro-v2</code> lives in <code class="model-code">engine/</code> on <code class="model-code">main</code> with cross-platform packaging ready for <code class="model-code">v2-*</code> prereleases.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <a href="/blog/ouroboros-v2/" class="hit inline-flex items-center gap-2 whitespace-nowrap px-5 py-2.5 bg-scale text-void text-sm font-medium rounded-site-lg transition-all duration-300 hover:bg-glow hover:shadow-[0_0_30px_rgba(45,148,71,0.15)]">
+          Read the v2 overview
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+        </a>
+        <a href="/lab/docs/architecture/" class={`hit whitespace-nowrap text-sm ${link}`}>Architecture&nbsp;&rarr;</a>
+        <a href="https://github.com/ourostack/ouroboros/blob/main/docs/migrations/v1-to-v2-cutover.md" class={`hit whitespace-nowrap text-sm ${link}`}>Cutover runbook&nbsp;&#8599;</a>
       </div>
     </div>
   </section>

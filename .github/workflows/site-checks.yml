@@ -10,7 +10,7 @@ name: site-checks
 #   - pages: every page check (npm run check:all) against the same build,
 #     split into four shards by measured time (scripts/check-shards.mjs).
 #   - ouro-check: Ouro check (from Ouro UI, where .github/ouro-hx-installed.json puts it) walks every page at
-#     390x844, 1440x900 and 3840x2160 in light and dark, in six shards;
+#     390x844, 1440x900 and 3840x2160 in light and dark, in eight shards;
 #     ouro-check.json holds its waivers and budgets. Each shard first proves
 #     Ouro check's folder, and each file of the AX kit it runs on,
 #     is byte for byte Ouro UI's release named by the tag in
@@ -225,16 +225,16 @@ jobs:
           if-no-files-found: warn
 
   ouro-check:
-    name: ouro check ${{ matrix.shard }}/6
+    name: ouro check ${{ matrix.shard }}/8
     runs-on: ubuntu-latest
     # About twice the usual 2.5 minutes per shard.
     timeout-minutes: 6
     strategy:
       fail-fast: ${{ github.event_name == 'pull_request' }}
       matrix:
-        shard: [1, 2, 3, 4, 5, 6]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
     env:
-      SHARDS: 6
+      SHARDS: 8
     steps:
       - uses: actions/checkout@v4
         with:
@@ -289,7 +289,7 @@ jobs:
       - run: npm run build
 
       # Exits 0 when clean and 3 on findings; each finding has a captioned close-up in findings/.
-      - name: Ouro check, shard ${{ matrix.shard }} of 6
+      - name: Ouro check, shard ${{ matrix.shard }} of 8
         run: node "$OURO_CHECK" dist --sizes 390x844,1440x900,3840x2160 --out ouro-check --shard "${{ matrix.shard }}/$SHARDS"
 
       - name: Summary
@@ -300,7 +300,7 @@ jobs:
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
-          name: ouro-check-${{ matrix.shard }}-of-6${{ github.event.client_payload.sha && format('-full-{0}', github.event.client_payload.sha) || '' }}
+          name: ouro-check-${{ matrix.shard }}-of-8${{ github.event.client_payload.sha && format('-full-{0}', github.event.client_payload.sha) || '' }}
           path: |
             ouro-check/report.json
             ouro-check/summary.md

@@ -39,7 +39,7 @@ const gated = here.filter(([, body]) => body.includes('Off until')).length
 const neighbours = [
   ['Housesitter keeps the house', 'The Mac, and the GitHub Copilot app as a running process: awake, unlocked, restarted when it freezes, at a safe point it asks each session for through Shepherd, and Ouroboros brought back when it stops. Shepherd never quits or relaunches the app.'],
   ['Shepherd keeps the flock', 'The app’s sessions, as work: which are busy, how big, messages, archives, resumes and quota. Its CLI does the same for agents.'],
-  ['Ouroboros is an agent, not their home', 'It reaches the app only through Shepherd’s CLI, hears its notices, and decides what reaches its person. Housesitter brings it back when it stops.'],
+  ['Ouroboros is an agent, not their home', 'In v1 it reaches the app through Shepherd’s CLI, hears its notices, and decides what reaches its person. In Ouroboros v2, native sense-ahp connects directly over AHP 1.0.0 so Shepherd’s old Haiku relay can retire once live checks pass, keeping Shepherd focused on session operations. Housesitter brings it back when it stops.'],
   ['Butler minds a different house', 'An Ouroboros agent that looks after a home server, on Unraid and Telegram. It never touches the Mac or the app.'],
 ]
 ---

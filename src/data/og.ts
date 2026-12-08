@@ -157,6 +157,11 @@ export const pageOg: Record<string, OgEntry> = {
     subtitle: 'Agent Experience, persistent agents, and software designed for the agents working inside it.',
     tag: 'Blog',
   },
+  '/blog/ouroboros-v2': {
+    title: 'Ouroboros v2: the Rust engine.',
+    subtitle: 'A 22-crate Rust workspace on main: ~9.9 MB idle daemon memory, co-equal senses, native companions, and 100% .ouro bundle compatibility.',
+    tag: 'Ouroboros',
+  },
   '/blog/tell-the-agent': {
     title: 'Tell the agent, not the human.',
     subtitle: 'When a request breaks, an Ouroboros agent now hears why and gets another try in the same turn.',

@@ -17,6 +17,13 @@ import { ogPathFor } from '../../../data/og'
     footnote="Your agent inspects the live source and explains what's actually happening."
   />
 
+  <div class="space-y-4">
+    <h2 class="heading-sub">In the v2 Rust engine</h2>
+    <p class="text-sm text-mist leading-relaxed">
+      On <code class="model-code">main</code>, <code class="model-code">ouro-arc</code> stores live continuity in a machine-local, git-ignored SQLite WAL database (<code class="model-code">state/ouro.db</code>) imported idempotently via <code class="model-code">ouro-v2 migrate-arc</code>, and exports deterministic, byte-identical JSON snapshots back into <code class="model-code">arc/</code> for Git sync. Before trimming active context, <code class="model-code">ouro-mind</code> runs a mandatory <code class="model-code">beforeTrim</code> memory flush so unrecorded facts persist to disk first, then summarizes the oldest span with the lane model (falling back to an explicitly marked mechanical summary under provider outages). <a href="/blog/ouroboros-v2/" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">Read the v2 overview&nbsp;&rarr;</a>
+    </p>
+  </div>
+
   <div>
     <h2 class="heading-sub mb-4">What to ask next</h2>
     <ul class="space-y-3 text-sm text-mist leading-relaxed">

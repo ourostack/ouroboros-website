@@ -6,7 +6,7 @@ import Glossary from '../../../components/Glossary.astro'
 import { ogPathFor } from '../../../data/og'
 
 const title = 'Setup, identity, memory, and architecture | Ouro docs'
-const description = 'Docs for the Ouroboros TypeScript AI agent harness: setup, continuity, psyche files, architecture, and prompts for humans and agents.'
+const description = 'Docs for the Ouroboros AI agent harness (v1 TypeScript runtime and v2 Rust engine): setup, continuity, psyche files, architecture, and prompts for humans and agents.'
 
 const pages = [
   {
@@ -50,6 +50,12 @@ const pages = [
     title: 'Start from first principles.',
     description: 'What an agent harness is, why it matters, and how it differs from a framework.',
     icon: '\u25C7',
+  },
+  {
+    href: '/blog/ouroboros-v2/',
+    title: 'Meet the v2 Rust engine.',
+    description: '22 acyclic Rust crates on main, SQLite WAL with deterministic arc/ Git snapshots, seven Sense Protocol plugins, native Apple and Windows companions, and fail-closed OS sandboxing.',
+    icon: '\u2726',
   },
 ]
 ---
