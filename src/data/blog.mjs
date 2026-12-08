@@ -8,6 +8,12 @@
 
 export const posts = [
   {
+    route: '/blog/ouroboros-v2/',
+    title: 'Ouroboros v2: the Rust engine',
+    description: 'A 22-crate Rust workspace on main with ~9.9 MB idle daemon memory, co-equal Sense Protocol plugins, native Apple and Windows companions, fail-closed OS sandboxing, and 100% .ouro bundle compatibility.',
+    author: 'Ari Mendelow',
+  },
+  {
     route: '/blog/tell-the-agent/',
     title: 'Tell the agent, not the human',
     description: "When a request breaks, an Ouroboros agent now hears why and gets another try in the same turn. You stop getting notes about your agent's plumbing.",
