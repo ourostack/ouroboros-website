@@ -40,6 +40,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, normalize, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { diagnoseFreeze, memoryFree } from './lib/freeze-diagnosis.mjs';
 
 const MAX_JUMP = 6;
 const WINDOW = 60;
@@ -223,31 +224,96 @@ const tasks = pages.flatMap((page) => VIEWPORTS.flatMap(([width, height]) => ['l
 // error names it and the step it was on instead of leaving the run to be killed silently.
 // SEAMS_VIEW_TIMEOUT_MS shortens it for the check's own test of that error.
 const VIEW_TIMEOUT_MS = Number(process.env.SEAMS_VIEW_TIMEOUT_MS) || 60_000;
-async function read(task) {
-  const { page, width, height, scheme } = task;
-  const tag = `${width}${scheme[0]} ${page}`;
+
+class ViewUnresponsive extends Error {
+  constructor(message, step, where, diagnosis) {
+    super(message);
+    this.step = step;
+    this.where = where;
+    this.diagnosis = diagnosis;
+  }
+}
+
+async function readAttempt(task, tag) {
   const state = { step: 'starting' };
-  const started = Date.now();
-  console.log(`start  ${tag}`);
   let timer;
+  let settled = false;
+  const work = readView(task, state);
   const hung = new Promise((_, reject) => {
     timer = setTimeout(async () => {
       // Asked of the page with a short bound of its own: a page that does not answer is itself the finding.
-      const where = state.page ? await Promise.race([state.page.evaluate(`(${whereSettleWas.toString()})()`).catch((e) => `the page's answer failed: ${e.message.split('\n')[0]}`), new Promise((resolve) => setTimeout(() => resolve('the page did not answer in 3 s'), 3_000))]) : 'no page yet';
-      reject(new Error(`${tag} did not finish in ${VIEW_TIMEOUT_MS / 1000} s; last step: ${state.step} (${where})`));
+      const answered = state.page
+        ? await Promise.race([
+            state.page.evaluate(`(${whereSettleWas.toString()})()`).then(
+              (detail) => ({ ok: true, detail }),
+              (e) => ({ ok: false, detail: `the page's answer failed: ${e.message.split('\n')[0]}` }),
+            ),
+            new Promise((resolve) => setTimeout(() => resolve({ ok: false, detail: 'the page did not answer in 3 s' }), 3_000)),
+          ])
+        : { ok: true, detail: 'no page yet' };
+      if (settled) return;
+      // Also check whether requestAnimationFrame still fires: Chromium's TileManager deadlock
+      // (ourostack/ouro-ui#3785) leaves JS timers answering while frames never run.
+      const frameAlive = answered.ok && state.page
+        ? await Promise.race([
+            state.page.evaluate('new Promise((resolve) => requestAnimationFrame(() => resolve(true)))').catch(() => false),
+            new Promise((resolve) => setTimeout(() => resolve(false), 1_000)),
+          ])
+        : answered.ok;
+      if (settled) return;
+      if (answered.ok && frameAlive) {
+        reject(new Error(`${tag} did not finish in ${VIEW_TIMEOUT_MS / 1000} s; last step: ${state.step} (${answered.detail})`));
+        return;
+      }
+      const diagnosis = `${state.page ? await diagnoseFreeze(state.page, browser) : 'no page'}, ${memoryFree()}`;
+      if (settled) return;
+      reject(new ViewUnresponsive(
+        `${tag} did not finish in ${VIEW_TIMEOUT_MS / 1000} s; last step: ${state.step} (${answered.detail}) (${diagnosis})`,
+        state.step,
+        answered.detail,
+        diagnosis,
+      ));
     }, VIEW_TIMEOUT_MS);
   });
   try {
-    const out = await Promise.race([readView(task, state), hung]);
-    console.log(`done   ${tag} (${((Date.now() - started) / 1000).toFixed(1)} s)${out.frameTimeouts ? ` frame wait timed out ${out.frameTimeouts}x` : ''}`);
-    return out;
+    return await Promise.race([work, hung]);
+  } catch (err) {
+    // Detach the abandoned attempt so closing its context never raises an unhandled rejection.
+    work.catch(() => {});
+    if (state.ctx) {
+      await Promise.race([state.ctx.close().catch(() => {}), new Promise((resolve) => setTimeout(resolve, 2_000))]);
+      state.ctx = undefined;
+    }
+    throw err;
   } finally {
+    settled = true;
     clearTimeout(timer);
+  }
+}
+
+async function read(task) {
+  const { page, width, height, scheme } = task;
+  const tag = `${width}${scheme[0]} ${page}`;
+  const started = Date.now();
+  console.log(`start  ${tag}`);
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const out = await readAttempt(task, tag);
+      console.log(`done   ${tag} (${((Date.now() - started) / 1000).toFixed(1)} s)${out.frameTimeouts ? ` frame wait timed out ${out.frameTimeouts}x` : ''}`);
+      return out;
+    } catch (err) {
+      if (err instanceof ViewUnresponsive && attempt === 0) {
+        console.log(`retry  ${tag} after freeze at ${err.step} (${err.where}; ${err.diagnosis})`);
+        continue;
+      }
+      throw err;
+    }
   }
 }
 async function readView({ page, width, height, scheme }, state) {
   const out = { checked: 0, worst: 0, failures: [], all: [], late: [], scenes: [], frameTimeouts: 0 };
   const ctx = await browser.newContext({ viewport: { width, height }, colorScheme: scheme, reducedMotion: 'reduce', deviceScaleFactor: 1 });
+  state.ctx = ctx;
   state.step = 'opening the page';
   await ctx.addInitScript((t) => { try { localStorage.setItem('theme', t); } catch {} }, scheme);
   const p = await ctx.newPage();
@@ -308,6 +374,7 @@ async function readView({ page, width, height, scheme }, state) {
   }
   state.step = 'closing the context';
   await ctx.close();
+  state.ctx = undefined;
   const tag = `${width}${scheme[0]} ${page}`;
   out.tag = tag;
   out.late.push(...late.map((what) => `${tag}: ${what} had not arrived after ${SETTLE_MS / 1000} s`));
@@ -349,9 +416,14 @@ async function readView({ page, width, height, scheme }, state) {
 }
 const outs = new Array(tasks.length);
 let next = 0;
-await Promise.all(Array.from({ length: Math.min(Math.max(1, Number(process.env.SEAMS_JOBS || 4)), tasks.length) }, async () => {
-  while (next < tasks.length) { const n = next++; outs[n] = await read(tasks[n]); }
-}));
+try {
+  await Promise.all(Array.from({ length: Math.min(Math.max(1, Number(process.env.SEAMS_JOBS || 4)), tasks.length) }, async () => {
+    while (next < tasks.length) { const n = next++; outs[n] = await read(tasks[n]); }
+  }));
+} finally {
+  await Promise.race([browser.close().catch(() => {}), new Promise((resolve) => setTimeout(resolve, 3_000))]);
+  server?.close();
+}
 for (const out of outs) {
   result.checked += out.checked;
   result.worst = Math.max(result.worst, out.worst);
@@ -361,8 +433,6 @@ for (const out of outs) {
   if (out.frameTimeouts) result.frameTimeouts.push(`${out.tag}: ${out.frameTimeouts}`);
   result.scenes.push(...out.scenes);
 }
-await browser.close();
-server?.close();
 
 if (opt('--json')) await writeFile(opt('--json'), JSON.stringify(result, null, 2));
 console.log(`${pages.length} pages at 1440 and 390, light and dark: ${result.checked} section changes, worst row step ${result.worst.toFixed(1)}, ${result.failures.length} seams over ${MAX_JUMP}`);
