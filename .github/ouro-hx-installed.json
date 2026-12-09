@@ -1,6 +1,6 @@
 {
-  "tag": "v1.3.934",
-  "tagCommit": "e4c1b83bd25e3d69b3f85d15e288aefa8fda3c80",
+  "tag": "v1.3.935",
+  "tagCommit": "4d8fda172d7f052cfc024dbd5518ca15ca48c254",
   "files": {
     "lib/ouro/ax/ax-command.ts": "b4b9a37f357db080190f3dd8384ab2b61dcbc2b2677c0eefc707c2e3b5672edc",
     "lib/ouro/ax/ax-moved.d.ts": "878ff338c7eb2c273854635c354c6bbfc63a8536e33ea5db5b14f770c2353445",
@@ -68,7 +68,7 @@
     "src/components/ouro/card/card.tsx": "a85d34bd829c39810e0449564fe0c47dbdb2b085c06779c25d2ca3c92b53b52a",
     "src/components/ouro/code-block/code-block-styles.ts": "a9b2d6407234804d0fe16c6741f9a88a51f8c1dfc0d1da9c6949a1735daf39c9",
     "src/components/ouro/code-block/code-block.tsx": "4d04ee9be78c2d576a31d31b1292d966d093b415b6fc83d3ebec2d1fa1c63915",
-    "src/components/ouro/copy-button/copy-button.tsx": "1b2682f6f0f9d46cbf04c19f8938c30d04c3ede4d130f498d766f4ffc43c003e",
+    "src/components/ouro/copy-button/copy-button.tsx": "e4f2795cc332db222da24e1f0608a5870c947d0e2beef4052e6ae2d3141f498d",
     "src/components/ouro/emoji/emoji-styles.ts": "a327e35d88fe855d61c8b6498a479402296e3c0dceb2af6c4a4383edc4832aa9",
     "src/components/ouro/emoji/emoji.tsx": "04940b4371621f94e08f508465e761cd21f5d97d0fb4e68475bc97f6a408efb7",
     "src/components/ouro/family-bar/family-bar-styles.ts": "35e15d6e6ead3df73f59a74d90d4ce02859964b7ad638523280fa6396426b182",
@@ -104,8 +104,9 @@
     "src/lib/ouro/class-name-check.ts": "abfa70e71df49050c86b934f539b8ace2a7a9847f1c3fb7c3504957fb8cc10d0",
     "src/lib/ouro/cn.ts": "5c2596c2877ad132be44b8aab69128bdbe99018d5ec56a36f88c2b41fd56017a",
     "src/lib/ouro/control-ref.ts": "1bbe41198b08459b212158edfc9b0a1068ef0585caa8a5e8e7832495ad3dfe30",
+    "src/lib/ouro/copy-text.ts": "b24a93a4d53b6d0eb029382f68cca06892ef921170e1a04796c6d2298915c1a1",
     "src/lib/ouro/current-path.ts": "bbb63ed157c7458ddec1d11ccf615da1f0978a5f224eeffb7c8fe0ab7a2cc3f6",
-    "src/lib/ouro/dev.ts": "29023ee7a2c9885518b19e67ac8c6a81970f4aa4d5a34ef011737db19ec073d2",
+    "src/lib/ouro/dev.ts": "4cc891650660a81995da1e7e81f3303b68930b056fce36b29db3c310c26f8ac8",
     "src/lib/ouro/disabled-reason.tsx": "72737119caf8070444f18b17baacbc7b604368c692046e15e3ebd0236b31a3e0",
     "src/lib/ouro/env.d.ts": "b9b1f9fbff01e0acecd2452110007846804d4d30e159a302f56312d2771fe90c",
     "src/lib/ouro/floating.ts": "5af694fdb566db1e1016f72a22b03391399aa49227600634a41620b36dcc3eaa",
