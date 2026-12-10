@@ -7,7 +7,7 @@ import { post } from '../../data/blog.mjs'
 import { ogPathFor } from '../../data/og'
 
 // Field note on the Ouroboros v2 Rust engine (ourostack/ouroboros main: engine/,
-// v2-alpha.5 release, docs/rfc/0001-ouroboros-v2-rust-engine.md,
+// v2-alpha.6 release, docs/rfc/0001-ouroboros-v2-rust-engine.md,
 // docs/architecture/unhobbling-audit.md, docs/migrations/v1-to-v2-cutover.md,
 // plugins/marketplace.json, and rust-v2-sim / rust-v2-release CI runs).
 const { title, description } = post('/blog/ouroboros-v2/')
@@ -19,32 +19,34 @@ const rfc = `${repo}/blob/main/docs/rfc/0001-ouroboros-v2-rust-engine.md`
 const unhobblingAudit = `${repo}/blob/main/docs/architecture/unhobbling-audit.md`
 const cutover = `${repo}/blob/main/docs/migrations/v1-to-v2-cutover.md`
 const engineDir = `${repo}/tree/main/engine`
-const v2Release = `${repo}/releases/tag/v2-alpha.5`
+const v2Release = `${repo}/releases/tag/v2-alpha.6`
 const pluginsCatalog = `${repo}/blob/main/plugins/marketplace.json`
 const actionsFile = `${repo}/blob/main/engine/actions/ouro-v2.actions.mts`
+const friendsRepo = 'https://github.com/ourostack/friends'
 const npm = 'https://www.npmjs.com/package/@ouro.bot/cli'
 
 const stats = [
-  { value: '29 MB', label: 'Live daemon RSS', note: 'Measured ~29 MB on a live personal agent bundle on v2-alpha.5 (~11 MB idle in main CI with SQLite WAL and 3 mock senses; budget <= 35 MB).' },
-  { value: '15 ms', label: 'Cold start', note: 'Measured 15.4–17.9 ms p50–p95 in main CI from bundle open through status and doctor (budget <= 150 ms).' },
-  { value: '560+', label: 'Workspace tests', note: 'Across 22 acyclic Rust crates (unsafe_code forbidden), plus 6/6 ouro-eval behavioral suites.' },
-  { value: '2,400', label: 'Fault-injection runs', note: '400 deterministic ouro-sim seeds across 6 scenarios on main.' },
+  { value: '31 MB', label: 'Live daemon RSS', note: 'Measured ~31 MB on real macOS hosts on v2-alpha.6 (~11 MB synthetic idle in CI), with senses at ~2.8–3.4 MB each.' },
+  { value: '22', label: 'Acyclic Rust crates', note: 'unsafe_code forbidden, zero non-crates.io deps, 5 OS/arch SLSA archives, and distroless images.' },
+  { value: '11 / 11', label: 'Behavioral eval suites', note: '99 assertions in ouro-eval across cache stability, trust isolation, pacing, compaction, and secret redaction.' },
+  { value: '54,570', label: 'Faults injected', note: '450 runs and 6,503 checks across 9 deterministic ouro-sim scenarios at 50 seeds.' },
 ]
 
 const senses = [
-  ['sense-ahp', 'Native AHP 1.0.0 over loopback WebSocket, connecting directly to AHP desktop clients such as the GitHub Copilot app so the old Haiku relay can retire once live end-to-end checks pass.'],
-  ['sense-teams', 'Microsoft Teams over Bot Framework webhooks with Adaptive Cards, allowed-tenant filtering, per-transport AAD friend aliases, and streaming-edit recovery.'],
-  ['sense-imessage', 'iMessage through BlueBubbles with shared turn continuity and structured JSON on GET /health (200 OK while healthy, 503 Service Unavailable once consecutive send failures reach two).'],
+  ['sense-ahp', 'Native AHP 1.0.0 over loopback WebSocket (~2.8 MB RSS live), connecting directly to AHP desktop clients such as the GitHub Copilot app.'],
+  ['sense-teams', 'Microsoft Teams over Bot Framework webhooks (~3.4 MB RSS live) with Adaptive Cards, allowed-tenant filtering, per-transport AAD friend aliases, typing keepalives cleared on all exit paths, byte- and char-bounded Markdown chunking, 429 Retry-After backoff and 401 OAuth retry, structured JSON GET /health (503 at >= 2 consecutive send failures), magic-byte MIME sniffing, inline <img> extraction, and live streaming.'],
+  ['sense-imessage', 'iMessage through BlueBubbles (~3.2 MB RSS live) with shared turn continuity, typing keepalives cleared on all exit paths, bounded Markdown chunking, magic-byte MIME sniffing, and structured JSON GET /health (200 OK while healthy, 503 once consecutive send failures reach two).'],
   ['sense-telegram', 'Telegram chats and replies on the same thin chat-sense core.'],
   ['sense-mail', 'Hosted mail over ouro-work-substrate with explicit RSA-OAEP (SHA-256) and fail-closed quarantine, removing v1’s embedded cleartext SMTP listener completely.'],
   ['sense-voice', 'Twilio Media Streams and OpenAI Realtime SIP on ouro-voice-sense with response.cancel barge-in, reconnect buffering, and host-enforced PSTN caller-ID trust ceilings.'],
-  ['sense-a2a', 'Signed Ed25519 and sealed X25519 agent-to-agent envelopes compatible with ouro-friends, a durable replay seen-ledger, and OS keychain or vault key custody.'],
+  ['sense-a2a', 'Signed Ed25519 and sealed X25519 agent-to-agent envelopes (~3.3 MB RSS live) on the hardened @ouro.bot/friends trust engine, with a durable replay seen-ledger and OS keychain or vault key custody.'],
 ]
 
 const v2Commands = `ouro-v2 bundle inspect --bundle ~/AgentBundles/<agent>.ouro --json
 ouro-v2 doctor --bundle ~/AgentBundles/<agent>.ouro --json
 ouro-v2 migrate-arc --bundle ~/AgentBundles/<agent>.ouro --json
-ouro-v2 db compact --bundle ~/AgentBundles/<agent>.ouro --retain-days 30`
+ouro-v2 chat --bundle ~/AgentBundles/<agent>.ouro
+ouro-v2 update`
 ---
 
 <Layout
@@ -56,7 +58,7 @@ ouro-v2 db compact --bundle ~/AgentBundles/<agent>.ouro --retain-days 30`
 >
   <Fragment slot="head">
     <meta name="author" content="Ari Mendelow" />
-    <meta name="keywords" content="Ouroboros v2, Rust agent engine, v2-alpha.5, AI agent harness, unhobbling, Sense Protocol, AHP 1.0.0, MCP 2025-11-25, ACP, Ouro UI" />
+    <meta name="keywords" content="Ouroboros v2, Rust agent engine, v2-alpha.6, AI agent harness, multimodal vision, FTS5 recall, unhobbling, Sense Protocol, AHP 1.0.0, MCP 2025-11-25, ACP, Ouro UI" />
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "Article",
@@ -74,7 +76,7 @@ ouro-v2 db compact --bundle ~/AgentBundles/<agent>.ouro --retain-days 30`
   <PageHero eyebrow="Field note">
     <Fragment slot="title"><span class="t-clause"><span class="t-ph">Ouroboros v2:</span></span> <span class="t-clause"><span class="t-ph">the Rust engine</span></span></Fragment>
     <Fragment slot="description">
-      <p class="m-0">A 22-crate acyclic Rust workspace with <code class="font-mono text-scale text-sm">v2-alpha.5</code> prereleases live on <code class="font-mono text-scale text-sm">main</code>, built for the same <code class="font-mono text-scale text-sm">.ouro</code> bundles.</p>
+      <p class="m-0">A 22-crate acyclic Rust workspace with Wave 2 live in <code class="font-mono text-scale text-sm">v2-alpha.6</code> on <code class="font-mono text-scale text-sm">main</code>, built for the same <code class="font-mono text-scale text-sm">.ouro</code> bundles.</p>
       <PostByline authors={["Ari Mendelow"]} published={datePublished} updated={dateModified} />
     </Fragment>
   </PageHero>
@@ -84,7 +86,7 @@ ouro-v2 db compact --bundle ~/AgentBundles/<agent>.ouro --retain-days 30`
 
 <p>The TypeScript runtime proved the product model: portable <code class="model-code">.ouro</code> bundles, digest-bound approvals, multi-channel senses, a long-lived daemon, and signed agent-to-agent messaging. It also grew to 281.4k lines of Node source, where memory overhead, single-file channel bloat, unpinned plugins, and missing pre-trim memory flushes started fighting daily reliability.</p>
 
-<p>Patching around a Node runtime cannot fix its floor. So we rebuilt the core engine in Rust under <a href={engineDir} class={link}><code class="model-code">engine/</code></a> on <code class="model-code">ourostack/ouroboros</code> <code class="model-code">main</code> and cut the <a href={v2Release} class={link}><code class="model-code">v2-alpha.5</code></a> pre-release: 22 crates in an acyclic dependency graph checked on every build, 560+ workspace tests, <code class="model-code">unsafe_code</code> forbidden workspace-wide, and <code class="model-code">unwrap</code>, <code class="model-code">expect</code>, and <code class="model-code">panic</code> denied by clippy.</p>
+<p>Patching around a Node runtime cannot fix its floor. So we rebuilt the core engine in Rust under <a href={engineDir} class={link}><code class="model-code">engine/</code></a> on <code class="model-code">ourostack/ouroboros</code> <code class="model-code">main</code> and shipped Wave 2 in the <a href={v2Release} class={link}><code class="model-code">v2-alpha.6</code></a> pre-release (with live polish continuing in <code class="model-code">v2-alpha.7</code>): 22 crates in an acyclic dependency graph checked on every build, <code class="model-code">unsafe_code</code> forbidden workspace-wide, zero non-crates.io dependencies, deterministic SLSA-attested cross-platform archives for 5 OS/arch targets, and distroless amd64/arm64 containers.</p>
 
 <div class="not-prose my-10 grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
   {stats.map((item) => (
@@ -96,7 +98,7 @@ ouro-v2 db compact --bundle ~/AgentBundles/<agent>.ouro --retain-days 30`
   ))}
 </div>
 
-<p>On a real personal agent bundle, <code class="model-code">v2-alpha.5</code> runs around 29 MB RSS; in <code class="model-code">main</code> CI, <code class="model-code">ouro-eval bench</code> measures the wired idle daemon (daemon, SQLite WAL <code class="model-code">ArcStore</code>, <code class="model-code">ouro-sense-host</code>, three connected mock senses, and a synthetic bundle) at ~11 MB RSS and ~15 ms cold start (15.4–17.9 ms p50–p95), compared to 64–71 MiB idle and over 540 MiB peak during a turn for v1’s Node stack in <code class="model-code">edge-benchmark</code>. The stripped <code class="model-code">ouro-v2</code> release binary comes in at 8.9 MB, and the multi-stage distroless nonroot container (<code class="model-code">engine/Dockerfile.v2</code>) at 13.4 MB with zero exposed ports and no shell.</p>
+<p>On real macOS hosts running <code class="model-code">v2-alpha.6</code>, the <code class="model-code">ouro-v2</code> daemon sits around 31 MB RSS (~11 MB synthetic idle in CI), with <code class="model-code">sense-teams</code> around 3.4 MB, <code class="model-code">sense-a2a</code> around 3.3 MB, <code class="model-code">sense-imessage</code> around 3.2 MB, and <code class="model-code">sense-ahp</code> around 2.8 MB — replacing 213 MB across 6 Node v1 processes.</p>
 
 <h2>Unhobbling the <span class="t-ph">core engine</span></h2>
 
@@ -110,9 +112,20 @@ ouro-v2 db compact --bundle ~/AgentBundles/<agent>.ouro --retain-days 30`
   <li><strong>Unhobbled sub-agents and blank-turn recovery:</strong> shared sub-agent defaults raised from 8 steps / 20k tokens / 60s to 24 steps, 160k tokens, and 300s with forwarded lane, trust, and transport. A single bounded retry recovers blank step-1 <code class="model-code">EndTurn</code> replies without polluting history (skipped after tool effects), <code class="model-code">LoopBreaker</code> defaults move to 100 steps, 5 repeats, and 8 polls, and ALL-CAPS pressure boosters are gone from flush and summary prompts.</li>
 </ul>
 
-<h2><span class="t-ph">Runtime capability parity</span> <span class="t-ph">in v2-alpha.5</span></h2>
+<h2><span class="t-ph">Wave 2 live</span> <span class="t-ph">in v2-alpha.6</span></h2>
 
-<p>In <code class="model-code">v2-alpha.5</code>, the engine closes the day-to-day capability gaps a personal agent hits outside synthetic benchmarks, with crisp behavioral contracts on every built-in tool:</p>
+<p>Wave 2 is live on <code class="model-code">main</code> and in <a href={v2Release} class={link}><code class="model-code">v2-alpha.6</code></a>, closing the multimodal, memory, scheduling, and terminal ergonomics gaps alongside runtime parity:</p>
+
+<ul>
+  <li><strong>Native multimodal vision and live streaming:</strong> end-to-end inbound media staging with bounded base64 attachments across Anthropic, OpenAI Chat/Responses, and GitHub Copilot (<code class="model-code">copilot-vision-request: true</code>), a workspace-confined <code class="model-code">view_image</code> tool for inspecting local screenshots, charts, and diagrams, and real-time <code class="model-code">on_delta</code> streaming from <code class="model-code">ouro-core</code> through <code class="model-code">ouro-daemon</code> to <code class="model-code">sense_bridge</code>.</li>
+  <li><strong>Zero-config <code class="model-code">web_search</code>, FTS5 BM25 <code class="model-code">recall_memory</code>, and <code class="model-code">friend_context</code>:</strong> DNS-pinned, SSRF-safe web search (DuckDuckGo by default, with optional Brave or Tavily vault keys), incremental SHA-256-diffed SQLite FTS5 (<code class="model-code">porter unicode61</code>) BM25 plus recency recall across continuity records, diary, notes, and friends, and bounded (&lt;= 1,200 chars) per-friend relationship and obligation context auto-surfaced into uncached <code class="model-code">volatile_context</code> so Breakpoint 1 prompt caching stays hot.</li>
+  <li><strong>Live background habit and scheduled-task scheduler:</strong> <code class="model-code">BackgroundScheduler</code> auto-started by <code class="model-code">ouro-v2 up</code> with a pure-Rust ISO-8601, interval (<code class="model-code">30m</code>, <code class="model-code">2h</code>, <code class="model-code">1d</code>), and 5-field UTC cron engine, transactional idempotent due-claim and crash reconciliation, <code class="model-code">habitPaidTurnsPerDay</code> budget caps with <code class="model-code">presence.owners.habits</code> multi-machine gating, and <code class="model-code">schedule_task</code>, <code class="model-code">list_scheduled_tasks</code>, <code class="model-code">cancel_scheduled_task</code>, and <code class="model-code">run_habit_now</code> tools.</li>
+  <li><strong>Coding-harness parity and lifecycle:</strong> atomic multi-file <code class="model-code">apply_patch</code> (unified diff and Codex <code class="model-code">Begin Patch</code>), opt-in trust- and config-aware Family dev shell (<code class="model-code">shell.familyNetwork</code>, <code class="model-code">extraReadRoots</code>, and <code class="model-code">extraWriteRoots</code> keeping <code class="model-code">Trust::Friend</code> locked down and <code class="model-code">Trust::Stranger</code> denied), an interactive <code class="model-code">ouro-v2 chat</code> terminal REPL (<code class="model-code">/status</code>, <code class="model-code">/tools</code>, <code class="model-code">/habits</code>, <code class="model-code">/skills</code>, <code class="model-code">/sessions</code>, <code class="model-code">/resume</code>, <code class="model-code">/compact</code>), and native SHA-256-verified self-updates via <code class="model-code">ouro-v2 update</code> with <code class="model-code">.bak</code> rollback.</li>
+</ul>
+
+<h2><span class="t-ph">Built-in tools</span> <span class="t-ph">and bundle parity</span></h2>
+
+<p>Every built-in tool ships with crisp behavioral contracts on top of the same <code class="model-code">.ouro</code> bundle:</p>
 
 <ul>
   <li><strong><code class="model-code">agent.json</code> <code class="model-code">mcpServers</code> with vault secrets:</strong> connects configured stdio and HTTP MCP servers over JSON-RPC 2.0 with lazy parallel startup, resolving required <code class="model-code">vault:&lt;item&gt;/&lt;field&gt;</code> and optional <code class="model-code">vault?:&lt;item&gt;/&lt;field&gt;</code> coordinates through <code class="model-code">CredentialManager</code>, registering every secret with <code class="model-code">SecretRedactor</code>, gating at <code class="model-code">Trust::Friend</code>, and allowing opt-in per-server <code class="model-code">requireApproval</code> for destructive tools.</li>
@@ -147,32 +160,31 @@ ouro-v2 db compact --bundle ~/AgentBundles/<agent>.ouro --retain-days 30`
 <ul>
   <li><strong>Ouro AX CLI (<code class="model-code">ouro-v2</code>):</strong> conforms to <a href="https://ui.ouroboros.bot/ax/" class={link}>Ouro AX</a> <code class="model-code">outcome/1</code> with machine-readable <code class="model-code">help --json</code>, single-line <code class="model-code">--json</code> envelopes, deterministic exit codes (<code class="model-code">0/1/2/3</code>), and <code class="model-code">did_you_mean</code> suggestions.</li>
   <li><strong>Shared Ouro Actions:</strong> <a href={actionsFile} class={link}><code class="model-code">engine/actions/ouro-v2.actions.mts</code></a> declares every companion operation once with <code class="model-code">read</code>, <code class="model-code">write</code>, digest-bound <code class="model-code">consequential</code>, and <code class="model-code">person-only</code> consent classes (such as bundle migration).</li>
-  <li><strong>Native desktop companions:</strong> an Apple SwiftUI companion for macOS 15+ (<code class="model-code">engine/apps/apple/</code>, Keychain bearer auth) and a Windows 11 WinUI 3 companion (<code class="model-code">engine/apps/windows/</code>, Windows Credential Locker, portable .NET 8 core), both talking to the bearer-authenticated <code class="model-code">127.0.0.1</code> Control API with Ouro HX components.</li>
+  <li><strong>Native desktop companions:</strong> upgraded native Apple SwiftUI (<code class="model-code">OuroCompanion</code> on <code class="model-code">ouro-ui-apple</code>, <code class="model-code">engine/apps/apple/</code>, Keychain bearer auth) and Windows 11 WinUI 3 (<code class="model-code">OuroCompanion.WinUI</code> on <code class="model-code">ouro-ui-windows</code>, <code class="model-code">engine/apps/windows/</code>, Windows Credential Locker) companions talking to the bearer-authenticated <code class="model-code">127.0.0.1</code> Control API with live daemon streaming, approvals, habits, and sense health.</li>
   <li><strong>MCP App Views:</strong> <code class="model-code">ui://ouro/status</code>, <code class="model-code">ui://ouro/approvals</code>, <code class="model-code">ui://ouro/obligations</code>, and <code class="model-code">ui://ouro/senses</code> emit Ouro Composed UI trees (<code class="model-code">structuredContent.ouro</code>) from the same catalog.</li>
 </ul>
 
-<h2>Sandboxing, protocols, <span class="t-ph">plugins, and simulation</span></h2>
+<h2>Sandboxing, protocols, <span class="t-ph">plugins, and verification</span></h2>
 
 <ul>
   <li><strong>Fail-closed OS sandboxing (<code class="model-code">ouro-sandbox</code>):</strong> every shell command and subprocess runs through native confinement — macOS Seatbelt, Linux Landlock plus seccomp-bpf, Windows Restricted Token, Job Object, and AppContainer — or a verified OCI container (<code class="model-code">docker</code> or <code class="model-code">podman</code>). At startup, canaries prove the host actually blocks forbidden reads, writes, and egress; if a guarantee is missing, execution refuses rather than downgrading silently.</li>
   <li><strong>MCP <code class="model-code">2025-11-25</code> and ACP:</strong> full client and server over stdio and Streamable HTTP with OAuth 2.1, PKCE, and App Views (<code class="model-code">ouro-v2 mcp-serve</code>), plus an Agent Client Protocol server (<code class="model-code">ouro-v2 acp-serve</code>) so any MCP or ACP client can work with a full <code class="model-code">.ouro</code> agent.</li>
   <li><strong>In-process sub-agents:</strong> <code class="model-code">SubagentRuntime</code> spawns isolated children with restart-safe IDs, unhobbled 24-step / 160k-token / 300s default budgets, narrowed tool sets, and inherited or stricter sandbox profiles.</li>
   <li><strong>Pinned Agent Plugins 1.0:</strong> product verticals move out of core into <a href={pluginsCatalog} class={link}><code class="model-code">plugins/marketplace.json</code></a> — <code class="model-code">ouroboros-agent</code>, <code class="model-code">sanctuary-butler</code>, <code class="model-code">rsvp</code>, <code class="model-code">trips</code>, <code class="model-code">commerce</code>, and optional macOS <code class="model-code">hackamore-bridge</code>. Every lock entry requires a 40-character commit SHA and a 64-character <code class="model-code">ouro-plugin-tree/1</code> SHA-256 tree digest; mutable branch refs are rejected.</li>
-  <li><strong>Deterministic fault-injection simulation (<code class="model-code">ouro-sim</code>) and evals (<code class="model-code">ouro-eval</code>):</strong> a pure seeded PRNG with zero wall-clock sleeps runs 16 seeds on pull requests and 400 seeds (2,400 runs) on <code class="model-code">main</code> across six scenarios: SQLite WAL and snapshot crash recovery, side-effect crash stop-and-reconcile, 100% provider 429 outage with non-LLM <code class="model-code">/pause</code>, 1,000-notice storms, adversarial plugin trust spoofing, and concurrent turn locks with sub-agent budget isolation. <code class="model-code">ouro-eval</code> gates 6/6 behavioral suites (50 assertions, including unhobbling cache and loop invariants) alongside live resource budgets.</li>
+  <li><strong>Hardened <code class="model-code">@ouro.bot/friends</code> trust engine:</strong> shared across Rust and TypeScript in <a href={friendsRepo} class={link}><code class="model-code">ourostack/friends</code></a> (0 open issues), with hardened input validation, unreadable-store error propagation, path-traversal protection, and mission-coordination integrity.</li>
+  <li><strong>Expanded verification (<code class="model-code">ouro-eval</code> and <code class="model-code">ouro-sim</code>):</strong> <code class="model-code">ouro-eval</code> gates 11/11 behavioral suites (99 assertions — adding prompt-cache prefix stability, trust-tier isolation and anti-spoofing matrix, sub-agent pacing and loop-breaker resilience, adversarial secret redaction, and compaction fidelity) alongside live resource budgets. <code class="model-code">ouro-sim</code> runs 9 deterministic fault-injection scenarios with a pure seeded PRNG and zero wall-clock sleeps: 450 runs, 6,503 checks, and 54,570 faults injected at 50 seeds.</li>
 </ul>
 
-<h2><span class="t-ph">Live in v2-alpha.5,</span> <span class="t-ph">and next in v2-alpha.6</span></h2>
+<h2><span class="t-ph">Live today</span> <span class="t-ph">in v2-alpha.6</span></h2>
 
 <p><strong>v1 keeps working as-is.</strong> Running <code class="model-code">npx ouro.bot@latest</code> still installs <a href={npm} class={link}><code class="model-code">@ouro.bot/cli</code></a> on Node 22. It does not switch to the Rust binary automatically.</p>
 
-<p><strong>Live today in <a href={v2Release} class={link}><code class="model-code">v2-alpha.5</code></a>:</strong> prebuilt cross-platform <code class="model-code">ouro-v2</code> archives with <code class="model-code">SHA256SUMS.txt</code> are published on GitHub Releases for macOS (arm64 and x86_64), Linux (x86_64 and arm64), and Windows (x86_64), alongside <code class="model-code">engine/Dockerfile.v2</code>. Every capability above — the unhobbling overhaul, runtime parity (<code class="model-code">mcpServers</code> with <code class="model-code">vault?:</code>, skills, <code class="model-code">fetch_url</code> with YouTube transcripts, <code class="model-code">sense_status</code>, <code class="model-code">arc_query</code>, <code class="model-code">report_friction</code>, <code class="model-code">habits/*.md</code> sync, <code class="model-code">db compact</code>, and <code class="model-code">sense-imessage /health</code>), seven Sense Protocol plugins, native Apple and Windows companions, and <code class="model-code">ouro-sim</code> / <code class="model-code">ouro-eval</code> — is live on <code class="model-code">main</code>. Start with read-only inspection before importing an existing bundle:</p>
+<p><strong>Shipped and live in <a href={v2Release} class={link}><code class="model-code">v2-alpha.6</code></a>:</strong> deterministic, SLSA-attested cross-platform <code class="model-code">ouro-v2</code> archives with <code class="model-code">SHA256SUMS.txt</code> are published on GitHub Releases for 5 OS/arch targets (macOS arm64 and x86_64, Linux x86_64 and arm64, and Windows x86_64), alongside distroless amd64/arm64 containers (<code class="model-code">engine/Dockerfile.v2</code>), with live polish continuing in <code class="model-code">v2-alpha.7</code>. Start with read-only inspection, migrate an existing bundle, open an interactive session with <code class="model-code">ouro-v2 chat</code>, or pull the latest release with <code class="model-code">ouro-v2 update</code>:</p>
 
 <div class="not-prose my-6">
   <pre id="v2-migrate-cmds" class="agent-text">{v2Commands}</pre>
   <div class="mt-3"><Button variant="outline" data-copy-target="v2-migrate-cmds" className="btn-ghost !h-auto !py-2 text-sm"><span data-copy-label>Copy</span></Button></div>
 </div>
-
-<p><strong>Shipping next in <code class="model-code">v2-alpha.6</code> (Wave 2):</strong> the next wave landing after <code class="model-code">v2-alpha.5</code> adds native multimodal vision and streaming message edits, a live habit and scheduled-task runner, <code class="model-code">web_search</code> with SQLite FTS5 BM25 recall and per-friend context injection, <code class="model-code">apply_patch</code>, Family dev shell profiles, an interactive <code class="model-code">ouro-v2 chat</code> REPL, and self-updates via <code class="model-code">ouro-v2 update</code>.</p>
 
 <p>The full architecture specification is in <a href={rfc} class={link}>RFC 0001</a>, the core engine findings are in the <a href={unhobblingAudit} class={link}>unhobbling audit</a>, and the step-by-step migration and rollback checklist is in the <a href={cutover} class={link}>v1-to-v2 cutover runbook</a>. Same snake, smaller footprint, harder walls.</p>
 

@@ -10,7 +10,7 @@ export const posts = [
   {
     route: '/blog/ouroboros-v2/',
     title: 'Ouroboros v2: the Rust engine',
-    description: 'v2-alpha.5 live on main: 22 acyclic Rust crates, 560+ tests, ~29 MB live RSS, ~15 ms cold start, unhobbled core budgets and prompt caching, MCP with vault secrets, fetch_url with YouTube transcripts, db compact, and native Apple and Windows companions.',
+    description: 'v2-alpha.6 live on main: 22 acyclic Rust crates, ~31 MB live RSS, native vision and streaming, web_search, FTS5 BM25 recall, live habit scheduler, apply_patch, ouro-v2 chat and update, 11/11 evals, and native Apple and Windows companions.',
     author: 'Ari Mendelow',
   },
   {

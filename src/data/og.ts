@@ -159,7 +159,7 @@ export const pageOg: Record<string, OgEntry> = {
   },
   '/blog/ouroboros-v2': {
     title: 'Ouroboros v2: the Rust engine.',
-    subtitle: 'v2-alpha.5 live on main: ~29 MB live RSS, ~15 ms cold start, unhobbled core, MCP + vault secrets, and .ouro parity.',
+    subtitle: 'v2-alpha.6 live on main: ~31 MB live RSS, native vision, FTS5 recall, live habits, ouro-v2 chat, and 11/11 evals.',
     tag: 'Ouroboros',
   },
   '/blog/tell-the-agent': {
