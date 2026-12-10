@@ -15,8 +15,8 @@ Do not rely on static website examples if you can inspect the latest local insta
 ## Your job
 
 1. Inspect the current local source of truth.
-   - Find the active Ouroboros install or repo (v1 `@ouro.bot/cli` via `npx ouro.bot@latest` or a local v2 `ouro-v2` build from `engine/` on `main`).
-   - Identify the current setup path, runtime entrypoint, and bundle conventions (including `docs/migrations/v1-to-v2-cutover.md` if migrating an existing `.ouro` bundle to v2).
+   - Find the active Ouroboros install or repo (v1 `@ouro.bot/cli` via `npx ouro.bot@latest` or the v2 Rust `ouro-v2` binary from `v2-*` GitHub Releases / `engine/` on `main`).
+   - Identify the current setup path, runtime entrypoint, and bundle conventions (including `docs/migrations/v1-to-v2-cutover.md`, `ouro-v2 migrate-arc`, and `ouro-v2 db compact` if migrating or maintaining an existing `.ouro` bundle on v2).
    - If the environment is unclear, say what you checked before guessing.
 
 2. Explain the setup in human terms.

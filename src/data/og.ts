@@ -159,7 +159,7 @@ export const pageOg: Record<string, OgEntry> = {
   },
   '/blog/ouroboros-v2': {
     title: 'Ouroboros v2: the Rust engine.',
-    subtitle: 'A 22-crate Rust workspace on main: ~9.9 MB idle daemon memory, co-equal senses, native companions, and 100% .ouro bundle compatibility.',
+    subtitle: 'v2-alpha.5 live on main: ~29 MB live RSS, ~15 ms cold start, unhobbled core, MCP + vault secrets, and .ouro parity.',
     tag: 'Ouroboros',
   },
   '/blog/tell-the-agent': {
