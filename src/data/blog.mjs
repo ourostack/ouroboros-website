@@ -10,7 +10,7 @@ export const posts = [
   {
     route: '/blog/ouroboros-v2/',
     title: 'Ouroboros v2: the Rust engine',
-    description: 'A 22-crate Rust workspace on main with ~9.9 MB idle daemon memory, co-equal Sense Protocol plugins, native Apple and Windows companions, fail-closed OS sandboxing, and 100% .ouro bundle compatibility.',
+    description: 'v2-alpha.5 live on main: 22 acyclic Rust crates, 560+ tests, ~29 MB live RSS, ~15 ms cold start, unhobbled core budgets and prompt caching, MCP with vault secrets, fetch_url with YouTube transcripts, db compact, and native Apple and Windows companions.',
     author: 'Ari Mendelow',
   },
   {

@@ -15,7 +15,7 @@ Inspect the live repo or install first. Do not recite historical body parts, dir
 ## Your job
 
 1. Inspect the current source tree.
-   - Check both the v1 TypeScript runtime (`src/`) and the v2 Rust workspace (`engine/`, `plugins/`, `docs/rfc/0001-ouroboros-v2-rust-engine.md`, `docs/migrations/v1-to-v2-cutover.md`).
+   - Check both the v1 TypeScript runtime (`src/`) and the v2 Rust workspace (`engine/`, `plugins/`, `docs/rfc/0001-ouroboros-v2-rust-engine.md`, `docs/architecture/unhobbling-audit.md`, `docs/migrations/v1-to-v2-cutover.md`).
    - Identify the current top-level areas that matter.
    - Note any differences from older public docs or stale examples.
 

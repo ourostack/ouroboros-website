@@ -9,7 +9,8 @@ import { labelFor } from '../../../data/readiness.mjs'
 const harness = labelFor('harness')
 const v2Check = `ouro-v2 bundle inspect --bundle ~/AgentBundles/<agent>.ouro --json
 ouro-v2 doctor --bundle ~/AgentBundles/<agent>.ouro --json
-ouro-v2 migrate-arc --bundle ~/AgentBundles/<agent>.ouro --json`
+ouro-v2 migrate-arc --bundle ~/AgentBundles/<agent>.ouro --json
+ouro-v2 db compact --bundle ~/AgentBundles/<agent>.ouro --retain-days 30`
 ---
 
 <DocsPageShell
@@ -32,7 +33,7 @@ ouro-v2 migrate-arc --bundle ~/AgentBundles/<agent>.ouro --json`
     <div><dt>Model provider</dt><dd>Pick one: Anthropic, Azure OpenAI, MiniMax, OpenAI Codex, or GitHub Copilot. You sign in or paste a key, and it's kept in your agent's own vault.</dd></div>
     <div><dt>Where you talk to it</dt><dd>The terminal, Telegram, iMessage (through BlueBubbles), Teams, email and voice. Reply to an earlier message in Telegram, iMessage or Teams and the agent sees what you replied to.</dd></div>
     <div><dt>Version</dt><dd>The 0.1.0 alpha series of <a href="https://www.npmjs.com/package/@ouro.bot/cli" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">@ouro.bot/cli</a>. <a href="https://github.com/ourostack/ouroboros/blob/main/changelog.json" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">Release notes</a>.</dd></div>
-    <div><dt>Ouroboros v2</dt><dd>The 22-crate Rust engine (<code class="model-code">engine/</code>, <code class="model-code">ouro-v2</code>) is live on <a href="https://github.com/ourostack/ouroboros/tree/main/engine" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">main</a> and packaged for <code class="model-code">v2-*</code> prereleases. <code class="model-code">npx ouro.bot</code> still runs v1 today. <a href="/blog/ouroboros-v2/" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">Read the v2 overview</a>.</dd></div>
+    <div><dt>Ouroboros v2</dt><dd>The 22-crate Rust engine (<code class="model-code">engine/</code>, <code class="model-code">ouro-v2</code>) is live on <a href="https://github.com/ourostack/ouroboros/tree/main/engine" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">main</a> with prebuilt <a href="https://github.com/ourostack/ouroboros/releases/tag/v2-alpha.5" class="text-scale underline underline-offset-2 hover:text-glow transition-colors"><code class="model-code">v2-alpha.5</code></a> binaries on GitHub Releases. <code class="model-code">npx ouro.bot</code> still runs v1 today. <a href="/blog/ouroboros-v2/" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">Read the v2 overview</a>.</dd></div>
     <div><dt>How it's built</dt><dd><a href="/lab/docs/architecture/" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">Architecture</a> and <a href="https://github.com/ourostack/ouroboros" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">source on GitHub</a>.</dd></div>
   </dl>
 
@@ -49,12 +50,12 @@ ouro-v2 migrate-arc --bundle ~/AgentBundles/<agent>.ouro --json`
   <div class="space-y-4">
     <h2 class="heading-sub">Trying the v2 Rust engine</h2>
     <p class="text-sm text-mist leading-relaxed">
-      <code class="model-code">npx ouro.bot@latest</code> continues to install the v1 Node 22 runtime seamlessly today. The v2 Rust engine (<code class="model-code">engine/</code>, <code class="model-code">ouro-v2</code>) is live on <code class="model-code">ourostack/ouroboros</code> <code class="model-code">main</code> with cross-platform packaging for <code class="model-code">v2-*</code> prereleases and a 13.4 MB distroless container (<code class="model-code">engine/Dockerfile.v2</code>). Existing <code class="model-code">.ouro</code> bundles migrate idempotently into SQLite WAL while preserving original v1 <code class="model-code">arc/</code> files for lossless rollback:
+      <code class="model-code">npx ouro.bot@latest</code> continues to install the v1 Node 22 runtime seamlessly today. Prebuilt <code class="model-code">ouro-v2</code> archives for macOS (arm64 and x86_64), Linux (x86_64 and arm64), and Windows (x86_64) with <code class="model-code">SHA256SUMS.txt</code> are live on the <a href="https://github.com/ourostack/ouroboros/releases/tag/v2-alpha.5" class="text-scale underline underline-offset-2 hover:text-glow transition-colors"><code class="model-code">v2-alpha.5</code> pre-release</a> alongside a 13.4 MB distroless container (<code class="model-code">engine/Dockerfile.v2</code>). Existing <code class="model-code">.ouro</code> bundles migrate idempotently into SQLite WAL while preserving original v1 <code class="model-code">arc/</code> files for lossless rollback, and <code class="model-code">ouro-v2 db compact</code> reclaims aged <code class="model-code">flight_events</code> space:
     </p>
     <pre id="getting-started-v2" class="agent-text">{v2Check}</pre>
     <div><Button variant="outline" data-copy-target="getting-started-v2" className="btn-ghost !h-auto !py-2 text-sm"><span data-copy-label>Copy</span></Button></div>
     <p class="text-sm text-mist leading-relaxed">
-      Follow the <a href="https://github.com/ourostack/ouroboros/blob/main/docs/migrations/v1-to-v2-cutover.md" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">v1-to-v2 cutover runbook</a> before switching a live daemon, or read the <a href="/blog/ouroboros-v2/" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">Ouroboros v2 overview</a>.
+      Follow the <a href="https://github.com/ourostack/ouroboros/blob/main/docs/migrations/v1-to-v2-cutover.md" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">v1-to-v2 cutover runbook</a> before switching a live daemon, or read the <a href="/blog/ouroboros-v2/" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">Ouroboros v2 overview</a> (including what is coming next in <code class="model-code">v2-alpha.6</code>, such as <code class="model-code">ouro-v2 chat</code> and <code class="model-code">ouro-v2 update</code>).
     </p>
   </div>
 

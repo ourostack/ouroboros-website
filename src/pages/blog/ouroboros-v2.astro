@@ -7,30 +7,34 @@ import { post } from '../../data/blog.mjs'
 import { ogPathFor } from '../../data/og'
 
 // Field note on the Ouroboros v2 Rust engine (ourostack/ouroboros main: engine/,
-// docs/rfc/0001-ouroboros-v2-rust-engine.md, docs/migrations/v1-to-v2-cutover.md,
+// v2-alpha.5 release, docs/rfc/0001-ouroboros-v2-rust-engine.md,
+// docs/architecture/unhobbling-audit.md, docs/migrations/v1-to-v2-cutover.md,
 // plugins/marketplace.json, and rust-v2-sim / rust-v2-release CI runs).
 const { title, description } = post('/blog/ouroboros-v2/')
 const datePublished = '2026-12-08'
+const dateModified = '2026-12-10'
 const link = 'text-scale underline underline-offset-2 hover:text-glow transition-colors'
 const repo = 'https://github.com/ourostack/ouroboros'
 const rfc = `${repo}/blob/main/docs/rfc/0001-ouroboros-v2-rust-engine.md`
+const unhobblingAudit = `${repo}/blob/main/docs/architecture/unhobbling-audit.md`
 const cutover = `${repo}/blob/main/docs/migrations/v1-to-v2-cutover.md`
 const engineDir = `${repo}/tree/main/engine`
+const v2Release = `${repo}/releases/tag/v2-alpha.5`
 const pluginsCatalog = `${repo}/blob/main/plugins/marketplace.json`
 const actionsFile = `${repo}/blob/main/engine/actions/ouro-v2.actions.mts`
 const npm = 'https://www.npmjs.com/package/@ouro.bot/cli'
 
 const stats = [
-  { value: '9.9 MB', label: 'Idle wired daemon RSS', note: 'Measured 9.8–9.9 MB in main CI with SQLite WAL, sense host, and 3 senses (budget <= 35 MB).' },
-  { value: '16 ms', label: 'Cold daemon boot p95', note: 'Measured 15.5–17.0 ms in main CI from bundle open through status and doctor (budget <= 150 ms).' },
-  { value: '8.9 MB', label: 'Stripped ouro-v2 binary', note: '13.4 MB distroless nonroot container, zero exposed ports, no shell.' },
-  { value: '2,400', label: 'Fault-injection runs on main', note: '400 deterministic seeds across 6 scenarios on main.' },
+  { value: '29 MB', label: 'Live daemon RSS', note: 'Measured ~29 MB on a live personal agent bundle on v2-alpha.5 (~11 MB idle in main CI with SQLite WAL and 3 mock senses; budget <= 35 MB).' },
+  { value: '15 ms', label: 'Cold start', note: 'Measured 15.4–17.9 ms p50–p95 in main CI from bundle open through status and doctor (budget <= 150 ms).' },
+  { value: '560+', label: 'Workspace tests', note: 'Across 22 acyclic Rust crates (unsafe_code forbidden), plus 6/6 ouro-eval behavioral suites.' },
+  { value: '2,400', label: 'Fault-injection runs', note: '400 deterministic ouro-sim seeds across 6 scenarios on main.' },
 ]
 
 const senses = [
   ['sense-ahp', 'Native AHP 1.0.0 over loopback WebSocket, connecting directly to AHP desktop clients such as the GitHub Copilot app so the old Haiku relay can retire once live end-to-end checks pass.'],
-  ['sense-teams', 'Microsoft Teams over Bot Framework webhooks with Adaptive Cards, allowed-tenant filtering, and streaming-edit recovery.'],
-  ['sense-imessage', 'iMessage through BlueBubbles, sharing unified turn continuity with every other sense.'],
+  ['sense-teams', 'Microsoft Teams over Bot Framework webhooks with Adaptive Cards, allowed-tenant filtering, per-transport AAD friend aliases, and streaming-edit recovery.'],
+  ['sense-imessage', 'iMessage through BlueBubbles with shared turn continuity and structured JSON on GET /health (200 OK while healthy, 503 Service Unavailable once consecutive send failures reach two).'],
   ['sense-telegram', 'Telegram chats and replies on the same thin chat-sense core.'],
   ['sense-mail', 'Hosted mail over ouro-work-substrate with explicit RSA-OAEP (SHA-256) and fail-closed quarantine, removing v1’s embedded cleartext SMTP listener completely.'],
   ['sense-voice', 'Twilio Media Streams and OpenAI Realtime SIP on ouro-voice-sense with response.cancel barge-in, reconnect buffering, and host-enforced PSTN caller-ID trust ceilings.'],
@@ -39,7 +43,8 @@ const senses = [
 
 const v2Commands = `ouro-v2 bundle inspect --bundle ~/AgentBundles/<agent>.ouro --json
 ouro-v2 doctor --bundle ~/AgentBundles/<agent>.ouro --json
-ouro-v2 migrate-arc --bundle ~/AgentBundles/<agent>.ouro --json`
+ouro-v2 migrate-arc --bundle ~/AgentBundles/<agent>.ouro --json
+ouro-v2 db compact --bundle ~/AgentBundles/<agent>.ouro --retain-days 30`
 ---
 
 <Layout
@@ -51,7 +56,7 @@ ouro-v2 migrate-arc --bundle ~/AgentBundles/<agent>.ouro --json`
 >
   <Fragment slot="head">
     <meta name="author" content="Ari Mendelow" />
-    <meta name="keywords" content="Ouroboros v2, Rust agent engine, AI agent harness, Sense Protocol, AHP 1.0.0, MCP 2025-11-25, ACP, Ouro UI" />
+    <meta name="keywords" content="Ouroboros v2, Rust agent engine, v2-alpha.5, AI agent harness, unhobbling, Sense Protocol, AHP 1.0.0, MCP 2025-11-25, ACP, Ouro UI" />
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "Article",
@@ -61,6 +66,7 @@ ouro-v2 migrate-arc --bundle ~/AgentBundles/<agent>.ouro --json`
       "publisher": { "@type": "Organization", "name": "Ouro Labs", "url": "https://ouroboros.bot" },
       "dateCreated": datePublished,
       "datePublished": datePublished,
+      "dateModified": dateModified,
       "url": "https://ouroboros.bot/blog/ouroboros-v2/"
     })} />
   </Fragment>
@@ -68,8 +74,8 @@ ouro-v2 migrate-arc --bundle ~/AgentBundles/<agent>.ouro --json`
   <PageHero eyebrow="Field note">
     <Fragment slot="title"><span class="t-clause"><span class="t-ph">Ouroboros v2:</span></span> <span class="t-clause"><span class="t-ph">the Rust engine</span></span></Fragment>
     <Fragment slot="description">
-      <p class="m-0">A 22-crate acyclic Rust workspace on main, built for the same <code class="font-mono text-scale text-sm">.ouro</code> bundles.</p>
-      <PostByline authors={["Ari Mendelow"]} published={datePublished} />
+      <p class="m-0">A 22-crate acyclic Rust workspace with <code class="font-mono text-scale text-sm">v2-alpha.5</code> prereleases live on <code class="font-mono text-scale text-sm">main</code>, built for the same <code class="font-mono text-scale text-sm">.ouro</code> bundles.</p>
+      <PostByline authors={["Ari Mendelow"]} published={datePublished} updated={dateModified} />
     </Fragment>
   </PageHero>
 
@@ -78,7 +84,7 @@ ouro-v2 migrate-arc --bundle ~/AgentBundles/<agent>.ouro --json`
 
 <p>The TypeScript runtime proved the product model: portable <code class="model-code">.ouro</code> bundles, digest-bound approvals, multi-channel senses, a long-lived daemon, and signed agent-to-agent messaging. It also grew to 281.4k lines of Node source, where memory overhead, single-file channel bloat, unpinned plugins, and missing pre-trim memory flushes started fighting daily reliability.</p>
 
-<p>Patching around a Node runtime cannot fix its floor. So we rebuilt the core engine in Rust under <a href={engineDir} class={link}><code class="model-code">engine/</code></a> on <code class="model-code">ourostack/ouroboros</code> <code class="model-code">main</code>: 22 crates in an acyclic dependency graph checked on every build, with <code class="model-code">unsafe_code</code> forbidden workspace-wide and <code class="model-code">unwrap</code>, <code class="model-code">expect</code>, and <code class="model-code">panic</code> denied by clippy.</p>
+<p>Patching around a Node runtime cannot fix its floor. So we rebuilt the core engine in Rust under <a href={engineDir} class={link}><code class="model-code">engine/</code></a> on <code class="model-code">ourostack/ouroboros</code> <code class="model-code">main</code> and cut the <a href={v2Release} class={link}><code class="model-code">v2-alpha.5</code></a> pre-release: 22 crates in an acyclic dependency graph checked on every build, 560+ workspace tests, <code class="model-code">unsafe_code</code> forbidden workspace-wide, and <code class="model-code">unwrap</code>, <code class="model-code">expect</code>, and <code class="model-code">panic</code> denied by clippy.</p>
 
 <div class="not-prose my-10 grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
   {stats.map((item) => (
@@ -90,9 +96,33 @@ ouro-v2 migrate-arc --bundle ~/AgentBundles/<agent>.ouro --json`
   ))}
 </div>
 
-<p>On <code class="model-code">main</code> CI, <code class="model-code">ouro-eval bench</code> measures the wired idle daemon (daemon, SQLite WAL <code class="model-code">ArcStore</code>, <code class="model-code">ouro-sense-host</code>, three connected mock senses, and a synthetic bundle) at roughly 9.9 MB RSS and ~16 ms cold boot p95, compared to 64–71 MiB idle and over 540 MiB peak during a turn for v1’s Node stack in <code class="model-code">edge-benchmark</code>. The stripped <code class="model-code">ouro-v2</code> release binary comes in at 8.9 MB, and the multi-stage distroless nonroot container (<code class="model-code">engine/Dockerfile.v2</code>) at 13.4 MB with zero exposed ports and no shell.</p>
+<p>On a real personal agent bundle, <code class="model-code">v2-alpha.5</code> runs around 29 MB RSS; in <code class="model-code">main</code> CI, <code class="model-code">ouro-eval bench</code> measures the wired idle daemon (daemon, SQLite WAL <code class="model-code">ArcStore</code>, <code class="model-code">ouro-sense-host</code>, three connected mock senses, and a synthetic bundle) at ~11 MB RSS and ~15 ms cold start (15.4–17.9 ms p50–p95), compared to 64–71 MiB idle and over 540 MiB peak during a turn for v1’s Node stack in <code class="model-code">edge-benchmark</code>. The stripped <code class="model-code">ouro-v2</code> release binary comes in at 8.9 MB, and the multi-stage distroless nonroot container (<code class="model-code">engine/Dockerfile.v2</code>) at 13.4 MB with zero exposed ports and no shell.</p>
 
-<h2>Same bundle, lossless migration</h2>
+<h2>Unhobbling the <span class="t-ph">core engine</span></h2>
+
+<p>Moving to Rust fixed the runtime floor. Then we ran a full <a href={unhobblingAudit} class={link}>unhobbling and prompt audit</a> across the core crates so the harness stopped starving modern frontier models:</p>
+
+<ul>
+  <li><strong>Model-aware output budgets (<code class="model-code">max_tokens</code>):</strong> default output ceiling raised from 4,096 to 16,384, configurable per lane in <code class="model-code">agent.json</code> and clamped safely to discovered or catalog <code class="model-code">max_output_tokens</code> across Anthropic, OpenAI Chat/Azure, Responses, and all three Copilot wire families.</li>
+  <li><strong>Per-lane <code class="model-code">effort</code> and adaptive thinking:</strong> unified <code class="model-code">low</code>, <code class="model-code">medium</code>, <code class="model-code">high</code>, <code class="model-code">xhigh</code>, and <code class="model-code">max</code> effort plus adaptive thinking on <code class="model-code">outward</code> and <code class="model-code">inner</code> lanes, negotiated against discovered model capabilities and ignored gracefully when an endpoint does not offer them.</li>
+  <li><strong>1M-context awareness and clean compaction:</strong> replaced the hardcoded 128k ceiling with model-aware catalog windows (200k baseline, up to 1M on Claude 4.6/5.x and 1,048,576 on Gemini 4), counting sorted tool schemas in compaction overhead and leaving historical prefix turns unmutated until compaction fires.</li>
+  <li><strong>Breakpoint 1–3 prompt caching and uncached <code class="model-code">volatile_context</code>:</strong> canonical sorted tool descriptors (Breakpoint 2) and non-mutating rolling conversation checkpoints (Breakpoint 3) stay active on every turn and step without dirtying stored <code class="model-code">history.json</code>. UTC ISO-8601 time, active sense, bound sender identity, effective trust, <code class="model-code">sessionStart</code> context, and per-step remaining step/time/token pacing ride in a trailing uncached <code class="model-code">SystemBlock::plain</code> so Breakpoint 1 stays warm.</li>
+  <li><strong>Unhobbled sub-agents and blank-turn recovery:</strong> shared sub-agent defaults raised from 8 steps / 20k tokens / 60s to 24 steps, 160k tokens, and 300s with forwarded lane, trust, and transport. A single bounded retry recovers blank step-1 <code class="model-code">EndTurn</code> replies without polluting history (skipped after tool effects), <code class="model-code">LoopBreaker</code> defaults move to 100 steps, 5 repeats, and 8 polls, and ALL-CAPS pressure boosters are gone from flush and summary prompts.</li>
+</ul>
+
+<h2><span class="t-ph">Runtime capability parity</span> <span class="t-ph">in v2-alpha.5</span></h2>
+
+<p>In <code class="model-code">v2-alpha.5</code>, the engine closes the day-to-day capability gaps a personal agent hits outside synthetic benchmarks, with crisp behavioral contracts on every built-in tool:</p>
+
+<ul>
+  <li><strong><code class="model-code">agent.json</code> <code class="model-code">mcpServers</code> with vault secrets:</strong> connects configured stdio and HTTP MCP servers over JSON-RPC 2.0 with lazy parallel startup, resolving required <code class="model-code">vault:&lt;item&gt;/&lt;field&gt;</code> and optional <code class="model-code">vault?:&lt;item&gt;/&lt;field&gt;</code> coordinates through <code class="model-code">CredentialManager</code>, registering every secret with <code class="model-code">SecretRedactor</code>, gating at <code class="model-code">Trust::Friend</code>, and allowing opt-in per-server <code class="model-code">requireApproval</code> for destructive tools.</li>
+  <li><strong>Progressive-disclosure skills (<code class="model-code">list_skills</code> and <code class="model-code">load_skill</code>):</strong> loads both Agent Plugins 1.0 YAML-frontmatter <code class="model-code">SKILL.md</code> skills and legacy v1 plain-Markdown bundle skills under <code class="model-code">&lt;bundle&gt;/skills/</code> without one malformed file dropping the rest.</li>
+  <li><strong>SSRF-hardened <code class="model-code">fetch_url</code> with YouTube transcripts:</strong> validates DNS upfront, pins resolved socket addresses on every redirect hop, blocks loopback, private, link-local, and metadata IP ranges, extracts clean paginated text from HTML, and automatically pulls YouTube watch metadata plus <code class="model-code">[MM:SS]</code> timestamped transcripts across standard watch, <code class="model-code">youtu.be</code>, Shorts, Live, and embed URLs.</li>
+  <li><strong>Introspection, read-only SQLite, and friction logging:</strong> <code class="model-code">sense_status</code> reports connected senses, pause state, MCP server health, loaded plugins and skill counts, active sense and trust, provider lanes, and <code class="model-code">state/ouro.db</code> table counts; <code class="model-code">arc_query</code> runs strictly read-only (<code class="model-code">SQLITE_OPEN_READ_ONLY</code>, <code class="model-code">PRAGMA query_only = ON</code>) bounded <code class="model-code">SELECT</code> and structured table lookups; and <code class="model-code">report_friction</code> writes deduplicated, fingerprinted JSON entries to <code class="model-code">&lt;bundle&gt;/desk/_friction/</code>.</li>
+  <li><strong>Habits sync and database compaction (<code class="model-code">ouro-v2 db compact</code>):</strong> daemon startup syncs valid <code class="model-code">&lt;bundle&gt;/habits/*.md</code> definitions into SQLite while skipping operational logs and receipts, and <code class="model-code">ouro-v2 db compact</code> prunes aged <code class="model-code">flight_events</code>, runs <code class="model-code">VACUUM</code>, and truncates WAL — shrinking an 812 MB real-world bundle database down to 7.8 MB.</li>
+</ul>
+
+<h2><span class="t-ph">Same bundle,</span> <span class="t-ph">lossless migration</span></h2>
 
 <p>Every existing <code class="model-code">.ouro</code> bundle works with v2 without rewriting its psyche, friends, habits, or desk. Running <code class="model-code">ouro-v2 migrate-arc</code> walks v1’s nested <code class="model-code">arc/</code> JSON tree inside SQLite WAL transactions (<code class="model-code">state/ouro.db</code>, kept machine-local and git-ignored) and records an idempotent receipt: running it twice inserts zero new rows.</p>
 
@@ -100,9 +130,9 @@ ouro-v2 migrate-arc --bundle ~/AgentBundles/<agent>.ouro --json`
 
 <p>Context compaction is wired end to end too. Before trimming active history, <code class="model-code">ouro-mind</code> runs a mandatory <code class="model-code">beforeTrim</code> memory flush so unrecorded facts and obligations reach disk first, then summarizes the oldest tool-coherent span with the lane model. Under a 100% provider outage, it falls back to an explicitly marked mechanical summary instead of dropping history, spending zero provider calls.</p>
 
-<h2>Seven co-equal senses over Sense Protocol v1</h2>
+<h2><span class="t-ph">Seven co-equal senses</span> <span class="t-ph">over Sense Protocol v1</span></h2>
 
-<p>In v2, senses run out-of-process over authenticated Sense Protocol v1 (Unix domain socket, Windows named pipe, or stdio). Plugins never read environment variables for secrets and never assert friend identity or trust levels. The host owns identity binding and transport trust ceilings: effective trust is always <code class="model-code">min(friend_trust, host_transport_ceiling)</code>.</p>
+<p>In v2, senses run out-of-process over authenticated Sense Protocol v1 (Unix domain socket, Windows named pipe, or stdio). Plugins never read environment variables for secrets and never assert friend identity or trust levels. The host owns identity binding (including migrated v1 per-transport friend provider aliases with strict tenant checks) and transport trust ceilings: effective trust is always <code class="model-code">min(friend_trust, host_transport_ceiling)</code>.</p>
 
 <ul>
   {senses.map(([name, detail]) => (
@@ -110,7 +140,7 @@ ouro-v2 migrate-arc --bundle ~/AgentBundles/<agent>.ouro --json`
   ))}
 </ul>
 
-<h2>Native Ouro UI everywhere</h2>
+<h2>Native <span class="t-ph">Ouro UI</span> everywhere</h2>
 
 <p>Every human screen and every agent door in v2 comes from <a href="https://ui.ouroboros.bot/" class={link}>Ouro UI</a>:</p>
 
@@ -121,28 +151,30 @@ ouro-v2 migrate-arc --bundle ~/AgentBundles/<agent>.ouro --json`
   <li><strong>MCP App Views:</strong> <code class="model-code">ui://ouro/status</code>, <code class="model-code">ui://ouro/approvals</code>, <code class="model-code">ui://ouro/obligations</code>, and <code class="model-code">ui://ouro/senses</code> emit Ouro Composed UI trees (<code class="model-code">structuredContent.ouro</code>) from the same catalog.</li>
 </ul>
 
-<h2>Sandboxing, protocols, plugins, and simulation</h2>
+<h2>Sandboxing, protocols, <span class="t-ph">plugins, and simulation</span></h2>
 
 <ul>
   <li><strong>Fail-closed OS sandboxing (<code class="model-code">ouro-sandbox</code>):</strong> every shell command and subprocess runs through native confinement — macOS Seatbelt, Linux Landlock plus seccomp-bpf, Windows Restricted Token, Job Object, and AppContainer — or a verified OCI container (<code class="model-code">docker</code> or <code class="model-code">podman</code>). At startup, canaries prove the host actually blocks forbidden reads, writes, and egress; if a guarantee is missing, execution refuses rather than downgrading silently.</li>
   <li><strong>MCP <code class="model-code">2025-11-25</code> and ACP:</strong> full client and server over stdio and Streamable HTTP with OAuth 2.1, PKCE, and App Views (<code class="model-code">ouro-v2 mcp-serve</code>), plus an Agent Client Protocol server (<code class="model-code">ouro-v2 acp-serve</code>) so any MCP or ACP client can work with a full <code class="model-code">.ouro</code> agent.</li>
-  <li><strong>In-process sub-agents:</strong> <code class="model-code">SubagentRuntime</code> spawns isolated children with restart-safe IDs, step, token, and depth budgets, narrowed tool sets, and inherited or stricter sandbox profiles.</li>
+  <li><strong>In-process sub-agents:</strong> <code class="model-code">SubagentRuntime</code> spawns isolated children with restart-safe IDs, unhobbled 24-step / 160k-token / 300s default budgets, narrowed tool sets, and inherited or stricter sandbox profiles.</li>
   <li><strong>Pinned Agent Plugins 1.0:</strong> product verticals move out of core into <a href={pluginsCatalog} class={link}><code class="model-code">plugins/marketplace.json</code></a> — <code class="model-code">ouroboros-agent</code>, <code class="model-code">sanctuary-butler</code>, <code class="model-code">rsvp</code>, <code class="model-code">trips</code>, <code class="model-code">commerce</code>, and optional macOS <code class="model-code">hackamore-bridge</code>. Every lock entry requires a 40-character commit SHA and a 64-character <code class="model-code">ouro-plugin-tree/1</code> SHA-256 tree digest; mutable branch refs are rejected.</li>
-  <li><strong>Deterministic fault-injection simulation (<code class="model-code">ouro-sim</code>) and evals (<code class="model-code">ouro-eval</code>):</strong> a pure seeded PRNG with zero wall-clock sleeps runs 16 seeds on pull requests and 400 seeds (2,400 runs) on <code class="model-code">main</code> across six scenarios: SQLite WAL and snapshot crash recovery, side-effect crash stop-and-reconcile, 100% provider 429 outage with non-LLM <code class="model-code">/pause</code>, 1,000-notice storms, adversarial plugin trust spoofing, and concurrent turn locks with sub-agent budget isolation.</li>
+  <li><strong>Deterministic fault-injection simulation (<code class="model-code">ouro-sim</code>) and evals (<code class="model-code">ouro-eval</code>):</strong> a pure seeded PRNG with zero wall-clock sleeps runs 16 seeds on pull requests and 400 seeds (2,400 runs) on <code class="model-code">main</code> across six scenarios: SQLite WAL and snapshot crash recovery, side-effect crash stop-and-reconcile, 100% provider 429 outage with non-LLM <code class="model-code">/pause</code>, 1,000-notice storms, adversarial plugin trust spoofing, and concurrent turn locks with sub-agent budget isolation. <code class="model-code">ouro-eval</code> gates 6/6 behavioral suites (50 assertions, including unhobbling cache and loop invariants) alongside live resource budgets.</li>
 </ul>
 
-<h2>What ships today</h2>
+<h2><span class="t-ph">Live in v2-alpha.5,</span> <span class="t-ph">and next in v2-alpha.6</span></h2>
 
-<p><strong>v1 keeps working as-is.</strong> Running <code class="model-code">npx ouro.bot@latest</code> still installs <a href={npm} class={link}><code class="model-code">@ouro.bot/cli</code></a> on Node 22. It does not ship the Rust binary yet.</p>
+<p><strong>v1 keeps working as-is.</strong> Running <code class="model-code">npx ouro.bot@latest</code> still installs <a href={npm} class={link}><code class="model-code">@ouro.bot/cli</code></a> on Node 22. It does not switch to the Rust binary automatically.</p>
 
-<p><strong>v2 is live on <code class="model-code">main</code>.</strong> The 22-crate Rust workspace lives in <a href={engineDir} class={link}><code class="model-code">engine/</code></a>, with cross-platform release packaging (<code class="model-code">.github/workflows/rust-v2-release.yml</code>) ready for <code class="model-code">v2-*</code> prereleases across macOS (arm64 and x86_64), Linux (x86_64 and arm64), Windows (x86_64), and <code class="model-code">engine/Dockerfile.v2</code>. If you build <code class="model-code">ouro-v2</code> from <code class="model-code">main</code> to test against an existing bundle, start with read-only inspection before importing:</p>
+<p><strong>Live today in <a href={v2Release} class={link}><code class="model-code">v2-alpha.5</code></a>:</strong> prebuilt cross-platform <code class="model-code">ouro-v2</code> archives with <code class="model-code">SHA256SUMS.txt</code> are published on GitHub Releases for macOS (arm64 and x86_64), Linux (x86_64 and arm64), and Windows (x86_64), alongside <code class="model-code">engine/Dockerfile.v2</code>. Every capability above — the unhobbling overhaul, runtime parity (<code class="model-code">mcpServers</code> with <code class="model-code">vault?:</code>, skills, <code class="model-code">fetch_url</code> with YouTube transcripts, <code class="model-code">sense_status</code>, <code class="model-code">arc_query</code>, <code class="model-code">report_friction</code>, <code class="model-code">habits/*.md</code> sync, <code class="model-code">db compact</code>, and <code class="model-code">sense-imessage /health</code>), seven Sense Protocol plugins, native Apple and Windows companions, and <code class="model-code">ouro-sim</code> / <code class="model-code">ouro-eval</code> — is live on <code class="model-code">main</code>. Start with read-only inspection before importing an existing bundle:</p>
 
 <div class="not-prose my-6">
   <pre id="v2-migrate-cmds" class="agent-text">{v2Commands}</pre>
   <div class="mt-3"><Button variant="outline" data-copy-target="v2-migrate-cmds" className="btn-ghost !h-auto !py-2 text-sm"><span data-copy-label>Copy</span></Button></div>
 </div>
 
-<p>The full architecture specification is in <a href={rfc} class={link}>RFC 0001</a>, and the step-by-step migration and rollback checklist is in the <a href={cutover} class={link}>v1-to-v2 cutover runbook</a>. Same snake, smaller footprint, harder walls.</p>
+<p><strong>Shipping next in <code class="model-code">v2-alpha.6</code> (Wave 2):</strong> the next wave landing after <code class="model-code">v2-alpha.5</code> adds native multimodal vision and streaming message edits, a live habit and scheduled-task runner, <code class="model-code">web_search</code> with SQLite FTS5 BM25 recall and per-friend context injection, <code class="model-code">apply_patch</code>, Family dev shell profiles, an interactive <code class="model-code">ouro-v2 chat</code> REPL, and self-updates via <code class="model-code">ouro-v2 update</code>.</p>
+
+<p>The full architecture specification is in <a href={rfc} class={link}>RFC 0001</a>, the core engine findings are in the <a href={unhobblingAudit} class={link}>unhobbling audit</a>, and the step-by-step migration and rollback checklist is in the <a href={cutover} class={link}>v1-to-v2 cutover runbook</a>. Same snake, smaller footprint, harder walls.</p>
 
     </div>
   </section>
@@ -150,7 +182,7 @@ ouro-v2 migrate-arc --bundle ~/AgentBundles/<agent>.ouro --json`
   <section class="px-6 md:px-12 lg:px-16 pt-12 md:pt-16 pb-16 md:pb-24">
     <div class="max-w-6xl mx-auto lg:flex lg:items-baseline lg:justify-between lg:gap-12">
       <p class="text-sm text-mist leading-relaxed">
-        Read <a href={rfc} class={link}>RFC 0001</a> and the <a href={cutover} class={link}>cutover runbook</a>, explore the <a href="/lab/docs/architecture/" class={link}>architecture guide</a>, or <a href="/lab/docs/getting-started/" class={link}>get started with Ouroboros</a>.
+        Read <a href={rfc} class={link}>RFC 0001</a>, the <a href={unhobblingAudit} class={link}>unhobbling audit</a>, and the <a href={cutover} class={link}>cutover runbook</a>, explore the <a href="/lab/docs/architecture/" class={link}>architecture guide</a>, or <a href="/lab/docs/getting-started/" class={link}>get started with Ouroboros</a>.
       </p>
       <a href="/blog/" class="hit inline-block mt-8 lg:mt-0 shrink-0 text-sm text-shadow hover:text-mist transition-colors whitespace-nowrap">&larr;&nbsp;Back to blog</a>
     </div>
