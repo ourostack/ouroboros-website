@@ -38,10 +38,10 @@ const pieces = [
 ].map(([route, kind]) => ({ href: `${route}/`, kind, title: pageOg[route].title, summary: pageOg[route].subtitle }))
 
 const v2Stats = [
-  { value: '31 MB', label: 'Live daemon RSS', note: 'Measured ~31 MB on real macOS hosts on v2-alpha.6 (~11 MB synthetic idle in CI), with senses at ~2.8–3.4 MB\u00A0each.' },
-  { value: '22', label: 'Acyclic Rust crates', note: 'unsafe_code forbidden, zero non-crates.io deps, SLSA-attested archives for 5 OS/arch targets, and distroless containers for amd64 and\u00A0arm64.' },
-  { value: '11 / 11', label: 'Behavioral eval suites', note: '99 assertions in ouro-eval covering cache stability, trust isolation, sub-agent pacing, redaction, and\u00A0compaction.' },
-  { value: '54,570', label: 'Faults injected', note: '450 runs and 6,503 checks across 9 deterministic ouro-sim scenarios at 50\u00A0seeds.' },
+  { value: '31 MB', label: 'Live daemon RSS', note: 'Measured ~31 MB on real macOS hosts on v2-alpha.6 (~11 MB synthetic idle in CI), with senses at ~2.8–3.4 MB each.' },
+  { value: '22', label: 'Acyclic Rust crates', note: 'unsafe_code forbidden, zero non-crates.io deps, 5 OS/arch SLSA archives, and distroless images.' },
+  { value: '11 / 11', label: 'Behavioral eval suites', note: '99 assertions in ouro-eval across cache stability, trust isolation, pacing, compaction, and secret redaction.' },
+  { value: '54,570', label: 'Faults injected', note: '450 runs and 6,503 checks across 9 deterministic ouro-sim scenarios at 50 seeds.' },
 ]
 ---
 
