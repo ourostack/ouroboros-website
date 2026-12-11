@@ -1,6 +1,6 @@
 {
-  "tag": "v1.3.1006",
-  "tagCommit": "cf05ee378c63f4a1ae563ad739b8a76c8e8473b4",
+  "tag": "v1.3.1008",
+  "tagCommit": "aceb6652e1266257ca3f7e26a1f3de7a5a206a3d",
   "files": {
     "lib/ouro/ax/ax-command.ts": "b4b9a37f357db080190f3dd8384ab2b61dcbc2b2677c0eefc707c2e3b5672edc",
     "lib/ouro/ax/ax-moved.d.ts": "878ff338c7eb2c273854635c354c6bbfc63a8536e33ea5db5b14f770c2353445",
@@ -85,7 +85,7 @@
     "src/components/ouro/segmented-control/segmented-control-styles.ts": "eb0b6b3784c747fbbbb1e9a7f181fe077453b46db3eb7c62eb2e6b7e71607166",
     "src/components/ouro/segmented-control/segmented-control.tsx": "6009e9efcbf62e5207071dd80bf2b9777c95c3843f0a944458e9313a36a7a754",
     "src/components/ouro/sheet/sheet-lazy.ts": "3c6b447bba0c2a4c950ce79a1026b498e085997222913bf16e6d2f7d4477d604",
-    "src/components/ouro/sheet/sheet-loader.ts": "57903bd7c0bb5d2b5d24cad7b8f008ace26bde60705b3d6ac469665ec1e314e4",
+    "src/components/ouro/sheet/sheet-loader.ts": "f00cdad1eb233e1eb6e216dbb240005794cdb057ebd4b9a34453dc84c7e5772b",
     "src/components/ouro/sheet/sheet-parts.tsx": "8546b8d864e00856c6fd49d8090110c23dc271a4361806fe52158f5bdca3d673",
     "src/components/ouro/sheet/sheet-styles.ts": "2748fbc1cdbb2ea7a18e4d7071465deefaa99b2cb48f6f1f11a44fb52c4ba9f5",
     "src/components/ouro/sheet/sheet.tsx": "0a00ae2a0492efcaa35657df34d49cf70a2c2ed284022b713d80e7efc20df19e",
@@ -106,7 +106,7 @@
     "src/lib/ouro/control-ref.ts": "1bbe41198b08459b212158edfc9b0a1068ef0585caa8a5e8e7832495ad3dfe30",
     "src/lib/ouro/copy-text.ts": "b24a93a4d53b6d0eb029382f68cca06892ef921170e1a04796c6d2298915c1a1",
     "src/lib/ouro/current-path.ts": "bbb63ed157c7458ddec1d11ccf615da1f0978a5f224eeffb7c8fe0ab7a2cc3f6",
-    "src/lib/ouro/dev.ts": "1dabc1ad19e54794e516acb52d1333269caf110493fa0e5a18a685d7ce6c4f8b",
+    "src/lib/ouro/dev.ts": "6585c51d3dbfeb22527d13d7028f8fcf00d191d02d9b8d7b03ae81aefd3108a0",
     "src/lib/ouro/disabled-reason.tsx": "72737119caf8070444f18b17baacbc7b604368c692046e15e3ebd0236b31a3e0",
     "src/lib/ouro/env.d.ts": "b9b1f9fbff01e0acecd2452110007846804d4d30e159a302f56312d2771fe90c",
     "src/lib/ouro/floating.ts": "5af694fdb566db1e1016f72a22b03391399aa49227600634a41620b36dcc3eaa",
@@ -143,6 +143,6 @@
     "src/lib/ouro/use-platform.ts": "7c86d4891f0727fe2fe30f2250f6d697d5f41428307ce400e44d8d09fabe12a5",
     "src/lib/ouro/use-reduced-motion.ts": "be3cf24c0576eaa57410d194b12c303de88269df2260409a6eda7b2c1760af4d",
     "src/lib/ouro/visible-animation.ts": "8f4e689ad7e48d6c4a1abfde02735274c8f273251b1cbb53e75169366a473ff2",
-    "src/styles/ouro/ouro-base.css": "5cfc498bd97e5a844d19eb8d611f70f67dfbaa914995dea3a53512d7d8e8a102"
+    "src/styles/ouro/ouro-base.css": "d4eaa34e6166bfae571c103d940cc9985bcdde86de289fcaf4dca8dc94ba93c3"
   }
 }
