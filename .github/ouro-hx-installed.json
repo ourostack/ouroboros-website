@@ -1,6 +1,6 @@
 {
-  "tag": "v1.3.990",
-  "tagCommit": "f8aad3fb529043c49f77c9211772c4ca432b9f3d",
+  "tag": "v1.3.991",
+  "tagCommit": "8bd3be14ef888f01a67a7f743304b5782183321f",
   "files": {
     "lib/ouro/ax/ax-command.ts": "b4b9a37f357db080190f3dd8384ab2b61dcbc2b2677c0eefc707c2e3b5672edc",
     "lib/ouro/ax/ax-moved.d.ts": "878ff338c7eb2c273854635c354c6bbfc63a8536e33ea5db5b14f770c2353445",
@@ -44,7 +44,7 @@
     "scripts/ouro/check/first-run.ts": "0f87e0ae7d50ec6e02bcfff52f9b842fcde15501054ad0ab8aa3a76cbc3bc7f0",
     "scripts/ouro/check/in-page.ts": "e5535c4e98b99064f038ee9d27ee6e925a95b4a47629cd09c4c97c7f1c19113b",
     "scripts/ouro/check/interaction-check.ts": "0260e8431821dd21522979b0198d3898e37024100fb4af8d3c36f3cae7917285",
-    "scripts/ouro/check/layout-check.ts": "983410976636e7f93feb92e8f2ab5104027486e08244987e50932906bf633944",
+    "scripts/ouro/check/layout-check.ts": "97ac2ae2cc1f5c632b08e96dfa74314202a097314f0bf33e86b9205ab67a28d7",
     "scripts/ouro/check/measure.ts": "d55b087eb8627e2cadd096fdbf839de21117dbe032cd3826fb8e8be50cc40b27",
     "scripts/ouro/check/motion-check.ts": "3edb03043c6b449a3eaa23788f32a641bc8e17556d16e05e37df934d0f1647b5",
     "scripts/ouro/check/new-rules.json": "be67fb7a98f68bff8a57359fc44729a780045bb3d9d73dcae7f8defd8f2d671d",
@@ -106,7 +106,7 @@
     "src/lib/ouro/control-ref.ts": "1bbe41198b08459b212158edfc9b0a1068ef0585caa8a5e8e7832495ad3dfe30",
     "src/lib/ouro/copy-text.ts": "b24a93a4d53b6d0eb029382f68cca06892ef921170e1a04796c6d2298915c1a1",
     "src/lib/ouro/current-path.ts": "bbb63ed157c7458ddec1d11ccf615da1f0978a5f224eeffb7c8fe0ab7a2cc3f6",
-    "src/lib/ouro/dev.ts": "10ab2d5ff1461b6bc581f480f9b0f4ec1f1493d2aae1551bc65e415026a99d49",
+    "src/lib/ouro/dev.ts": "e8300d7c8da26d33cdaa3e1300726c720ddebd28adef5a3056995d47c299afc0",
     "src/lib/ouro/disabled-reason.tsx": "72737119caf8070444f18b17baacbc7b604368c692046e15e3ebd0236b31a3e0",
     "src/lib/ouro/env.d.ts": "b9b1f9fbff01e0acecd2452110007846804d4d30e159a302f56312d2771fe90c",
     "src/lib/ouro/floating.ts": "5af694fdb566db1e1016f72a22b03391399aa49227600634a41620b36dcc3eaa",
