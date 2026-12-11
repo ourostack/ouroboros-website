@@ -22617,36 +22617,6 @@
     "sha256": "ee0cab9e3dfb189e70e8513ca1fba5e8ee925674cc4818c8cfd48f79c3a07c71"
   },
   {
-    "file": "phone/ouroboros-website-1152.webp",
-    "derivedFrom": {
-      "file": "upscaled/ouroboros-website.webp",
-      "sha256": "6c0e9e882fc808362694977b6f69b02ee37081b668e778fc8622af1ec7771c87"
-    },
-    "use": "phone hero (4:3)",
-    "operation": "crop box [1952, 0, 5024, 2304] of the 4x master then resize to 1152x864 (Lanczos)",
-    "encoder": "Pillow WebP quality 82 method 6",
-    "approval": "Ari made the storybook headers and asked us to build on them, 2026-11-06: \"you'll also see i made new brand assets for the github surfaces - let's build on those further and bring em to the site etc :)\" Derived by crop, resize or recomposition only; nothing new is drawn. Ari asked for every undersized piece of art to be AI-upscaled, 2026-11-12: \"upscale all the art, and make it impossible to use too-small imagery\". Cut from the scene's 4x Real-ESRGAN master.",
-    "width": 1152,
-    "height": 864,
-    "bytes": 175378,
-    "sha256": "f6332e49f9eba31c9436f1e4825ac476c2fd5b71681aa9eacb810b269b1e0e79"
-  },
-  {
-    "file": "phone/ouroboros-website-1152.avif",
-    "derivedFrom": {
-      "file": "upscaled/ouroboros-website.webp",
-      "sha256": "6c0e9e882fc808362694977b6f69b02ee37081b668e778fc8622af1ec7771c87"
-    },
-    "use": "phone hero (4:3)",
-    "operation": "crop box [1952, 0, 5024, 2304] of the 4x master then resize to 1152x864 (Lanczos)",
-    "encoder": "Pillow AVIF quality 60 speed 4",
-    "approval": "Ari made the storybook headers and asked us to build on them, 2026-11-06: \"you'll also see i made new brand assets for the github surfaces - let's build on those further and bring em to the site etc :)\" Derived by crop, resize or recomposition only; nothing new is drawn. Ari asked for every undersized piece of art to be AI-upscaled, 2026-11-12: \"upscale all the art, and make it impossible to use too-small imagery\". Cut from the scene's 4x Real-ESRGAN master.",
-    "width": 1152,
-    "height": 864,
-    "bytes": 137398,
-    "sha256": "b0d67b4ffe57b16ba5e3d6aeab3a44cb4031904e3358384be612cba12ec8389c"
-  },
-  {
     "file": "og/ouroboros-website.jpg",
     "derivedFrom": {
       "file": "headers/ouroboros-website.webp",
@@ -22968,36 +22938,6 @@
     "height": 576,
     "bytes": 47759,
     "sha256": "b00472b7199de448eed03e802092f9a0bf9f70dec383d3e446b51816092136fd"
-  },
-  {
-    "file": "phone/ouroboros-website-dark-1152.webp",
-    "derivedFrom": {
-      "file": "upscaled/ouroboros-website-dark.webp",
-      "sha256": "7d4e40456d9ea092310d45b3d12f7171bd6024c2bae54a0bb3d1409ef91cbcf5"
-    },
-    "use": "phone hero (4:3)",
-    "operation": "crop box [1952, 0, 5024, 2304] of the 4x master then resize to 1152x864 (Lanczos)",
-    "encoder": "Pillow WebP quality 90 method 6",
-    "approval": "Ari made the storybook headers and asked us to build on them, 2026-11-06: \"you'll also see i made new brand assets for the github surfaces - let's build on those further and bring em to the site etc :)\" Derived by crop, resize or recomposition only; nothing new is drawn. Ari asked for every undersized piece of art to be AI-upscaled, 2026-11-12: \"upscale all the art, and make it impossible to use too-small imagery\". Cut from the scene's 4x Real-ESRGAN master.",
-    "width": 1152,
-    "height": 864,
-    "bytes": 161980,
-    "sha256": "cf85f440aa4dcbdb2e8fb7d75b5b637ceb8e0581ad00e969ff97eb854d98697e"
-  },
-  {
-    "file": "phone/ouroboros-website-dark-1152.avif",
-    "derivedFrom": {
-      "file": "upscaled/ouroboros-website-dark.webp",
-      "sha256": "7d4e40456d9ea092310d45b3d12f7171bd6024c2bae54a0bb3d1409ef91cbcf5"
-    },
-    "use": "phone hero (4:3)",
-    "operation": "crop box [1952, 0, 5024, 2304] of the 4x master then resize to 1152x864 (Lanczos)",
-    "encoder": "Pillow AVIF quality 70 speed 4, libaom tune=iq",
-    "approval": "Ari made the storybook headers and asked us to build on them, 2026-11-06: \"you'll also see i made new brand assets for the github surfaces - let's build on those further and bring em to the site etc :)\" Derived by crop, resize or recomposition only; nothing new is drawn. Ari asked for every undersized piece of art to be AI-upscaled, 2026-11-12: \"upscale all the art, and make it impossible to use too-small imagery\". Cut from the scene's 4x Real-ESRGAN master.",
-    "width": 1152,
-    "height": 864,
-    "bytes": 120054,
-    "sha256": "ecab50e3975a5499b640dab1ba49064018cb9cdccf4207b289b80e52bd6ef10c"
   },
   {
     "file": "og/ouroboros-website-dark.jpg",

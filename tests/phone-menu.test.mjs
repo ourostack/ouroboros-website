@@ -64,12 +64,12 @@ function boot() {
   els.link = link;
   els.column = column;
   // The page around the menu: the nav (which holds the bar and the panel), then
-  // main, the meadow and the footer, plus the home mark inside the bar.
+  // main and the footer, plus the home mark inside the bar.
   const brandHome = fakeElement('brand-home');
   els['main-nav'] = fakeElement('main-nav');
   els['main-nav'].querySelectorAll = (sel) => (sel === '.brand-home' ? [brandHome] : []);
   els['main-nav'].tagName = 'NAV';
-  const page = ['main', 'meadow', 'footer'].map((id) => Object.assign(fakeElement(id), { tagName: 'DIV' }));
+  const page = ['main', 'footer'].map((id) => Object.assign(fakeElement(id), { tagName: 'DIV' }));
   els.page = page;
   els.brandHome = brandHome;
   const doc = fakeElement('document');

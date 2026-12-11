@@ -17,7 +17,7 @@ test('from 2000px the nav and the family bar grow with the content column, so ti
   assert.match(layout, /\(100%_-_var\(--container-7xl\)\)/);
 });
 
-test('every page with a meadow ends the same distance above it', () => {
-  assert.match(css, /\.story-meadow \{ margin-top: clamp\(4rem, 7vw, 6\.5rem\);/);
-  assert.match(css, /main:has\(\+ \.story-meadow\) > :last-child:not\(\[class~="bg-deep\/40"\]\) \{ padding-bottom: 0; \}/);
+test('every page ends the same distance above the footer', () => {
+  assert.match(css, /\.site-footer \{ margin-top: clamp\(4rem, 7vw, 6\.5rem\);/);
+  assert.match(css, /main > :last-child:not\(\[class~="bg-deep\/40"\]\) \{ padding-bottom: 0; \}/);
 });

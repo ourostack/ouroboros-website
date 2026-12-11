@@ -227,8 +227,8 @@ jobs:
   ouro-check:
     name: ouro check ${{ matrix.shard }}/8
     runs-on: ubuntu-latest
-    # About twice the usual 2.5 minutes per shard.
-    timeout-minutes: 6
+    # Leaves headroom past ci-budget.mjs's 7:00 critical-path gate so Actions does not kill a green shard during post-job cleanup.
+    timeout-minutes: 9
     strategy:
       fail-fast: ${{ github.event_name == 'pull_request' }}
       matrix:

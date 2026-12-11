@@ -77,7 +77,7 @@ function measure() {
     const r = el.getBoundingClientRect();
     if (r.height < 1 || r.width < 1) return false;
     const s = getComputedStyle(el);
-    return s.visibility !== 'hidden' && s.display !== 'none' && s.opacity !== '0' && !el.closest('[aria-hidden="true"], .sr-only, .story-scene, .story-meadow, [hidden], #main-nav, footer');
+    return s.visibility !== 'hidden' && s.display !== 'none' && s.opacity !== '0' && !el.closest('[aria-hidden="true"], .sr-only, .story-scene, [hidden], #main-nav, footer');
   };
   const content = (root) => [...root.querySelectorAll('*')].filter((el) => isContent(el) && shown(el));
   const h1 = document.querySelector('main h1') || document.querySelector('h1');

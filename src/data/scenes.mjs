@@ -94,9 +94,7 @@ const pages = {
   // they're going while the agents crew the ship, and Ouro only once, as the
   // person's pet on the rail (Ari, 2026-11-15: "we need diversity of photos!!";
   // the workshop read too close to ui.ouroboros.bot's hero).
-  // The page closes on its own picture, the airship moored with the gangplank
-  // down (docs/home-catch-up.md), so the site-wide meadow stays off here.
-  '/': { hero: 'airship', meadow: false },
+  '/': { hero: 'airship' },
   // Product pages (and /apps/) open on the content pages' shorter scene, so
   // the primary action (Download or Install) sits in the first view at
   // 1024x768 and up (Ari's ruling on taste review r20). The cast stays whole:
@@ -161,12 +159,9 @@ const pages = {
   // r3). A short band cut Ouro in half on a desktop (taste review r8).
   '/privacy': { hero: 'apple-distribution-kit', content: true },
   '/terms': { hero: 'ouroboros-website', content: true },
-  // Ouro has wandered off the trail; the footer meadow stays off so the gate shows once.
-  '/404': { hero: 'ouroboros-website', meadow: false },
+  // Ouro has wandered off the trail.
+  '/404': { hero: 'ouroboros-website' },
 }
-
-// The meadow at the foot of every other page: the site's own scene, the open gate.
-export const meadowScene = 'ouroboros-website'
 
 const routeOf = (pathname) => (pathname.replace(/\/+$/, '').replace(/\.html$/, '') || '/')
 
@@ -181,7 +176,7 @@ export function sceneFor(pathname) {
   }
   const page = match ? pages[match] : { hero: null }
   const hero = page.hero ?? null
-  return { hero, content: page.content === true, product: page.product === true, og: page.og ?? hero ?? meadowScene, meadow: page.meadow !== false }
+  return { hero, content: page.content === true, product: page.product === true, og: page.og ?? hero ?? 'airship' }
 }
 
 /** The scene a route's share card is set in. */
@@ -221,7 +216,7 @@ export const wideSrcset = (scene, ext) => (ext === 'avif'
 export function usedScenes() {
   // The homepage's inline scenes: the chart room (how I work), the line (the factory), Slugger's balloon (where it started) and the moored airship (start with what you need).
   // /butler's inline scene: the Butler steadying the slipping cloche (it catches its own slips).
-  const used = new Set([meadowScene, 'chart-room', 'airship-line', 'slugger-balloon', 'airship-moored', 'ouroboros', 'butler-steady'])
+  const used = new Set(['chart-room', 'airship-line', 'slugger-balloon', 'airship-moored', 'ouroboros', 'butler-steady'])
   for (const page of Object.values(pages)) {
     if (page.hero) used.add(page.hero)
     if (page.og) used.add(page.og)

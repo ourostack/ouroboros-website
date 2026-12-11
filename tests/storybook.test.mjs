@@ -5,7 +5,7 @@ import path from 'node:path';
 import test from 'node:test';
 import vm from 'node:vm';
 import { distDir, distExists, readDist, listHtmlFiles } from './support/dist.mjs';
-import { sceneFor, ogSceneFor, meadowScene, scenes, productScenes, darkScenes, columnHeroes, columnHeroWidths, phoneSize } from '../src/data/scenes.mjs';
+import { sceneFor, ogSceneFor, scenes, productScenes, darkScenes, columnHeroes, columnHeroWidths, phoneSize } from '../src/data/scenes.mjs';
 
 // The storybook world (Ari, 2026-11-06). The art is ourostack/.github brand/,
 // copied byte for byte by scripts/sync-storybook.mjs; the brand audit fetches
@@ -143,12 +143,11 @@ test('a column hero\'s art is the guide\'s own master, upscaled and cropped, and
 test('scenes further down wait for the arrival, and no page shows one scene twice', () => {
   for (const file of pages()) {
     const html = fs.readFileSync(file, 'utf8');
+    assert.doesNotMatch(html, /story-meadow/, `${pageOf(file)} must not carry the repeating footer meadow`);
     const used = [...html.matchAll(/data-brand-scene="([^"]+)"/g)].map(([, s]) => s);
     assert.equal(new Set(used).size, used.length, `${pageOf(file)} repeats a scene: ${used}`);
-    for (const [block] of html.matchAll(/<div class="story-scene story-(?:inline|meadow|vignette)[\s\S]*?<\/picture>/g)) {
-      // The meadow above the footer is marked "far": it starts loading a few
-      // screens ahead, so a quick scroll to the foot never meets an empty band.
-      assert.match(block, block.includes('story-meadow') ? /<picture data-defer="far">/ : /<picture data-defer>/);
+    for (const [block] of html.matchAll(/<div class="story-scene story-(?:inline|vignette)[\s\S]*?<\/picture>/g)) {
+      assert.match(block, /<picture data-defer>/);
       assert.doesNotMatch(block, /\ssrcset=|<img\b[^>]*\ssrc=/, 'a deferred scene names no source the preload scanner could fetch');
       assert.match(block.match(/<img\b[^>]*>/)[0], /loading="lazy" decoding="async"/);
     }

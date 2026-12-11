@@ -11,7 +11,7 @@ import { twinFor } from '../data/agent-map.mjs'
 import PostEnd from '../components/PostEnd.astro'
 import { pageOg, routePathForSlug } from '../data/og'
 import StoryScene from '../components/StoryScene.astro'
-import { sceneFor, meadowScene, scenes, darkScenes, columnHeroes, columnHeroSrcset, COLUMN_HERO_MEDIA, wideSrcset } from '../data/scenes.mjs'
+import { sceneFor, scenes, darkScenes, columnHeroes, columnHeroSrcset, COLUMN_HERO_MEDIA, wideSrcset } from '../data/scenes.mjs'
 import { usesPageHero, heroSizesFor } from '../data/page-hero.mjs'
 
 interface Props {
@@ -46,9 +46,8 @@ const ogImageType = /\.png$/.test(ogImage) ? 'image/png' : /\.webp$/.test(ogImag
 const shareTitle = title.replace(/ \| Ouro( docs| blog)?$/, '')
 // Every blog post ends with the same short route onward: Desk, the factory, the approach.
 const isPost = /^\/blog\/[^/]+\/?$/.test(Astro.url.pathname)
-// The page's storybook scene (src/data/scenes.mjs): the arrival, and the meadow by the footer.
+// The page's storybook scene (src/data/scenes.mjs): the arrival.
 const scene = sceneFor(Astro.url.pathname)
-const showMeadow = scene.meadow && scene.hero !== meadowScene
 // The hero is the largest paint on most pages, so fetch it alongside the CSS.
 const heroBase = scene.hero ? `/brand/storybook` : ''
 // A hero with a night version (StoryScene) preloads only the art for the theme
@@ -252,7 +251,6 @@ const familyBarAlign = 'ps-[max(env(safe-area-inset-left,0px),calc(max(0px,(100%
       <slot />
       {isPost && <PostEnd />}
     </main>
-    {showMeadow && <StoryScene scene={meadowScene} variant="meadow" alt="" />}
     <Footer />
 
     <script is:inline>
@@ -333,12 +331,7 @@ const familyBarAlign = 'ps-[max(env(safe-area-inset-left,0px),calc(max(0px,(100%
           var io = new IntersectionObserver(function(entries) {
             entries.forEach(function(e) { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } });
           }, { rootMargin: '600px 0px' });
-          // The meadow above the footer starts far earlier, a few screens ahead, so a
-          // quick scroll to the foot never meets an empty band (taste review r4).
-          var far = new IntersectionObserver(function(entries) {
-            entries.forEach(function(e) { if (e.isIntersecting) { show(e.target); far.unobserve(e.target); } });
-          }, { rootMargin: '2400px 0px' });
-          deferred.forEach(function(p) { (p.getAttribute('data-defer') === 'far' ? far : io).observe(p); });
+          deferred.forEach(function(p) { io.observe(p); });
         }
         // The hero's image: a full-bleed scene's, or the twin Ouro HX's Hero shows.
         var hero = Array.prototype.filter.call(document.querySelectorAll('.story-hero img, [data-ouro="hero"] [data-slot="image"]'), function (img) { return img.getClientRects().length; })[0];
