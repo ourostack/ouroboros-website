@@ -10,8 +10,7 @@
 //
 // For every page, at 1440x900 and 390x844, light and dark, it finds every
 // section change: the top and foot of each section in <main> (and of any
-// block that paints its own background there), the top of the footer meadow
-// and the top of the footer. Around each one (60px either side) it reads the
+// block that paints its own background there) and the top of the footer. Around each one (60px either side) it reads the
 // page's own ground at both side edges, 12px wide, away from any words, with
 // the header hidden, and fails on a jump of more than MAX_JUMP (the sum of the
 // R, G and B steps) between the three rows above a line and the three below. Rows inside a scene image
@@ -168,12 +167,9 @@ function changes() {
     const next = el.nextElementSibling;
     out.set(y(r.bottom), out.get(y(r.bottom)) || footed(el) || Boolean(next && trailed(next) && Math.abs(next.getBoundingClientRect().top - r.bottom) < 2));
   }
-  for (const sel of ['.story-meadow', 'footer']) {
-    const el = document.querySelector(sel);
-    // The footer's own hairline marks its top, also where the last section of
-    // a page with no meadow ends right on it.
-    if (el) out.set(y(el.getBoundingClientRect().top), out.get(y(el.getBoundingClientRect().top)) || trailed(el));
-  }
+  const footer = document.querySelector('footer');
+  // The footer's own hairline marks its top, where a tinted last section ends right on it.
+  if (footer) out.set(y(footer.getBoundingClientRect().top), out.get(y(footer.getBoundingClientRect().top)) || trailed(footer));
   const scenes = [...document.querySelectorAll('.story-scene img, .story-scene, [data-ouro="hero"] [data-slot="media"]')].map((el) => {
     const r = el.getBoundingClientRect();
     return [y(r.top), y(r.bottom), el.tagName === 'IMG' ? el.currentSrc.replace(location.origin, '') : el.className];
@@ -329,7 +325,7 @@ async function readView({ page, width, height, scheme }, state) {
   // ::before is shown, 1px tall, on the edge, in a colour), before hiding it.
   await p.evaluate(() => {
     const line = (s) => s.display !== 'none' && s.content !== 'none' && s.position === 'absolute' && parseFloat(s.height) <= 1.5 && !/rgba\(0, 0, 0, 0\)|transparent/.test(s.backgroundColor);
-    for (const el of document.querySelectorAll('main *, .story-meadow, footer')) {
+    for (const el of document.querySelectorAll('main *, footer')) {
       const b = getComputedStyle(el, '::before');
       if (line(b) && Math.abs(parseFloat(b.top)) < 2) el.setAttribute('data-seam-trail', '');
       // A hero draws the hairline on its foot instead (its ::after sits just

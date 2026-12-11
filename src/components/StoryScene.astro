@@ -7,7 +7,6 @@
                    (fetchpriority high, never lazy), the phone crop below 640px
                    at its own size (4:3, or wider where the cast stands apart).
   variant="inline" a scene further down the page, sized by `sizes`, deferred.
-  variant="meadow" the short band above the footer, deferred.
                    Every variant with a night version (darkScenes) shows it
                    in the dark theme and follows the theme toggle.
   variant="vignette" a small 4:3 portrait of a product's character beside its
@@ -16,18 +15,17 @@
                    shown whole at its own aspect inside the page's column, loaded
                    first, with no crop, drift or hairline.
 
-  The art is never re-encoded or cropped in a build step; CSS crops the
-  meadow band with object-fit. Behind it sits the scene's own paint (the art's
-  main colour, src/data/scene-paint.json), so its colour is there before, and
-  even without, the art. No variant fades into the page: every picture ends
-  on a hard edge.
+  The art is never re-encoded or cropped in a build step. Behind it sits the
+  scene's own paint (the art's main colour, src/data/scene-paint.json), so its
+  colour is there before, and even without, the art. No variant fades into the
+  page: every picture ends on a hard edge.
 */
-import { scenes, darkScenes, meadowScene, columnHeroes, columnHeroSrcset, wideSrcset, COLUMN_HERO_MEDIA, sceneRatio, phoneSize, heroFrame, thumbPosition } from '../data/scenes.mjs'
+import { scenes, darkScenes, columnHeroes, columnHeroSrcset, wideSrcset, COLUMN_HERO_MEDIA, sceneRatio, phoneSize, heroFrame, thumbPosition } from '../data/scenes.mjs'
 import paints from '../data/scene-paint.json'
 
 interface Props {
   scene: string
-  variant?: 'hero' | 'inline' | 'meadow' | 'vignette'
+  variant?: 'hero' | 'inline' | 'vignette'
   sizes?: string
   alt?: string
   class?: string
@@ -63,8 +61,8 @@ const phoneAspect = hero && !contained
 // blank box or alt text (taste review r10).
 // A hero with a night version (darkScenes) carries both colours, and global.css
 // picks the one for the theme in use.
-// The footer meadow and the scenes down the page follow the theme too, so a
-// night page never shows, or ends on, a dawn scene.
+// Scenes down the page follow the theme too, so a night page never shows a
+// dawn scene.
 const night = darkScenes[scene]
 const paintOf = (s: string) => {
   if (!paints[s]) throw new Error(`StoryScene: no paint for ${s}; run node scripts/scene-paint.mjs`)
@@ -80,10 +78,7 @@ const thumbVars = variant !== 'vignette' ? ''
 const style = `${phoneAspect}; ${paintVars}${thumbVars}`
 const wideSizes = sizes ?? (variant === 'inline' ? '(min-width: 1024px) 50vw, 100vw' : '100vw')
 const phoneSizes = variant === 'inline' ? 'calc(100vw - 2.5rem)' : contained ? (sizes ?? '100vw') : '100vw'
-// The meadow spans the phone's full width, so it also carries the 1152 crop
-// (scripts/sync-storybook.mjs) to stay sharp at 2x on a 390px screen.
-const phoneWidths = (s: string) => (s === meadowScene || s === darkScenes[meadowScene] ? [384, 768, 1152] : [384, 768])
-const phoneSrcset = (s: string, ext: string) => phoneWidths(s).map((pw) => `${base}/phone/${s}-${pw}.${ext} ${pw}w`).join(', ')
+const phoneSrcset = (s: string, ext: string) => [384, 768].map((pw) => `${base}/phone/${s}-${pw}.${ext} ${pw}w`).join(', ')
 const sources = (s: string) => ({
   phoneAvif: phoneSrcset(s, 'avif'),
   phoneWebp: phoneSrcset(s, 'webp'),
@@ -172,7 +167,7 @@ const column = hero && night && !contained ? columnHeroes[scene] : undefined
     <>
       {/* Deferred like any scene below the arrival, with the day and night art the hero's way: the day sources ask for
           a light scheme, the night art takes the rest, and the script after it follows the site's own theme toggle. */}
-      <picture data-defer={variant === 'meadow' ? 'far' : ''}>
+      <picture data-defer>
         {vignette ? (
           <>
             <source media={lightScheme} data-media="" data-theme-art="light" type="image/avif" data-srcset={day.phoneAvif} sizes={vignetteSizes} width={pw} height={ph} />
@@ -235,7 +230,7 @@ const column = hero && night && !contained ? columnHeroes[scene] : undefined
     <>
       {/* Deferred: the sources wait in data-srcset until the hero has landed and the
           scene is near (Layout.astro), so the arrival gets the whole connection. */}
-      <picture data-defer={variant === 'meadow' ? 'far' : ''}>
+      <picture data-defer>
         <source media="(max-width: 640px)" type="image/avif" data-srcset={phoneAvif} sizes={phoneSizes} width={pw} height={ph} />
         <source media="(max-width: 640px)" type="image/webp" data-srcset={phoneWebp} sizes={phoneSizes} width={pw} height={ph} />
         <source type="image/avif" data-srcset={wideAvif} sizes={wideSizes} width={w} height={h} />

@@ -90,11 +90,11 @@ test('every hero ends on a hard edge, closed by a hairline, with no fade', () =>
     return bodies.join('\n');
   };
   assert.doesNotMatch(css, /--hero-fade|--fade-at|--fade-run|--hero-apron|--paint-foot|data-hero-edge/);
-  for (const selector of ['.story-hero', '.story-hero::after', '.story-meadow', '.story-meadow::before']) {
+  assert.doesNotMatch(css, /\.story-meadow\b/);
+  for (const selector of ['.story-hero', '.story-hero::after']) {
     assert.doesNotMatch(block(selector), /mask/, `${selector} carries a mask`);
   }
   assert.match(block('.story-hero::after'), /top: 100%; height: 1px;[\s\S]*background: var\(--divider\);/);
-  assert.match(block('.story-meadow::before'), /top: -1px; height: 1px;[\s\S]*background: var\(--divider\);/);
   assert.match(block('main > section.border-t::before, .divider-top::before'), /height: 1px;[\s\S]*background: var\(--divider\);/);
   // No glowing trail anywhere: no drawn line image, glow or breathing animation.
   assert.doesNotMatch(css, /--trail-path|trail-breathe/);

@@ -33,6 +33,11 @@ test('check jobs start at once, so the longest job is the critical path', () => 
   }
 });
 
+test('ouro-check timeout exceeds the critical-path budget so post-job cleanup does not kill a passing shard', () => {
+  const timeoutMinutes = Number(jobs['ouro-check'].match(/^    timeout-minutes:\s*(\d+)$/m)?.[1]);
+  assert.ok(timeoutMinutes > BUDGET_MS / 60_000, `ouro-check timeout-minutes (${timeoutMinutes}) must exceed the ${BUDGET_MS / 60_000}m budget`);
+});
+
 const at = (s) => new Date(Date.UTC(2026, 10, 14, 0, 0, s)).toISOString();
 const job = (name, created, started, completed, conclusion = 'success') => ({
   name, status: 'completed', conclusion, created_at: at(created), started_at: at(started), completed_at: at(completed),

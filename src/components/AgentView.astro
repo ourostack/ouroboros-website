@@ -17,7 +17,7 @@ const src = `/${MARKDOWN_PAGES['/']}`
 const link = 'text-scale underline underline-offset-4 decoration-scale/40 hover:text-glow hover:decoration-current hover:decoration-2 transition-colors'
 ---
 
-{/* The script comes first: the section stays main's last child for global.css's meadow rules. */}
+{/* The script comes first: the section stays main's last child for global.css's footer rules. */}
 <script>
   const root = document.documentElement
   const panel = document.getElementById('agent-view') as HTMLElement
@@ -146,7 +146,7 @@ const link = 'text-scale underline underline-offset-4 decoration-scale/40 hover:
 
 
 {/* Last in main, on the ground band the last section has (bg-deep/40), so global.css
-    meets the meadow exactly as it did before the agent view was here. */}
+    meets the footer hairline cleanly as it did before the agent view was here. */}
 <section id="agent-view" class="agent-view bg-deep/40 px-6 md:px-12 lg:px-16" aria-labelledby="agent-view-heading" data-src={src} hidden>
   <div class="max-w-6xl mx-auto">
     <h2 id="agent-view-heading" class="heading-section">This page, as an agent reads it</h2>
@@ -186,7 +186,6 @@ const link = 'text-scale underline underline-offset-4 decoration-scale/40 hover:
 
   /* Flipped: the page gives way to the agent's copy; the nav and the footer stay. */
   :global(html[data-agent-view] main#main > :not(#agent-view)) { display: none; }
-  :global(html[data-agent-view] .story-meadow) { display: none; }
   @keyframes agent-wipe { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
   :global(html[data-agent-flip]::view-transition-old(root)) { animation: none; }
   :global(html[data-agent-flip]::view-transition-new(root)) { animation: agent-wipe 480ms cubic-bezier(0.16, 1, 0.3, 1) both; }
