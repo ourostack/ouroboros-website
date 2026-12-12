@@ -1,6 +1,6 @@
 <!-- ourostack:brand:start -->
 <p align="center">
-  <a href="https://github.com/ourostack"><img src="https://raw.githubusercontent.com/ourostack/.github/main/brand/headers/ouroboros-website.webp" alt="Ouro inside an open rose arch beside a signpost, the trail leading to a desk, a lectern and a factory in the valley" width="100%"></a>
+  <a href="https://github.com/ourostack"><img src="https://raw.githubusercontent.com/ourostack/.github/main/brand/headers/ouroboros-website.webp" alt="A pale-jade glass robot with a brass compass and Ouro on a timber bench at a mountain lookout, beside a carved oak signpost and its lantern" width="100%"></a>
 </p>
 <!-- ourostack:brand:end -->
 

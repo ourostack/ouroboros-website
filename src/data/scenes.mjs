@@ -1,5 +1,5 @@
-// The storybook world (Ari, 2026-11-06): a dawn meadow, Ouro on its glowing
-// trail, and each product's character in its own scene. The art lives in
+// The brand world (Ari, 2026-11-06): frosted glass, brass and oak scenes with
+// Ouro and each product's characters. The art lives in
 // ourostack/.github brand/ and is copied here byte for byte by
 // scripts/sync-storybook.mjs into public/brand/storybook/. Never re-encode it.
 //
@@ -25,8 +25,8 @@ export const scenes = {
   'housesitter-dark': "The same house at night under a full moon: the wall lantern, the window lamp and the door’s porthole glow warm while the robots keep house and Ouro rests by the door.",
   ouroboros: 'At sunrise outside a modern beach house with a glass door, a faceless frosted-glass figure stands with both hands in its cardigan pockets, a small sea-blue robot with a backpack and a coral scarf rests a mitten on a post, and Ouro, a small green snake, rests on the step.',
   'ouroboros-dark': 'By moonlight outside the same beach house, a wall lamp glows beside the glass door and the doorway shines warm, while the faceless frosted-glass figure stands with its hands in its pockets, the small sea-blue robot rests a mitten on a post, and Ouro, a small green snake, rests on the step.',
-  shepherd: 'Ouro stands tall by a shepherd’s crook and a wooden gate while a line of robot-eyed sheep trots along their glowing track.',
-  'shepherd-dark': 'At night under a starry sky, Ouro stands tall by a shepherd’s crook and a wooden gate lit by a lantern, while a line of robot-eyed sheep, their eyes glowing blue, trots along the glowing trail.',
+  shepherd: 'On a sunlit highland stone terrace, a small frosted-glass shepherd agent in a knit vest guides three round glass lantern-bots (amber, jade and cream-gold) along a stone garden path with an oak crook and hanging lantern, while Ouro, a small emerald-glass snake, watches from the dry-stone wall.',
+  'shepherd-dark': 'On the same highland stone terrace at night under moonlight, the lit lantern on the oak crook and the three round glass lantern-bots shine warm along the stone path as the frosted-glass shepherd agent guides them past Ouro watching from the dry-stone wall.',
   friends: 'Two faceless glass friends in scarves and two little robots wave from a picnic blanket, with Ouro curled up in the middle of them.',
   'friends-dark': 'Two faceless glass friends in scarves and two little robots wave from a picnic blanket under a crescent moon, with Ouro curled up in the middle of them.',
   'friends-relay': 'Two small robots meet in the middle of a modern timber footbridge over a calm city canal in the morning and pass a sealed envelope from one to the other, while Ouro, a small green snake in a postman’s cap, watches from the deck.',
@@ -58,14 +58,14 @@ export const scenes = {
   'ouro-native-apple-app-shell-dark': 'The same pearly snail-shell house at night under a crescent moon, its little rooms lit by two lamps and lined with books, on a rock by a pond. Ouro rests against it.',
   'apple-distribution-kit': 'A market workbench of wrapped green parcels, a little conveyor carrying them off and a red wagon piled high, ready for the road. Ouro peers over a parcel, checking the bow.',
   'apple-distribution-kit-dark': 'A market workbench of wrapped green parcels at night, lit by hanging lanterns, a little conveyor carrying them off and a red wagon piled high, ready for the road. Ouro peers over a parcel, checking the bow.',
-  'ouroboros-website': 'A rose-covered archway opens onto a sunlit path winding off to a cottage on the far hill, beside a signpost pointing every which way. Ouro sits by the arch.',
+  'ouroboros-website': 'At a sunlit alpine lookout above a misty pine valley, a small pale-jade glass robot in goggles and a moss-green scarf checks a brass compass beside a timber bench and a blank carved oak signpost with a hanging lantern, while Ouro, a small emerald-glass snake, rests curled on the bench.',
   airship: 'A glass-and-brass airship sails at sunrise above a sea of clouds and snowy peaks. At the bow, a faceless glass figure in a leather flight jacket and a green scarf rests one mitten on the rail and holds a spyglass lowered at the hip, looking out at the horizon, with Ouro, a small emerald-glass snake, sitting on the rail beside them like a pet; Loop, a small jade-glass agent in goggles and a flying scarf, steers at the wheel, an amber agent in a red knit cap hauls in a mooring line on the deck, and a sea-blue agent in a leather apron kneels to turn a valve.',
   'airship-dark': 'The same glass-and-brass airship at night, under a sky full of stars and a full moon, its lanterns glowing above the moonlit clouds: the glass figure at the bow rests a mitten on the rail with a spyglass at the hip, Ouro sits on the rail beside them, Loop steers at the wheel, an amber agent in a red knit cap hauls in a mooring line on the deck, and a sea-blue agent in a leather apron turns a valve.',
   workshop: 'On a sunlit glass-railed deck at evening, a faceless frosted-glass figure in a cardigan stands with its hands in its pockets beside a small robot holding a card in both hands, and Ouro, a small green snake, rests coiled on a plinth under a glass dome, with a floor lamp and a fern pot nearby.',
   'workshop-dark': 'The same deck at night under a bright full moon: the floor lamp glows warm, moonlit clouds cross a deep blue sky, and the glass figure, the card-holding robot and Ouro coiled under its dome rest in the cool light.',
-  'ouroboros-website-dark': 'A rose-covered archway at night under a full moon, a lit path winding off to a cottage on the far hill, beside a signpost pointing every which way. Ouro sits by the arch.',
-  'ax-trail-map': 'A low wooden trail map stands in a dawn meadow, built at Ouro’s height, the trail it shows winding off through the meadow behind it. Ouro leans over the corner of the board and peers at the map with a pleased smile, finding his way.',
-  'ax-trail-map-dark': 'The same trail map at night under a small crescent moon, the trail it shows glowing softly as it winds off through the dark meadow, while Ouro leans over the corner of the board in the moonlight and finds his way.',
+  'ouroboros-website-dark': 'At night at the same alpine lookout under moonlight, the lit brass lantern on the oak signpost shines warm beside the pale-jade glass robot checking its brass compass and Ouro curled on the timber bench above the dark pine valley.',
+  'ax-trail-map': 'At a bright timber trailhead overlook, a small sea-blue glass robot in a canvas vest leans on an oak relief trail map table to study the mountain route while Ouro, a small emerald-glass snake, curls on the table’s corner above a dirt trail climbing toward snowy peaks.',
+  'ax-trail-map-dark': 'At the same timber trailhead overlook at night under moonlight, a lit brass lantern on the railing shines over the oak relief trail map table as the sea-blue glass robot and Ouro study the mountain route beneath dark pines and moonlit peaks.',
   'glue-unstuck': "In a sunny modern office courtyard, a faceless frosted-glass person in a sage scarf sits back on a low oak bench with their hands in their sweater pocket and a cup of tea steaming beside them, while Ouro the green snake rests on a tray of sorted envelopes on a cart by an open glass door.",
   'chart-room': 'In a lamplit airship chart room at dawn, a faceless glass person in a moss-green scarf and Loop, a small jade-glass agent in goggles holding a leather satchel, study a big map on an oak plan chest, with Ouro curled beside them and dawn clouds through the round porthole.',
   'chart-room-dark': 'In a lamplit airship chart room at night, a faceless glass person in a moss-green scarf and Loop, a small jade-glass agent in goggles holding a leather satchel, study a big map on an oak plan chest by the oil lamp, with Ouro curled beside them and the full moon in the round porthole.',
@@ -159,7 +159,7 @@ const pages = {
   // r3). A short band cut Ouro in half on a desktop (taste review r8).
   '/privacy': { hero: 'apple-distribution-kit', content: true },
   '/terms': { hero: 'ouroboros-website', content: true },
-  // Ouro has wandered off the trail.
+  // At the hilltop lookout, checking the compass beside the signpost.
   '/404': { hero: 'ouroboros-website' },
 }
 
@@ -229,7 +229,7 @@ export function usedScenes() {
 // The phone crop's size (ourostack/.github brand/tools/crops.json phoneAspect):
 // 4:3 by default; 16:9, 2:1, 7:5 or 12:5 where the characters stand too far apart for 4:3.
 // The phone hero box takes the file's own aspect, so nothing is cropped again.
-const phoneSizes = { 'airship-moored': [768, 320], 'airship-moored-dark': [768, 320], 'airship-line': [768, 320], 'airship-line-dark': [768, 320], 'butler-steady': [768, 320], 'butler-steady-dark': [768, 320], 'garden-line': [768, 320], 'garden-line-dark': [768, 320], 'chart-room': [768, 320], 'chart-room-dark': [768, 320], ourostack: [768, 384], 'ourostack-dark': [768, 384], 'ouro-hx': [768, 384], 'playwright-focus-proof': [768, 384], 'playwright-focus-proof-dark': [768, 384], shepherd: [768, 320], 'shepherd-dark': [768, 320], 'flow-review': [768, 384], 'flow-review-dark': [768, 384], factory: [768, 384], 'factory-dark': [768, 384], friends: [768, 432], 'friends-dark': [768, 432], housesitter: [768, 432], 'housesitter-dark': [768, 432], workshop: [768, 461], 'workshop-dark': [768, 461] }
+const phoneSizes = { 'airship-moored': [768, 320], 'airship-moored-dark': [768, 320], 'airship-line': [768, 320], 'airship-line-dark': [768, 320], 'butler-steady': [768, 320], 'butler-steady-dark': [768, 320], 'garden-line': [768, 320], 'garden-line-dark': [768, 320], 'chart-room': [768, 320], 'chart-room-dark': [768, 320], ourostack: [768, 384], 'ourostack-dark': [768, 384], 'ouro-hx': [768, 384], 'playwright-focus-proof': [768, 384], 'playwright-focus-proof-dark': [768, 384], shepherd: [768, 320], 'shepherd-dark': [768, 320], 'flow-review': [768, 384], 'flow-review-dark': [768, 384], factory: [768, 384], 'factory-dark': [768, 384], friends: [768, 432], 'friends-dark': [768, 432], housesitter: [768, 432], 'housesitter-dark': [768, 432], workshop: [768, 461], 'workshop-dark': [768, 461], 'ax-trail-map': [768, 461], 'ax-trail-map-dark': [768, 461] }
 export const phoneSize = (scene) => phoneSizes[scene] ?? [768, 576]
 
 // Where the characters stand in each scene's wide art, as [top, bottom]
@@ -238,9 +238,9 @@ export const phoneSize = (scene) => phoneSizes[scene] ?? [768, 576]
 // (taste review r5, 2026-11-06: a capped desktop hero cut the robot's head off
 // on two pages). heroFrame() turns it into the hero's crop.
 export const heroFocus = {
-  // Ouro's head down to the map board's posts.
-  'ax-trail-map': [0.07, 0.88],
-  'ax-trail-map-dark': [0.07, 0.88],
+  // The scout robot's antenna down to its feet on the lookout deck.
+  'ax-trail-map': [0.2, 0.82],
+  'ax-trail-map-dark': [0.2, 0.82],
   // The post office's chimney down to the glass person's feet as they lean back with their tea.
   'glue-unstuck': [0.2, 0.84],
   'glue-unstuck-dark': [0.2, 0.84],
@@ -286,16 +286,16 @@ export const heroFocus = {
   'ouro-workbench-dark': [0.2, 0.88],
   'ouroboros-skills': [0.13, 0.71],
   'ouroboros-skills-dark': [0.13, 0.71],
-  'ouroboros-website': [0.24, 0.92],
-  'ouroboros-website-dark': [0.24, 0.92],
+  'ouroboros-website': [0.27, 0.94],
+  'ouroboros-website-dark': [0.27, 0.94],
   ouroboros: [0.08, 0.87],
   'ouroboros-dark': [0.08, 0.87],
   ourostack: [0.17, 0.79],
   'ourostack-dark': [0.17, 0.79],
   'playwright-focus-proof': [0.24, 0.95],
   'playwright-focus-proof-dark': [0.24, 0.95],
-  shepherd: [0.12, 0.96],
-  'shepherd-dark': [0.12, 0.96],
+  shepherd: [0.16, 0.86],
+  'shepherd-dark': [0.16, 0.86],
   // The rigger's knit cap, down to the kneeling engineer's foot.
   airship: [0.06, 0.9],
   'airship-dark': [0.06, 0.9],
@@ -313,8 +313,8 @@ export const heroFocus = {
 // ground below it may be cropped. A scene missing here uses its heroFocus
 // bottom.
 export const castFoot = {
-  'ax-trail-map': 0.86,
-  'ax-trail-map-dark': 0.86,
+  'ax-trail-map': 0.82,
+  'ax-trail-map-dark': 0.82,
   // The man's striped sock; the stuck shoe sits lower, inside heroFocus.
   'glue-unstuck': 0.825,
   'glue-unstuck-dark': 0.825,
@@ -361,8 +361,8 @@ export const castFoot = {
   // The robot's feet, not Ouro's coil.
   'ouroboros-skills': 0.71,
   'ouroboros-skills-dark': 0.71,
-  'ouroboros-website': 0.89,
-  'ouroboros-website-dark': 0.89,
+  'ouroboros-website': 0.94,
+  'ouroboros-website-dark': 0.94,
   ouroboros: 0.87,
   'ouroboros-dark': 0.87,
   ourostack: 0.785,
@@ -370,9 +370,9 @@ export const castFoot = {
   // The person's sneakers under the armchair.
   'playwright-focus-proof': 0.95,
   'playwright-focus-proof-dark': 0.95,
-  // The big sheep's hooves at the right.
-  shepherd: 0.935,
-  'shepherd-dark': 0.935,
+  // The amber lantern-bot's feet on the stone path.
+  shepherd: 0.86,
+  'shepherd-dark': 0.86,
   // The kneeling engineer's foot; the glass figure's feet stand higher.
   airship: 0.9,
   'airship-dark': 0.9,
@@ -409,8 +409,8 @@ export const phoneCastX = {
   // The re-set (2026-11-17): the person's left side to Ouro at the right, header x 536-1022 in the 12:5 crop (x 74-1456).
   'chart-room': [0.33, 0.69],
   'chart-room-dark': [0.33, 0.69],
-  'ax-trail-map': [0.52, 0.935],
-  'ax-trail-map-dark': [0.52, 0.935],
+  'ax-trail-map': [0.13, 0.85],
+  'ax-trail-map-dark': [0.13, 0.85],
   // People and Ouro only: Ouro's coil at the left, the man's hair at the right; the places are props.
   'glue-unstuck': [0.28, 0.725],
   'glue-unstuck-dark': [0.28, 0.725],
@@ -465,18 +465,18 @@ export const phoneCastX = {
   // Phone crop box [120, 0, 1502, 576] of the 1536 header.
   'ouroboros-skills': [0.16, 0.84],
   'ouroboros-skills-dark': [0.16, 0.84],
-  'ouroboros-website': [0.43, 0.88],
-  'ouroboros-website-dark': [0.43, 0.88],
+  'ouroboros-website': [0.07, 0.70],
+  'ouroboros-website-dark': [0.07, 0.70],
   // The left friend's sweater at the left, the jade agent's ankle at the right (re-set, 2026-11-17).
   ourostack: [0.175, 0.825],
   'ourostack-dark': [0.175, 0.825],
   // The person in the armchair at the left, Ouro at the right.
   'playwright-focus-proof': [0.17, 0.83],
   'playwright-focus-proof-dark': [0.17, 0.83],
-  // The sheep by the gate at the left, the big sheep at the right.
-  // .github#16: 12:5 at centre 845, against the art's right edge.
-  shepherd: [0.06, 0.91],
-  'shepherd-dark': [0.06, 0.91],
+  // The shepherd agent at the left, Ouro on the dry-stone wall at the right.
+  // .github#601: 12:5 at centre 821.
+  shepherd: [0.09, 0.91],
+  'shepherd-dark': [0.09, 0.91],
   // The kneeling engineer's boot at the left, Ouro on the rail at the right.
   // .github#152: 4:3 at centre 680, box [338, 0, 1021, 512].
   airship: [0.06, 0.87],

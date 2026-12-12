@@ -211,10 +211,10 @@ export const pageOg: Record<string, OgEntry> = {
     title: 'Terms.',
     subtitle: 'The plain-language terms for this site and our open-source tools.',
   },
-  // The 404 shares its own card, the rose arch, not the home's (taste review r3).
+  // The 404 shares its own card, the mountain lookout, not the home's (taste review r3).
   '/404': {
     title: 'Lost in the coils.',
-    subtitle: 'Ouro wandered off the glowing trail, out through the rose arch, and this page wandered off with it.',
+    subtitle: 'At the mountain lookout, a jade robot checks its compass by the signpost and lantern while Ouro rests on the bench.',
   },
 
   // ── Each review transcript: its own card, titled with the page's own h1 (the
