@@ -135,7 +135,8 @@ test('a column hero\'s art is the guide\'s own master, upscaled and cropped, and
         assert.equal(e.width, w);
         assert.equal(e.height, w / 2, 'the column art is 2:1');
         assert.equal(e.derivedFrom.file, header);
-        assert.equal(e.master_sha256, brand.get(header).generation[0].master_sha256, `${scene}: the column art names the hero's own master`);
+        assert.equal(e.derivedFrom.sha256, brand.get(header).sha256, `${scene}: the column art names the served header`);
+        assert.equal(e.master_sha256, brand.get(header).master_sha256 ?? brand.get(header).generation[0]?.master_sha256, `${scene}: the column art names the hero's own master`);
         assert.match(e.master, /^agent-workbench-(light|dark)-master$/);
         assert.equal(e.upscale, 'Real-ESRGAN x4');
         assert.match(e.approval, /^Ari chose hero option A, 2026-11-12/);
