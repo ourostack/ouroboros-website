@@ -83,7 +83,8 @@ const TITLE_ZONE: Record<string, [number, number, number, number]> = {
   'friends': [40, 4, 1160, 132],
   // The dovecote's art is a touch taller, so its plate is 150px.
   'friends-relay': [16, 14, 1194, 142],
-  'gatefold': [16, 6, 1194, 140],
+  // On its title plate, because the cabin walls and window mullions fill the top band (ourostack/.github#605).
+  'gatefold': [16, 30, 1194, 172],
   'agent-workbench': [16, 30, 1194, 172],
   // On their title plates, like the butler's (2026-11-14 essay heroes).
   'ax-trail-map': [16, 30, 1194, 172],
@@ -94,14 +95,16 @@ const TITLE_ZONE: Record<string, [number, number, number, number]> = {
   'housesitter': [16, 30, 1194, 172],
   // On its title plate, like the butler's.
   'm365crawl': [16, 30, 1194, 172],
-  'ouro-apps-site': [560, 4, 1196, 166],
+  // On its title plate, so the shopkeeper, stand, Ouro and harbour stay whole (ourostack/.github#605).
+  'ouro-apps-site': [16, 30, 1194, 172],
   'ouro-hx': [640, 6, 1194, 316],
   // On its title plate, like the butler's.
   'ouro-md': [16, 30, 1194, 172],
   'ouro-native-apple-app-shell': [720, 6, 1194, 240],
   'ouro-ui-apple': [16, 30, 1194, 172],
   'ouro-ui-core': [16, 30, 1194, 172],
-  'ouro-work': [800, 6, 1194, 172],
+  // On its title plate, because Ouro and the round brass vault door rise into the top band (ourostack/.github#605).
+  'ouro-work': [16, 30, 1194, 172],
   // On its title plate, like the butler's.
   'ouro-workbench': [16, 30, 1194, 172],
   'ouroboros': [680, 6, 1194, 180],
@@ -131,7 +134,13 @@ const TITLE_ZONE: Record<string, [number, number, number, number]> = {
 type PlateFrame = { file: string; plate: true }
 const FRAME: Record<string, { file: string; left: number; height?: number } | PlateFrame> = {
   'ouro-native-apple-app-shell': { file: 'headers/ouro-native-apple-app-shell.webp', left: 480 },
-  'ouro-apps-site': { file: 'headers/ouro-apps-site.webp', left: 480 },
+  // The redrawn harbour quay, cabin window seat and stone mail hall stand on
+  // title plates so their casts and architecture stay whole and the titles
+  // never collide with cabin woodwork, shopfront eaves or the brass vault door
+  // (ourostack/.github#605).
+  'ouro-apps-site': { file: 'headers/ouro-apps-site.webp', plate: true },
+  gatefold: { file: 'headers/gatefold.webp', plate: true },
+  'ouro-work': { file: 'headers/ouro-work.webp', plate: true },
   'ouro-ui-apple': { file: 'headers/ouro-ui-apple.webp', plate: true },
   'ouro-ui-core': { file: 'headers/ouro-ui-core.webp', plate: true },
   'playwright-focus-proof': { file: 'headers/playwright-focus-proof.webp', plate: true },
