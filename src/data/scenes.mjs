@@ -51,13 +51,14 @@ export const scenes = {
   'friends-relay-dark': 'The same footbridge at night under street lamps, lit windows and a crescent moon: two small robots pass a sealed envelope from one to the other while Ouro, a small green snake in a postman’s cap, watches from the deck.',
   'ouro-ui-core-dark': 'The same skylit design studio at night: a small robot and Ouro, the green snake, rest on a towel at a long worktable with fabric swatches, under warm pendant lamps and a crescent moon through the skylights.',
   'agent-workbench-dark': 'The same workshop at night: the brass work lamp lit over the bench, the honey and jade glass agents and Ouro glowing softly, and a navy sky over the misty valley.',
-  'homebrew-tap': 'A copper still and a wooden barrel on a stone hearth, a full mug under its closed tap, and crates of green bottles. Ouro waits by the barrel for the first cup.',
-  m365crawl: 'Ouro, a small green snake, curls beside a wooden card-catalogue cabinet in a library nook with a tall bookcase, a rolling ladder and a basket of notebooks, open to a meadow with the sun just rising over low hills.',
-  'm365crawl-dark': 'The same library nook at night, a crescent moon low over the hills and the meadow in cool moonlight, with Ouro curled beside the card-catalogue cabinet.',
-  'ouro-native-apple-app-shell': 'A pearly snail shell on a mossy rock by a pond, opened up like a dollhouse: bookshelves, a reading chair and a warm lamp curled up inside. Ouro rests against it, as if he grew the house himself.',
-  'ouro-native-apple-app-shell-dark': 'The same pearly snail-shell house at night under a crescent moon, its little rooms lit by two lamps and lined with books, on a rock by a pond. Ouro rests against it.',
-  'apple-distribution-kit': 'A market workbench of wrapped green parcels, a little conveyor carrying them off and a red wagon piled high, ready for the road. Ouro peers over a parcel, checking the bow.',
-  'apple-distribution-kit-dark': 'A market workbench of wrapped green parcels at night, lit by hanging lanterns, a little conveyor carrying them off and a red wagon piled high, ready for the road. Ouro peers over a parcel, checking the bow.',
+  'homebrew-tap': 'In an open timber cider barn at the edge of a hilltop orchard, a small honey-glass cellar agent in a leather apron and cream knitted mittens fills a glass with golden cider from the brass tap of an oak cask, while Ouro, a small emerald-glass snake, watches from the top of the cask.',
+  'homebrew-tap-dark': 'The same barn at night: warm light from inside the barn on the cask and the floorboards, the orchard dark under a navy sky, and the cellar agent and Ouro glowing softly.',
+  m365crawl: 'In a quiet archive reading room, a small lavender glass archivist agent in a grey knit vest holds up a blank index card it has just lifted from a long card drawer on the oak table, while Ouro, a small emerald-glass snake, leans in from the other side of the drawer.',
+  'm365crawl-dark': 'The same reading room at night: the brass desk lamp lit warm over the table, the lavender agent and Ouro glowing softly, and dark pines through the window.',
+  'ouro-native-apple-app-shell': 'On a timber deck above a sea of morning clouds, a small aqua glass carpenter agent in a navy apron polishes the oak app-window frame it has just built, three round buttons on its top rail, while Ouro, a small emerald-glass snake, curls up inside the frame as its first resident.',
+  'ouro-native-apple-app-shell-dark': 'The same deck at night: the brass storm lantern lit beside the frame, clouds and mountains under a navy sky, and the carpenter agent and Ouro glowing softly.',
+  'apple-distribution-kit': 'In the stone courtyard of a hill-town post station, a small sky-blue glass courier agent in a mustard vest presses a brass seal into green wax on the lid of an oak crate, while Ouro, a small emerald-glass snake, watches from the crate’s far end.',
+  'apple-distribution-kit-dark': 'The same courtyard at night: the wall lantern by the arched door lit warm, the crate’s little window glowing blue, and the courier agent and Ouro glowing softly against the dark stone.',
   'ouroboros-website': 'At a sunlit alpine lookout above a misty pine valley, a small pale-jade glass robot in goggles and a moss-green scarf checks a brass compass beside a timber bench and a blank carved oak signpost with a hanging lantern, while Ouro, a small emerald-glass snake, rests curled on the bench.',
   airship: 'A glass-and-brass airship sails at sunrise above a sea of clouds and snowy peaks. At the bow, a faceless glass figure in a leather flight jacket and a green scarf rests one mitten on the rail and holds a spyglass lowered at the hip, looking out at the horizon, with Ouro, a small emerald-glass snake, sitting on the rail beside them like a pet; Loop, a small jade-glass agent in goggles and a flying scarf, steers at the wheel, an amber agent in a red knit cap hauls in a mooring line on the deck, and a sea-blue agent in a leather apron kneels to turn a valve.',
   'airship-dark': 'The same glass-and-brass airship at night, under a sky full of stars and a full moon, its lanterns glowing above the moonlit clouds: the glass figure at the bow rests a mitten on the rail with a spyglass at the hip, Ouro sits on the rail beside them, Loop steers at the wheel, an amber agent in a red knit cap hauls in a mooring line on the deck, and a sea-blue agent in a leather apron turns a valve.',
@@ -183,7 +184,7 @@ export function sceneFor(pathname) {
 export const ogSceneFor = (route) => sceneFor(route).og
 
 // A scene with a night version: StoryScene shows it in the dark theme.
-export const darkScenes = { 'agent-workbench': 'agent-workbench-dark', 'airship-moored': 'airship-moored-dark', 'slugger-balloon': 'slugger-balloon-dark', 'airship-line': 'airship-line-dark', 'butler-steady': 'butler-steady-dark', 'garden-line': 'garden-line-dark', 'chart-room': 'chart-room-dark', airship: 'airship-dark', 'ax-trail-map': 'ax-trail-map-dark', 'glue-unstuck': 'glue-unstuck-dark', 'apple-distribution-kit': 'apple-distribution-kit-dark', butler: 'butler-dark', desk: 'desk-dark', factory: 'factory-dark', 'flow-review': 'flow-review-dark', friends: 'friends-dark', 'friends-relay': 'friends-relay-dark', gatefold: 'gatefold-dark', housesitter: 'housesitter-dark', m365crawl: 'm365crawl-dark', 'ouro-apps-site': 'ouro-apps-site-dark', 'ouro-md': 'ouro-md-dark', 'ouro-native-apple-app-shell': 'ouro-native-apple-app-shell-dark', 'ouro-ui-apple': 'ouro-ui-apple-dark', 'ouro-ui-core': 'ouro-ui-core-dark', 'ouro-work': 'ouro-work-dark', 'ouro-workbench': 'ouro-workbench-dark', ouroboros: 'ouroboros-dark', 'ouroboros-skills': 'ouroboros-skills-dark', 'ouroboros-website': 'ouroboros-website-dark', ourostack: 'ourostack-dark', 'playwright-focus-proof': 'playwright-focus-proof-dark', shepherd: 'shepherd-dark', workshop: 'workshop-dark' }
+export const darkScenes = { 'agent-workbench': 'agent-workbench-dark', 'airship-moored': 'airship-moored-dark', 'slugger-balloon': 'slugger-balloon-dark', 'airship-line': 'airship-line-dark', 'butler-steady': 'butler-steady-dark', 'garden-line': 'garden-line-dark', 'chart-room': 'chart-room-dark', airship: 'airship-dark', 'ax-trail-map': 'ax-trail-map-dark', 'glue-unstuck': 'glue-unstuck-dark', 'apple-distribution-kit': 'apple-distribution-kit-dark', butler: 'butler-dark', desk: 'desk-dark', factory: 'factory-dark', 'flow-review': 'flow-review-dark', friends: 'friends-dark', 'friends-relay': 'friends-relay-dark', gatefold: 'gatefold-dark', 'homebrew-tap': 'homebrew-tap-dark', housesitter: 'housesitter-dark', m365crawl: 'm365crawl-dark', 'ouro-apps-site': 'ouro-apps-site-dark', 'ouro-md': 'ouro-md-dark', 'ouro-native-apple-app-shell': 'ouro-native-apple-app-shell-dark', 'ouro-ui-apple': 'ouro-ui-apple-dark', 'ouro-ui-core': 'ouro-ui-core-dark', 'ouro-work': 'ouro-work-dark', 'ouro-workbench': 'ouro-workbench-dark', ouroboros: 'ouroboros-dark', 'ouroboros-skills': 'ouroboros-skills-dark', 'ouroboros-website': 'ouroboros-website-dark', ourostack: 'ourostack-dark', 'playwright-focus-proof': 'playwright-focus-proof-dark', shepherd: 'shepherd-dark', workshop: 'workshop-dark' }
 
 // A hero that, from 1600px, sits in the content column below the page's words
 // instead of full bleed (global.css, [data-hero-column]; Ari chose option A,
@@ -244,8 +245,8 @@ export const heroFocus = {
   // The post office's chimney down to the glass person's feet as they lean back with their tea.
   'glue-unstuck': [0.2, 0.84],
   'glue-unstuck-dark': [0.2, 0.84],
-  'apple-distribution-kit': [0.13, 0.82],
-  'apple-distribution-kit-dark': [0.13, 0.82],
+  'apple-distribution-kit': [0.306, 0.941],
+  'apple-distribution-kit-dark': [0.306, 0.941],
   butler: [0.095, 0.9],
   'butler-dark': [0.095, 0.9],
   desk: [0.12, 0.62],
@@ -263,19 +264,20 @@ export const heroFocus = {
   'agent-workbench': [0.115, 0.897],
   'agent-workbench-dark': [0.115, 0.897],
   'friends-relay-dark': [0.18, 0.74],
-  'homebrew-tap': [0.06, 0.88],
+  'homebrew-tap': [0.137, 0.857],
+  'homebrew-tap-dark': [0.137, 0.857],
   // The sitter agent's antenna down to its felt slippers hanging off the oak desk.
   housesitter: [0.054, 0.933],
   'housesitter-dark': [0.054, 0.933],
-  m365crawl: [0.02, 0.98],
-  'm365crawl-dark': [0.02, 0.98],
+  m365crawl: [0.14, 0.772],
+  'm365crawl-dark': [0.14, 0.772],
   'ouro-apps-site': [0.073, 0.916],
   'ouro-apps-site-dark': [0.073, 0.916],
   'ouro-hx': [0.03, 1.0],
   'ouro-md': [0.23, 0.93],
   'ouro-md-dark': [0.23, 0.93],
-  'ouro-native-apple-app-shell': [0.1, 0.8],
-  'ouro-native-apple-app-shell-dark': [0.1, 0.8],
+  'ouro-native-apple-app-shell': [0.135, 0.862],
+  'ouro-native-apple-app-shell-dark': [0.135, 0.862],
   'ouro-ui-apple': [0.18, 0.56],
   'ouro-ui-apple-dark': [0.18, 0.56],
   'ouro-ui-core': [0.08, 0.95],
@@ -318,8 +320,8 @@ export const castFoot = {
   // The man's striped sock; the stuck shoe sits lower, inside heroFocus.
   'glue-unstuck': 0.825,
   'glue-unstuck-dark': 0.825,
-  'apple-distribution-kit': 0.64,
-  'apple-distribution-kit-dark': 0.64,
+  'apple-distribution-kit': 0.941,
+  'apple-distribution-kit-dark': 0.941,
   butler: 0.9,
   'butler-dark': 0.9,
   desk: 0.56,
@@ -337,19 +339,20 @@ export const castFoot = {
   'agent-workbench': 0.897,
   'agent-workbench-dark': 0.897,
   'friends-relay-dark': 0.74,
-  'homebrew-tap': 0.87,
+  'homebrew-tap': 0.857,
+  'homebrew-tap-dark': 0.857,
   // The sitter agent's felt slippers hanging off the oak desk.
   housesitter: 0.933,
   'housesitter-dark': 0.933,
-  m365crawl: 0.98,
-  'm365crawl-dark': 0.98,
+  m365crawl: 0.772,
+  'm365crawl-dark': 0.772,
   'ouro-apps-site': 0.916,
   'ouro-apps-site-dark': 0.916,
   'ouro-hx': 1.0,
   'ouro-md': 0.93,
   'ouro-md-dark': 0.93,
-  'ouro-native-apple-app-shell': 0.72,
-  'ouro-native-apple-app-shell-dark': 0.72,
+  'ouro-native-apple-app-shell': 0.862,
+  'ouro-native-apple-app-shell-dark': 0.862,
   'ouro-ui-apple': 0.56,
   'ouro-ui-apple-dark': 0.56,
   'ouro-ui-core': 0.95,
@@ -414,8 +417,9 @@ export const phoneCastX = {
   // People and Ouro only: Ouro's coil at the left, the man's hair at the right; the places are props.
   'glue-unstuck': [0.28, 0.725],
   'glue-unstuck-dark': [0.28, 0.725],
-  'apple-distribution-kit': [0.40, 0.82],
-  'apple-distribution-kit-dark': [0.40, 0.82],
+  // The courier agent at the left to Ouro on the oak crate at the right (.github#610, 4:3 crop).
+  'apple-distribution-kit': [0.23, 0.738],
+  'apple-distribution-kit-dark': [0.23, 0.738],
   // Ouro at the left to the butler agent at the right (.github#606, 4:3 crop).
   butler: [0.057, 0.943],
   'butler-dark': [0.057, 0.943],
@@ -439,12 +443,15 @@ export const phoneCastX = {
   'agent-workbench': [0.118, 0.883],
   'agent-workbench-dark': [0.118, 0.883],
   'friends-relay-dark': [0.23, 0.77],
-  'homebrew-tap': [0.38, 0.88],
+  // The cellar agent at the left to Ouro on the oak cask at the right (.github#610, 4:3 crop).
+  'homebrew-tap': [0.224, 0.667],
+  'homebrew-tap-dark': [0.224, 0.667],
   // The sitter agent at the left to Ouro at the right (.github#606, 16:9 crop).
   housesitter: [0.104, 0.895],
   'housesitter-dark': [0.104, 0.895],
-  m365crawl: [0.365, 0.885],
-  'm365crawl-dark': [0.365, 0.885],
+  // The archivist agent at the left to Ouro leaning over the card drawer at the right (.github#610, 4:3 crop).
+  m365crawl: [0.164, 0.835],
+  'm365crawl-dark': [0.164, 0.835],
   // The shopkeeper agent at the left, Ouro on the stand at the right (.github#605).
   'ouro-apps-site': [0.077, 0.925],
   'ouro-apps-site-dark': [0.077, 0.925],
@@ -452,8 +459,9 @@ export const phoneCastX = {
   'ouro-hx': [0.23, 0.71],
   'ouro-md': [0.09, 0.81],
   'ouro-md-dark': [0.09, 0.81],
-  'ouro-native-apple-app-shell': [0.5, 0.885],
-  'ouro-native-apple-app-shell-dark': [0.5, 0.885],
+  // The carpenter agent at the left to Ouro curled inside the app-window frame at the right (.github#610, 4:3 crop).
+  'ouro-native-apple-app-shell': [0.298, 0.918],
+  'ouro-native-apple-app-shell-dark': [0.298, 0.918],
   // .github#15: centre 840.
   'ouro-ui-apple': [0.12, 0.88],
   'ouro-ui-apple-dark': [0.12, 0.88],
