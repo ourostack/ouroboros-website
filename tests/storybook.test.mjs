@@ -83,10 +83,16 @@ test('every page opens on its scene: AVIF then WebP, the phone crop under 640px,
       assert.match(img, /width="1536" height="(?:512|576|614)"/, `${page} ${scheme}`);
       assert.ok(img.includes(` alt="${scenes[scene]}"`), `${page}: ${scheme} alt`);
     }
-    // Both twins render lazy so the hidden one never loads; the Hero's inline script
-    // makes the shown one eager before the parser reaches the next tag, and marks the
-    // media data-loaded once it lands.
-    assert.match(html, /<\/picture><script>\(function\(s,u(?:,d)?\)\{[\s\S]{0,700}g\.loading="eager"[\s\S]{0,120}setAttribute\("data-loaded",""\)[\s\S]{0,120}<\/script>/, `${page}: the shown twin is not made eager`);
+    // Both twins hold their addresses in data-* attributes until the Hero's inline script
+    // copies the shown one's onto it before the next tag, makes it eager, marks the media
+    // data-loaded once it lands, and watches ancestor attributes / prefers-color-scheme so
+    // the hidden twin populates on static HTML theme switches.
+    const firstPaint = html.match(/<\/picture><script>([\s\S]{0,900}?)<\/script>/)?.[1];
+    assert.ok(firstPaint, `${page}: missing Hero inline first-paint script`);
+    assert.match(firstPaint, /g\.loading="eager"/, `${page}: the shown twin is not made eager`);
+    assert.match(firstPaint, /(?:setAttribute\("data-loaded",""\)|dataset\.loaded="")/, `${page}: the media is not marked data-loaded`);
+    assert.match(firstPaint, /MutationObserver/, `${page}: static HTML scheme switches are not observed`);
+    assert.doesNotThrow(() => new vm.Script(firstPaint), `${page}: the Hero first-paint script does not parse`);
   }
 });
 
