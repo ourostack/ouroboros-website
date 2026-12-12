@@ -19,16 +19,16 @@ export const scenes = {
   'ouro-md-dark': 'In the evening, a faceless clear-glass person in a cream sweater sits under a lit arcing floor lamp in a pale-oak lounge chair in a glass garden pavilion, with deep blue dusk among the birches beyond, reading a page, while a small lilac robot holds up the next pages and Ouro, a small green snake, naps coiled on a cushion on the low bench.',
   'ouro-hx': 'On a log-cabin deck above misty forested mountains and a lake in golden light, a faceless glass figure in a navy jacket and a coral robot in an apron, standing on a crate, look down at brass instruments and a glowing glass push button on a wooden table, as Ouro, a small green snake, smiles from a folded towel.',
   'ouro-hx-dark': 'The same cabin deck at night under a full moon: the faceless figure and the coral robot, its eyes glowing, look down at a softly glowing glass push button, slider and dial on the table, while Ouro, the green snake, coils on a folded towel above a moonlit lake and misty hills.',
-  butler: 'A stone cottage with a server cabinet blinking green in its doorway, a watering can and a flower path. Ouro waits on the path beside a little table set with a silver cloche, ready to serve.',
-  'butler-dark': 'A stone cottage at night with a server cabinet blinking green in its doorway, its lanterns lit, a watering can and a flower path. Ouro waits on the path beside a little table set with a silver cloche, ready to serve.',
-  housesitter: "A cosy house with a leafy roof: through its round window two small robots sit at a table with a laptop, a teacup and a row of books, a key on a red strap hangs from a little grey device on the bench, and Ouro the green snake curls by the door.",
-  'housesitter-dark': "The same house at night under a full moon: the wall lantern, the window lamp and the door’s porthole glow warm while the robots keep house and Ouro rests by the door.",
+  butler: 'In a calm living room, a translucent slate-glass butler agent in a charcoal waistcoat and bow tie dusts a graphite home server on an oak sideboard while Ouro, a small emerald-glass snake, rests beside it.',
+  'butler-dark': 'In the same calm living room at night, a glowing white globe table lamp warms the oak sideboard and moonlight touches the window as the translucent slate-glass butler agent in a charcoal waistcoat and bow tie dusts the graphite home server and Ouro rests beside it.',
+  housesitter: 'On an oak desk, a translucent sky-blue glass agent in a mustard cardigan rests a mitten on a grey KVM box beside a Mac mini and a cup of tea, while Ouro sits on the other side.',
+  'housesitter-dark': 'At the same oak desk at night, a brass desk lamp glows warm over the translucent sky-blue glass agent in a mustard cardigan, its cup of tea and the grey KVM box beside the Mac mini, while Ouro keeps watch on the other side against the dark moonlit window.',
   ouroboros: 'At sunrise outside a modern beach house with a glass door, a faceless frosted-glass figure stands with both hands in its cardigan pockets, a small sea-blue robot with a backpack and a coral scarf rests a mitten on a post, and Ouro, a small green snake, rests on the step.',
   'ouroboros-dark': 'By moonlight outside the same beach house, a wall lamp glows beside the glass door and the doorway shines warm, while the faceless frosted-glass figure stands with its hands in its pockets, the small sea-blue robot rests a mitten on a post, and Ouro, a small green snake, rests on the step.',
   shepherd: 'On a sunlit highland stone terrace, a small frosted-glass shepherd agent in a knit vest guides three round glass lantern-bots (amber, jade and cream-gold) along a stone garden path with an oak crook and hanging lantern, while Ouro, a small emerald-glass snake, watches from the dry-stone wall.',
   'shepherd-dark': 'On the same highland stone terrace at night under moonlight, the lit lantern on the oak crook and the three round glass lantern-bots shine warm along the stone path as the frosted-glass shepherd agent guides them past Ouro watching from the dry-stone wall.',
-  friends: 'Two faceless glass friends in scarves and two little robots wave from a picnic blanket, with Ouro curled up in the middle of them.',
-  'friends-dark': 'Two faceless glass friends in scarves and two little robots wave from a picnic blanket under a crescent moon, with Ouro curled up in the middle of them.',
+  friends: 'At a quiet canal-side café table under soft overcast light, two faceless frosted-glass friends sit while their small amber and sky-blue translucent glass agents clasp mittens beside the table and Ouro rests on the table between them.',
+  'friends-dark': 'At the same canal-side café table at night under moonlight, a lit brass tabletop lantern and far-bank windows glow warm over the two faceless frosted-glass friends, their amber and sky-blue translucent glass agents clasping mittens beside the table and Ouro resting between them.',
   'friends-relay': 'Two small robots meet in the middle of a modern timber footbridge over a calm city canal in the morning and pass a sealed envelope from one to the other, while Ouro, a small green snake in a postman’s cap, watches from the deck.',
   factory: 'A cream-coloured factory with glowing windows and a conveyor of parcels, a big gauge and a bar chart on an easel. Ouro sits by the chart, checking the numbers.',
   'factory-dark': 'A cream-coloured factory at night under a starry sky, its windows glowing over a conveyor of parcels, with a big gauge and a bar chart on an easel. Ouro sits by the chart, checking the numbers.',
@@ -104,7 +104,7 @@ const pages = {
   // Ouro MD header had "ZERO breathing room").
   '/apps': { hero: 'ouro-apps-site', content: true, product: true },
   '/approach': { hero: 'ouro-work' },
-  // People and their robots on one blanket: the brief is how they get there.
+  // Two friends at a canal-side café while their agents greet each other: the brief is how they get there.
   '/brief': { hero: 'friends' },
   '/desk': { hero: 'desk', content: true, product: true },
   '/ouro-md': { hero: 'ouro-md', content: true, product: true },
@@ -229,7 +229,7 @@ export function usedScenes() {
 // The phone crop's size (ourostack/.github brand/tools/crops.json phoneAspect):
 // 4:3 by default; 16:9, 2:1, 7:5 or 12:5 where the characters stand too far apart for 4:3.
 // The phone hero box takes the file's own aspect, so nothing is cropped again.
-const phoneSizes = { 'airship-moored': [768, 320], 'airship-moored-dark': [768, 320], 'airship-line': [768, 320], 'airship-line-dark': [768, 320], 'butler-steady': [768, 320], 'butler-steady-dark': [768, 320], 'garden-line': [768, 320], 'garden-line-dark': [768, 320], 'chart-room': [768, 320], 'chart-room-dark': [768, 320], ourostack: [768, 384], 'ourostack-dark': [768, 384], 'ouro-hx': [768, 384], 'playwright-focus-proof': [768, 384], 'playwright-focus-proof-dark': [768, 384], shepherd: [768, 320], 'shepherd-dark': [768, 320], 'flow-review': [768, 384], 'flow-review-dark': [768, 384], factory: [768, 384], 'factory-dark': [768, 384], friends: [768, 432], 'friends-dark': [768, 432], housesitter: [768, 432], 'housesitter-dark': [768, 432], 'ouro-work': [768, 432], 'ouro-work-dark': [768, 432], workshop: [768, 461], 'workshop-dark': [768, 461], 'ax-trail-map': [768, 461], 'ax-trail-map-dark': [768, 461] }
+const phoneSizes = { 'airship-moored': [768, 320], 'airship-moored-dark': [768, 320], 'airship-line': [768, 320], 'airship-line-dark': [768, 320], 'butler-steady': [768, 320], 'butler-steady-dark': [768, 320], 'garden-line': [768, 320], 'garden-line-dark': [768, 320], 'chart-room': [768, 320], 'chart-room-dark': [768, 320], ourostack: [768, 384], 'ourostack-dark': [768, 384], 'ouro-hx': [768, 384], 'playwright-focus-proof': [768, 384], 'playwright-focus-proof-dark': [768, 384], shepherd: [768, 320], 'shepherd-dark': [768, 320], 'flow-review': [768, 384], 'flow-review-dark': [768, 384], factory: [768, 384], 'factory-dark': [768, 384], housesitter: [768, 432], 'housesitter-dark': [768, 432], 'ouro-work': [768, 432], 'ouro-work-dark': [768, 432], workshop: [768, 461], 'workshop-dark': [768, 461], 'ax-trail-map': [768, 461], 'ax-trail-map-dark': [768, 461] }
 export const phoneSize = (scene) => phoneSizes[scene] ?? [768, 576]
 
 // Where the characters stand in each scene's wide art, as [top, bottom]
@@ -246,16 +246,16 @@ export const heroFocus = {
   'glue-unstuck-dark': [0.2, 0.84],
   'apple-distribution-kit': [0.13, 0.82],
   'apple-distribution-kit-dark': [0.13, 0.82],
-  butler: [0.18, 0.84],
-  'butler-dark': [0.18, 0.84],
+  butler: [0.095, 0.9],
+  'butler-dark': [0.095, 0.9],
   desk: [0.12, 0.62],
   'desk-dark': [0.12, 0.62],
   factory: [0.2, 0.94],
   'factory-dark': [0.2, 0.94],
   'flow-review': [0.2, 0.77],
   'flow-review-dark': [0.2, 0.77],
-  friends: [0.2, 0.97],
-  'friends-dark': [0.2, 0.97],
+  friends: [0.09, 0.907],
+  'friends-dark': [0.09, 0.907],
   'friends-relay': [0.18, 0.74],
   // The reading agent's antenna down to its seated body on the window cushion.
   gatefold: [0.285, 0.761],
@@ -264,9 +264,9 @@ export const heroFocus = {
   'agent-workbench-dark': [0.056, 0.911],
   'friends-relay-dark': [0.18, 0.74],
   'homebrew-tap': [0.06, 0.88],
-  // The roof's arch over the door, down to Ouro's lowest coil.
-  housesitter: [0.3, 0.99],
-  'housesitter-dark': [0.3, 0.99],
+  // The sitter agent's antenna down to its felt slippers hanging off the oak desk.
+  housesitter: [0.054, 0.933],
+  'housesitter-dark': [0.054, 0.933],
   m365crawl: [0.02, 0.98],
   'm365crawl-dark': [0.02, 0.98],
   'ouro-apps-site': [0.073, 0.916],
@@ -320,17 +320,17 @@ export const castFoot = {
   'glue-unstuck-dark': 0.825,
   'apple-distribution-kit': 0.64,
   'apple-distribution-kit-dark': 0.64,
-  butler: 0.82,
-  'butler-dark': 0.82,
+  butler: 0.9,
+  'butler-dark': 0.9,
   desk: 0.56,
   'desk-dark': 0.56,
   factory: 0.935,
   'factory-dark': 0.935,
   'flow-review': 0.77,
   'flow-review-dark': 0.77,
-  // The robots' shoes rest on the blanket's front edge.
-  friends: 0.97,
-  'friends-dark': 0.97,
+  // The sky-blue agent's feet on the canal café paving.
+  friends: 0.907,
+  'friends-dark': 0.907,
   'friends-relay': 0.74,
   gatefold: 0.761,
   'gatefold-dark': 0.761,
@@ -338,9 +338,9 @@ export const castFoot = {
   'agent-workbench-dark': 0.911,
   'friends-relay-dark': 0.74,
   'homebrew-tap': 0.87,
-  // Ouro's coil rests on the art's foot.
-  housesitter: 0.985,
-  'housesitter-dark': 0.985,
+  // The sitter agent's felt slippers hanging off the oak desk.
+  housesitter: 0.933,
+  'housesitter-dark': 0.933,
   m365crawl: 0.98,
   'm365crawl-dark': 0.98,
   'ouro-apps-site': 0.916,
@@ -416,9 +416,9 @@ export const phoneCastX = {
   'glue-unstuck-dark': [0.28, 0.725],
   'apple-distribution-kit': [0.40, 0.82],
   'apple-distribution-kit-dark': [0.40, 0.82],
-  // Ouro's body; the cloche he holds out reaches 0.955.
-  butler: [0.43, 0.90],
-  'butler-dark': [0.43, 0.90],
+  // Ouro at the left to the butler agent at the right (.github#606, 4:3 crop).
+  butler: [0.057, 0.943],
+  'butler-dark': [0.057, 0.943],
   desk: [0.24, 0.76],
   'desk-dark': [0.24, 0.76],
   // .github#14 moved this crop's centre to 850 (r14).
@@ -427,8 +427,9 @@ export const phoneCastX = {
   // .github#15: 2:1, centre 952.
   'flow-review': [0.18, 0.82],
   'flow-review-dark': [0.18, 0.82],
-  friends: [0.098, 0.906],
-  'friends-dark': [0.098, 0.906],
+  // The left friend to the right friend at the canal café (.github#606, 4:3 crop).
+  friends: [0.099, 0.893],
+  'friends-dark': [0.099, 0.893],
   // The big dove at the left, Ouro's coil at the right (v4 master).
   'friends-relay': [0.23, 0.77],
   // The rose-glass agent at the left, Ouro on the window cushion at the right (.github#605).
@@ -438,9 +439,9 @@ export const phoneCastX = {
   'agent-workbench-dark': [0.068, 0.934],
   'friends-relay-dark': [0.23, 0.77],
   'homebrew-tap': [0.38, 0.88],
-  // The robots in the window at the left, Ouro's body at the right.
-  housesitter: [0.19, 0.905],
-  'housesitter-dark': [0.19, 0.905],
+  // The sitter agent at the left to Ouro at the right (.github#606, 16:9 crop).
+  housesitter: [0.104, 0.895],
+  'housesitter-dark': [0.104, 0.895],
   m365crawl: [0.365, 0.885],
   'm365crawl-dark': [0.365, 0.885],
   // The shopkeeper agent at the left, Ouro on the stand at the right (.github#605).

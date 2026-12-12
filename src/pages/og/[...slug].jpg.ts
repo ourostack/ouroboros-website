@@ -80,7 +80,8 @@ const TITLE_ZONE: Record<string, [number, number, number, number]> = {
   // The plate cards below set their words as the butler's does.
   'factory': [16, 30, 1194, 172],
   'flow-review': [16, 6, 760, 268],
-  'friends': [40, 4, 1160, 132],
+  // On its title plate, because both friends' heads rise into the top band (ourostack/.github#606).
+  'friends': [16, 30, 1194, 172],
   // The dovecote's art is a touch taller, so its plate is 150px.
   'friends-relay': [16, 14, 1194, 142],
   // On its title plate, because the cabin walls and window mullions fill the top band (ourostack/.github#605).
@@ -158,14 +159,16 @@ const FRAME: Record<string, { file: string; left: number; height?: number } | Pl
   // The workbench's purple hills left its titles at about 2.7:1 once no
   // scrim washed them (Clippy, 2026-11-09): the same plate.
   'ouro-workbench': { file: 'headers/ouro-workbench.webp', plate: true },
-  // The butler's cottage roof runs to the very top of its art, so there is no
-  // real sky to set a title in, and any sky made from the top rows dissolves
-  // the roof (flagged in taste reviews r7, r12 and r13). Ari's ruling (r14):
-  // the storybook title plate.
+  // The butler's living-room wall and antenna rise into the top band, leaving
+  // no open sky for a title (originally set on a title plate by Ari's r14
+  // ruling, kept for the redrawn scene in ourostack/.github#606).
   butler: { file: 'headers/butler.webp', plate: true },
-  // The housesitter's chimney meets the top of its art too, and its only open sky sits
-  // beside Ouro's lantern, too narrow for a title: the same plate.
+  // The sitter's antenna reaches near the top of the study frame
+  // (ourostack/.github#606): the same plate.
   housesitter: { file: 'headers/housesitter.webp', plate: true },
+  // Both friends' heads rise into the top band of the canal-side café scene
+  // (ourostack/.github#606): the same plate.
+  friends: { file: 'headers/friends.webp', plate: true },
   // The reading lectern's loose pages fly through the top-left sky, so its
   // old title zone set the words among them (render QA Q3): the same plate.
   'ouro-md': { file: 'headers/ouro-md.webp', plate: true },
