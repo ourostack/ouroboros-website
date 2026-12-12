@@ -107,9 +107,11 @@ const TITLE_ZONE: Record<string, [number, number, number, number]> = {
   'ouroboros': [680, 6, 1194, 180],
   // On its title plate, like the butler's.
   'ouroboros-skills': [16, 30, 1194, 172],
-  'ouroboros-website': [770, 6, 1194, 196],
+  // On its title plate, because the shelter roof and signpost rise into the top band.
+  'ouroboros-website': [16, 30, 1194, 172],
   'playwright-focus-proof': [16, 30, 1194, 172],
-  'shepherd': [240, 6, 800, 250],
+  // In the 180px sky band above the highland terrace (ourostack/.github#601).
+  'shepherd': [40, 12, 960, 176],
   // The airship and the workshop stand on their title plates (230px tall: the 3:1 art is shorter at card width), the words centred down it.
   'airship': [16, 60, 1194, 222],
   'workshop': [16, 60, 1194, 222],
@@ -163,6 +165,9 @@ const FRAME: Record<string, { file: string; left: number; height?: number } | Pl
   // and tail (render QA, 2026-11-14): the same plate.
   m365crawl: { file: 'headers/m365crawl.webp', plate: true },
   'ouroboros-skills': { file: 'headers/ouroboros-skills.webp', plate: true },
+  // The redrawn mountain lookout's shelter eaves and oak signpost rise into the
+  // top band of the scene (ourostack/.github#601): the same plate.
+  'ouroboros-website': { file: 'headers/ouroboros-website.webp', plate: true },
   // The workshop's cast stands tall in the middle of its art: the glass
   // figure's head and Loop's antenna reach its very top, so the only sky for
   // a title sits beside them, too narrow: the same plate, so all three, Ouro

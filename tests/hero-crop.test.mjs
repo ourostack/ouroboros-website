@@ -156,7 +156,7 @@ test('the cast\'s foot counts every character, not only Ouro', () => {
   assert.ok(castFoot.friends >= 0.97, `friends castFoot ${castFoot.friends}`);
   assert.ok(castFoot['playwright-focus-proof'] >= 0.95, 'the sneakers in the train');
   assert.ok(castFoot['ouroboros-skills'] >= 0.7, 'the kitchen robots\' feet');
-  assert.ok(castFoot.shepherd >= 0.935, 'the big sheep\'s hooves');
+  assert.ok(castFoot.shepherd >= 0.85, 'the lantern-bots\' feet on the stone path');
 });
 
 // No character stands within PHONE_EDGE px of either side of a phone hero

@@ -2,8 +2,8 @@
 import Layout from '../layouts/Layout.astro'
 import PageHero from '../components/PageHero.astro'
 
-// The hero (src/data/scenes.mjs) is the open gate with its signpost: Ouro has
-// wandered off the glowing trail, and the signpost offers the way back.
+// The hero (src/data/scenes.mjs) is the mountain lookout: a jade robot checks
+// its compass beside the signpost and lantern while Ouro rests on the bench.
 import { ogPathFor } from '../data/og'
 
 const ways = [
@@ -14,9 +14,9 @@ const ways = [
 ]
 ---
 
-<Layout title="Not found | Ouro" description="Ouro wandered off the glowing trail, out through the rose arch, and this page wandered off with it." ogImage={ogPathFor('/404')}>
+<Layout title="Not found | Ouro" description="At the mountain lookout, a jade robot checks its compass by the signpost and lantern while Ouro rests on the bench." ogImage={ogPathFor('/404')}>
   <PageHero eyebrow="404" title="Lost in the coils.">
-    <Fragment slot="description"><p class="m-0">Ouro wandered off the glowing trail, out through the rose arch, and this page wandered off with it.</p></Fragment>
+    <Fragment slot="description"><p class="m-0">At the mountain lookout, a jade robot checks its compass by the signpost and lantern while Ouro rests on the bench.</p></Fragment>
   </PageHero>
 
   <section class="px-6 md:px-12 lg:px-16 pb-16 md:pb-24">
@@ -25,7 +25,7 @@ const ways = [
         This page has been consumed by the context window. Nothing remains.
       </p>
 
-      <ul class="signpost mt-10" aria-label="Ways back to the trail">
+      <ul class="signpost mt-10" aria-label="Ways back from the lookout">
         {/* Each arrow sits at its sign's pointed end: after the words on a
             sign pointing right, before them on one pointing left (taste
             review r16). */}

@@ -183,11 +183,12 @@ test('the products show their own scenes on the shelf and on the homepage', () =
   assert.doesNotMatch(home, /data-brand-scene="ouroboros"/);
 });
 
-test('the 404 finds Ouro off the trail, by the rose arch, with signposts home', () => {
+test('the 404 opens at the mountain lookout with signposts home', () => {
   const html = readDist('404.html');
   assert.match(html, /data-ouro="hero"[\s\S]*?<picture data-scheme="light"[\s\S]*?\/headers\/ouroboros-website\.webp"[\s\S]*?<picture data-scheme="dark"[\s\S]*?\/headers\/ouroboros-website-dark\.webp"/);
   assert.doesNotMatch(html, /story-meadow/);
-  assert.match(html, /rose arch/);
+  assert.match(html, /mountain lookout/);
+  assert.doesNotMatch(html, /rose arch|glowing trail/);
   assert.match(html, /class="signpost/);
 });
 
