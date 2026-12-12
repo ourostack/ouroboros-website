@@ -210,7 +210,7 @@ test('titles on plate cards read at AA', async () => {
   const { default: sharp } = await import('sharp');
   const lin = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
   const ink = 0.2126 * lin(0x1a) + 0.7152 * lin(0x21) + 0.0722 * lin(0x18);
-  const plateCards = ['lab-docs-tasks-and-work', 'blog-trust-the-agent', 'lab-model-reviews-minimax', 'lab-what-is-an-agent-harness', 'lab-docs-architecture'];
+  const plateCards = ['lab-docs-tasks-and-work', 'blog-trust-the-agent', 'lab-model-reviews-minimax', 'lab-what-is-an-agent-harness', 'lab-docs-architecture', 'apps', 'approach', 'blog'];
   for (const slug of plateCards) {
     const { data, info } = await sharp(path.join(distDir, `og/og-${slug}.jpg`)).removeAlpha().raw().toBuffer({ resolveWithObject: true });
     for (let x0 = 16; x0 < 1100; x0 += 100) {
