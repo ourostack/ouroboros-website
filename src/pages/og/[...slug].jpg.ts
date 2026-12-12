@@ -73,7 +73,8 @@ const sceneDir = join(process.cwd(), 'public/brand/storybook/og')
 // sky, distant hills or open grass, and holds no character, post, vine or
 // lantern, so the words never cover anything drawn.
 const TITLE_ZONE: Record<string, [number, number, number, number]> = {
-  'apple-distribution-kit': [780, 6, 1194, 290],
+  // On its title plate, because the courtyard wall, lemon tree and lantern fill the top band (ourostack/.github#610).
+  'apple-distribution-kit': [16, 30, 1194, 172],
   // On its title plate (180px tall, gold rule at its foot): the words centred in it.
   'butler': [16, 30, 1194, 172],
   'desk': [280, 6, 1194, 172],
@@ -94,14 +95,15 @@ const TITLE_ZONE: Record<string, [number, number, number, number]> = {
   'homebrew-tap': [16, 30, 1194, 172],
   // On its title plate, like the butler's.
   'housesitter': [16, 30, 1194, 172],
-  // On its title plate, like the butler's.
+  // On its title plate, because the archive reading room's bookcases and window fill the top band (ourostack/.github#610).
   'm365crawl': [16, 30, 1194, 172],
   // On its title plate, so the shopkeeper, stand, Ouro and harbour stay whole (ourostack/.github#605).
   'ouro-apps-site': [16, 30, 1194, 172],
   'ouro-hx': [640, 6, 1194, 316],
   // On its title plate, like the butler's.
   'ouro-md': [16, 30, 1194, 172],
-  'ouro-native-apple-app-shell': [720, 6, 1194, 240],
+  // On its title plate, so the carpenter, app-window frame and Ouro stay whole (ourostack/.github#610).
+  'ouro-native-apple-app-shell': [16, 30, 1194, 172],
   'ouro-ui-apple': [16, 30, 1194, 172],
   'ouro-ui-core': [16, 30, 1194, 172],
   // On its title plate, because Ouro and the round brass vault door rise into the top band (ourostack/.github#605).
@@ -122,19 +124,21 @@ const TITLE_ZONE: Record<string, [number, number, number, number]> = {
 }
 // A card can be set in a different framing of the same canonical art. The
 // art's bytes are only resized and cropped here, never repainted.
-// Taste review r5 reframed two: the shell and the apps stall slide right
-// so the words get the wide sunset sky instead of a sliver.
 // Taste review r5 found three scenes whose cast is wider than any card-height
 // window: the canonical card crop cut the robot's head (Ouro UI for Apple), Ouro's
 // coil (the paint pots, since redrawn as the painter at the easel) and the person in the armchair (the focus proof). Those,
-// and the three below, stand on a title plate: the whole header, scaled to the
+// and the scenes below, stand on a title plate: the whole header, scaled to the
 // card's width, stands at the foot of the card at full strength, and above it
 // is a solid cream plate with a thin gold rule (src/og/frames.mjs, plateFrame),
 // so every character is whole and the title has a clean ground. A made-up sky
 // would need the art to fade into it, and no picture fades.
 type PlateFrame = { file: string; plate: true }
 const FRAME: Record<string, { file: string; left: number; height?: number } | PlateFrame> = {
-  'ouro-native-apple-app-shell': { file: 'headers/ouro-native-apple-app-shell.webp', left: 480 },
+  // The redrawn stone courtyard and hilltop timber deck stand on title plates
+  // so their casts, courtyard wall, lantern and oak app-window frame stay whole
+  // (ourostack/.github#610).
+  'apple-distribution-kit': { file: 'headers/apple-distribution-kit.webp', plate: true },
+  'ouro-native-apple-app-shell': { file: 'headers/ouro-native-apple-app-shell.webp', plate: true },
   // The redrawn harbour quay, cabin window seat and stone mail hall stand on
   // title plates so their casts and architecture stay whole and the titles
   // never collide with cabin woodwork, shopfront eaves or the brass vault door
@@ -172,9 +176,8 @@ const FRAME: Record<string, { file: string; left: number; height?: number } | Pl
   // The reading lectern's loose pages fly through the top-left sky, so its
   // old title zone set the words among them (render QA Q3): the same plate.
   'ouro-md': { file: 'headers/ouro-md.webp', plate: true },
-  // The card catalogue and the scroll stacks were redrawn with Ouro standing
-  // tall in their skies, so their old title zones set the words over his head
-  // and tail (render QA, 2026-11-14): the same plate.
+  // The archive reading room's bookcases and window (ourostack/.github#610)
+  // and the kitchen shelves fill the top band: the same plate.
   m365crawl: { file: 'headers/m365crawl.webp', plate: true },
   'ouroboros-skills': { file: 'headers/ouroboros-skills.webp', plate: true },
   // The redrawn mountain lookout's shelter eaves and oak signpost rise into the
