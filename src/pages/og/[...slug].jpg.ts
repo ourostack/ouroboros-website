@@ -145,9 +145,9 @@ const FRAME: Record<string, { file: string; left: number; height?: number } | Pl
   'ouro-ui-apple': { file: 'headers/ouro-ui-apple.webp', plate: true },
   'ouro-ui-core': { file: 'headers/ouro-ui-core.webp', plate: true },
   'playwright-focus-proof': { file: 'headers/playwright-focus-proof.webp', plate: true },
-  // The same sweep found three more: the factory's card cut Ouro's tail at the
-  // right, the dovecote's cut the robot waving at the left, and the still's
-  // barrel stood behind the title.
+  // The redrawn glass-walled hall, the dovecote and the hilltop workshop keep
+  // their casts and roofs whole under a title plate (factory and
+  // agent-workbench redrawn in ourostack/.github#608).
   factory: { file: 'headers/factory.webp', plate: true },
   'friends-relay': { file: 'headers/friends-relay.webp', plate: true },
   'agent-workbench': { file: 'headers/agent-workbench.webp', plate: true },
@@ -156,8 +156,8 @@ const FRAME: Record<string, { file: string; left: number; height?: number } | Pl
   'glue-unstuck': { file: 'headers/glue-unstuck.webp', plate: true },
   'garden-line': { file: 'headers/garden-line.webp', plate: true },
   'homebrew-tap': { file: 'headers/homebrew-tap.webp', plate: true },
-  // The workbench's purple hills left its titles at about 2.7:1 once no
-  // scrim washed them (Clippy, 2026-11-09): the same plate.
+  // The open-sided shed's timber roof fills the top band
+  // (ourostack/.github#607): the same plate.
   'ouro-workbench': { file: 'headers/ouro-workbench.webp', plate: true },
   // The butler's living-room wall and antenna rise into the top band, leaving
   // no open sky for a title (originally set on a title plate by Ari's r14
@@ -207,8 +207,8 @@ export const TITLE_SIZE = 46
 // is resized and cropped, never repainted.
 export const FEATURE_TITLE_SIZE = 84
 const FEATURE: Record<string, { file: string; plateW: number; height: number; left: number }> = {
-  // The robot with the keyboard on its chest, and Ouro beside it.
-  'agent-workbench': { file: 'headers/agent-workbench.webp', plateW: 480, height: 630, left: 496 },
+  // The builder agent fitting the new agent's antenna on the bench, and Ouro beside them (ourostack/.github#608).
+  'agent-workbench': { file: 'headers/agent-workbench.webp', plateW: 480, height: 630, left: 505 },
 }
 
 export const getStaticPaths: GetStaticPaths = () => {
