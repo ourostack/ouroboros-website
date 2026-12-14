@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { decide, settle, DEPLOY_STEP, GATE_JOB } from '../scripts/deploy-head.mjs';
+import { decide, settle, lineFor, DEPLOY_STEP, GATE_JOB } from '../scripts/deploy-head.mjs';
 
 const A = 'a'.repeat(40);
 const B = 'b'.repeat(40);
@@ -12,6 +12,18 @@ const deployed = (caller = 'production deploy (after main\'s checks)') =>
   job(`${caller} / deploy`, 'completed', 'success', [{ name: DEPLOY_STEP, conclusion: 'success' }]);
 const run = (id, status, jobs, extra = {}) => ({ id, head_branch: 'main', event: 'push', status, jobs, ...extra });
 
+// #731: GitHub creates a job only once the jobs it needs have finished, so a
+// run still checking its commit lists no gate job yet. Run 46129270994
+// (a62fe6a7) first listed its gate seven minutes after its push; a settle
+// judging it had given up after three.
+const checking = () => run(8, 'in_progress', [
+  job('tree already tested on its pull request', 'completed', 'success'),
+  job('production deploy (tree tested on its pull request)', 'completed', 'skipped'),
+  job('tests and brand audit', 'in_progress'),
+  job('page checks 1/4', 'queued'),
+  job('ouro check 1/8', 'queued'),
+]);
+
 test('decide: main\'s head that deployed is done', () => {
   assert.equal(decide([run(1, 'completed', [job(GATE_JOB, 'completed', 'success'), deployed()])]).action, 'done');
 });
@@ -21,6 +33,12 @@ test('decide: a head whose gate or deploy is unfinished has a deploy coming', ()
   assert.equal(decide([run(1, 'in_progress', [job(GATE_JOB, 'completed', 'success'), job('production deploy (after main\'s checks) / deploy', 'queued')])]).action, 'done');
   assert.equal(decide([run(1, 'in_progress', [job(GATE_JOB, 'completed', 'success'), job('production deploy (after main\'s checks) / head', 'in_progress')])]).action, 'done');
   assert.equal(decide([run(1, 'queued', [])]).action, 'done');
+});
+
+test('decide: a head whose run is still checking it, so it has no gate job yet, deploys itself', () => {
+  const v = decide([checking()]);
+  assert.equal(v.action, 'done');
+  assert.match(v.reason, /checks are still running/);
 });
 
 // The reviewer's race: a stale deploy cancelled the head's pending deploy.
@@ -107,17 +125,37 @@ test('settle: dispatches nothing when the head deployed or its deploy is coming'
   }
 });
 
-test('settle: when main moves while it looks, it judges the new head instead', async () => {
-  // First look: head B (passed, never deployed), but main is at C by the re-check.
-  // Second look: C, whose checks are running.
-  const { fetchImpl, calls } = api({
-    heads: [B, C, C],
-    runs: { [B]: [run(7, 'completed', [job(GATE_JOB, 'completed', 'success')])], [C]: [run(8, 'in_progress', [job(GATE_JOB, 'in_progress')])] },
-  });
-  const v = await settle({ ...base, fetchImpl });
-  assert.equal(v.head, C);
+test('settle: a head whose run is still checking it ends green on the first look, dispatching nothing (#731)', async () => {
+  const { fetchImpl, calls } = api({ heads: [B], runs: { [B]: [checking()] } });
+  let slept = 0;
+  const v = await settle({ ...base, fetchImpl, sleep: async () => { slept++; } });
   assert.equal(v.action, 'done');
+  assert.equal(v.head, B);
+  assert.equal(slept, 0);
   assert.deepEqual(calls.dispatches, []);
+});
+
+// Settle judges only the commit that was main's head when it started. A newer
+// commit's own run checks and deploys it, so settle ends green instead of
+// chasing a moving head.
+test('settle: when main moves on during a look, it ends green and leaves the newer commit to its own run', async () => {
+  // B passed its checks and never deployed, which would dispatch, but main is
+  // at C by the time B's runs are read.
+  const { fetchImpl, calls } = api({ heads: [B, C], runs: { [B]: [run(7, 'completed', [job(GATE_JOB, 'completed', 'success')])] } });
+  const v = await settle({ ...base, fetchImpl });
+  assert.deepEqual([v.action, v.head, v.newer], ['done', B, C]);
+  assert.deepEqual(calls.dispatches, []);
+  assert.ok(!calls.gets.some((p) => p.includes(C)), 'it never judges the newer commit');
+});
+
+test('settle: when main moves on while it waits, it ends green and leaves the newer commit to its own run', async () => {
+  // First look: B's gate passed and its run is waiting for its next job.
+  // Second look: main is at C.
+  const { fetchImpl, calls } = api({ heads: [B, B, C], runs: { [B]: [run(7, 'in_progress', [job(GATE_JOB, 'completed', 'success')])] } });
+  const v = await settle({ ...base, fetchImpl });
+  assert.deepEqual([v.action, v.head, v.newer], ['done', B, C]);
+  assert.deepEqual(calls.dispatches, []);
+  assert.ok(!calls.gets.some((p) => p.includes(C)), 'it never judges the newer commit');
 });
 
 test('settle: waits for an open run\'s next job, then dispatches when it never deploys', async () => {
@@ -131,10 +169,16 @@ test('settle: waits for an open run\'s next job, then dispatches when it never d
   assert.deepEqual(calls.dispatches, [{ ref: 'main' }]);
 });
 
-test('settle: a run that never settles fails visibly instead of passing', async () => {
+test('settle: a head whose run never settles still fails visibly, naming the head', async () => {
   const { fetchImpl, calls } = api({ heads: [B], runs: { [B]: [run(7, 'in_progress', [job(GATE_JOB, 'completed', 'success')])] } });
-  await assert.rejects(settle({ ...base, fetchImpl }), /never settled/);
+  await assert.rejects(settle({ ...base, fetchImpl }), new RegExp(`main's head ${B} never settled after 4 looks`));
   assert.deepEqual(calls.dispatches, []);
+});
+
+test('the job\'s last line says what deploys the head, as a notice, or warns that it dispatched', () => {
+  assert.equal(lineFor({ action: 'done', head: B, newer: C, reason: 'ignored' }), `::notice::main moved on from ${B} to ${C}, whose own run checks and deploys it.`);
+  assert.equal(lineFor({ action: 'done', head: B, reason: 'its checks are still running' }), `::notice::main's head ${B}: its checks are still running.`);
+  assert.equal(lineFor({ action: 'dispatch', head: B, reason: 'it passed its checks but never deployed' }), `::warning::main's head ${B}: it passed its checks but never deployed; dispatched site-checks on main to deploy it.`);
 });
 
 test('settle: every API error, malformed answer or missing input fails', async () => {
