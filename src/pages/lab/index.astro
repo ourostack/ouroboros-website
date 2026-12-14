@@ -8,6 +8,7 @@ import modelReviews from '../../data/model-reviews.json'
 import { ogPathFor, pageOg } from '../../data/og'
 import { labelFor } from '../../data/readiness.mjs'
 import { getModelReviewClaims } from '../../lib/model-review-claims.mjs'
+import { v2Release, v2Stats } from '../../data/ouroboros-v2.mjs'
 
 const reviews = modelReviews.reviews
 const { winner, claimSentence, heroLead, allChose } = getModelReviewClaims(modelReviews)
@@ -36,13 +37,6 @@ const pieces = [
   ['/lab/docs', 'Experimental'],
   ['/blog/ouroboros-v2', 'Field note'],
 ].map(([route, kind]) => ({ href: `${route}/`, kind, title: pageOg[route].title, summary: pageOg[route].subtitle }))
-
-const v2Stats = [
-  { value: '31 MB', label: 'Live daemon RSS', note: 'Measured ~31 MB on real macOS hosts on v2-alpha.6 (~11 MB synthetic idle in CI), with senses at ~2.8–3.4 MB each.' },
-  { value: '22', label: 'Acyclic Rust crates', note: 'unsafe_code forbidden, zero non-crates.io deps, 5 OS/arch SLSA archives, and distroless images.' },
-  { value: '11 / 11', label: 'Behavioral eval suites', note: '99 assertions in ouro-eval across cache stability, trust isolation, pacing, compaction, and secret redaction.' },
-  { value: '54,570', label: 'Faults injected', note: '450 runs and 6,503 checks across 9 deterministic ouro-sim scenarios at 50 seeds.' },
-]
 ---
 
 <Layout title={title} description={description} ogImage={ogPathFor('/lab')} canonical="https://ouroboros.bot/lab/">
@@ -182,7 +176,7 @@ const v2Stats = [
         Now rebuilt <span class="t-ph text-scale">in Rust.</span>
       </h2>
       <p class="mt-6 text-lg md:text-xl text-mist leading-relaxed">
-        On <code class="model-code">ourostack/ouroboros</code> <code class="model-code">main</code> and the <a href="https://github.com/ourostack/ouroboros/releases/tag/v2-alpha.6" class={link}><code class="model-code">v2-alpha.6</code></a> pre-release (with live polish in <code class="model-code">v2-alpha.7</code>), <code class="model-code">engine/</code> replaces 213 MB across 6 Node v1 processes with a 22-crate acyclic Rust workspace while keeping 100% compatibility with existing <code class="model-code">.ouro</code> bundles: native multimodal vision (<code class="model-code">view_image</code> and inbound attachments) and live <code class="model-code">on_delta</code> streaming, zero-config DNS-pinned <code class="model-code">web_search</code>, incremental SQLite FTS5 BM25 <code class="model-code">recall_memory</code>, auto-surfaced <code class="model-code">friend_context</code>, a live <code class="model-code">BackgroundScheduler</code> for habits and scheduled tasks, atomic multi-file <code class="model-code">apply_patch</code>, opt-in Family dev shell, interactive <code class="model-code">ouro-v2 chat</code> and SHA-256-verified <code class="model-code">ouro-v2 update</code>, seven hardened Sense Protocol plugins, fail-closed OS sandboxing, and upgraded native Apple SwiftUI and Windows WinUI 3 Ouro HX companions.
+        <code class="model-code">ouro-v2</code> runs the same <code class="model-code">.ouro</code> bundles on a Rust engine, with memory in SQLite, every shell command in the operating system's own sandbox, and seven senses, from iMessage to the GitHub Copilot app. In its newest alpha, <a href={v2Release.url} class={link}><code class="model-code">{v2Release.tag}</code></a>, the agent checks what it owes you before every reply, counts a reminder done only once it's sent, and says through <code class="model-code">ouro-v2 doctor</code> when something is stuck.
       </p>
 
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 mt-10">
@@ -190,13 +184,13 @@ const v2Stats = [
           <div class="grid content-start gap-1 pt-4 border-t border-border">
             <div class="font-display text-3xl md:text-4xl leading-none text-scale">{item.value}</div>
             <div class="font-mono text-xs tracking-[0.14em] uppercase text-bone">{item.label}</div>
-            <p class="mt-1 text-sm leading-relaxed text-mist text-pretty">{item.note}</p>
+            <p class="mt-1 text-sm leading-relaxed text-mist text-balance">{item.note}</p>
           </div>
         ))}
       </div>
 
       <p class="mt-8 text-sm md:text-base text-mist leading-relaxed">
-        <code class="model-code">npx ouro.bot@latest</code> continues to run the v1 Node 22 harness today; deterministic, SLSA-attested <code class="model-code">ouro-v2</code> archives for 5 OS/arch targets and distroless amd64/arm64 containers are live under <code class="model-code">v2-alpha.6</code> on GitHub Releases.
+        <code class="model-code">npx ouro.bot@latest</code> still installs the v1 harness. <code class="model-code">ouro-v2</code> ships as GitHub pre-releases for macOS, Linux and Windows.
       </p>
 
       <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
@@ -204,8 +198,8 @@ const v2Stats = [
           Read the v2 overview
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
         </a>
+        <a href="/lab/docs/getting-started/#try-v2" class={`hit whitespace-nowrap text-sm ${link}`}>Try v2&nbsp;&rarr;</a>
         <a href="/lab/docs/architecture/" class={`hit whitespace-nowrap text-sm ${link}`}>Architecture&nbsp;&rarr;</a>
-        <a href="https://github.com/ourostack/ouroboros/blob/main/docs/migrations/v1-to-v2-cutover.md" class={`hit whitespace-nowrap text-sm ${link}`}>Cutover runbook&nbsp;&#8599;</a>
       </div>
     </div>
   </section>
