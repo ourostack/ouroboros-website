@@ -30,6 +30,10 @@
 // left a one-off seam). A seam's line names the pictures it skipped near it and
 // any picture that had not arrived, so the log says why it was read there.
 //
+// A view whose page freezes (Chromium's renderer stops answering, #527, #583,
+// #740) is caught in seconds, named by the step it was on, and read again once
+// in a fresh context; a second freeze fails the check (see FREEZE_MS).
+//
 // Uses Playwright's chromium; override with CHROME_PATH. --json <file> saves
 // the full result.
 
@@ -39,7 +43,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, normalize, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { diagnoseFreeze, memoryFree } from './lib/freeze-diagnosis.mjs';
+import { diagnoseFreeze, memoryFree, watchAnswers } from './lib/freeze-diagnosis.mjs';
 
 const MAX_JUMP = 6;
 const WINDOW = 60;
@@ -94,18 +98,25 @@ if (!base) {
 // pictures, which Layout.astro sets once the hero lands or an observer sees
 // them) are brought in by a scroll to the foot and back; every <img> is then
 // waited for (complete, then decode()), and so is every CSS background image,
-// on any element or its ::before or ::after. Returns what did not arrive in
-// SETTLE_MS and how many frame waits timed out, for the log.
+// on any element or its ::before or ::after. The same scroll hydrates the
+// islands that wait to be seen (client:visible), which can change the page's
+// height (/blog/build-ai-agent-from-scratch/'s keyboard keys make it 67px
+// shorter at 390), so the changes are measured on the page as it ends up.
+// Returns what did not arrive in SETTLE_MS and how many frame waits timed out,
+// for the log.
 async function settle(limit, FRAME_MS) {
   const until = Date.now() + limit;
   // A page Chromium holds back as hidden never runs requestAnimationFrame, so a frame is never waited for longer than FRAME_MS.
   let timedOut = 0;
   const frame = () => new Promise((resolve) => { const t = setTimeout(() => { timedOut++; resolve(); }, FRAME_MS); requestAnimationFrame(() => { clearTimeout(t); resolve(); }); });
-  // What the page was doing, for the error a hung view raises (see read()).
-  const at = (window.__seamsSettle = { step: 'scrolling to the foot' });
+  // What the page was doing, for the error a hung view raises (see read()). Each step
+  // is also logged as it starts, so a page that stops answering still names it (see readView()).
+  const at = (window.__seamsSettle = {});
+  const step = (name) => { at.step = name; console.debug(`seams settle step: ${name}`); };
+  step('scrolling to the foot');
   for (const img of document.images) if (img.loading === 'lazy') img.loading = 'eager';
   for (let y = 0; y < document.documentElement.scrollHeight && Date.now() < until; y += innerHeight) { scrollTo(0, y); await frame(); }
-  at.step = 'bringing in pictures set later';
+  step('bringing in pictures set later');
   scrollTo(0, 0);
   await frame();
   const left = () => Math.max(0, until - Date.now());
@@ -118,13 +129,13 @@ async function settle(limit, FRAME_MS) {
   }
   scrollTo(0, 0);
   await frame();
-  at.step = 'waiting for pictures to arrive and decode';
+  step('waiting for pictures to arrive and decode');
   const arrived = (img) => img.complete && (!img.currentSrc || img.naturalWidth > 0);
   await within(Promise.all([...document.images].map(async (img) => {
     if (!arrived(img)) await new Promise((resolve) => { img.addEventListener('load', resolve, { once: true }); img.addEventListener('error', resolve, { once: true }); });
     if (img.currentSrc) await img.decode().catch(() => {});
   })));
-  at.step = 'waiting for background pictures';
+  step('waiting for background pictures');
   const urls = new Set();
   for (const el of document.querySelectorAll('*')) {
     for (const pseudo of [null, '::before', '::after']) {
@@ -138,10 +149,10 @@ async function settle(limit, FRAME_MS) {
     img.src = url;
     try { await img.decode(); } catch { late.push(`background ${url}`); }
   })));
-  at.step = 'last frames';
+  step('last frames');
   await frame();
   await frame();
-  at.step = 'done';
+  step('done');
   for (const img of document.images) if (img.getClientRects().length && ((img.dataset.src && !img.getAttribute('src')) || !arrived(img))) late.push(`img ${img.currentSrc || img.dataset.src || img.getAttribute('src')}`);
   return { late, timedOut };
 }
@@ -179,9 +190,17 @@ function changes() {
 }
 
 // How long a page's pictures have to arrive and decode before its rows are read anyway (the log then names them).
-const SETTLE_MS = 20_000;
+// SEAMS_SETTLE_MS shortens it for the check's own test of a picture that never arrives.
+const SETTLE_MS = Number(process.env.SEAMS_SETTLE_MS) || 20_000;
 // The longest a page's frame is waited for before reading goes on without it.
 const FRAME_MS = 1_000;
+// Once a view's page has loaded, it is asked for its next frame every second. A page that goes FREEZE_MS without
+// answering has frozen: in CI a frozen page was still silent when its view's minute ran out, while the views beside
+// it went on (#740, and the retries since #799: eval=unanswered), and a healthy page answers within a second all but
+// always (a frame wait over FRAME_MS came in 1 of 244 CI runs' logs). Caught here, a freeze costs seconds instead of
+// the view's minute.
+const FREEZE_MS = 5_000;
+const NEXT_FRAME = 'new Promise((resolve) => requestAnimationFrame(() => resolve(0)))';
 // Playwright turns on Chromium's CDPScreenshotNewSurface, which copies the
 // page for a screenshot before the browser has drawn a frame for it and
 // sometimes gets nothing back ("Unable to capture screenshot"). Without it,
@@ -234,17 +253,34 @@ async function readAttempt(task, tag) {
   const state = { step: 'starting' };
   let timer;
   let settled = false;
+  // The watch and the view's limit each end a stuck attempt; the first to notice it reports it.
+  let noticed = false;
   const work = readView(task, state);
+  const watch = watchAnswers(() => state.loaded && state.ctx && state.page.evaluate(NEXT_FRAME), { everyMs: 1_000, freezeMs: FREEZE_MS });
+  // The settle step a frozen page last named (see settle()), since it can no longer be asked.
+  const lastSettleStep = () => (state.settleStep ? `, settle step "${state.settleStep}"` : '');
+  // Never throws, so whichever path noticed the stuck attempt always ends it.
+  const diagnose = async () => `${state.page ? await diagnoseFreeze(state.page, browser).catch((e) => `no diagnosis: ${e.message.split('\n')[0]}`) : 'no page'}, ${memoryFree()}`;
   const hung = new Promise((_, reject) => {
+    watch.frozen.then(async () => {
+      if (settled || noticed) return;
+      noticed = true;
+      const where = `no answer or frame in ${FREEZE_MS / 1000} s${lastSettleStep()}`;
+      const diagnosis = await diagnose();
+      if (settled) return;
+      reject(new ViewUnresponsive(`${tag} froze; last step: ${state.step} (${where}) (${diagnosis})`, state.step, where, diagnosis));
+    });
     timer = setTimeout(async () => {
+      if (noticed) return;
+      noticed = true;
       // Asked of the page with a short bound of its own: a page that does not answer is itself the finding.
       const answered = state.page
         ? await Promise.race([
             state.page.evaluate(`(${whereSettleWas.toString()})()`).then(
               (detail) => ({ ok: true, detail }),
-              (e) => ({ ok: false, detail: `the page's answer failed: ${e.message.split('\n')[0]}` }),
+              (e) => ({ ok: false, detail: `the page's answer failed: ${e.message.split('\n')[0]}${lastSettleStep()}` }),
             ),
-            new Promise((resolve) => setTimeout(() => resolve({ ok: false, detail: 'the page did not answer in 3 s' }), 3_000)),
+            new Promise((resolve) => setTimeout(() => resolve({ ok: false, detail: `the page did not answer in 3 s${lastSettleStep()}` }), 3_000)),
           ])
         : { ok: true, detail: 'no page yet' };
       if (settled) return;
@@ -261,7 +297,7 @@ async function readAttempt(task, tag) {
         reject(new Error(`${tag} did not finish in ${VIEW_TIMEOUT_MS / 1000} s; last step: ${state.step} (${answered.detail})`));
         return;
       }
-      const diagnosis = `${state.page ? await diagnoseFreeze(state.page, browser) : 'no page'}, ${memoryFree()}`;
+      const diagnosis = await diagnose();
       if (settled) return;
       reject(new ViewUnresponsive(
         `${tag} did not finish in ${VIEW_TIMEOUT_MS / 1000} s; last step: ${state.step} (${answered.detail}) (${diagnosis})`,
@@ -284,6 +320,7 @@ async function readAttempt(task, tag) {
   } finally {
     settled = true;
     clearTimeout(timer);
+    watch.stop();
   }
 }
 
@@ -314,7 +351,11 @@ async function readView({ page, width, height, scheme }, state) {
   await ctx.addInitScript((t) => { try { localStorage.setItem('theme', t); } catch {} }, scheme);
   const p = await ctx.newPage();
   state.page = p;
+  // settle() logs each step as it starts, so a page that freezes still names the step it froze on.
+  p.on('console', (msg) => { const named = /^seams settle step: (.+)$/.exec(msg.text()); if (named) state.settleStep = named[1]; });
   await p.goto(base + page, { waitUntil: 'load' });
+  // From here the page is watched for a freeze (FREEZE_MS).
+  state.loaded = true;
   state.step = 'waiting for pictures to settle';
   // A view is read in a page that is in front, so Chromium never throttles its frames as a hidden one's.
   await p.bringToFront();
