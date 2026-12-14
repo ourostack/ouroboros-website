@@ -4,6 +4,7 @@ import PageHero from '../../../components/PageHero.astro'
 import PromptCard from '../../../components/PromptCard.astro'
 import Glossary from '../../../components/Glossary.astro'
 import { ogPathFor } from '../../../data/og'
+import { post } from '../../../data/blog.mjs'
 
 const title = 'Setup, identity, memory, and architecture | Ouro docs'
 const description = 'Docs for the Ouroboros AI agent harness (v1 TypeScript runtime and v2 Rust engine): setup, continuity, psyche files, architecture, and prompts for humans and agents.'
@@ -54,7 +55,7 @@ const pages = [
   {
     href: '/blog/ouroboros-v2/',
     title: 'Meet the v2 Rust engine.',
-    description: 'v2-alpha.6 live on main: 22 acyclic Rust crates, ~31 MB live RSS, native vision and streaming, web_search, FTS5 BM25 recall, live habit scheduler, apply_patch, ouro-v2 chat and update, 11/11 evals, and native Apple and Windows companions.',
+    description: post('/blog/ouroboros-v2/').description,
     icon: '\u2726',
   },
 ]
