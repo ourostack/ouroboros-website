@@ -27,8 +27,6 @@ name: site-checks
 # reports and records an overrun in one issue. tests/ci-budget.test.mjs fails
 # when a new check job is missing from its needs.
 # On a pull request a failed shard cancels its siblings; main always runs whole.
-# refresh-ouromd-release.yml dispatches it on the pull requests it opens, since
-# a pull request opened with a workflow's own token starts no pull_request run.
 # Ouro Current sends an ouro-current-full-run repository_dispatch event, with the
 # commit as client_payload.sha, when a failing shard cancelled the others on its
 # update pull request: only the Ouro check shards run, all of them, on that
