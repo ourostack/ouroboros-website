@@ -1,6 +1,6 @@
-// Post-freeze CDP diagnostics for Playwright checks (matching ourostack/ouro-ui#5743):
-// runs only after a page stops answering or stops producing animation frames, so healthy
-// runs pay no cost.
+// Finding and diagnosing a frozen page in Playwright checks. watchAnswers notices a
+// page that has stopped answering, in seconds; the CDP diagnostics (matching
+// ourostack/ouro-ui#5743) run only after that, so healthy runs pay no cost for them.
 
 import { freemem } from 'node:os';
 
@@ -12,6 +12,36 @@ const race = (work, ms, fallback) =>
 
 /** The machine's free memory, so a freeze log shows whether it came with memory pressure. */
 export const memoryFree = () => `${Math.round(freemem() / 1048576)} MB of memory free`;
+
+/**
+ * Watches a page that should keep answering. Every `everyMs` it asks `ask()` again, once the last answer is in,
+ * so a frozen page never has more than one question waiting. `frozen` resolves with the wait in ms once an answer
+ * has been awaited for `freezeMs`. `ask` returns the answer's promise, or nothing while there is nothing to ask
+ * yet; an answer that fails (the page closed, or is navigating) still counts as an answer.
+ */
+export function watchAnswers(ask, { everyMs, freezeMs }) {
+  let timer;
+  const frozen = new Promise((resolve) => {
+    // When the question still waiting for its answer was asked; null while none is.
+    let asked = null;
+    timer = setInterval(() => {
+      if (asked !== null) {
+        const waited = Date.now() - asked;
+        if (waited >= freezeMs) {
+          clearInterval(timer);
+          resolve(waited);
+        }
+        return;
+      }
+      const answer = ask();
+      if (!answer) return;
+      asked = Date.now();
+      const answered = () => { asked = null; };
+      answer.then(answered, answered);
+    }, everyMs);
+  });
+  return { frozen, stop: () => clearInterval(timer) };
+}
 
 /** Stops an active `disabled-by-default-cc.debug.scheduler` trace and reads the first compositor scheduler state tuple, if present. */
 export async function readSchedulerTrace(cdp, limitMs = 2000) {
