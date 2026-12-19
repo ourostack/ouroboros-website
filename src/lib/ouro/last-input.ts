@@ -1,4 +1,4 @@
-export { lastInput };
+export { lastInput, lastPress };
 
 // The keys that move focus, as in Fluent's keyborg. Shift+Tab is Tab with a modifier.
 const focusKeys = new Set(["Tab", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Home", "End", "PageUp", "PageDown"]);
@@ -6,20 +6,31 @@ const focusKeys = new Set(["Tab", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRig
 /** The marks ouro-base's keyboard-only focus rings read after a press: on the focused element, and on the elements around it. */
 const PRESSED_FOCUS = "data-ouro-pressed-focus";
 const PRESSED_WITHIN = "data-ouro-pressed-within";
+// The elements ouro-base's rules read the within-mark on: the box one or two levels above a field's input, textarea or
+// rich editor, and these field hosts anywhere above what has focus.
+const FIELD_INPUT = "input,textarea,[data-ouro-composer-editor]";
+const PRESSED_WITHIN_HOST = ".ouro-field-cue,[data-ouro-composer-frame],[data-ouro-input-group],[data-ouro-number-field-group]";
 
 // The modality of the last press or key that moves focus, once there has been one.
 let current: "keyboard" | "pointer" | undefined;
 
-// Marks an element that has focus after a press, and the elements around it, and unmarks them after a key that moves
-// focus: attributes on the focused element and its ancestors, so a switch between keyboard and pointer restyles them, not
-// every element a rule on <html> reaches (#2524). The fields' rules read the ancestors' mark rather than a :has() on the
-// focused one, because a :has() on an attribute that changes restyles far more than its subjects (an open X-ray's outlines).
+// Marks an element that has focus after a press, and the field wrappers around it, and unmarks them after a key that moves
+// focus: attributes on the focused element and the ancestors ouro-base's rules read, so a switch between keyboard and
+// pointer restyles them, not every element a rule on <html> reaches (#2524). The fields' rules read the ancestors' mark
+// rather than a :has() on the focused one, because a :has() on an attribute that changes restyles far more than its
+// subjects (an open X-ray's outlines). Only the field wrappers are marked, not every ancestor up to <body>: a mark on the
+// page's own chrome restyles all of it on each press.
 function mark(element: EventTarget | null, pressed = current === "pointer"): void {
   // The page itself holds focus when nothing does; it is no control and draws no ring.
   if (!(element instanceof Element) || element === document.body) return;
+  // An element already marked as wanted has had its wrappers marked with it, so a repeated focus event walks nothing.
+  if (element.hasAttribute(PRESSED_FOCUS) === pressed) return;
   // Forced, toggleAttribute writes only when a mark changes, so a press on an element already marked restyles nothing.
   element.toggleAttribute(PRESSED_FOCUS, pressed);
-  for (let around = element.parentElement; around && around !== document.body; around = around.parentElement) around.toggleAttribute(PRESSED_WITHIN, pressed);
+  const field = element.matches(FIELD_INPUT);
+  // A field's own box is its parent or grandparent; depth counts only for a field.
+  for (let around = element.parentElement, depth = 0; around && around !== document.body; around = around.parentElement)
+    if ((field && ++depth < 3) || around.matches(PRESSED_WITHIN_HOST)) around.toggleAttribute(PRESSED_WITHIN, pressed);
 }
 
 // Written to <html> only after the first press or key: the server HTML and the
@@ -27,8 +38,9 @@ function mark(element: EventTarget | null, pressed = current === "pointer"): voi
 // reads only data-ouro-input-seen, written once at the first input and never changed, so no later switch restyles
 // the page; no rule reads data-ouro-modality, whose value switches.
 function modality(next: "keyboard" | "pointer"): void {
-  current = next;
   const root = document.documentElement;
+  if (root.getAttribute("data-ouro-modality") === next && root.hasAttribute("data-ouro-input-seen")) return;
+  current = next;
   root.toggleAttribute("data-ouro-input-seen", true);
   root.setAttribute("data-ouro-modality", next);
   mark(document.activeElement);
@@ -36,6 +48,8 @@ function modality(next: "keyboard" | "pointer"): void {
 
 // The pointer type of the last `pointerdown` (or mouse or pen `pointermove`) on the document, or "keyboard" after a later key press.
 let input = "";
+// The same, for presses and keys only: a moving pointer leaves it as it was.
+let pressed = "";
 
 /**
  * How the user last interacted with the page: "mouse", "touch" or "pen" (the last
@@ -65,6 +79,22 @@ function lastInput(): string {
   return input;
 }
 
+/**
+ * What the user last pressed on the page's document: "mouse", "touch" or "pen" after a
+ * `pointerdown`, "keyboard" after a later key, or "" before either. Unlike `lastInput()`,
+ * a moving mouse or pen leaves it as it was, so a change a key asked for is still the
+ * key's when the mouse moves before it lands: a `Switch` turned by a key lands its thumb at once.
+ *
+ * Internal: Ouro UI components use it; apps don't need to.
+ *
+ * @example
+ * const keyed = lastPress() === "keyboard";
+ * @claim "a moving mouse or pen leaves it as it was" registry/ouro/lib/ouro/last-input.test.ts verify:testExists(registry/ouro/lib/ouro/last-input.test.ts::records the last press or key, which a moving mouse or pen leaves as it was)
+ */
+function lastPress(): string {
+  return pressed;
+}
+
 // From module load, not from the first overlay's mount: an app that mounts its Dialog on
 // the tap that opens it (`{editing && <Dialog open … />}`) must still see that tap. The
 // capture phase means nothing can stop it.
@@ -73,7 +103,7 @@ if (typeof document !== "undefined") {
   document.addEventListener(
     "pointerdown",
     (event) => {
-      input = event.pointerType;
+      input = pressed = event.pointerType;
       modality("pointer");
     },
     true,
@@ -81,7 +111,7 @@ if (typeof document !== "undefined") {
   document.addEventListener(
     "keydown",
     (event) => {
-      input = "keyboard";
+      input = pressed = "keyboard";
       // Only a key that moves focus shows the keyboard is steering: Escape, Enter, a shortcut such as ⌘K or a typed character is not.
       if (focusKeys.has(event.key)) modality("keyboard");
     },
