@@ -7,12 +7,16 @@ import { ogPathFor } from '../../data/og'
 
 // A tour of one real bundle, Slugger's, read on 2026-12-22. The listing is trimmed by hand:
 // people's names, private projects and everything inside state/ stay out of it.
-// Commit counts are `git log --oneline -- psyche/<file>` in the bundle on that day.
+// Commit counts are `git log --oneline -- psyche/<file>`, and `git rev-list --count HEAD`
+// for the whole bundle, on that day. The post carries the date it was meant for, and the
+// tour's date is the update.
 const { title, description } = post('/blog/open-the-folder/')
-const datePublished = '2026-12-22'
+const datePublished = '2026-04-25'
+const dateModified = '2026-12-22'
 const link = 'text-scale underline underline-offset-2 hover:text-glow transition-colors'
 const engineDocs = 'https://github.com/ourostack/ouroboros/blob/main/docs/architecture/rust-v2-architecture.md'
 const credentials = 'https://github.com/ourostack/ouroboros#bundles--credentials'
+const memo = 'https://nsarchive2.gwu.edu/NSAEBB/NSAEBB54/st27.pdf'
 const claudeHome = 'https://code.claude.com/docs/en/claude-directory'
 const codexHome = 'https://learn.chatgpt.com/docs/config-file/config-advanced#config-and-state-locations'
 
@@ -71,65 +75,72 @@ keep the work moving. [...]`
       "author": { "@type": "Person", "name": "Ari Mendelow", "url": "https://linkedin.com/in/arimendelow" },
       "publisher": { "@type": "Organization", "name": "Ouro Labs", "url": "https://ouroboros.bot" },
       "datePublished": datePublished,
+      "dateModified": dateModified,
       "url": "https://ouroboros.bot/blog/open-the-folder/"
     })} />
   </Fragment>
 
   <PageHero eyebrow="Field note" title={title}>
     <Fragment slot="description">
-      <p class="m-0">An Ouro agent keeps its whole self in one folder you can open and read. Here's Slugger's.</p>
-      <PostByline authors={["Ari Mendelow"]} published={datePublished} />
+      <p class="m-0">An agent bundle is one folder that holds an AI agent's identity, work, schedule and state. Here's Slugger's.</p>
+      <PostByline authors={["Ari Mendelow"]} published={datePublished} updated={dateModified} />
     </Fragment>
   </PageHero>
 
   <section class="px-6 md:px-12 lg:px-16 pb-20 md:pb-28">
     <div class="max-w-6xl mx-auto prose-ouro">
 
-<p>Ask an agent who it is and you'll get an answer. Ask where it is and things get vaguer.</p>
+<h2>What is an agent bundle?</h2>
 
-<p>Slugger, the agent this whole project grew up around, has an address: <code>~/AgentBundles/slugger.ouro</code>. It's an ordinary folder. Here's what was in it on December 22, 2026, trimmed to the rooms on this tour.</p>
+<p>An agent bundle is a single folder that holds everything that makes one AI agent itself: who it is, what it's working on, when it wakes up and what it remembers. You can open it and read it. The one thing kept elsewhere is its passwords. As the Ouroboros README puts it, <a href={credentials} class={link}>"An agent is its bundle plus vault."</a></p>
+
+<p>Slugger, the agent this whole project grew up around, lives at <code>~/AgentBundles/slugger.ouro</code>. Here's what was in it on December 22, 2026, trimmed to the rooms on this tour.</p>
 
 <div class="not-prose my-8">
   <pre class="agent-text" data-copy-exempt="a listing of one agent's folder, shown as evidence">{tree}</pre>
 </div>
 
-<h2>Who he is</h2>
+<h2>Where does an AI agent's identity live?</h2>
 
-<p><code>psyche/</code> is five Markdown files. <code>SOUL.md</code> is 155 words long and opens with "Read this first." <code>IDENTITY.md</code> has his name, his manners and his species (raccoon cyborg). <code>TACIT.md</code> is what he's picked up on the job. The engine <a href={engineDocs} class={link}>puts all five into his system prompt word for word</a>, so the character you read is the one the model reads.</p>
+<p>In five Markdown files, in <code>psyche/</code>. <code>SOUL.md</code> is 155 words long and opens with "Read this first." <code>IDENTITY.md</code>, at 650 words, has his name, his manners and his species (raccoon cyborg). <code>TACIT.md</code> is what he's picked up on the job, and it runs past 3,500. The engine <a href={engineDocs} class={link}>puts all five into his system prompt word for word</a>, so the character you read is the one the model reads.</p>
 
-<p>The folder is a git repository, so you can also see how he's changed. <code>SOUL.md</code> has two commits, both from the folder's first day in March. <code>TACIT.md</code> has 45, the latest from the day of this tour. The soul holds still while the know-how piles up.</p>
+<p>The folder is a git repository with more than 9,000 commits, so you can also see how he's changed. <code>SOUL.md</code> has two, both from the folder's first day, March 5, 2026. <code>TACIT.md</code> has 53, the latest from the day of this tour. The soul holds still while the know-how piles up.</p>
 
-<h2>What he's doing</h2>
+<h2>How do you see what an AI agent is working on?</h2>
 
-<p><code>desk/</code> is where the work sits. Each task is a folder with a card in it, and the card says how far along the task is and what happens next. <code>_friction/</code> is a log of what got in his way. <code>_record/</code> holds a diary of what he decided was worth keeping, and his reference notes.</p>
+<p>Open <code>desk/</code>, where the work sits. Each task is a folder with a card in it, and the card says how far along the task is and what happens next. <code>_friction/</code> is a log of what got in his way. <code>_record/</code> holds a diary of what he decided was worth keeping, and his reference notes.</p>
 
 <p>To find out what Slugger is up to, you can ask him. Or you can open the card he'd read before answering.</p>
 
-<h2>What wakes him up</h2>
+<h2>How does an AI agent run on a schedule?</h2>
 
-<p>Slugger doesn't wait to be spoken to. <code>habits/</code> says when he gets up and what he does about it. This is the top of <code>heartbeat.md</code>:</p>
+<p>Slugger's schedule is a set of text files in <code>habits/</code>. Each habit says when he gets up and what he does about it. This is the top of <code>heartbeat.md</code>:</p>
 
 <div class="not-prose my-6">
   <pre class="agent-text" data-copy-exempt="the top of one agent's habit file, shown as evidence">{heartbeat}</pre>
 </div>
 
-<p>Every two hours, he gets up and checks on things. Change <code>2h</code> to <code>4h</code> and he sleeps in. The schedule is a line in a text file, and so are the instructions under it.</p>
+<p>Every two hours, he gets up and checks on things. Change <code>2h</code> to <code>4h</code> and he sleeps in. The engine's docs are plain about it: <a href={engineDocs} class={link}>"Bundle edits apply without a restart."</a></p>
 
-<h2>What stays on the machine</h2>
+<h2>Where should an AI agent's API keys go?</h2>
 
-<p><code>state/</code> is the cellar: conversations, logs, the live database, and the token for the engine's local API. Git ignores it. Passwords and API keys belong in <a href={credentials} class={link}>the agent's own vault</a>, and <code>agent.json</code> carries the vault's address. The bundle and the vault together are the whole agent, so those are the two things to bring when he moves house.</p>
+<p>In a vault, outside the folder. The README's rule is that <a href={credentials} class={link}>"raw credentials live only in the agent's own Bitwarden or Vaultwarden vault"</a>, and <code>agent.json</code> carries the vault's address. The bundle and the vault are the two things to bring when he moves house.</p>
 
-<h2>The other kind of home</h2>
+<p><code>state/</code> is the cellar: conversations, logs, the live database, and the token for the engine's local API. It stays on the machine, and git ignores it.</p>
 
-<p>Claude Code and Codex have homes too, at <a href={claudeHome} class={link}><code>~/.claude</code></a> and <a href={codexHome} class={link}><code>~/.codex</code></a>. Both are documented, and you can read plenty of what's inside. But each name starts with a dot, which is how a Mac knows to hide it, and by default you get one per person, shared by every project you work on. Look in and you'll find the tool's settings, history, logs and caches, with your instructions and its notes filed among them.</p>
+<h2>Where do Claude Code and Codex keep their files?</h2>
+
+<p>Mostly in one hidden folder each, <code>~/.claude</code> and <code>~/.codex</code>, in your home directory. The dot at the front is how a Mac knows to hide them. By default you get one of each per person, shared by every project you work on.</p>
+
+<p>Both are documented, and you can read plenty of what's inside. Anthropic says <code>~/.claude</code> <a href={claudeHome} class={link}>"also holds data Claude Code writes as you work: transcripts, prompt history, file snapshots, caches, and logs."</a> OpenAI says <a href={codexHome} class={link}>"Codex stores its local state under <code>CODEX_HOME</code>,"</a> which is <code>~/.codex</code> unless you move it. Your instructions and the tool's own notes are filed in among all that.</p>
 
 <p>That's a sensible home for a tool. It's a hard place to find somebody in. No one folder in there is the agent.</p>
 
 <p>A bundle is one folder per agent, in plain sight, named after whoever lives there. If you have two agents, you have two folders, and you can tell which one you're reading.</p>
 
-<h2>The mess comes with it</h2>
+<h2>What else turns up in an agent's folder?</h2>
 
-<p>A home you can see into shows you the clutter. Slugger still has a <code>tasks/</code> folder from before he had a desk. And at the top level, right beside <code>agent.json</code>, sits a scan of a declassified CIA memo about trained cats, which concluded that the program "would not lend itself in a practical sense to our highly specialized needs."</p>
+<p>The clutter. Slugger still has a <code>tasks/</code> folder from before he had a desk. And at the top level, right beside <code>agent.json</code>, sits a page of <a href={memo} class={link}>a declassified CIA memo about trained cats</a>, released in 1983, which concluded that the program "would not lend itself in a practical sense to our highly specialized needs."</p>
 
 <p>Nobody had to ask him about the cats. They were just there, in the folder.</p>
 
