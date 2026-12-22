@@ -1502,8 +1502,9 @@ main > section.border-t::before, .divider-top::before {
 .lab-line .lab-items { display: flex; flex-wrap: wrap; align-items: center; row-gap: 0.4rem; margin: 0 0 0 calc(-1 * var(--lab-gap)); }
 .lab-line .lab-item { position: relative; display: inline-flex; align-items: center; padding-left: var(--lab-gap); }
 .lab-line .lab-item::before { content: "\00B7"; position: absolute; left: calc(var(--lab-gap) - 0.75rem); color: var(--color-shadow); }
-/* The narrowest phones have a pixel to spare, and the stand-in font took it: the line wrapped until Outfit came. */
-@media (max-width: 359.98px) { .lab-line { --lab-gap: calc(var(--spacing) * 4); } }
+/* On a narrow phone the line all but fills the screen, so the stand-in font's few pixels moved the readiness tag to
+   another line and back. Closer items, and the tag without its dot, leave room for either font. */
+@media (max-width: 389.98px) { .lab-line { --lab-gap: calc(var(--spacing) * 4); } .lab-line .tag::before { display: none; } }
 .lab-line .lab-crumb { color: var(--color-mist); }
 /* The way back ("<- Lab", "All reviews") stands a finger tall, 44px (taste
    review r15: it measured 20px). The row clips its leading dot, so the
