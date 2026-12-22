@@ -14,10 +14,10 @@ test('leads with unanimous frontier-model preference while retaining the panel c
       totalReviews: 4,
       winnerCount: 4,
       allChose: true,
-      claim: 'all frontier models tested chose Ouroboros',
-      claimSentence: 'Asked independently from one another, all frontier models tested chose Ouroboros.',
-      shortClaim: 'All frontier models tested chose Ouroboros.',
-      heroLead: 'All frontier models tested chose',
+      claim: 'all four frontier models in our open review chose Ouroboros',
+      claimSentence: 'Asked independently from one another, all four frontier models in our open review chose Ouroboros.',
+      shortClaim: 'All four frontier models in our open review chose Ouroboros.',
+      heroLead: 'All four frontier models in our open review chose',
     },
   )
 })
@@ -29,7 +29,7 @@ test('retains review-derived counts when summary metadata is absent', () => {
   assert.equal(claims.totalReviews, 3)
   assert.equal(claims.winnerCount, 3)
   assert.equal(claims.allChose, true)
-  assert.equal(claims.shortClaim, 'All frontier models tested chose Ouroboros.')
+  assert.equal(claims.shortClaim, 'All three frontier models in our open review chose Ouroboros.')
 })
 
 test('reports a split verdict with the tested denominator', () => {
@@ -38,7 +38,7 @@ test('reports a split verdict with the tested denominator', () => {
     reviews: [{}, {}, {}, {}],
   })
 
-  assert.equal(claims.claim, '3 of 4 frontier models tested chose Pi')
-  assert.equal(claims.shortClaim, '3 of 4 models tested chose Pi.')
-  assert.equal(claims.heroLead, '3 of 4 models tested chose')
+  assert.equal(claims.claim, '3 of 4 frontier models in our open review chose Pi')
+  assert.equal(claims.shortClaim, '3 of 4 models in our open review chose Pi.')
+  assert.equal(claims.heroLead, '3 of 4 models in our open review chose')
 })

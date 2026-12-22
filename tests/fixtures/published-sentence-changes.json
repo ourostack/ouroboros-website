@@ -3590,7 +3590,7 @@
  {
   "page": "blog/what-is-agent-experience",
   "was": "Ari Mendelow · March 2026 \"I spent more time trying to get my agents back on track than we actually spent working.\" If that line feels familiar, you have already felt bad AX.",
-  "now": "Ari Mendelow · March 2026 · Updated October 2026",
+  "now": "Ari Mendelow · March 2026 · Updated December 2026",
   "why": "framing fix (Ari, 2026-10-15): UX is the parent of HX and AX; DX sits beside UX"
  },
  {
@@ -5716,5 +5716,35 @@
   "was": "Builds from the installer or the download page send anonymous usage telemetry (you can turn it off in Settings).",
   "now": "Builds from the installer or the download page send anonymous usage telemetry only if you turn it on in Settings.",
   "why": "Ouro MD telemetry became opt-in, off by default (ourostack/ouro-md#249, 2026-12-08)"
+ },
+ {
+  "page": "blog/what-is-agent-experience",
+  "was": "Asked independently from one another, all frontier models tested chose Ouroboros.",
+  "now": "Asked independently from one another, all four frontier models in our open review chose Ouroboros.",
+  "why": "the claim names its own round and count: models tested later, in the blind round, chose otherwise (2026-12-22)"
+ },
+ {
+  "page": "lab/model-reviews",
+  "was": "All frontier models tested chose Ouroboros.",
+  "now": "All four frontier models in our open review chose Ouroboros.",
+  "why": "the claim names its own round and count: models tested later, in the blind round, chose otherwise (2026-12-22)"
+ },
+ {
+  "page": "lab/why",
+  "was": "Reviews Asked independently from one another, all frontier models tested chose Ouroboros.",
+  "now": "Reviews Asked independently from one another, all four frontier models in our open review chose Ouroboros.",
+  "why": "the claim names its own round and count: models tested later, in the blind round, chose otherwise (2026-12-22)"
+ },
+ {
+  "page": "lab/why",
+  "was": "Read the reviews → The hidden tax.",
+  "now": "Later, with the names hidden, models picked Ouroboros first in 1 of 9 sessions. See the blind round → The hidden tax.",
+  "why": "the blind result now sits between the reviews link and the next section (2026-12-22)"
+ },
+ {
+  "page": "lab/model-reviews attributes",
+  "was": "Asked independently from one another, all frontier models tested chose Ouroboros. Read the full methodology and transcripts.",
+  "now": "Asked independently from one another, all four frontier models in our open review chose Ouroboros. Read the full methodology and transcripts.",
+  "why": "the claim names its own round and count: models tested later, in the blind round, chose otherwise (2026-12-22)"
  }
 ]

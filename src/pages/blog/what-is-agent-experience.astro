@@ -5,15 +5,17 @@ import PageHero from '../../components/PageHero.astro'
 import { post } from '../../data/blog.mjs'
 import { ogPathFor, pageOg } from '../../data/og'
 import modelReviews from '../../data/model-reviews.json'
-import { getModelReviewClaims } from '../../lib/model-review-claims.mjs'
+import blind from '../../data/blind-interviews.json'
+import { getBlindRoundClaim, getModelReviewClaims } from '../../lib/model-review-claims.mjs'
 
 const { title, description } = post('/blog/what-is-agent-experience/')
 
 const { claimSentence: calloutClaim } = getModelReviewClaims(modelReviews)
+const blindClaim = getBlindRoundClaim(blind)
 const reviewedHarnessCount = modelReviews.harnesses.length
 const reviewsTitle = pageOg['/lab/model-reviews'].title
 const datePublished = "2026-03-08"
-const dateModified = "2026-10-15"
+const dateModified = "2026-12-22"
 ---
 
 <Layout
@@ -104,7 +106,7 @@ const dateModified = "2026-10-15"
 
       <p><strong>A readable body.</strong> Legible runtime structure and a portable bundle boundary make it easier for the agent to understand where identity, memory, and action live.</p>
 
-      <p>If the AX framing is right, the test is whether <em>the inhabiting model itself</em> can recognize the difference. We checked. <a href="/lab/model-reviews/">{calloutClaim}</a> Each was invited to research the {reviewedHarnessCount} selected agent harnesses and pick the one it would most want to inhabit. The reasons they cited map almost exactly onto the AX dimensions in this essay.</p>
+      <p>If the AX framing is right, the test is whether <em>the inhabiting model itself</em> can recognize the difference. We checked. <a href="/lab/model-reviews/">{calloutClaim}</a> Each was invited to research the {reviewedHarnessCount} selected agent harnesses and pick the one it would most want to inhabit. The reasons they cited map almost exactly onto the AX dimensions in this essay. {blindClaim} <a href="/lab/model-reviews/#blind">See the blind round</a>.</p>
 
       <h2>A useful test</h2>
 

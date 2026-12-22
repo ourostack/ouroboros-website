@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { runInNewContext } from 'node:vm';
-import { getModelReviewClaims } from '../src/lib/model-review-claims.mjs';
+import { getBlindRoundClaim, getModelReviewClaims } from '../src/lib/model-review-claims.mjs';
 import { ownHosts, pageUrl } from '../src/data/hosts.mjs';
 
 const distDir = path.join(process.cwd(), 'dist');
@@ -71,6 +71,25 @@ test('review claims derive from the data and retain the model count in methodolo
   assert.ok(!lab.includes(claims.claimSentence), '/lab no longer repeats the claim under its heading');
   const methodology = readDistFile('lab/model-reviews/index.html').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
   assert.ok(methodology.includes(`runs the ${claims.totalReviews} selected models in parallel`));
+});
+
+test('the blind round sits beside the review claim, with every product under the bar it was set', () => {
+  const blind = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'src/data/blind-interviews.json'), 'utf8'));
+  const page = readDistFile('lab/model-reviews/index.html');
+  const text = page.replace(/<[^>]+>/g, ' ').replace(/&#39;/g, "'").replace(/\s+/g, ' ');
+  assert.match(page, /<section id="blind"/);
+  for (const { name, first, matchup, jobs } of blind.products) {
+    assert.ok(first < blind.bar, `${name} reached the bar, so the heading is wrong`);
+    assert.ok(text.includes(`${matchup} Picked first in ${first} of ${blind.sessions}`), `Missing ${name}'s blind result`);
+    assert.ok(text.includes(jobs), `Missing how ${name} did at the jobs`);
+  }
+  assert.ok(text.includes(`pick ours first in ${blind.bar} of ${blind.sessions}`));
+  // Every page that states the claim carries the blind result beside it.
+  for (const filePath of ['index.html', 'lab/index.html', 'lab/why/index.html', 'blog/what-is-agent-experience/index.html']) {
+    const html = readDistFile(filePath);
+    assert.ok(html.includes(getBlindRoundClaim(blind)), `Missing the blind result on ${filePath}`);
+    assert.match(html, /href="\/lab\/model-reviews\/#blind"/);
+  }
 });
 
 test('start links lead directly to the setup guide', () => {
