@@ -64,7 +64,8 @@ const tsColor = (scopes: string[]) => {
   if (has('entity.name.type') || has('support.class') || has('entity.name.class')) return '33'
   return null
 }
-const colorTs = async (code: string) => (await codeToTokens(code, { lang: 'ts', theme: 'github-dark', includeExplanation: true })).tokens
+// No time limit: past 500 ms on one line Shiki stops early, and a busy machine's build crashes.
+const colorTs = async (code: string) => (await codeToTokens(code, { lang: 'ts', theme: 'github-dark', includeExplanation: true, tokenizeTimeLimit: 0 })).tokens
   .map((line) => line.map((token) => {
     const color = tsColor((token.explanation ?? []).flatMap((part) => part.scopes.map((scope) => scope.scopeName)))
     // A short punctuation token such as "{}" is held whole with word joiners, so a phone never wraps inside it.

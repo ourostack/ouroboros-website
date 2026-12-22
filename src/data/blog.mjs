@@ -32,6 +32,12 @@ export const posts = [
     author: 'Ari Mendelow',
   },
   {
+    route: '/blog/open-the-folder/',
+    title: 'Open the folder, meet the agent',
+    description: "An agent bundle is one folder that holds an AI agent's identity, work, schedule and state. A tour of Slugger's, with real files, numbers and clutter.",
+    author: 'Ari Mendelow',
+  },
+  {
     route: '/blog/designing-with-your-agent/',
     title: 'The work spoke back',
     description: 'The task scanner produced 184 false errors. Before patching the parser, we asked the agent living inside the system what was actually broken.',

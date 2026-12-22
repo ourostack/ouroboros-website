@@ -159,6 +159,11 @@ export const pageOg: Record<string, OgEntry> = {
     subtitle: 'Agent Experience, persistent agents, and software designed for the agents working inside it.',
     tag: 'Blog',
   },
+  '/blog/open-the-folder': {
+    title: 'Open the folder, meet the agent.',
+    subtitle: "An Ouro agent keeps its whole self in one folder you can read. A tour of Slugger's, clutter included.",
+    tag: 'Ouroboros',
+  },
   '/blog/ouroboros-v2': {
     title: 'Ouroboros v2: the Rust engine.',
     subtitle: 'Same agents, new engine: it checks what it owes you before every reply and won’t call a reminder done until it’s sent.',
