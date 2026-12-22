@@ -116,6 +116,8 @@ const TITLE_ZONE: Record<string, [number, number, number, number]> = {
   // On its title plate, because the shelter roof and signpost rise into the top band.
   'ouroboros-website': [16, 30, 1194, 172],
   'playwright-focus-proof': [16, 30, 1194, 172],
+  // The open sky left of the balloon.
+  'slugger-balloon': [16, 14, 420, 260],
   // In the 180px sky band above the highland terrace (ourostack/.github#601).
   'shepherd': [40, 12, 960, 176],
   // The airship and the workshop stand on their title plates (230px tall: the 3:1 art is shorter at card width), the words centred down it.

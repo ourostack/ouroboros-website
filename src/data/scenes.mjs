@@ -119,6 +119,8 @@ const pages = {
   '/shepherd': { hero: 'shepherd', content: true, product: true },
   '/flow-review': { hero: 'flow-review', content: true, product: true },
   '/blog': { hero: 'gatefold' },
+  // Slugger aloft with everything he owns in one basket: the tour of his bundle.
+  '/blog/open-the-folder': { hero: 'slugger-balloon' },
   // A skylit design studio worktable: Ouro and a robot rebuilding the harness in Rust.
   '/blog/ouroboros-v2': { hero: 'ouro-ui-core' },
   // The conductor lifts a fallen branch off its own line: an agent fixing its own course, nobody called.

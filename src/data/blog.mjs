@@ -8,6 +8,12 @@
 
 export const posts = [
   {
+    route: '/blog/open-the-folder/',
+    title: 'Open the folder, meet the agent',
+    description: "An Ouro agent keeps its whole self in one folder you can open and read: who it is, what it's doing and what wakes it up. A tour of Slugger's, clutter included.",
+    author: 'Ari Mendelow',
+  },
+  {
     route: '/blog/ouroboros-v2/',
     title: 'Ouroboros v2: the Rust engine',
     description: 'Ouroboros, rebuilt in Rust for the same agents. In alpha, it checks what it owes you before every reply and rehearses a week of its life before each release.',
