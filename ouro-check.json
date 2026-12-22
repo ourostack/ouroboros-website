@@ -449,11 +449,6 @@
     "hidden-animation": [
       "an invisible element has a running endless animation: remove the animation or set animation-play-state: paused while hidden, and resume it when shown"
     ],
-    "squircle-paint": [
-      "paint shows outside the bottom left squircle corner at (160, 75)",
-      "paint shows outside the top left squircle corner at (0, 5)",
-      "paint shows outside the top left squircle corner at (4, 1)"
-    ],
     "accessible-name": [
       "control's accessible name \"Fetch   https://github.com/ourostack/ouroboros/blob/406fa8c4c7242577a445b439ddc6344ef470462a/src/arc/arc-orchestrator.ts   159 chars\" holds a hex id, \"406fa8c4c7242577a445b439ddc6344ef470462a\", which no person can read or say (standard/hx/machine-ids.md). Fix: the thing's name, a title or plain words; keep the id in code.",
       "control's accessible name \"Fetch   https://raw.githubusercontent.com/NousResearch/hermes-agent/966637323e6f90864e069dbc12755934c2c86387/README.md   7787 chars\" holds a hex id, \"966637323e6f90864e069dbc12755934c2c86387\", which no person can read or say (standard/hx/machine-ids.md). Fix: the thing's name, a title or plain words; keep the id in code.",
