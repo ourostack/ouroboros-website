@@ -152,8 +152,8 @@
    "blog/give-your-agent-a-home"
   ],
   "was": "Claude Code and Codex both create a home directory, but it's a single hidden folder you're not supposed to touch.",
-  "now": "Claude Code and Codex both create a home directory: a single hidden folder you're not supposed to touch.",
-  "ruling": "inventory"
+  "now": "Claude Code and Codex each keep a hidden home directory, …",
+  "ruling": "inventory; fact fix (2026-12-22): both vendors document the folder and ask people to edit it"
  },
  {
   "surfaces": [

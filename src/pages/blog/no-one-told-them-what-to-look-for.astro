@@ -1,0 +1,67 @@
+---
+import BlogPost from '../../layouts/BlogPost.astro'
+import ModelQuotes from '../../components/ModelQuotes.astro'
+import modelReviews from '../../data/model-reviews.json'
+import blind from '../../data/blind-interviews.json'
+import { getBlindRoundClaim, getModelReviewClaims } from '../../lib/model-review-claims.mjs'
+
+// The April run is commit c35bb4fb (its prompt, its four models, its seven harnesses).
+// Every model quote here comes from the published run's data, by the reviewer's own
+// choice of line; none is picked by hand.
+const { shortClaim } = getModelReviewClaims(modelReviews)
+const blindClaim = getBlindRoundClaim(blind)
+const april = 'https://github.com/ourostack/ouroboros-website/blob/c35bb4fb/scripts/model-reviews.cjs'
+const ours = blind.products.find((product) => product.name === 'Ouroboros')
+---
+
+<BlogPost>
+  <Fragment slot="lede">I asked four frontier models which agent harness they'd want to live in, and gave them no rubric. All four picked mine. Then we hid the names and asked three newer ones, and mine came first once in nine tries.</Fragment>
+
+<p>I had a claim I wasn't sure how to test.</p>
+
+<p>The claim was that <a href="/blog/what-is-agent-experience/">Agent Experience</a> is real: that how a system feels from the inside, to the model that has to live in it, is something you can reason about and design for. Friends nodded politely. I wanted to know whether I'd found something or only convinced myself.</p>
+
+<p>So I asked the ones who'd be moving in.</p>
+
+<h2>How do you ask a model which agent harness it prefers?</h2>
+
+<p>In April I gave four models from four vendors the same list of seven open-source harnesses, by name and repository link. Ouroboros was on it, and so were <a href="https://github.com/openclaw/openclaw">OpenClaw</a>, Claude Code, Codex CLI, Pi, OpenCode and Copilot CLI. The order was shuffled every time. Each model could search the web, open a page and submit a verdict. They worked alone.</p>
+
+<p><a href={april}>The prompt</a> told them who they were in this: "You are not evaluating these as a developer choosing a library. You are evaluating them as the model that will LIVE inside the framework long-term."</p>
+
+<p>It didn't tell them what to look for. An earlier draft had a list of things to consider, memory and identity among them. I cut it. If I'd handed them my bar, they'd have measured against my bar, and I'd have learned that they can read.</p>
+
+<h2>What did the models say?</h2>
+
+<p>All four picked Ouroboros. In September I ran it again with newer models, eleven harnesses and a frozen copy of every repository. {shortClaim} Each was asked for one line to stand for its answer. These are the September lines, exactly as they were submitted:</p>
+
+<div class="not-prose my-10"><ModelQuotes /></div>
+
+<p>Living there was my word. The rest was theirs: losing the thread, waking up, finding a way back. Nobody led with speed or price. It's what I'd been trying to say about AX for months, and I was hearing it from the other side.</p>
+
+<h2>What doesn't this prove?</h2>
+
+<p>I built one of the seven, so read this part twice.</p>
+
+<p>Four models is four models. And the prompt wasn't as neutral as I first thought. It said "persistent, long-running agent" in the first sentence, and "LIVE" in capitals. That tilts the question toward a harness built for long-running agents, and that's exactly how mine describes itself. A question about quick coding sessions might have gone differently.</p>
+
+<p>Models lean on their own, too. When researchers tested language models as judges, they found <a href="https://arxiv.org/abs/2306.05685">position, verbosity and self-enhancement biases</a>. Shuffling the order helps with the first. Nothing I did in April helps with a README that's good at describing itself.</p>
+
+<h2>What happened when the names were hidden?</h2>
+
+<p>So we tested that. Three models, newer than those four, each did the same kind of small job in three unnamed options, one of them ours, and then picked one for their next ten jobs. We set the bar before starting: ours had to come first in {blind.bar} of {blind.sessions} sessions.</p>
+
+<p>{blindClaim} Ours {ours.jobs.replace('Passed', 'passed')} A bug in our own test code ended three of the nine sessions, and they count as losses. Winning all three still wouldn't have reached the bar.</p>
+
+<p>We missed by a lot. Reading about a home and getting work done in it turned out to be different tests, and we'd only been passing the first. <a href="/lab/model-reviews/#blind">The whole blind round</a> is published next to the reviews that flatter us.</p>
+
+<h2>What I took from it</h2>
+
+<p>I still think the first test found something. Ask a model what it wants from the place it runs, leave the space blank, and it has an answer. The answers are specific, and different models give versions of the same one.</p>
+
+<p>The second test told me what that's worth. A model can love the floor plan and still trip on the stairs. If you want to know whether agents can live in your system, let them read about it, then take the name off and give them a job.</p>
+
+<p>The script is open. Run it on your own harness. Then do the part I put off.</p>
+
+  <Fragment slot="more">The verdicts, transcripts and method are in <a href="/lab/model-reviews/">the model reviews</a>. For another time we asked an agent instead of guessing, read <a href="/blog/designing-with-your-agent/">The work spoke back</a>. For the bigger picture, <a href="/blog/the-orientation-problem/">The orientation problem in personal agents</a>.</Fragment>
+</BlogPost>

@@ -22,7 +22,8 @@ const isActive = (href: string) => href === active
       </a>
 
       <div class="hidden lg:flex items-center">
-        <NavMenu client:load links={navLinks} tools={toolLinks} currentPath={currentPath} />
+        {/* The menu shows from lg up, so a phone never fetches its script. */}
+        <NavMenu client:media="(min-width: 64rem)" links={navLinks} tools={toolLinks} currentPath={currentPath} />
       </div>
 
       {/* On a phone the bar keeps the page's 24px gutter: the mark's left edge and the

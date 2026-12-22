@@ -1,19 +1,11 @@
 ---
-import Layout from '../../layouts/Layout.astro'
-import PostByline from '../../components/PostByline.astro'
-import PageHero from '../../components/PageHero.astro'
-import { post } from '../../data/blog.mjs'
-import { ogPathFor } from '../../data/og'
+import BlogPost from '../../layouts/BlogPost.astro'
 
 // A tour of one real bundle, Slugger's, read on 2026-12-22. The listing is trimmed by hand:
 // people's names, private projects and everything inside state/ stay out of it.
 // Commit counts are `git log --oneline -- psyche/<file>`, and `git rev-list --count HEAD`
 // for the whole bundle, on that day. The post carries the date it was meant for, and the
 // tour's date is the update.
-const { title, description } = post('/blog/open-the-folder/')
-const datePublished = '2026-04-25'
-const dateModified = '2026-12-22'
-const link = 'text-scale underline underline-offset-2 hover:text-glow transition-colors'
 const engineDocs = 'https://github.com/ourostack/ouroboros/blob/main/docs/architecture/rust-v2-architecture.md'
 const credentials = 'https://github.com/ourostack/ouroboros#bundles--credentials'
 const memo = 'https://nsarchive2.gwu.edu/NSAEBB/NSAEBB54/st27.pdf'
@@ -57,42 +49,12 @@ created: 2026-03-28
 keep the work moving. [...]`
 ---
 
-<Layout
-  title={`${title} | Ouro`}
-  description={description}
-  ogImage={ogPathFor('/blog/open-the-folder')}
-  canonical="https://ouroboros.bot/blog/open-the-folder/"
-  ogType="article"
->
-  <Fragment slot="head">
-    <meta name="author" content="Ari Mendelow" />
-    <meta name="keywords" content="AI agents, agent bundle, agent identity, inspectable agents, Ouroboros, Claude Code, Codex" />
-    <script type="application/ld+json" set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": title,
-      "description": description,
-      "author": { "@type": "Person", "name": "Ari Mendelow", "url": "https://linkedin.com/in/arimendelow" },
-      "publisher": { "@type": "Organization", "name": "Ouro Labs", "url": "https://ouroboros.bot" },
-      "datePublished": datePublished,
-      "dateModified": dateModified,
-      "url": "https://ouroboros.bot/blog/open-the-folder/"
-    })} />
-  </Fragment>
-
-  <PageHero eyebrow="Field note" title={title}>
-    <Fragment slot="description">
-      <p class="m-0">An agent bundle is one folder that holds an AI agent's identity, work, schedule and state. Here's Slugger's.</p>
-      <PostByline authors={["Ari Mendelow"]} published={datePublished} updated={dateModified} />
-    </Fragment>
-  </PageHero>
-
-  <section class="px-6 md:px-12 lg:px-16 pt-12 md:pt-0 pb-20 md:pb-28">
-    <div class="max-w-6xl mx-auto prose-ouro">
+<BlogPost>
+  <Fragment slot="lede">An agent bundle is one folder that holds an AI agent's identity, work, schedule and state. Here's Slugger's.</Fragment>
 
 <h2>What is an agent bundle?</h2>
 
-<p>An agent bundle is a single folder that holds everything that makes one AI agent itself: who it is, what it's working on, when it wakes up and what it remembers. You can open it and read it. The one thing kept elsewhere is its passwords. As the Ouroboros README puts it, <a href={credentials} class={link}>"An agent is its bundle plus vault."</a></p>
+<p>An agent bundle is a single folder that holds everything that makes one AI agent itself: who it is, what it's working on, when it wakes up and what it remembers. You can open it and read it. The one thing kept elsewhere is its passwords. As the Ouroboros README puts it, <a href={credentials}>"An agent is its bundle plus vault."</a></p>
 
 <p>Slugger, the agent this whole project grew up around, lives at <code>~/AgentBundles/slugger.ouro</code>. Here's what was in it on December 22, 2026, trimmed to the rooms on this tour.</p>
 
@@ -102,7 +64,7 @@ keep the work moving. [...]`
 
 <h2>Where does an AI agent's identity live?</h2>
 
-<p>In five Markdown files, in <code>psyche/</code>. <code>SOUL.md</code> is 155 words long and opens with "Read this first." <code>IDENTITY.md</code>, at 650 words, has his name, his manners and his species (raccoon cyborg). <code>TACIT.md</code> is what he's picked up on the job, and it runs past 3,500 words. The engine <a href={engineDocs} class={link}>puts all five into his system prompt word for word</a>, so the character you read is the one the model reads.</p>
+<p>In five Markdown files, in <code>psyche/</code>. <code>SOUL.md</code> is 155 words long and opens with "Read this first." <code>IDENTITY.md</code>, at 650 words, has his name, his manners and his species (raccoon cyborg). <code>TACIT.md</code> is what he's picked up on the job, and it runs past 3,500 words. The engine <a href={engineDocs}>puts all five into his system prompt word for word</a>, so the character you read is the one the model reads.</p>
 
 <p>The folder is a git repository with more than 9,000 commits, so you can also see how he's changed. <code>SOUL.md</code> has two, both from the folder's first day, March 5, 2026. <code>TACIT.md</code> has 53, the latest from the day of this tour. The soul holds still while the know-how piles up.</p>
 
@@ -120,11 +82,11 @@ keep the work moving. [...]`
   <pre class="agent-text" data-copy-exempt="the top of one agent's habit file, shown as evidence">{heartbeat}</pre>
 </div>
 
-<p>Every two hours, he gets up and checks on things. Change <code>2h</code> to <code>4h</code> and he sleeps in. The engine's docs are plain about it: <a href={engineDocs} class={link}>"Bundle edits apply without a restart."</a></p>
+<p>Every two hours, he gets up and checks on things. Change <code>2h</code> to <code>4h</code> and he sleeps in. The engine's docs are plain about it: <a href={engineDocs}>"Bundle edits apply without a restart."</a></p>
 
 <h2>Where should an AI agent's API keys go?</h2>
 
-<p>In a vault, outside the folder. The README's rule is that <a href={credentials} class={link}>"raw credentials live only in the agent's own Bitwarden or Vaultwarden vault"</a>, and <code>agent.json</code> carries the vault's address. The bundle and the vault are the two things to bring when he moves house.</p>
+<p>In a vault, outside the folder. The README's rule is that <a href={credentials}>"raw credentials live only in the agent's own Bitwarden or Vaultwarden vault"</a>, and <code>agent.json</code> carries the vault's address. The bundle and the vault are the two things to bring when he moves house.</p>
 
 <p><code>state/</code> is the cellar: conversations, logs, the live database, and the token for the engine's local API. It stays on the machine, and git ignores it.</p>
 
@@ -132,7 +94,7 @@ keep the work moving. [...]`
 
 <p>Mostly in one hidden folder each, <code>~/.claude</code> and <code>~/.codex</code>, in your home directory. The dot at the front is how a Mac knows to hide them. By default you get one of each per person, shared by every project you work on.</p>
 
-<p>Both are documented, and you can read plenty of what's inside. Anthropic says <code>~/.claude</code> <a href={claudeHome} class={link}>"also holds data Claude Code writes as you work: transcripts, prompt history, file snapshots, caches, and logs."</a> OpenAI says <a href={codexHome} class={link}>"Codex stores its local state under <code>CODEX_HOME</code>,"</a> which is <code>~/.codex</code> unless you move it. Your instructions and the tool's own notes are filed in among all that.</p>
+<p>Both are documented, and you can read plenty of what's inside. Anthropic says <code>~/.claude</code> <a href={claudeHome}>"also holds data Claude Code writes as you work: transcripts, prompt history, file snapshots, caches, and logs."</a> OpenAI says <a href={codexHome}>"Codex stores its local state under <code>CODEX_HOME</code>,"</a> which is <code>~/.codex</code> unless you move it. Your instructions and the tool's own notes are filed in among all that.</p>
 
 <p>That's a sensible home for a tool. It's a hard place to find somebody in. No one folder in there is the agent.</p>
 
@@ -140,19 +102,9 @@ keep the work moving. [...]`
 
 <h2>What else turns up in an agent's folder?</h2>
 
-<p>The clutter. Slugger still has a <code>tasks/</code> folder from before he had a desk. And at the top level, right beside <code>agent.json</code>, sits a page of <a href={memo} class={link}>a declassified CIA memo about trained cats</a>, released in 1983, which concluded that the program "would not lend itself in a practical sense to our highly specialized needs."</p>
+<p>The clutter. Slugger still has a <code>tasks/</code> folder from before he had a desk. And at the top level, right beside <code>agent.json</code>, sits a page of <a href={memo}>a declassified CIA memo about trained cats</a>, released in 1983, which concluded that the program "would not lend itself in a practical sense to our highly specialized needs."</p>
 
 <p>Nobody had to ask him about the cats. They were just there, in the folder.</p>
 
-    </div>
-  </section>
-
-  <section class="px-6 md:px-12 lg:px-16 pt-12 md:pt-16 pb-16 md:pb-24">
-    <div class="max-w-6xl mx-auto lg:flex lg:items-baseline lg:justify-between lg:gap-12">
-      <p class="text-sm text-mist leading-relaxed">
-        <a href="/blog/give-your-agent-a-home/" class={link}>Give your agent a home</a> makes the case for bundles. <a href="/lab/docs/bundles-and-psyche/" class={link}>The docs on psyche files</a> help you read your own agent's.
-      </p>
-      <a href="/blog/" class="hit inline-block mt-8 lg:mt-0 shrink-0 text-sm text-shadow hover:text-mist transition-colors whitespace-nowrap">&larr;&nbsp;Back to blog</a>
-    </div>
-  </section>
-</Layout>
+  <Fragment slot="more"><a href="/blog/give-your-agent-a-home/">Give your agent a home</a> makes the case for bundles, and <a href="/blog/structured-psyche/">A structured psyche, not a junk drawer</a> for five files instead of one. <a href="/lab/docs/bundles-and-psyche/">The docs on psyche files</a> help you read your own agent's.</Fragment>
+</BlogPost>

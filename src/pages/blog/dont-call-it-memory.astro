@@ -1,0 +1,65 @@
+---
+import BlogPost from '../../layouts/BlogPost.astro'
+---
+
+<BlogPost>
+  <Fragment slot="lede">Most of what's sold as AI agent memory is note-taking and search. Both are useful. Neither is remembering, and calling them memory gets the design wrong.</Fragment>
+
+<p>Claude Code's status line told me what it had just done in one of my sessions:</p>
+
+<div class="not-prose my-6"><pre class="agent-text" data-copy-exempt="one session's status line, shown as evidence">Read 1 file, recalled 1 memory, searched memories, wrote 2 memories</pre></div>
+
+<p>Read it again. The agent recalled a memory. It searched memories. It <em>wrote</em> two of them. Every one of those is something it had to decide to do.</p>
+
+<p>Memory is what you have. If you're writing it down, it's a note. You might look at the note later, or something might put it in front of you at the right moment, and both of those are search.</p>
+
+<h2>What is memory, really?</h2>
+
+<p>When you run into someone you met at a party, you don't look them up under <em>parties.txt</em>. You see their face and it's already there. By the time you notice you're remembering, the work is done.</p>
+
+<p>Here's what the industry sells under the same word:</p>
+
+<ul>
+  <li><strong>The vector store.</strong> The agent decides it might need something, runs a query and reads the results. That's a database.</li>
+  <li><strong>The save-to-memory tool.</strong> The agent decides something is worth keeping and writes it down. That's a notebook.</li>
+  <li><strong>The conversation so far.</strong> That's working context, and it runs out.</li>
+  <li><strong>The summary of earlier turns.</strong> That's compaction.</li>
+  <li><strong>Automatic recall.</strong> The system guesses what's relevant and adds it to the prompt before the agent reads it. That's search moved one step earlier. When the guess is good, it saves a trip. When it's wrong, the agent never learns what it missed.</li>
+</ul>
+
+<p>The careful people say so. The MemGPT paper only claims to "<a href="https://arxiv.org/abs/2310.08560">provide the appearance of large memory resources</a>" by moving data between fast and slow storage.</p>
+
+<h2>Why does the word matter?</h2>
+
+<p>Memory means it's there. If it's there, why is the agent checking? So when it forgets, the agent gets the blame, and somebody adds "check memory before responding" to the prompt. A few weeks later it's "check memory before EVERY response." Then there's a hook. The prompt fills up with reminders that only exist because of a name.</p>
+
+<p>It confuses the agent, too. Tell an agent it has memory, and it'll wonder why it keeps forgetting. Tell it "you have a diary you write and look things up in," and it writes, and it looks things up.</p>
+
+<p>And it hides how much is left to do. On <a href="https://arxiv.org/abs/2410.10813">LongMemEval</a>, commercial assistants and long-context models lost 30% of their accuracy when they had to hold on to things across sessions. If everyone agrees that memory is a solved feature with a checkbox, nobody goes looking for that 30%.</p>
+
+<h2>What should an agent do when the context window fills up?</h2>
+
+<p>I picture the conversation as a grinding wheel. The work presses against it, and what comes off is mostly heat. Now and then there's a spark, and an alert agent catches it and writes it down before it goes out.</p>
+
+<p>So Ouroboros has one rule for a full window: <a href="https://github.com/ourostack/ouroboros/blob/main/docs/design/context.md">drop the oldest messages, and summarize nothing</a>. A summary quietly rewrites what was said, and a summary of a summary drifts further. When you drop the old messages, what's still in the window is exactly what was said.</p>
+
+<p>Whatever should outlast the window, the agent writes down as it goes: a diary line, a note on a friend, a promise it made. The harness doesn't write any of it on the agent's behalf. If the agent didn't put it somewhere, it isn't there.</p>
+
+<p>That costs something. Sometimes an agent will wish it had written a thing down. But what it did keep, it meant to keep, and it's the only one who could tell in the moment what was worth it. <a href="/blog/trust-the-agent/">Trust the agent</a> with that.</p>
+
+<h2>What to call it instead</h2>
+
+<ul>
+  <li>The vector store is a <strong>document store</strong>, or just RAG.</li>
+  <li>The conversation is the <strong>working context</strong>.</li>
+  <li>The save tool writes a <strong>note</strong>, or a diary entry.</li>
+  <li>The retrieval tool <strong>searches</strong>. Say what it searches.</li>
+  <li>The summary is <strong>compaction</strong>. We already had a word.</li>
+</ul>
+
+<p>I haven't won this one in my own house. The search tool in <a href="/blog/ouroboros-v2/">Ouroboros v2</a> is called <code>recall_memory</code>. What it does is search a store and cite the records it found, and I'd still like it to say so.</p>
+
+<p>If the agent had to call a function to remember it, it didn't remember it. It looked it up. That's a perfectly good thing to do, and it deserves its own name.</p>
+
+  <Fragment slot="more">For where the diary lives, see <a href="/blog/give-your-agent-a-home/">Give your agent a home</a>. For the wider problem, <a href="/blog/the-orientation-problem/">The orientation problem in personal agents</a>.</Fragment>
+</BlogPost>
