@@ -5,13 +5,15 @@ import Glossary from '../../components/Glossary.astro'
 import OuroborosRing from '../../components/OuroborosRing.astro'
 import modelReviews from '../../data/model-reviews.json'
 import { ogPathFor } from '../../data/og'
-import { getModelReviewClaims } from '../../lib/model-review-claims.mjs'
+import blind from '../../data/blind-interviews.json'
+import { getBlindRoundClaim, getModelReviewClaims } from '../../lib/model-review-claims.mjs'
 
 const headline = "Why persistence isn't enough for AI agents"
 const title = `${headline} | Ouro`
 const description = 'Why persistent agents need structured identity, automatic memory recall, per-person relationships, and cross-session continuity.'
 
 const { claimSentence: calloutClaim } = getModelReviewClaims(modelReviews)
+const blindClaim = getBlindRoundClaim(blind)
 
 const psycheFiles = [
   { file: 'SOUL.md', role: 'What you are.', desc: 'Core invariants and temperament.' },
@@ -74,6 +76,7 @@ const organs = [
           Read the reviews →
         </span>
       </a>
+      <p class="mt-6 text-mist text-base">{blindClaim} <a href="/lab/model-reviews/#blind" class="text-scale underline underline-offset-4 decoration-scale/40 hover:text-glow">See the blind round &rarr;</a></p>
     </div>
     </div>
   </section>
