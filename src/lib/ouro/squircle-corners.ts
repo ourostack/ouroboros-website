@@ -89,7 +89,12 @@ function squircleCorners(): { postcssPlugin: string; OnceExit(root: unknown): vo
       root.walkRules((rule) => {
         if (skipped(rule)) return;
         const corners = cornersOf(rule);
-        if (!corners.some((c) => c !== null && !isRound(c, rule))) return;
+        if (!corners.some((c) => c !== null && !isRound(c, rule))) {
+          const own = (rule.nodes ?? []).some((d) => d.type === "decl" && d.prop === "corner-shape");
+          // A rule that rounds every corner fully draws round in its own layer, so it beats ouro-base's squircle and preflight's alike.
+          if (!own && corners.every((c) => c !== null && isRound(c, rule))) rule.append!({ prop: "corner-shape", value: "round" });
+          return;
+        }
         // A corner squared to 0 draws no curve, so only a rule with a squircle corner makes a fallback host: Tailwind's
         // preflight squares every button and input, and a fully round class on one of them must keep its own corners and
         // outline. A native engine still gets corner-shape there, so an element an app rounds inline draws a squircle.
@@ -125,6 +130,7 @@ function squircleCorners(): { postcssPlugin: string; OnceExit(root: unknown): vo
         }
       }
       // A host that sets --sq-hold on itself holds its squircle by that share: only its own rule reads the variable, so every other host keeps the literal factor.
+      // It also keeps the border layer's overlap at 1px: its held circle already sits closer to a capsule, so a radius-scaled seam would widen a translucent rim.
       const holds = new Map<Node, Set<string>>();
       root.walkRules((rule) => {
         if (skipped(rule) || !(rule.nodes ?? []).some((d) => d.type === "decl" && d.prop === "--sq-hold")) return;
@@ -134,7 +140,7 @@ function squircleCorners(): { postcssPlugin: string; OnceExit(root: unknown): vo
       });
       for (const [parent, set] of holds) {
         const radius = ["tl", "tr", "br", "bl"].map((k) => held(`var(--sq-${k})`, "var(--sq-hold)")).join(" ");
-        parent.append({ name: "supports", params: MISSING, nodes: [{ selector: [...set].join(","), nodes: [{ prop: "border-radius", value: radius }] }] });
+        parent.append({ name: "supports", params: MISSING, nodes: [{ selector: [...set].join(","), nodes: [{ prop: "border-radius", value: radius }, { prop: "--sq-seam", value: "1px" }] }] });
       }
       if (selectors.size + lone.size + native.size + nativeLone.size === 0) {
         // A stroke alone still reads --sq-m, so it needs the property's initial value.
@@ -515,7 +521,7 @@ type Sides = [string, string, string, string];
  * edges sit `shift` outside the host's. A corner keeps its curve's centre: its box runs from `out` outside the edge to the
  * radius inside it, as an engine grows a squircle for an outline and shrinks it for a border's inner edge.
  */
-function squircle(out: Sides, shift = "0px", start = "move to", reverse = false, radiusOf?: (corner: string) => string): string {
+function squircle(out: Sides, shift = "0px", start = "move to", reverse = false, stroke = false): string {
   const [top, right, bottom, left] = out;
   // Each corner as [key, its vertical side's growth, its horizontal side's growth, right?, bottom?, the order of its own axes].
   const corners = [["tl", left, top, false, false], ["tr", right, top, true, false], ["br", right, bottom, true, true], ["bl", left, bottom, false, true]] as const;
@@ -523,13 +529,15 @@ function squircle(out: Sides, shift = "0px", start = "move to", reverse = false,
   const zero = (v: string) => v === "0px";
   const at = (offset: string, far: boolean) => {
     const terms = [...(zero(shift) ? [] : [shift]), ...(offset ? [offset] : [])];
-    if (far) return `calc(100% - ${terms.join(" - ") || "0px"})`;
+    if (far) return `calc(${stroke ? "var(--sq-f)" : "100%"} - ${terms.join(" - ") || "0px"})`;
     return terms.length ? `calc(${terms.join(" + ")})` : "0px";
   };
   const points = corners.flatMap(([k, ex, ey, far, low], i) => {
     // A radius past half the box is drawn at half, as the engines scale radii that overlap (exact for a square box), and one
-    // shrunk past zero is a square corner.
-    const radius = radiusOf?.(k) ?? `min(var(--sq-${k}, 0px), ${zero(shift) ? "var(--sq-m)" : `var(--sq-m) - ${shift}`})`;
+    // shrunk past zero is a square corner. Keeping 50% (minus shift on an inset layer) beside var(--sq-m) guarantees neither
+    // axis ever crosses half the box even when --sq-m is stale or wider than an axis, and stops a host-sized --sq-m from
+    // having shift subtracted off it.
+    const radius = stroke ? `var(--sq-r-${k})` : `min(var(--sq-${k}, 0px), var(--sq-m), ${zero(shift) ? "50%" : `50% - ${shift}`})`;
     const axis = (grow: string, t: number) => {
       const size = zero(grow) ? radius : `max(0px, ${radius} + ${grow})`;
       const scaled = t === 0 ? "" : t === 1 ? size : `${t} * ${size}`;
@@ -563,21 +571,18 @@ const RING_OUTER = `(var(--sq-oo) + ${RING_WIDTH})`;
 /** How far the ring's layer reaches outside the host's border box: room for any ring Ouro draws. */
 const REACH = "16px";
 
-const STROKE_SIDES = ["top", "right", "bottom", "left"] as const;
-const STROKE_CORNERS = ["tl", "tr", "br", "bl"] as const;
-
-// The stroke names its radii and widths once, as custom properties on the host, so its two long subpaths stay short.
+// Both contours share the far edge, radii and widths. Without ouro-base the edge stays at the full, unsnapped extent.
 function strokeVars(): [string, string][] {
   return [
-    ...STROKE_CORNERS.map((k): [string, string] => [`--sq-r-${k}`, `min(var(--sq-${k}, 0px), var(--sq-m))`]),
-    ...STROKE_SIDES.map((side): [string, string] => [`--sq-s-${side}`, `calc(-1 * clamp(0px, var(--ouro-squircle-stroke-${side}, 1px), 50%))`]),
+    ["--sq-f", "var(--ouro-sf, 100%)"],
+    ...KEYS.map((k): [string, string] => [`--sq-r-${k}`, `min(var(--sq-${k}, 0px), var(--sq-m), 50%)`]),
+    ...sideNames.map((side): [string, string] => [`--sq-s${side[0]}`, `calc(-1 * clamp(0px, var(--ouro-squircle-stroke-${side}, 1px), 50%))`]),
   ];
 }
 
 function strokePath(): string {
-  const radius = (k: string) => `var(--sq-r-${k})`;
-  const widths = STROKE_SIDES.map((side) => `var(--sq-s-${side})`) as Sides;
-  return `shape(evenodd ${squircle(uniform("0px"), "0px", "from", false, radius)}, ${squircle(widths, "0px", "move to", false, radius)})`;
+  const widths = sideNames.map((side) => `var(--sq-s${side[0]})`) as Sides;
+  return `shape(evenodd ${squircle(uniform("0px"), "0px", "from", false, true)}, ${squircle(widths, "0px", "move to", false, true)})`;
 }
 
 // The host's clip, nonzero: everything outside its box (a shadow, an outline, overflow), the squircle inside it, and the focus
@@ -638,12 +643,16 @@ function ringHost(): object[] {
 
 /**
  * The host's padding box, from its rounded border's inner edge: the layer starts where that border stops, overlapping it by
- * SEAM along the arcs (a host may shrink it with --sq-seam, as a state wash does so it is not painted twice there) so the background cannot show between them, and stays inside the padding box, which an
- * overflow: hidden host clips to.
+ * seam(k) along the arcs (a host may override it with --sq-seam, as a state wash does so it is not painted twice there) so
+ * the background cannot show between them, and stays inside the padding box, which an overflow: hidden host clips to.
+ * Shrinking a circle's radius by s shifts its arc outward by (1 - cos θ) * s, which thins as the radius grows; scaling the
+ * default seam with the corner radius (at least 1px) closes the subpixel anti-aliasing seam on larger controls such as Select.
+ * @claim "Shrinking a circle's radius by s" scripts/squircle-corners.test.mjs verify:testExists(scripts/squircle-corners.test.mjs::squircle corners: the border layer's overlap with the padding box is --sq-seam, scaling with the corner radius by default, and a state wash mixes the state into the layer, and thins the overlap, only for a translucent outline border (bdw))
  */
 function paddingBox(): string {
   const [t, r, b, l] = DRAWN;
-  const inner = (k: string, side: string) => `max(0px, ${held(`var(--sq-${k})`)} - ${side} - ${SEAM})`;
+  const seam = (k: string) => `var(--sq-seam, max(1px, 0.14 * min(var(--sq-${k}), 50%)))`;
+  const inner = (k: string, side: string) => `max(0px, ${held(`var(--sq-${k})`)} - ${side} - ${seam(k)})`;
   const x = (offset: string, far: boolean) => (far ? `calc(100% - ${r} - ${offset})` : `calc(${l} + ${offset})`);
   const y = (offset: string, far: boolean) => (far ? `calc(100% - ${b} - ${offset})` : `calc(${t} + ${offset})`);
   const arc = (k: string, w: string, h: string) => `of ${inner(k, w)} ${inner(k, h)} cw`;
@@ -655,8 +664,6 @@ function paddingBox(): string {
     `vline to ${y(inner("tl", t), false)}`, `arc to ${x(inner("tl", l), false)} ${y("0px", false)} ${arc("tl", l, t)}`, "close",
   ].join(", ");
 }
-
-const SEAM = "var(--sq-seam, 1px)";
 
 /** The border's inner corners: the border's colour between the rounded border's inner edge and the inner squircle. */
 function borderLayer(): object[] {
