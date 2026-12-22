@@ -18,6 +18,9 @@ const moved = [
   [/^\/sitemap\.xml$/, '/sitemap-index.xml'],
   // Ouro HX's page joined the Ouro UI site, its one home for HX, UI and AX (Ari, 2026-11-07: "let's unify").
   [/^\/ouro-hx(?:\/(?:index\.html)?)?$/, 'https://ui.ouroboros.bot/'],
+  // Anyhoo's site is ourostack/anyhoo's docs/, on GitHub Pages. The app and its listing link here, so a repository
+  // rename can't break them (Pages addresses don't redirect).
+  [/^\/anyhoo(\/.*)?$/, 'https://ourostack.github.io/anyhoo$1'],
 ]
 
 /** The new path for an old one, or null. Page paths end in a slash, so a

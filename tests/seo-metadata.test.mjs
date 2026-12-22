@@ -290,6 +290,9 @@ test('old URLs redirect to their new homes and published posts keep theirs', asy
   for (const old of ['/ouro-hx', '/ouro-hx/', '/ouro-hx/index.html']) assert.equal(redirectFor(old), 'https://ui.ouroboros.bot/', old);
   for (const old of ['/og/og-ouro-hx.jpg', '/og/og-ouro-hx.png']) assert.equal(redirectFor(old), 'https://ui.ouroboros.bot/og/home.jpg', old);
   assert.equal(redirectFor('/ouro-hx-other/'), null);
+  // Anyhoo's pages keep this address whatever its repository is called.
+  for (const p of ['/', '/privacy/', '/support/']) assert.equal(redirectFor(`/anyhoo${p}`), `https://ourostack.github.io/anyhoo${p}`);
+  assert.equal(redirectFor('/anyhoo'), 'https://ourostack.github.io/anyhoo/');
   assert.ok(!fs.existsSync(path.join(distDir, 'ouro-hx')), 'ouro-hx/ is still built, so its static page would answer before the redirect');
 });
 
