@@ -9,8 +9,9 @@ export function distPath(relativePath) {
   return path.join(distDir, relativePath);
 }
 
+// A page as its words read: the no-break space that holds a block's last two words together (src/lib/hold-last-words.mjs) is a space.
 export function readDist(relativePath) {
-  return fs.readFileSync(distPath(relativePath), 'utf8');
+  return fs.readFileSync(distPath(relativePath), 'utf8').replaceAll('&nbsp;', ' ');
 }
 
 export function distExists(relativePath) {

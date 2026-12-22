@@ -1202,7 +1202,7 @@ a.underline:hover { text-decoration-color: currentColor; text-decoration-thickne
    a size, so a file name like "agent-orientation-substrate.md" fits a line of
    its own instead of breaking at a hyphen (taste review r18, at 320 on
    /lab/model-reviews/). */
-@media (max-width: 359.98px) { .prose-ouro code.code-long:not(pre code), code.code-long:not(pre code) { font-size: min(0.85em, 4vw); } }
+@media (max-width: 359.98px) { .prose-ouro code.code-long:not(pre code), code.code-long:not(pre code) { font-size: 0.75rem; } }
 .tok { white-space: nowrap; }
 /* A hyphenated compound longer than HYPHEN_WHOLE_MAX (src/lib/code-wrap.mjs)
    moves to the next line whole whenever it fits there, and breaks at a hyphen
@@ -1498,10 +1498,13 @@ main > section.border-t::before, .divider-top::before {
 /* The line sits in the same centred column as the heading below it (taste
    review r5: a bare margin here overrode mx-auto and left it 80px to the left).
    Clipped at the column's edge, with a sliver of room for focus rings. */
-.lab-line { overflow: hidden; overflow: clip; overflow-clip-margin: 0.25rem; padding-block: calc(var(--spacing) * 1); margin-block: calc(var(--spacing) * -1); }
-.lab-line .lab-items { display: flex; flex-wrap: wrap; align-items: center; row-gap: 0.4rem; margin: 0 0 0 calc(var(--spacing) * -5); }
-.lab-line .lab-item { position: relative; display: inline-flex; align-items: center; padding-left: calc(var(--spacing) * 5); }
-.lab-line .lab-item::before { content: "\00B7"; position: absolute; left: 0.5rem; color: var(--color-shadow); }
+.lab-line { --lab-gap: calc(var(--spacing) * 5); overflow: hidden; overflow: clip; overflow-clip-margin: 0.25rem; padding-block: calc(var(--spacing) * 1); margin-block: calc(var(--spacing) * -1); }
+.lab-line .lab-items { display: flex; flex-wrap: wrap; align-items: center; row-gap: 0.4rem; margin: 0 0 0 calc(-1 * var(--lab-gap)); }
+.lab-line .lab-item { position: relative; display: inline-flex; align-items: center; padding-left: var(--lab-gap); }
+.lab-line .lab-item::before { content: "\00B7"; position: absolute; left: calc(var(--lab-gap) - 0.75rem); color: var(--color-shadow); }
+/* On a narrow phone the line all but fills the screen, so the stand-in font's few pixels moved the readiness tag to
+   another line and back. Closer items, and the tag without its dot, leave room for either font. */
+@media (max-width: 389.98px) { .lab-line { --lab-gap: calc(var(--spacing) * 4); } .lab-line .tag::before { display: none; } }
 .lab-line .lab-crumb { color: var(--color-mist); }
 /* The way back ("<- Lab", "All reviews") stands a finger tall, 44px (taste
    review r15: it measured 20px). The row clips its leading dot, so the

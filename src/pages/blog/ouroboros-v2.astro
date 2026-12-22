@@ -61,7 +61,7 @@ const npm = 'https://www.npmjs.com/package/@ouro.bot/cli'
 
 <p>Patching around a Node runtime cannot fix its floor, so we rebuilt the engine in Rust under <a href={engineDir} class={link}><code class="model-code">engine/</code></a>. Waves 1 and 2 brought it level with v1. Wave 3 is about living with it.</p>
 
-<div class="not-prose my-10 grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+<div class="not-prose my-10 grid min-[360px]:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
   {v2Stats.map((item) => (
     <div class="grid content-start gap-1 pt-4 border-t border-border">
       <div class="font-display text-3xl md:text-4xl leading-none text-scale">{item.value}</div>

@@ -288,7 +288,7 @@ jobs:
 
       # Exits 0 when clean and 3 on findings; each finding has a captioned close-up in findings/.
       - name: Ouro check, shard ${{ matrix.shard }} of 8
-        run: node "$OURO_CHECK" dist --sizes 390x844,1440x900,3840x2160 --out ouro-check --shard "${{ matrix.shard }}/$SHARDS"
+        run: node "$OURO_CHECK" dist --sizes 320x640,390x844,1440x900,3840x2160 --out ouro-check --shard "${{ matrix.shard }}/$SHARDS"
 
       - name: Summary
         if: ${{ !cancelled() }}

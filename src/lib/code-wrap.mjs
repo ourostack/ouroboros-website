@@ -30,6 +30,7 @@
 // scripts/text-breaks.mjs checks the result in a real browser.
 import fs from 'node:fs';
 import { glueArrows } from './glue-arrows.mjs';
+import { holdLastWords } from './hold-last-words.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -305,7 +306,7 @@ export default function codeWrap() {
       'astro:build:done': ({ dir }) => {
         for (const file of htmlFiles(fileURLToPath(dir))) {
           const html = fs.readFileSync(file, 'utf8');
-          const next = glueArrows(wrapCode(html));
+          const next = holdLastWords(glueArrows(wrapCode(html)));
           if (next !== html) fs.writeFileSync(file, next);
         }
       },
