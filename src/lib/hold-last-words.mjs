@@ -7,7 +7,7 @@
 const WORD = 20;
 const LINE = 28;
 const INLINE = '(?:<\\/?(?:span|a|em|strong|b|i|code|small)\\b[^>]*>|<wbr>)*';
-const LAST_SPACE = new RegExp(`([^\\s<>]+)(${INLINE})\\s+(${INLINE})([^\\s<>]{1,${WORD}})(?=${INLINE}[^\\s<>]{0,3}${INLINE}\\s*<\\/(?:p|li|dd|figcaption|blockquote)>)`, 'g');
+const LAST_SPACE = new RegExp(`([^\\s<>]+)(${INLINE})\\s+(${INLINE})([^\\s<>]{1,${WORD}})(?=${INLINE}(?:&\\w+;|[^\\s<>]{0,3})${INLINE}\\s*<\\/(?:p|li|dd|figcaption|blockquote)>)`, 'g');
 const BLOCK = /<(?:p|li|dd|figcaption|blockquote)\b[^>]*>/g;
 const length = (word) => word.replace(/&#?\w+;/g, 'x').length;
 

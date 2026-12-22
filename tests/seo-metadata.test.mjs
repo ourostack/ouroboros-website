@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
+import { readDist as readDistFile } from './support/dist.mjs';
 import { runInNewContext } from 'node:vm';
 import { getBlindRoundClaim, getModelReviewClaims } from '../src/lib/model-review-claims.mjs';
 import { ownHosts, pageUrl } from '../src/data/hosts.mjs';
@@ -39,10 +40,6 @@ const routes = [
   ['/privacy/', 'privacy/index.html'],
   ['/terms/', 'terms/index.html'],
 ];
-
-function readDistFile(relativePath) {
-  return fs.readFileSync(path.join(distDir, relativePath), 'utf8');
-}
 
 function extractCanonical(html) {
   const match = html.match(/<link rel="canonical" href="([^"]+)"/);
