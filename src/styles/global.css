@@ -1202,7 +1202,7 @@ a.underline:hover { text-decoration-color: currentColor; text-decoration-thickne
    a size, so a file name like "agent-orientation-substrate.md" fits a line of
    its own instead of breaking at a hyphen (taste review r18, at 320 on
    /lab/model-reviews/). */
-@media (max-width: 359.98px) { .prose-ouro code.code-long:not(pre code), code.code-long:not(pre code) { font-size: min(0.85em, 4vw); } }
+@media (max-width: 359.98px) { .prose-ouro code.code-long:not(pre code), code.code-long:not(pre code) { font-size: 0.75rem; } }
 .tok { white-space: nowrap; }
 /* A hyphenated compound longer than HYPHEN_WHOLE_MAX (src/lib/code-wrap.mjs)
    moves to the next line whole whenever it fits there, and breaks at a hyphen
