@@ -1,6 +1,6 @@
 {
-  "tag": "v1.3.1310",
-  "tagCommit": "09567a5a2bc4b1a71ee118b4bbdd28aab76e5311",
+  "tag": "v1.3.1311",
+  "tagCommit": "1af1c4dcbe918e5f67a2f75194104d9237053e9a",
   "files": {
     "lib/ouro/ax/ax-command.ts": "b4b9a37f357db080190f3dd8384ab2b61dcbc2b2677c0eefc707c2e3b5672edc",
     "lib/ouro/ax/ax-moved.d.ts": "878ff338c7eb2c273854635c354c6bbfc63a8536e33ea5db5b14f770c2353445",
@@ -45,7 +45,7 @@
     "scripts/ouro/check/first-run.ts": "0f87e0ae7d50ec6e02bcfff52f9b842fcde15501054ad0ab8aa3a76cbc3bc7f0",
     "scripts/ouro/check/in-page.ts": "5203c7735f70383380dbe6ed18ff63367ff631e7f0507418baa5aaf5ca46a728",
     "scripts/ouro/check/interaction-check.ts": "0260e8431821dd21522979b0198d3898e37024100fb4af8d3c36f3cae7917285",
-    "scripts/ouro/check/layout-check.ts": "ff0c5f0c5d3aba58d3108944817b73d97b14bda9aa0b7525369f5aeac4ebf10a",
+    "scripts/ouro/check/layout-check.ts": "a559f4032271c26972cad01c8c0d0874d0d66cc418a2cec1338518d227fdcdaa",
     "scripts/ouro/check/measure.ts": "d55b087eb8627e2cadd096fdbf839de21117dbe032cd3826fb8e8be50cc40b27",
     "scripts/ouro/check/motion-check.ts": "3edb03043c6b449a3eaa23788f32a641bc8e17556d16e05e37df934d0f1647b5",
     "scripts/ouro/check/new-rules.json": "5238d6c31efcbfaf2af3251e8891cfbf3cd41b30a154c17016c4aea837dcd3a1",
@@ -112,7 +112,7 @@
     "src/lib/ouro/control-ref.ts": "1bbe41198b08459b212158edfc9b0a1068ef0585caa8a5e8e7832495ad3dfe30",
     "src/lib/ouro/copy-text.ts": "b24a93a4d53b6d0eb029382f68cca06892ef921170e1a04796c6d2298915c1a1",
     "src/lib/ouro/current-path.ts": "bbb63ed157c7458ddec1d11ccf615da1f0978a5f224eeffb7c8fe0ab7a2cc3f6",
-    "src/lib/ouro/dev.ts": "46304ea4502e0efb877320d16dd8269788624051d0252fc144a927d8d6784a4b",
+    "src/lib/ouro/dev.ts": "5e82f5741549bb0b4b80662273a5c28e7e38c2d66500f3c90f6805799c62e050",
     "src/lib/ouro/disabled-reason.tsx": "72737119caf8070444f18b17baacbc7b604368c692046e15e3ebd0236b31a3e0",
     "src/lib/ouro/env.d.ts": "b9b1f9fbff01e0acecd2452110007846804d4d30e159a302f56312d2771fe90c",
     "src/lib/ouro/exit-handoff.ts": "8b13e98848eca48eca5d247e3d7aad5980f3c0f2cc8a1f081631924d13ebf426",
