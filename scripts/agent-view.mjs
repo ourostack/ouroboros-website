@@ -36,7 +36,7 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
     const p = await ctx.newPage();
     await p.route(/\.(?:avif|webp|jpg|png|mp4|webm)$/, (r) => r.abort());
     await p.goto(`${base}/`, { waitUntil: 'load' });
-    await p.waitForFunction(() => !document.querySelector('astro-island[ssr]'), null, { timeout: 15000 });
+    await p.waitForFunction(() => !document.querySelector('.agent-view-switch astro-island[ssr]'), null, { timeout: 15000 });
     const sw = p.getByRole('switch', { name: 'Agent view' });
     if (!(await sw.isVisible())) fail('no visible switch named "Agent view"');
     if (await p.locator('.agent-view-fallback').isVisible()) fail('the no-script link shows beside the switch');

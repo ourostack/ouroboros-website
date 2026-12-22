@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
+import { posts } from '../src/data/blog.mjs';
 import { readDist, textOf, hrefsOf, distExists, listHtmlFiles, distDir, loadDenyList } from './support/dist.mjs';
 
 // Copy deck round 2 (2026-10-11): "Story" leaves the nav, and "Try it" joins it.
@@ -644,10 +645,7 @@ test('approach page carries no source notes, comments or local paths', () => {
 test('the blog index lists every post, old and new, at /blog/', () => {
   const html = readDist('blog/index.html');
   const hrefs = hrefsOf(html);
-  for (const slug of ['trust-the-agent', 'take-the-agents-seat', 'stop-being-the-glue', 'designing-with-your-agent', 'what-is-agent-experience', 'give-your-agent-a-home', 'build-ai-agent-from-scratch']) {
-    assert.ok(hrefs.includes(`/blog/${slug}/`), `Blog index is missing ${slug}`);
-    assert.ok(distExists(`blog/${slug}/index.html`), `${slug} is not built at /blog/`);
-  }
+  for (const { route } of posts) assert.ok(hrefs.includes(route), `Blog index is missing ${route}`);
   assert.match(textOf(html), /Dispatches from the serpent\./);
 });
 
@@ -661,7 +659,7 @@ test('the two essays are the 2026-10-11 essays deck, with their bylines and end 
     // Ari's review, 2026-10-24: TTFA is said mostly to agents building tools for agents.
     `I say "TTFA" a lot, and mostly to agents. I already work this way myself: the agent I build with runs without stopping to ask my permission for every command.`,
     'What it should do instead is simpler.',
-    'The country of geniuses', 'The three stories', 'What it shows you', 'Your one job',
+    'How capable are AI agents today?', "Why we don't delegate to AI agents", 'What happens when you let the agent work', "What's left for you: judgment",
     'We humans had been working around both without noticing. The agent couldn\'t work around them, so it found them.',
     "He's describing models that are smarter than us at most things, work on their own for days, and run as millions of copies at once.",
     "That's how most of us treat agents. We ask one to look into a bug, then hold its hand as it walks through each step.",
@@ -686,7 +684,7 @@ test('the two essays are the 2026-10-11 essays deck, with their bylines and end 
     'Ari Mendelow · May 2026',
     "Here's what I do: before I hit send, I put myself in the agent's shoes.",
     'Then the distrust feeds everything I wrote about in Trust the Fucking Agent: we stop letting the agent finish, we narrate every tool call, and we end up doing the thinking and letting it type.',
-    'What falls out', 'Where the distrust comes from', 'Two halves', 'Be direct',
+    'What to check before you hit send', 'Why vague prompts make agents look bad', 'Trust and a clear brief', 'Be direct with your agent',
     "Trust the Fucking Agent was about trust. This one's about saying what you mean. If you trust the agent",
     'Agents are fine with direct! Skip the reassurance, skip phrasing every request as a question, and say exactly what you want.',
     'The agent is going to live by what you write. Read it first.',

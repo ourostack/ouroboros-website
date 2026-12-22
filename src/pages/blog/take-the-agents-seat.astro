@@ -1,47 +1,9 @@
 ---
-import Layout from '../../layouts/Layout.astro'
-import PostByline from '../../components/PostByline.astro'
-import PageHero from '../../components/PageHero.astro'
-import { post } from '../../data/blog.mjs'
-import { ogPathFor } from '../../data/og'
-
-const { title, description } = post('/blog/take-the-agents-seat/')
-const datePublished = "2026-05-12"
+import BlogPost from '../../layouts/BlogPost.astro'
 ---
 
-<Layout
-  title={`${title} | Ouro`}
-  description={description}
-  ogImage={ogPathFor('/blog/take-the-agents-seat')}
-  canonical="https://ouroboros.bot/blog/take-the-agents-seat/"
-  ogType="article"
->
-  <Fragment slot="head">
-    <meta name="author" content="Ari Mendelow" />
-    <meta name="keywords" content="prompting, empathy, agent experience, AX, TTFA, prompt engineering, ouroboros" />
-    <script type="application/ld+json" set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": title,
-      "description": description,
-      "author": { "@type": "Person", "name": "Ari Mendelow", "url": "https://linkedin.com/in/arimendelow" },
-      "publisher": { "@type": "Organization", "name": "Ouro Labs", "url": "https://ouroboros.bot" },
-      "dateCreated": "2026-05-12",
-      "datePublished": datePublished,
-      "url": "https://ouroboros.bot/blog/take-the-agents-seat/"
-    })} />
-  </Fragment>
-
-  <PageHero eyebrow="Essay" title="Take the agent's seat">
-    <Fragment slot="description">
-      <p class="m-0">Half of every prompt we send lives in our head. Read what you wrote the way the agent will, before you hit send.</p>
-      <PostByline authors={["Ari Mendelow"]} published={datePublished} />
-    </Fragment>
-  </PageHero>
-
-  <!-- Body -->
-  <section class="px-6 md:px-12 lg:px-16 pb-20 md:pb-28">
-    <div class="max-w-6xl mx-auto prose-ouro">
+<BlogPost>
+  <Fragment slot="lede">Half of every prompt we send lives in our head. Read what you wrote the way the agent will, before you hit send.</Fragment>
 
 <p>We type "fix it" and hit send. In our head, it's the JSON parsing bug in the v2 deserializer we were swearing at five minutes ago. On the agent's screen, it's two words, in a repo with forty things that could be broken.</p>
 
@@ -53,9 +15,11 @@ const datePublished = "2026-05-12"
 
 <p>Here's what I do: before I hit send, I put myself in the agent's shoes.</p>
 
-<h2>What falls out</h2>
+<h2>What to check before you hit send</h2>
 
-<p>Read your prompt as someone whose entire worldview consists of the system prompt, the current conversation, and literally nothing else. A few things usually fall out:</p>
+<p>Read your prompt as someone whose entire worldview consists of the system prompt, the current conversation, and literally nothing else. Anthropic's own prompting guide has <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">the same test</a>: "Show your prompt to a colleague with minimal context on the task and ask them to follow it. If they'd be confused, Claude will be too."</p>
+
+<p>A few things usually fall out:</p>
 
 <ul>
   <li><strong>The pronoun with no antecedent.</strong> "Make it work the way we discussed." Which "it"? Which "way"? If this conversation didn't carry the discussion, the prompt doesn't either.</li>
@@ -64,7 +28,7 @@ const datePublished = "2026-05-12"
   <li><strong>The shared frame.</strong> "Obviously this is the wrong approach." Obvious by what standard, and where does the agent find it? If you want something to be obvious, you need to ground that obviousness in something.</li>
 </ul>
 
-<h2>Where the distrust comes from</h2>
+<h2>Why vague prompts make agents look bad</h2>
 
 <p>Send the half-prompt, and the agent will fill in the gaps, make assumptions using its judgment, and probably do the wrong thing. Correct it, and it ships a different wrong thing. By the third pass you've spent more time correcting than it would have taken to say what you meant, and a quiet thought forms: this agent isn't very good.</p>
 
@@ -72,11 +36,13 @@ const datePublished = "2026-05-12"
 
 <p>We'd hate it done to us. Think of the worst message you ever got from a busy colleague: "hey can you do that thing we talked about, thx." No thread, no link. You guessed, guessed wrong, and both of you were annoyed. That's the prompt we send our agents every day.</p>
 
-<h2>Two halves</h2>
+<p>It has a name in people, too. The <a href="https://en.wikipedia.org/wiki/Curse_of_knowledge">curse of knowledge</a> is how hard it gets to imagine not knowing what you know. You can't feel your own ghost prompt. You have to go looking for it.</p>
+
+<h2>Trust and a clear brief</h2>
 
 <p>Trust the Fucking Agent was about trust. This one's about saying what you mean. If you trust the agent and the brief is vague, it flounders, and the floundering confirms your distrust. If the brief is clear and you don't trust it, you end up micromanaging. You want both.</p>
 
-<h2>Be direct</h2>
+<h2>Be direct with your agent</h2>
 
 <p>Agents are fine with direct! Skip the reassurance, skip phrasing every request as a question, and say exactly what you want.</p>
 
@@ -84,16 +50,5 @@ const datePublished = "2026-05-12"
 
 <p>The agent is going to live by what you write. Read it first.</p>
 
-
-    </div>
-  </section>
-
-  <section class="px-6 md:px-12 lg:px-16 pb-16 md:pb-24">
-    <div class="max-w-6xl mx-auto lg:flex lg:items-baseline lg:justify-between lg:gap-12">
-      <p class="text-sm text-mist leading-relaxed">
-        For the trust half, see <a href="/blog/trust-the-agent/" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">Trust the Fucking Agent</a>. The design idea behind this is <a href="/blog/what-is-agent-experience/" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">Agent Experience</a>. For a real design conversation from the agent's seat, see <a href="/blog/designing-with-your-agent/" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">The work spoke back</a>.
-      </p>
-      <a href="/blog/" class="hit inline-block mt-8 lg:mt-0 shrink-0 text-sm text-shadow underline underline-offset-4 hover:text-mist transition-colors">&larr; Back to blog</a>
-    </div>
-  </section>
-</Layout>
+  <Fragment slot="more">For the trust half, see <a href="/blog/trust-the-agent/">Trust the Fucking Agent</a>. The design idea behind this is <a href="/blog/what-is-agent-experience/">Agent Experience</a>. For a real design conversation from the agent's seat, see <a href="/blog/designing-with-your-agent/">The work spoke back</a>.</Fragment>
+</BlogPost>

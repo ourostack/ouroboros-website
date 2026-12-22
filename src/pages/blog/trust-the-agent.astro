@@ -1,68 +1,30 @@
 ---
-import Layout from '../../layouts/Layout.astro'
-import PostByline from '../../components/PostByline.astro'
-import PageHero from '../../components/PageHero.astro'
-import { post } from '../../data/blog.mjs'
-import { ogPathFor } from '../../data/og'
-import { factoryUrl } from '../../data/principles.mjs'
-
-const { title, description } = post('/blog/trust-the-agent/')
-const datePublished = "2026-04-28"
+import BlogPost from '../../layouts/BlogPost.astro'
 ---
 
-<Layout
-  title={`${title} | Ouro`}
-  description={description}
-  ogImage={ogPathFor('/blog/trust-the-agent')}
-  canonical="https://ouroboros.bot/blog/trust-the-agent/"
-  ogType="article"
->
-  <Fragment slot="head">
-    <meta name="author" content="Ari Mendelow" />
-    <meta name="keywords" content="Trust the Fucking Agent, AI agents, agent ergonomics, TTFA, agent experience, trust, autonomy, harness design" />
-    <script type="application/ld+json" set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": title,
-      "name": title,
-      "description": description,
-      "author": { "@type": "Person", "name": "Ari Mendelow", "url": "https://linkedin.com/in/arimendelow" },
-      "publisher": { "@type": "Organization", "name": "Ouro Labs", "url": "https://ouroboros.bot" },
-      "dateCreated": "2026-04-28",
-      "datePublished": datePublished,
-      "url": "https://ouroboros.bot/blog/trust-the-agent/"
-    })} />
-  </Fragment>
-
-  <PageHero eyebrow="Essay" title="Trust the Fucking Agent">
-    <Fragment slot="description">
-      <p class="m-0">We keep doing the agent's job along with our own. Bring judgment, and let the agent do the rest.</p>
-      <PostByline authors={["Ari Mendelow"]} published={datePublished} />
-    </Fragment>
-  </PageHero>
-
-  <!-- Body -->
-  <section class="px-6 md:px-12 lg:px-16 pb-20 md:pb-28">
-    <div class="max-w-6xl mx-auto prose-ouro">
+<BlogPost>
+  <Fragment slot="lede">We keep doing the agent's job along with our own. Bring judgment, and let the agent do the rest.</Fragment>
 
 <p>I say "TTFA" a lot, and mostly to agents. I already work this way myself: the agent I build with runs without stopping to ask my permission for every command. But when an agent builds tools for other agents, it piles on guardrails: extra checks, confirmations and step-by-step scripts, all to keep the next agent from using its own judgment.</p>
 
 <p>What it should do instead is simpler. Give the model the tools it needs to get an accurate picture of the world, add a little prompting to explain the social contract you want it to follow, and then trust its judgment. That's most of it.</p>
 
-<h2>The country of geniuses</h2>
+<h2>How capable are AI agents today?</h2>
 
 <p>When Dario Amodei described where powerful AI is heading, he wrote:</p>
 
 <figure class="my-10 not-prose">
   <blockquote class="border-l-[3px] border-fang/40 pl-6">
-    <p class="text-base text-mist leading-relaxed italic">"We could summarize this as a 'country of geniuses in a datacenter'."</p>
+    <p class="text-base text-mist leading-relaxed">“We could summarize this as a 'country of geniuses in a datacenter'.”</p>
   </blockquote>
   <figcaption class="text-sm text-shadow mt-3 ml-8">&mdash; Dario Amodei, <a href="https://www.darioamodei.com/essay/machines-of-loving-grace" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">Machines of Loving Grace</a></figcaption>
 </figure>
 
 <p>He's describing models that are smarter than us at most things, work on their own for days, and run as millions of copies at once. We have early versions of those agents today, and they're capable. What's missing is how we hand them work and how much of it we let them do.</p>
 
-<h2>The three stories</h2>
+<p>People get there with practice. When Anthropic measured how its users run Claude Code, <a href="https://www.anthropic.com/research/measuring-agent-autonomy">about 20% of newer users' sessions</a> let every action through without asking. By 750 sessions, it was over 40%.</p>
+
+<h2>Why we don't delegate to AI agents</h2>
 
 <p>Anyone who has handed off real work knows the three stories that show up right when it matters:</p>
 
@@ -88,15 +50,15 @@ const datePublished = "2026-04-28"
   <figcaption class="text-sm text-shadow mt-3 ml-8">&mdash; <a href="https://x.com/DavidKPiano/status/2014015826794340791" class="hit text-scale underline underline-offset-2 hover:text-glow transition-colors">@DavidKPiano</a></figcaption>
 </figure>
 
-<p>David doesn't ask Claude to walk him through it. He doesn't open the awk man page. He says "yeah go for it dude" and gets on with his day. That's the whole idea.</p>
+<p>David doesn't ask Claude to walk him through it. He doesn't open the awk man page. He says "yeah go for it dude" and gets on with his day. That's the whole idea. He has company: Claude Code's users <a href="https://www.anthropic.com/engineering/claude-code-auto-mode">approve 93% of its permission prompts</a>. Anthropic calls it approval fatigue, and built an auto mode so you can stop clicking.</p>
 
-<h2>What it shows you</h2>
+<h2>What happens when you let the agent work</h2>
 
 <p>The best part of trusting the agent is what it finds. Early on, I let an agent work directly in our harness's credential discovery. It looked fine. It handled several providers and passed the sniff test. The agent read the code, followed the paths, and found that GitHub Copilot credentials were never discovered at all, and that one of the environment mappings was wrong. We humans had been working around both without noticing. The agent couldn't work around them, so it found them.</p>
 
 <p>That keeps happening. When you let the agent carry the work, it runs into everything your setup quietly depended on a human to patch: missing state, a step that only makes sense if you remember last week, a "safety" check that's mostly ceremony. You find out what your setup was leaning on you for.</p>
 
-<h2>Your one job</h2>
+<h2>What's left for you: judgment</h2>
 
 <p>Here's what we bring: the judgment to ask whether this is the right work in the first place.</p>
 
@@ -106,17 +68,6 @@ const datePublished = "2026-04-28"
 
 <p>Trust the fucking agent.</p>
 
-    </div>
-  </section>
-
-  <section class="px-6 md:px-12 lg:px-16 pb-16 md:pb-24">
-    <div class="max-w-6xl mx-auto lg:flex lg:items-baseline lg:justify-between lg:gap-12">
-      {/* Restore once the factory dashboard is live:
-      <p class="text-sm text-mist leading-relaxed">
-        You can see how my agents spend their time on the <a href={factoryUrl} class="text-scale underline underline-offset-2 hover:text-glow transition-colors">factory dashboard</a>.
-      </p>
-      */}
-      <a href="/blog/" class="hit inline-block mt-8 lg:mt-0 shrink-0 text-sm text-shadow underline underline-offset-4 hover:text-mist transition-colors">&larr; Back to blog</a>
-    </div>
-  </section>
-</Layout>
+  {/* Once the factory dashboard is live, open this with: You can see how my agents spend their time on the <a href={factoryUrl}>factory dashboard</a>. */}
+  <Fragment slot="more">The other half of trust is saying what you mean: <a href="/blog/take-the-agents-seat/">Take the agent's seat</a>. For what to do when the agent gets stuck, <a href="/blog/tell-the-agent/">Tell the agent, not the human</a>.</Fragment>
+</BlogPost>

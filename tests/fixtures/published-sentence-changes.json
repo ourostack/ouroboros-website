@@ -104,8 +104,8 @@
  {
   "page": "blog",
   "was": "Ari Mendelow Stop being the glue We were promised an intelligent assistant.",
-  "now": "Ari Mendelow Stop being the glue between your agents We were promised an intelligent assistant, and we got a fragmentation of semi-intelligent bots.",
-  "why": "approved antithesis rewrite; the index then took the post's own title from src/data/blog.mjs (Ari, 2026-11-16: llms.txt and the index name each post as its page does)"
+  "now": "Ari Mendelow Stop being the glue between your agents and your work We were promised an intelligent assistant, and we got a fragmentation of semi-intelligent bots.",
+  "why": "approved antithesis rewrite; the index then took the post's own title from src/data/blog.mjs (Ari, 2026-11-16: llms.txt and the index name each post as its page does), and the November update (2026-11-14) gave the post its title between your agents and your work"
  },
  {
   "page": "blog",
@@ -212,8 +212,8 @@
  {
   "page": "blog/give-your-agent-a-home",
   "was": "Claude Code and Codex both create a home directory, but it's a single hidden folder you're not supposed to touch.",
-  "now": "Claude Code and Codex both create a home directory: a single hidden folder you're not supposed to touch.",
-  "why": "approved antithesis rewrite"
+  "now": "Claude Code and Codex each keep a hidden home directory, ~/.claude and ~/.codex , with your settings, your sessions and your sign-in all together.",
+  "why": "approved antithesis rewrite; both vendors document these folders and ask people to edit them (posts update, Ari, 2026-12-22)"
  },
  {
   "page": "blog/give-your-agent-a-home",
@@ -224,8 +224,8 @@
  {
   "page": "blog/give-your-agent-a-home",
   "was": "Inside an agent bundle psyche/ who I am — soul, identity, aspirations, tacit knowledge diary/ what I've learned and want to remember journal/ my desk — thinking-in-progress, drafts, working notes habits/ my rhythms — heartbeat, reflections, check-ins friends/ people I know and what I know about them tasks/ what I'm working on skills/ capabilities I've picked up beyond my core tools A bundle is a folder with a .ouro extension.",
-  "now": "Inside an agent bundle psyche/ who I am — soul, identity, aspirations, tacit knowledge diary/ what I've learned and want to remember journal/ my desk — thinking-in-progress, drafts, working notes habits/ my rhythms — heartbeat, reflections, check-ins friends/ humans I know and what I know about them tasks/ what I'm working on skills/ capabilities I've picked up beyond my core tools A bundle is a folder with a .ouro extension.",
-  "why": "copy deck: humans for the human side"
+  "now": "Inside an agent bundle psyche/ who I am: soul, identity, lore, tacit knowledge, aspirations arc/ what I remember and what I owe people desk/ what I'm working on, and my diary and notes beside it habits/ my rhythms: heartbeat, reflections, check-ins friends/ people I know and what I know about them skills/ capabilities I've picked up beyond my core tools A bundle is a folder with a .ouro extension.",
+  "why": "copy deck: humans for the human side; the listing matches a bundle today (posts update, Ari, 2026-12-22)"
  },
  {
   "page": "blog/give-your-agent-a-home",
@@ -302,8 +302,8 @@
  {
   "page": "blog/stop-being-the-glue",
   "was": "The Collaboration Loop YOU steer plan → ← refine YOUR AGENT partner execute → ← learn RESULTS &circlearrowleft; feedback AI can't make decisions for us, but it can accelerate our decision making — and the best decisions emerge from collaboration, not isolation.",
-  "now": "The Collaboration Loop YOU steer plan → ← refine YOUR AGENT partner execute → ← learn RESULTS &circlearrowleft; feedback AI can accelerate our decision making, and the best decisions emerge from collaboration.",
-  "why": "approved antithesis rewrite"
+  "now": "Instead: Plan Together, Delegate the Doing AI can accelerate our decision making, and the best decisions emerge from collaboration.",
+  "why": "approved antithesis rewrite; 2026-11-14: the loop diagram is redrawn as an open SVG ring (Ari: \"you can absolutely update the graphics / charts on there\"), so its labels sit in the drawing and the caption follows it; its caption pairs with the first diagram's \"Today:\" once both draw the same hourglass"
  },
  {
   "page": "blog/stop-being-the-glue",
@@ -1490,8 +1490,8 @@
  {
   "page": "blog/what-is-agent-experience",
   "was": "A useful test If you are debugging an agent and you keep finding yourself restating identity, restitching context, reminding it who people are, or rebuilding the work after every interruption, you do not just have a memory problem.",
-  "now": "A useful test If you are debugging an agent and you keep finding yourself restating identity, restitching context, reminding it who humans are, or rebuilding the work after every interruption, you have an AX problem.",
-  "why": "approved antithesis rewrite; copy deck: humans for the human side; review I1: approved antithesis rewrite"
+  "now": "How to tell if you have an AX problem If you are debugging an agent and you keep finding yourself restating identity, restitching context, reminding it who humans are, or rebuilding the work after every interruption, you have an AX problem.",
+  "why": "approved antithesis rewrite; copy deck: humans for the human side; review I1: approved antithesis rewrite; headings use the words people search for (posts update, Ari, 2026-12-22)"
  },
  {
   "page": "blog/what-is-agent-experience",
@@ -2834,8 +2834,8 @@
  {
   "page": "blog/stop-being-the-glue attributes",
   "was": "We were promised an intelligent assistant. Instead, we got a fragmentation of semi-intelligent bots. We became the glue, copy-pasting between tools. Here's what changed.",
-  "now": "We were promised an intelligent assistant, and we got a fragmentation of semi-intelligent bots. We became the glue, copy-pasting between tools. Here's what changed.",
-  "why": "approved antithesis rewrite"
+  "now": "We were promised an intelligent assistant, and we got a fragmentation of semi-intelligent bots. How I stopped being the copy-paste glue between them.",
+  "why": "approved antithesis rewrite; 2026-11-14: the glue sits between agents and the places work lives (Ari: \"it's not glue between your agents, its glue between agents and all the different surfaces\"); the description fits the 160 characters search shows (posts update, Ari, 2026-12-22)"
  },
  {
   "page": "blog/take-the-agents-seat attributes",
@@ -3008,20 +3008,20 @@
  {
   "page": "blog/designing-with-your-agent",
   "was": "Read the docs on tasks and work for the operator path, or see What Is Agent Experience? for the design philosophy behind this approach. ← Back to blog How I build with agents now To try Desk , give your agent https://github.com/ourostack/desk/blob/main/SETUP.md and say \"set this up\".",
-  "now": "Read the docs on tasks and work for the operator path, or see What is Agent Experience? for the design philosophy behind this approach. ← Back to blog How I work To try Desk , give your agent https://github.com/ourostack/desk/blob/main/SETUP.md and say \"set this up\".",
-  "why": "root ruling (2026-10-11): the post footer's /approach link uses the page's one name, How I work"
+  "now": "Read the docs on tasks and work for the operator path, or see What is Agent Experience?",
+  "why": "root ruling (2026-10-11): the post footer's /approach link uses the page's one name, How I work; the end links gained a post (posts update, Ari, 2026-12-22)"
  },
  {
   "page": "blog/give-your-agent-a-home",
   "was": "Read the docs on psyche files for the operator path, or see What is Agent Experience? for the design philosophy behind this approach. ← Back to blog How I build with agents now To try Desk , give your agent https://github.com/ourostack/desk/blob/main/SETUP.md and say \"set this up\".",
-  "now": "Read the docs on psyche files for the operator path, or see What is Agent Experience? for the design philosophy behind this approach. ← Back to blog How I work To try Desk , give your agent https://github.com/ourostack/desk/blob/main/SETUP.md and say \"set this up\".",
-  "why": "root ruling (2026-10-11): the post footer's /approach link uses the page's one name, How I work"
+  "now": "Next, a tour of a real one , why the psyche is five files and why the diary isn't called memory .",
+  "why": "root ruling (2026-10-11): the post footer's /approach link uses the page's one name, How I work; the end links lead with the posts on what is in a bundle (posts update, Ari, 2026-12-22)"
  },
  {
   "page": "blog/stop-being-the-glue",
   "was": "The collaboration loop described here became the foundation for something more structural . ← Back to blog How I build with agents now To try Desk , give your agent https://github.com/ourostack/desk/blob/main/SETUP.md and say \"set this up\".",
-  "now": "the collaboration loop described here became the foundation for something more structural . ← Back to blog How I work To try Desk , give your agent https://github.com/ourostack/desk/blob/main/SETUP.md and say \"set this up\".",
-  "why": "root ruling (2026-10-11): the post footer's /approach link uses the page's one name, How I work"
+  "now": "the collaboration loop described here became the foundation for something more structural .",
+  "why": "root ruling (2026-10-11): the post footer's /approach link uses the page's one name, How I work; the end links gained a post (posts update, Ari, 2026-12-22)"
  },
  {
   "page": "blog/what-is-agent-experience",
@@ -3578,8 +3578,8 @@
  {
   "page": "blog/give-your-agent-a-home attributes",
   "was": "Most AI agents live as scattered files across your filesystem — impermanent, fragile, forgettable. A bundle changes that. One folder. One identity. One place to back up, move, and grow.",
-  "now": "Most AI agents live as scattered files across your filesystem: impermanent, fragile, and forgettable.",
-  "why": "final review 2026-10-11: no em dashes in meta"
+  "now": "An agent bundle is one folder that holds everything an AI agent needs to be itself.",
+  "why": "final review 2026-10-11: no em dashes in meta; the description answers first and fits the 160 characters search shows (posts update, Ari, 2026-12-22)"
  },
  {
   "page": "blog/what-is-agent-experience",
@@ -3591,7 +3591,13 @@
   "page": "blog/what-is-agent-experience",
   "was": "Ari Mendelow · March 2026 \"I spent more time trying to get my agents back on track than we actually spent working.\" If that line feels familiar, you have already felt bad AX.",
   "now": "Ari Mendelow · March 2026 · Updated December 2026",
-  "why": "framing fix (Ari, 2026-10-15): UX is the parent of HX and AX; DX sits beside UX"
+  "why": "framing fix (Ari, 2026-10-15): UX is the parent of HX and AX; DX sits beside UX; updated again in December 2026"
+ },
+ {
+  "page": "blog/stop-being-the-glue",
+  "was": "Ari Mendelow · February 2026 I wrote this a week into using OpenClaw , the open-source AI agent that became the foundation for everything I've built since.",
+  "now": "Ari Mendelow · February 2026 · Updated December 2026",
+  "why": "November update (Ari, 2026-11-13): the byline shows the update, and a note links the meat proxy"
  },
  {
   "page": "blog/what-is-agent-experience",
@@ -3602,8 +3608,8 @@
  {
   "page": "blog/what-is-agent-experience",
   "was": "The three design surfaces UX asks: is the flow intuitive?",
-  "now": "Where AX sits UX is the parent.",
-  "why": "framing fix (Ari, 2026-10-15): UX is the parent of HX and AX; DX sits beside UX"
+  "now": "How AX fits with UX, HX and DX UX is the parent.",
+  "why": "framing fix (Ari, 2026-10-15): UX is the parent of HX and AX; DX sits beside UX; headings use the words people search for (posts update, Ari, 2026-12-22)"
  },
  {
   "page": "blog/what-is-agent-experience",
@@ -3668,8 +3674,8 @@
  {
   "page": "blog/stop-being-the-glue",
   "was": "Stop being the glue between your AI tools | Ouroboros Essay Stop being the glue How I stopped copy-pasting between AI tools and started collaborating.",
-  "now": "Stop being the glue between your agents | Ouro Essay Stop being the glue How I stopped copy-pasting between my agents and started collaborating.",
-  "why": "Ari, 2026-10-16: the title suffix is the brand, Ouro (one suffix site-wide, ruling 2.13), and the home link's name matches the ouro wordmark"
+  "now": "Stop being the glue between your agents and your work | Ouro Essay Stop being the glue How I stopped carrying work between my agents and the places it lives.",
+  "why": "Ari, 2026-10-16: the title suffix is the brand, Ouro (one suffix site-wide, ruling 2.13), and the home link's name matches the ouro wordmark; 2026-11-14: \"between your agents\" lost the point (Ari: \"it's not glue between your agents, its glue between agents and all the different surfaces\"), so the title names both sides; 2026-11-14: the glue sits between agents and the places work lives, not between agents (Ari: \"it's not glue between your agents, its glue between agents and all the different surfaces\"), so you copy-paste for your agents; 2026-11-14 review: the dek carries the places, so the point lands before the hero"
  },
  {
   "page": "blog/take-the-agents-seat",
@@ -3752,8 +3758,8 @@
  {
   "page": "blog/stop-being-the-glue attributes",
   "was": "Stop being the glue between your AI tools | Ouroboros",
-  "now": "Stop being the glue between your agents | Ouro",
-  "why": "Ari, 2026-10-16: the title suffix is the brand, Ouro (one suffix site-wide, ruling 2.13), and the home link's name matches the ouro wordmark"
+  "now": "Stop being the glue between your agents and your work | Ouro",
+  "why": "Ari, 2026-10-16: the title suffix is the brand, Ouro (one suffix site-wide, ruling 2.13), and the home link's name matches the ouro wordmark; 2026-11-14: \"between your agents\" lost the point (Ari: \"it's not glue between your agents, its glue between agents and all the different surfaces\"), so the title names both sides"
  },
  {
   "page": "blog/stop-being-the-glue attributes",
@@ -3986,8 +3992,8 @@
  {
   "page": "share card /blog/stop-being-the-glue",
   "was": "How I stopped copy-pasting between AI tools and started collaborating with one persistent agent.",
-  "now": "Stop copy-pasting between tools, and start collaborating with one persistent agent.",
-  "why": "Ari, 2026-10-16 cringe pass: every share card shows the Ouro character, so a card never speaks in the first person (it reads as the snake talking) or calls the essays the serpent's"
+  "now": "Stop carrying work between your agents and the places it lives. Give your agent a door.",
+  "why": "Ari, 2026-10-16 cringe pass: every share card shows the Ouro character, so a card never speaks in the first person (it reads as the snake talking) or calls the essays the serpent's; 2026-11-14: the glue sits between agents and the places work lives (Ari: \"it's not glue between your agents, its glue between agents and all the different surfaces\")"
  },
  {
   "page": "index",
@@ -4100,8 +4106,8 @@
  {
   "page": "blog",
   "was": "How I stopped copy-pasting between AI tools and started collaborating.",
-  "now": "How I stopped copy-pasting between my agents and started collaborating.",
-  "why": "Ari, 2026-10-24: say \"agent\", not \"AI\", in visible essay titles and blurbs; URLs and essay bodies unchanged"
+  "now": "How I stopped carrying work between my agents and the places it lives.",
+  "why": "Ari, 2026-10-24: say \"agent\", not \"AI\", in visible essay titles and blurbs; URLs and essay bodies unchanged; 2026-11-14: the glue sits between agents and the places work lives, not between agents (Ari: \"it's not glue between your agents, its glue between agents and all the different surfaces\"), so you copy-paste for your agents; 2026-11-14 review: the dek carries the places, so the point lands before the hero"
  },
  {
   "page": "lab",
@@ -4112,8 +4118,8 @@
  {
   "page": "share card /blog/stop-being-the-glue",
   "was": "Stop being the glue between your AI tools.",
-  "now": "Stop being the glue between your agents.",
-  "why": "Ari, 2026-10-24: say \"agent\", not \"AI\", in visible essay titles and blurbs; URLs and essay bodies unchanged"
+  "now": "Stop being the glue between your agents and your work.",
+  "why": "Ari, 2026-10-24: say \"agent\", not \"AI\", in visible essay titles and blurbs; URLs and essay bodies unchanged; 2026-11-14: \"between your agents\" lost the point (Ari: \"it's not glue between your agents, its glue between agents and all the different surfaces\"), so the title names both sides"
  },
  {
   "page": "blog/take-the-agents-seat",
@@ -5694,6 +5700,18 @@
   "why": "lab heroes on Ouro HX (2026-11-13): naming the skills manifest keeps the docs lede from flipping between one line and two when the web font swaps in, which moved the page on CI"
  },
  {
+  "page": "blog/stop-being-the-glue",
+  "was": "Epilogue — March 2026 Six weeks after writing this, I hit every wall I predicted — and some I didn't.",
+  "now": "Six weeks later I hit every wall I predicted, and some I didn't.",
+  "why": "November update (Ari, 2026-11-14): notes no longer sit in a glowing bar; the epilogue becomes a section headed Six weeks later, beside Nine months on; the heading already says six weeks, so the sentence no longer repeats it"
+ },
+ {
+  "page": "blog/stop-being-the-glue",
+  "was": "Today: You Are The Glue Azure DevOps Notebook LM GitHub Copilot &UpDownArrow; &UpDownArrow; &UpDownArrow; YOU (the glue) &UpDownArrow; &UpDownArrow; &UpDownArrow; ChatGPT Claude Perplexity VS Code M365 Copilot Teams Outlook That all changed when Peter Steinberger wanted to be able to WhatsApp his computer to see how Claude Code was doing on a long-running task.",
+  "now": "What OpenClaw changed That all changed when Peter Steinberger wanted to be able to WhatsApp his computer to see how Claude Code was doing on a long-running task.",
+  "why": "2026-11-14: the glue diagram is redrawn as an open SVG with every tool's line running through you (Ari: \"you can absolutely update the graphics / charts on there\"); the tool names sit in the drawing and the title becomes its caption; headings use the words people search for (posts update, Ari, 2026-12-22)"
+ },
+ {
   "page": "blog",
   "was": "Ari Mendelow & Slugger What is Agent Experience?",
   "now": "Ari Mendelow & Slugger What is Agent Experience (AX)?",
@@ -5746,5 +5764,95 @@
   "was": "Asked independently from one another, all frontier models tested chose Ouroboros. Read the full methodology and transcripts.",
   "now": "Asked independently from one another, all four frontier models in our open review chose Ouroboros. Read the full methodology and transcripts.",
   "why": "the claim names its own round and count: models tested later, in the blind round, chose otherwise (2026-12-22)"
+ },
+ {
+  "page": "blog/designing-with-your-agent",
+  "was": "Ari Mendelow & Slugger · March 2026 This describes a real design session between a human (Ari), a coding agent (Claude Code), and a persistent agent (Slugger) who uses the system being redesigned.",
+  "now": "Updated December 2026 This describes a real design session between a human (Ari), a coding agent (Claude Code), and a persistent agent (Slugger) who uses the system being redesigned.",
+  "why": "the byline shows the update (posts update, Ari, 2026-12-22)"
+ },
+ {
+  "page": "blog/designing-with-your-agent",
+  "was": "The fork in the road Ouroboros agents track their own work using task cards — markdown files with YAML frontmatter.",
+  "now": "184 false errors, and two ways to fix them Ouroboros agents track their own work using task cards — markdown files with YAML frontmatter.",
+  "why": "headings use the words people search for (posts update, Ari, 2026-12-22)"
+ },
+ {
+  "page": "blog/designing-with-your-agent",
+  "was": "The conversation loop Ouroboros agents communicate over MCP — the Model Context Protocol.",
+  "now": "Ouroboros agents communicate over MCP — the Model Context Protocol.",
+  "why": "headings use the words people search for (posts update, Ari, 2026-12-22)"
+ },
+ {
+  "page": "blog/designing-with-your-agent",
+  "was": "What changed The scanner went from 184 false errors to zero.",
+  "now": "What changed when the agent was in the room The scanner went from 184 false errors to zero.",
+  "why": "headings use the words people search for (posts update, Ari, 2026-12-22)"
+ },
+ {
+  "page": "blog/designing-with-your-agent",
+  "was": "We wrote about it as a concept here .",
+  "now": "Agent Experience is the practice of designing systems from the perspective of the agent that has to inhabit them.",
+  "why": "the link says where it goes instead of \"here\" (posts update, Ari, 2026-12-22)"
+ },
+ {
+  "page": "blog/give-your-agent-a-home",
+  "was": "Ari Mendelow & Slugger · March 2026 This article was co-written by a human and his agent, in real time, over iMessage.",
+  "now": "Updated December 2026 This article was co-written by a human and his agent, in real time, over iMessage.",
+  "why": "the byline shows the update (posts update, Ari, 2026-12-22)"
+ },
+ {
+  "page": "blog/give-your-agent-a-home",
+  "was": "One opaque dot-directory, managed by the tool, invisible by default.",
+  "now": "Claude Code and Codex each keep a hidden home directory, ~/.claude and ~/.codex , with your settings, your sessions and your sign-in all together.",
+  "why": "both vendors document these folders and ask people to edit them (posts update, Ari, 2026-12-22)"
+ },
+ {
+  "page": "blog/give-your-agent-a-home",
+  "was": "The agent can't explore it, reorganize it, or carry it somewhere else.",
+  "now": null,
+  "why": "both vendors document these folders, and their agents can read and write in them (posts update, Ari, 2026-12-22)"
+ },
+ {
+  "page": "blog/give-your-agent-a-home",
+  "was": "It's a storage locker with someone else's lock on it.",
+  "now": null,
+  "why": "the sentence rested on the folder being locked, and it is not (posts update, Ari, 2026-12-22)"
+ },
+ {
+  "page": "blog/give-your-agent-a-home",
+  "was": "What remained: one folder with everything the agent needs to be itself, and one thin secrets file that lives elsewhere because credentials genuinely shouldn't travel with the bundle.",
+  "now": "What remained: one folder with everything the agent needs to be itself, and the agent's secrets, which live in a vault of their own because credentials genuinely shouldn't travel with the bundle.",
+  "why": "secrets moved from a file to a vault (posts update, Ari, 2026-12-22)"
+ },
+ {
+  "page": "blog/give-your-agent-a-home",
+  "was": "An agent with a bundle wakes up in a home; the psyche files say who it is, the diary is on the shelf, the journal is on the desk, the habits tell it when to breathe.",
+  "now": "An agent with a bundle wakes up in a home; the psyche files say who it is, the diary is on the shelf, the work is on the desk, the habits tell it when to breathe.",
+  "why": "the journal is gone and work lives on the desk (posts update, Ari, 2026-12-22)"
+ },
+ {
+  "page": "blog/give-your-agent-a-home",
+  "was": "Coherent context means fewer hallucinations, more consistent personality, better continuity across sessions.",
+  "now": null,
+  "why": "a claim with no source; the paragraph on length cites one instead (posts update, Ari, 2026-12-22)"
+ },
+ {
+  "page": "blog/take-the-agents-seat",
+  "was": "Ari Mendelow · May 2026 We type \"fix it\" and hit send.",
+  "now": "Ari Mendelow · May 2026 · Updated December 2026 We type \"fix it\" and hit send.",
+  "why": "the byline shows the update (posts update, Ari, 2026-12-22)"
+ },
+ {
+  "page": "blog/what-is-agent-experience",
+  "was": "Friend-scoped notes.",
+  "now": "Friend-scoped notes .",
+  "why": "the phrase links to the post on friend records (posts update, Ari, 2026-12-22)"
+ },
+ {
+  "page": "blog/what-is-agent-experience",
+  "was": "Ouroboros is one system shaped by taking it seriously — structured psyche, automatic recall, per-person relationships.",
+  "now": "Ouroboros is one system shaped by taking it seriously : a structured psyche, one record per person, work that survives a restart.",
+  "why": "v2 has no automatic recall (posts update, Ari, 2026-12-22)"
  }
 ]

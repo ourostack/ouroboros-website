@@ -6,6 +6,7 @@ import { readDist as readDistFile } from './support/dist.mjs';
 import { runInNewContext } from 'node:vm';
 import { getBlindRoundClaim, getModelReviewClaims } from '../src/lib/model-review-claims.mjs';
 import { ownHosts, pageUrl } from '../src/data/hosts.mjs';
+import { posts } from '../src/data/blog.mjs';
 
 const distDir = path.join(process.cwd(), 'dist');
 const sitemapPath = path.join(distDir, 'sitemap-0.xml');
@@ -18,10 +19,6 @@ const routes = [
   ['/ouro-md/', 'ouro-md/index.html'],
   ['/apps/', 'apps/index.html'],
   ['/blog/', 'blog/index.html'],
-  ['/blog/trust-the-agent/', 'blog/trust-the-agent/index.html'],
-  ['/blog/take-the-agents-seat/', 'blog/take-the-agents-seat/index.html'],
-  ['/blog/stop-being-the-glue/', 'blog/stop-being-the-glue/index.html'],
-  ['/blog/designing-with-your-agent/', 'blog/designing-with-your-agent/index.html'],
   ['/lab/', 'lab/index.html'],
   ['/lab/docs/', 'lab/docs/index.html'],
   ['/lab/docs/architecture/', 'lab/docs/architecture/index.html'],
@@ -34,9 +31,7 @@ const routes = [
   ['/lab/model-reviews/openai/', 'lab/model-reviews/openai/index.html'],
   ['/lab/model-reviews/gemini/', 'lab/model-reviews/gemini/index.html'],
   ['/lab/model-reviews/minimax/', 'lab/model-reviews/minimax/index.html'],
-  ['/blog/build-ai-agent-from-scratch/', 'blog/build-ai-agent-from-scratch/index.html'],
-  ['/blog/what-is-agent-experience/', 'blog/what-is-agent-experience/index.html'],
-  ['/blog/give-your-agent-a-home/', 'blog/give-your-agent-a-home/index.html'],
+  ...posts.map(({ route }) => [route, `${route.slice(1)}index.html`]),
   ['/privacy/', 'privacy/index.html'],
   ['/terms/', 'terms/index.html'],
 ];

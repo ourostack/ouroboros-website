@@ -1,0 +1,55 @@
+---
+import BlogPost from '../../layouts/BlogPost.astro'
+---
+
+<BlogPost>
+  <Fragment slot="lede">An agent's sense of self is several kinds of thing, and one file turns them into a junk drawer. Ouroboros gives each kind its own: SOUL, IDENTITY, LORE, TACIT and ASPIRATIONS.</Fragment>
+
+<p>Most agents start with one personality file. SOUL.md, AGENTS.md, CLAUDE.md, the names vary.</p>
+
+<p>It works for a while. You start with a paragraph or two. The agent hits an edge, and you add a sentence. Then a section, a list of preferences, some notes on tone, a few lines about group chats. The file grows past what a person can hold in their head, and past what a model can use without arguing with itself about which line applies.</p>
+
+<p>By the time you notice, you have a junk drawer. Everything in it is useful, and you can't find any of it.</p>
+
+<h2>Why does one big personality file stop working?</h2>
+
+<p>Part of it is plain length. Anthropic's advice for CLAUDE.md is to <a href="https://code.claude.com/docs/en/memory">stay under 200 lines</a>, because "longer files consume more context and reduce adherence." Where a line sits matters too: models do best with what's at the beginning or end of their input, and <a href="https://arxiv.org/abs/2307.03172">worse with what's in the middle</a>.</p>
+
+<p>The other part is that nobody can edit it safely. If how the agent says hello sits next to what it would never do, fixing the greeting means working right beside the conscience.</p>
+
+<h2>The five files in an agent's psyche</h2>
+
+<p><strong>SOUL.md</strong> is what the agent <em>is</em>. Temperament, values, the things it won't do. It should almost never change.</p>
+
+<p><strong>IDENTITY.md</strong> is how the agent <em>shows up</em>. Its voice, its tone, how it talks about itself and to whom.</p>
+
+<p><strong>LORE.md</strong> is where the agent <em>came from</em>. Why it exists, what it was built in response to, which ideas it's anchored in.</p>
+
+<p><strong>TACIT.md</strong> is what the agent <em>has learned</em>. The taste and small calibrations that come from living with a person for a while. It grows the most, and it's the hardest one to write on purpose.</p>
+
+<p><strong>ASPIRATIONS.md</strong> is where the agent is <em>going</em>. What it leans toward when nobody has told it what to do next. It should change as the agent's life changes.</p>
+
+<h2>What do you get from splitting it up?</h2>
+
+<p>You can change one without disturbing the others. If the tone is off, you go to IDENTITY, and the temperament stays put. New project, new season of life? That's ASPIRATIONS, and nobody rewrites the origin story.</p>
+
+<p>The agent reads all five every turn, word for word, each under its own heading. It never has to sort out which lines are who it is and which are how it sounds, because that was done before it woke up.</p>
+
+<p>It isn't only me. OpenClaw's workspace also <a href="https://docs.openclaw.ai/concepts/agent-workspace">splits the file</a>, with one for the soul, one for the identity and one for the user. The cut is different. The instinct is the same.</p>
+
+<h2>Who writes what?</h2>
+
+<p>SOUL and IDENTITY usually start with the person and end up with the agent. LORE is yours to tell, since the agent doesn't know its own origin story until you do. ASPIRATIONS belongs to both of you.</p>
+
+<p>TACIT is the agent's. You might seed it with a line like "I tend to overshoot replies; trim to one good sentence." The rest should come from what it noticed. If the operator writes all of it, you get a list of imagined rules the agent has no connection to.</p>
+
+<h2>Is five the right number?</h2>
+
+<p>I don't know. It's what has worked for the few agents I live with, and it's still what the harness loads eight months after I first wrote this down. LORE and TACIT blur into each other as TACIT grows. ASPIRATIONS may want to split into what matters now and what matters eventually.</p>
+
+<p>One file is still fine when the agent won't live long enough to fill it, or when you're disciplined enough to keep pruning. Most of us aren't, and an agent that stays with you for months will fill whatever you give it. It won't break on day one. It'll break on day eighty.</p>
+
+<p>Whatever the right number turns out to be, it's more than one.</p>
+
+  <Fragment slot="more">The psyche is one folder in <a href="/blog/give-your-agent-a-home/">the agent's home</a>. The same move, applied to people, is <a href="/blog/friends-not-users/">Friends, not users</a>, and applied to code, <a href="/blog/the-codebase-is-a-creature/">The codebase is a creature</a>. The operator's side is in <a href="/lab/docs/bundles-and-psyche/">Bundles and psyche</a>.</Fragment>
+</BlogPost>

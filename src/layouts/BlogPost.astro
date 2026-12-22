@@ -1,0 +1,63 @@
+---
+/*
+  Every blog post's page: the head, the hero, the body's column and the way on.
+  Its title, description, authors, dates and keywords come from its entry in
+  src/data/blog.mjs, so the byline, the meta tags and the JSON-LD can't disagree.
+
+  Slots: "title" for a title with markup, "lede" for the answer the post opens
+  on, the default slot for the body, "after" for a section under the body, and
+  "more" for what to read next. A post with a page shape of its own (the
+  tutorial) passes `bare` and brings its own body.
+*/
+import Layout from './Layout.astro'
+import PostByline from '../components/PostByline.astro'
+import PageHero from '../components/PageHero.astro'
+import { post, authorsOf } from '../data/blog.mjs'
+import { articleData } from '../lib/article-data.mjs'
+import { ogPathFor } from '../data/og'
+
+interface Props { bare?: boolean }
+const { bare = false } = Astro.props
+
+const entry = post(Astro.url.pathname)
+const { route, title, heading = title, description, eyebrow = 'Essay', keywords, published, updated, updateNote } = entry
+const canonical = `https://ouroboros.bot${route}`
+const body = await Astro.slots.render('default')
+// A body that opens on a heading takes the section gap on a phone (check:gap).
+const opensOnHeading = /^\s*<h2/.test(body)
+const ogImage = ogPathFor(route.replace(/\/$/, ''))
+---
+
+<Layout title={`${title} | Ouro`} description={description} ogImage={ogImage} canonical={canonical} ogType="article">
+  <Fragment slot="head">
+    <meta name="author" content={entry.author} />
+    <meta name="keywords" content={keywords.join(', ')} />
+    <meta property="article:published_time" content={published} />
+    {updated && <meta property="article:modified_time" content={updated} />}
+    <script type="application/ld+json" set:html={JSON.stringify(articleData(entry, { canonical, image: `https://ouroboros.bot${ogImage}` }))} />
+    <slot name="head" />
+  </Fragment>
+
+  <PageHero eyebrow={eyebrow} title={heading}>
+    <Fragment slot="title"><slot name="title" /></Fragment>
+    <Fragment slot="description">
+      <p class="m-0"><slot name="lede" /></p>
+      <PostByline authors={authorsOf(entry)} published={published} updated={updated} updatedHref={updateNote} />
+    </Fragment>
+  </PageHero>
+
+  {bare ? <Fragment set:html={body} /> : (
+    <section class:list={['px-6 md:px-12 lg:px-16 md:pt-2 pb-20 md:pb-28', opensOnHeading ? 'pt-12' : 'pt-0']}>
+      <div class="max-w-6xl mx-auto prose-ouro" set:html={body} />
+    </section>
+  )}
+  <slot name="after" />
+  {Astro.slots.has('more') && (
+    <section class="px-6 md:px-12 lg:px-16 pt-12 md:pt-16 pb-16 md:pb-24">
+      <div class="max-w-6xl mx-auto lg:flex lg:items-baseline lg:justify-between lg:gap-12">
+        <p class="text-sm text-mist leading-relaxed [&_a]:text-scale [&_a]:underline [&_a]:underline-offset-2 [&_a]:hover:text-glow"><slot name="more" /></p>
+        <a href="/blog/" class="hit inline-block mt-8 lg:mt-0 shrink-0 text-sm text-mist underline underline-offset-4 hover:text-bone transition-colors whitespace-nowrap">&larr;&nbsp;Back to blog</a>
+      </div>
+    </section>
+  )}
+</Layout>

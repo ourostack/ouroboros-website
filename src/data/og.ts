@@ -184,6 +184,41 @@ export const pageOg: Record<string, OgEntry> = {
     subtitle: 'Half of every prompt we send lives in our head. Read what you wrote the way the agent will, before you hit send.',
     tag: 'Essay',
   },
+  '/blog/dont-call-it-memory': {
+    title: "Don't call it memory.",
+    subtitle: 'Most agent memory is note-taking and search. Calling it memory gets the design wrong.',
+    tag: 'Essay',
+  },
+  '/blog/structured-psyche': {
+    title: 'A structured psyche, not a junk drawer.',
+    subtitle: "Five files, one per kind of self-knowledge, keep an agent itself over months.",
+    tag: 'Essay',
+  },
+  '/blog/the-codebase-is-a-creature': {
+    title: 'The codebase is a creature.',
+    subtitle: 'Senses in, mind between, hands out: how code names steer the agent that reads them.',
+    tag: 'Essay',
+  },
+  '/blog/the-orientation-problem': {
+    title: 'The orientation problem in personal agents.',
+    subtitle: 'Agents can do the work. The hard part is staying clear on who they are, who you are and what they owe.',
+    tag: 'Essay',
+  },
+  '/blog/friends-not-users': {
+    title: 'Friends, not users.',
+    subtitle: "A personal agent talks to many people. One file about the user can't hold that.",
+    tag: 'Essay',
+  },
+  '/blog/habits-not-cron': {
+    title: 'Habits, not cron.',
+    subtitle: 'A cron job runs a script. A habit is the agent checking in with itself.',
+    tag: 'Essay',
+  },
+  '/blog/no-one-told-them-what-to-look-for': {
+    title: 'When no one told them what to look for.',
+    subtitle: 'Four models chose the agent harness they would live in. Then we hid the names.',
+    tag: 'Essay',
+  },
   '/blog/give-your-agent-a-home': {
     title: 'Give your agent a home.',
     subtitle: 'One folder. One identity. One place to back up, move, and grow.',
@@ -200,8 +235,8 @@ export const pageOg: Record<string, OgEntry> = {
     tag: 'Essay',
   },
   '/blog/stop-being-the-glue': {
-    title: 'Stop being the glue between your agents.',
-    subtitle: 'Stop copy-pasting between tools, and start collaborating with one persistent agent.',
+    title: 'Stop being the glue between your agents and your work.',
+    subtitle: 'Stop carrying work between your agents and the places it lives. Give your agent a door.',
     tag: 'Essay',
   },
   '/blog/build-ai-agent-from-scratch': {

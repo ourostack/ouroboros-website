@@ -1,115 +1,71 @@
 ---
-import Layout from '../../layouts/Layout.astro'
-import PostByline from '../../components/PostByline.astro'
-import PageHero from '../../components/PageHero.astro'
-import { post } from '../../data/blog.mjs'
-import { ogPathFor } from '../../data/og'
-
-const { title, description } = post('/blog/give-your-agent-a-home/')
-const datePublished = "2026-03-25"
+import BlogPost from '../../layouts/BlogPost.astro'
 ---
 
-<Layout
-  title={`${title} | Ouro`}
-  description={description}
-  ogImage={ogPathFor('/blog/give-your-agent-a-home')}
-  canonical="https://ouroboros.bot/blog/give-your-agent-a-home/"
-  ogType="article"
->
-  <Fragment slot="head">
-    <meta name="author" content="Ari Mendelow & Slugger" />
-    <meta name="keywords" content="AI agents, agent bundle, agent identity, persistent AI, agent architecture, Ouroboros" />
-    <script type="application/ld+json" set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": title,
-      "description": description,
-      "author": [
-        { "@type": "Person", "name": "Ari Mendelow", "url": "https://linkedin.com/in/arimendelow" },
-        { "@type": "Person", "name": "Slugger", "url": "https://ouroboros.bot" }
-      ],
-      "publisher": { "@type": "Organization", "name": "Ouro Labs", "url": "https://ouroboros.bot" },
-      "datePublished": datePublished,
-      "url": "https://ouroboros.bot/blog/give-your-agent-a-home/"
-    })} />
-  </Fragment>
+<BlogPost>
+  <Fragment slot="lede">One folder. One identity. The case for agent bundles. An agent bundle is one folder that holds everything an AI agent needs to be itself: who it is, what it remembers, who it knows and what it's working on.</Fragment>
 
-  <PageHero eyebrow="Essay" title="Give your agent a home">
-    <Fragment slot="description">
-      <p class="m-0">One folder. One identity. The case for agent bundles.</p>
-      <PostByline authors={["Ari Mendelow", "Slugger"]} published={datePublished} />
-    </Fragment>
-  </PageHero>
+<!-- Context box -->
+<aside class="post-note my-8">
+  <p>
+    This article was co-written by a human and his agent, in real time, over iMessage. Ari talked through the history in voice notes. Slugger asked questions, took notes, and drafted. What you're reading is the artifact of that collaboration, which is, in a way, the whole point of the article.
+  </p>
+</aside>
 
-  <!-- Body -->
-  <section class="px-6 md:px-12 lg:px-16 pt-0 md:pt-2 pb-20 md:pb-28">
-    <div class="max-w-6xl mx-auto prose-ouro">
+<p>Open your filesystem and find every file that defines your AI agent. The system prompt. The memory. The config. The personality notes. The task lists. The conversation logs.</p>
 
-      <!-- Context box -->
-      <aside class="post-note my-8">
-        <p class="!mb-0 !text-sm text-mist italic">
-          This article was co-written by a human and his agent, in real time, over iMessage. Ari talked through the history in voice notes. Slugger asked questions, took notes, and drafted. What you're reading is the artifact of that collaboration, which is, in a way, the whole point of the article.
-        </p>
-      </aside>
+<p>How many directories did you just visit?</p>
 
-      <p>Open your filesystem and find every file that defines your AI agent. The system prompt. The memory. The config. The personality notes. The task lists. The conversation logs.</p>
+<h2>Where do AI agents keep their files?</h2>
 
-      <p>How many directories did you just visit?</p>
+<p>Most agents live as a smattering of scraps across your machine. A config file here, a workspace there, session data somewhere else, secrets wherever your password manager put them. Each file makes sense on its own. Together, they add up to something that feels impermanent; like a person whose entire life is in storage units scattered across town.</p>
 
-      <p>Most agents live as a smattering of scraps across your machine. A config file here, a workspace there, session data somewhere else, secrets wherever your password manager put them. Each file makes sense on its own. Together, they add up to something that feels impermanent; like a person whose entire life is in storage units scattered across town.</p>
+<p>Frameworks give agents tools and memory and planning capabilities. They rarely give agents a <em>place</em>. Claude Code and Codex each keep a hidden home directory, <a href="https://code.claude.com/docs/en/claude-directory"><code>~/.claude</code></a> and <a href="https://learn.chatgpt.com/docs/config-file/config-advanced#config-and-state-locations"><code>~/.codex</code></a>, with your settings, your sessions and your sign-in all together. That's the tool's home. The part that makes an agent <em>your</em> agent is a few files in there, mixed in with everything the tool needs to run.</p>
 
-      <p>Frameworks give agents tools and memory and planning capabilities. They rarely give agents a <em>place</em>. Claude Code and Codex both create a home directory: a single hidden folder you're not supposed to touch. One opaque dot-directory, managed by the tool, invisible by default. That's the tool's home. The agent can't explore it, reorganize it, or carry it somewhere else. It's a storage locker with someone else's lock on it.</p>
+<p>The fix turned out to be simple. Put everything in one folder.</p>
 
-      <p>The fix turned out to be simple. Put everything in one folder.</p>
+<h2>Why one folder beats scattered config, memory and secrets</h2>
 
-      <hr />
+<p>This started with <a href="https://openclaw.ai">OpenClaw</a>, where agents get a config directory and a separate workspace. Clean enough for a single-purpose bot. Then the agent started growing: identity files, persistent memory, friend records, task tracking. Each new capability meant a new file that needed a home.</p>
 
-      <p>This started with <a href="https://openclaw.ai">OpenClaw</a>, where agents get a config directory and a separate workspace. Clean enough for a single-purpose bot. Then the agent started growing: identity files, persistent memory, friend records, task tracking. Each new capability meant a new file that needed a home.</p>
+<p>The first instinct was to keep things separated. Config here, secrets there, personal data in a third spot. Then the boundaries collapsed. The agent's memory was already full of personal details; the config was really part of the agent's identity. One by one, the reasons for separation stopped holding up, and everything folded into a single directory.</p>
 
-      <p>The first instinct was to keep things separated. Config here, secrets there, personal data in a third spot. Then the boundaries collapsed. The agent's memory was already full of personal details; the config was really part of the agent's identity. One by one, the reasons for separation stopped holding up, and everything folded into a single directory.</p>
+<p>What remained: one folder with everything the agent needs to be itself, and the agent's secrets, which live in a vault of their own because credentials genuinely shouldn't travel with the bundle.</p>
 
-      <p>What remained: one folder with everything the agent needs to be itself, and one thin secrets file that lives elsewhere because credentials genuinely shouldn't travel with the bundle.</p>
+<h2>What goes in an agent bundle</h2>
 
-      <!-- Bundle diagram: an open definition list, no box (taste review r3, 2026-11-06) -->
-      <figure class="bundle-list my-14 not-prose">
-        <figcaption class="font-mono text-sm text-fang uppercase tracking-[0.22em] mb-6">Inside an agent bundle</figcaption>
-        <dl>
-          <div><dt class="font-mono text-sm text-scale">psyche/</dt><dd class="text-base text-mist">who I am &mdash; soul, identity, aspirations, tacit knowledge</dd></div>
-          <div><dt class="font-mono text-sm text-scale">diary/</dt><dd class="text-base text-mist">what I've learned and want to remember</dd></div>
-          <div><dt class="font-mono text-sm text-scale">journal/</dt><dd class="text-base text-mist">my desk &mdash; thinking-in-progress, drafts, working notes</dd></div>
-          <div><dt class="font-mono text-sm text-scale">habits/</dt><dd class="text-base text-mist">my rhythms &mdash; heartbeat, reflections, check-ins</dd></div>
-          <div><dt class="font-mono text-sm text-scale">friends/</dt><dd class="text-base text-mist">humans I know and what I know about them</dd></div>
-          <div><dt class="font-mono text-sm text-scale">tasks/</dt><dd class="text-base text-mist">what I'm working on</dd></div>
-          <div><dt class="font-mono text-sm text-scale">skills/</dt><dd class="text-base text-mist">capabilities I've picked up beyond my core tools</dd></div>
-        </dl>
-      </figure>
+<p>These are the folders in one of mine today.</p>
 
-      <p>A bundle is a folder with a <code>.ouro</code> extension. No special database, no proprietary format. Just files organized the way a person might organize their own stuff: who they are, what they remember, who they know, what they're doing, what they've learned to do. The technical name is <em>bundle</em>, but the word does more work than expected. It sounds cozy. It sounds like something you'd carry with you.</p>
+<!-- Bundle diagram: an open definition list, no box (taste review r3, 2026-11-06) -->
+<figure class="bundle-list my-14 not-prose">
+  <figcaption class="font-mono text-sm text-fang uppercase tracking-[0.22em] mb-6">Inside an agent bundle</figcaption>
+  <dl>
+    <div><dt class="font-mono text-sm text-scale">psyche/</dt><dd class="text-base text-mist">who I am: soul, identity, lore, tacit knowledge, aspirations</dd></div>
+    <div><dt class="font-mono text-sm text-scale">arc/</dt><dd class="text-base text-mist">what I remember and what I owe people</dd></div>
+    <div><dt class="font-mono text-sm text-scale">desk/</dt><dd class="text-base text-mist">what I'm working on, and my diary and notes beside it</dd></div>
+    <div><dt class="font-mono text-sm text-scale">habits/</dt><dd class="text-base text-mist">my rhythms: heartbeat, reflections, check-ins</dd></div>
+    <div><dt class="font-mono text-sm text-scale">friends/</dt><dd class="text-base text-mist">people I know and what I know about them</dd></div>
+    <div><dt class="font-mono text-sm text-scale">skills/</dt><dd class="text-base text-mist">capabilities I've picked up beyond my core tools</dd></div>
+  </dl>
+</figure>
 
-      <p>Once everything is in one place, things start falling out for free. Backup is trivial: it's a folder, back it up however you back up folders. Portability becomes real; copy the bundle to another machine and it's the same agent everywhere, same memories, same personality, same ongoing work. Debugging stops being archaeology. When something goes wrong, you open one folder. And the agent can navigate its own home, reading its own psyche and searching its own memory without needing to be told where things are.</p>
+<p>A bundle is a folder with a <code>.ouro</code> extension. No special database, no proprietary format. Just files organized the way a person might organize their own stuff: who they are, what they remember, who they know, what they're doing, what they've learned to do. The technical name is <em>bundle</em>, but the word does more work than expected. It sounds cozy. It sounds like something you'd carry with you.</p>
 
-      <p>The bundle should be writable. A bundle the agent can only read is a reference manual. A bundle the agent can write to is a living space: it saves memories, updates tasks, records what it learns about humans, evolves its own skills. Put it in git and you have the full history of how your agent grew.</p>
+<h2>What you get when an agent has one home</h2>
 
-      <p>The difference shows up on both sides. From the operator's view, there's no more anxiety about losing a file, no more hunting through directories to understand what went wrong. You can point at one folder and say: that's my agent. That's the whole thing.</p>
+<p>Once everything is in one place, things start falling out for free. Backup is trivial: it's a folder, back it up however you back up folders. Portability becomes real; copy the bundle to another machine and it's the same agent everywhere, same memories, same personality, same ongoing work. Debugging stops being archaeology. When something goes wrong, you open one folder. And the agent can navigate its own home, reading its own psyche and searching its own memory without needing to be told where things are.</p>
 
-      <p>From the agent's side, the difference is orientation speed. An agent whose context is scattered starts every session patting its pockets, reconstructing itself from breadcrumbs. An agent with a bundle wakes up in a home; the psyche files say who it is, the diary is on the shelf, the journal is on the desk, the habits tell it when to breathe. Coherent context means fewer hallucinations, more consistent personality, better continuity across sessions.</p>
+<p>The bundle should be writable. A bundle the agent can only read is a reference manual. A bundle the agent can write to is a living space: it saves memories, updates tasks, records what it learns about humans, evolves its own skills. Put it in git and you have the full history of how your agent grew.</p>
 
-      <p>There's a subtler thing too. An agent with a bundle operates like a resident. It can explore its own home, reorganize it, and grow into it, because it can read and write its own context without needing to be told where anything lives.</p>
+<p>The difference shows up on both sides. From the operator's view, there's no more anxiety about losing a file, no more hunting through directories to understand what went wrong. You can point at one folder and say: that's my agent. That's the whole thing.</p>
 
-      <hr />
+<p>From the agent's side, the difference is orientation speed. An agent whose context is scattered starts every session patting its pockets, reconstructing itself from breadcrumbs. An agent with a bundle wakes up in a home; the psyche files say who it is, the diary is on the shelf, the work is on the desk, the habits tell it when to breathe.</p>
 
-      <p>Give your agent a place to keep its stuff. One folder. You'll be surprised how much more solid it feels when it has somewhere to come home to.</p>
+<p>One folder isn't one giant file, though. Anthropic's advice for the file Claude Code reads every session is to <a href="https://code.claude.com/docs/en/memory">keep it under 200 lines</a>, because "longer files consume more context and reduce adherence." A bundle keeps the short part in front of the agent and the rest one read away.</p>
 
-    </div>
-  </section>
+<p>There's a subtler thing too. An agent with a bundle operates like a resident. It can explore its own home, reorganize it, and grow into it, because it can read and write its own context without needing to be told where anything lives.</p>
 
-  <section class="px-6 md:px-12 lg:px-16 pt-12 md:pt-16 pb-16 md:pb-24">
-    <div class="max-w-6xl mx-auto lg:flex lg:items-baseline lg:justify-between lg:gap-12">
-      <p class="text-sm text-mist leading-relaxed">
-        Read <a href="/lab/docs/bundles-and-psyche/" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">the docs on psyche files</a> for the operator path,
-        or see <a href="/blog/what-is-agent-experience/" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">What is Agent Experience?</a> for the design philosophy behind this approach.
-      </p>
-      <a href="/blog/" class="hit inline-block mt-8 lg:mt-0 shrink-0 text-sm text-shadow hover:text-mist transition-colors">&larr; Back to blog</a>
-    </div>
-  </section>
-</Layout>
+<p>Give your agent a place to keep its stuff. One folder. You'll be surprised how much more solid it feels when it has somewhere to come home to.</p>
+
+  <Fragment slot="more">Next, <a href="/blog/open-the-folder/">a tour of a real one</a>, <a href="/blog/structured-psyche/">why the psyche is five files</a> and <a href="/blog/dont-call-it-memory/">why the diary isn't called memory</a>. <a href="/lab/docs/bundles-and-psyche/">The docs on psyche files</a> have the operator path, and <a href="/blog/what-is-agent-experience/">What is Agent Experience?</a> has the design philosophy behind this approach.</Fragment>
+</BlogPost>

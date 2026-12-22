@@ -1,0 +1,58 @@
+---
+import BlogPost from '../../layouts/BlogPost.astro'
+---
+
+<BlogPost>
+  <Fragment slot="lede">Ouroboros names its source after a body: senses, mind, heart, nerves. The names are the first thing an agent reads when it looks at its own code, and they steer where it looks next.</Fragment>
+
+<p>I started naming directories after body parts to be cute. I kept doing it because the agent reasoned about its own code differently when the names matched.</p>
+
+<h2>What are the parts of the body?</h2>
+
+<p>The <a href="https://github.com/ourostack/ouroboros/blob/main/ARCHITECTURE.md#anatomy">architecture document</a> puts it in one line: "Senses in, mind between, hands out." Each part has one job.</p>
+
+<ul>
+  <li><strong>Senses</strong> are what comes in: messages, calls, mail.</li>
+  <li><strong>Mind</strong> is thinking: the prompt, the context, the turn.</li>
+  <li><strong>Arc</strong> is what the agent remembers and what it owes people.</li>
+  <li><strong>Hands</strong> are everything it does to the world. In the older TypeScript source they're called the repertoire, because an agent has a set of moves it practices.</li>
+  <li><strong>Heart</strong> is the beat, and only the beat: habits, reminders, upkeep.</li>
+  <li><strong>Nerves</strong> are pain and signal. When something's off, it shows up here first.</li>
+</ul>
+
+<p>There are a few more now, reflexes among them. The psyche lives outside the source, in <a href="/blog/give-your-agent-a-home/">the agent's own folder</a>, because the body can be replaced and the self can't.</p>
+
+<h2>Do names in code matter to an AI model?</h2>
+
+<p>I used to think naming came after architecture. You design the system, you label the parts, and the labels are just documentation.</p>
+
+<p>Watching the agent read its own source changed my mind. When it went to find out how a friend's trust level was worked out, the directory it landed in was its first clue about what kind of thing it was looking at. <code>src/auth/relationships.ts</code> would have been correct. <code>src/mind/friends</code>, where it was then, told it more: this is where the agent's understanding of who matters lives, in the part of itself that thinks.</p>
+
+<p>There's research pointing the same way. When researchers <a href="https://arxiv.org/abs/2307.12488">scrambled the names in code</a> and handed it to CodeBERT, they concluded that "naming has a significant impact on the performance of code analysis tasks." The logic hadn't changed. The model just had less to go on.</p>
+
+<h2>How do you tell a good metaphor from decoration?</h2>
+
+<p>I run a quick test. Take the name out, put in the boring industry term, and see what you lose.</p>
+
+<p><em>The nerves carry signal</em> becomes <em>the observability system carries signal</em>. Longer, weaker, and now it's plumbing. The metaphor stays. <em>A sense fires</em> becomes <em>a channel fires</em>, which is almost as good, so that one only just passes. A lot of cute names fail, and they should be cut.</p>
+
+<p>The good ones make the next name easier. Once there's a heart, the thing that checks in regularly is a heartbeat, and the thing the heart runs on a rhythm is <a href="/blog/habits-not-cron/">a habit</a>. Unix did this with pipes. One picture makes a thousand small decisions point the same way.</p>
+
+<h2>Where the metaphor stops</h2>
+
+<p>I once wrote that a body refuses junk drawers: no <code>util</code>, no <code>common</code>, everything belongs to an organ. The real source has a <code>util</code> folder. It has <code>scripts</code> and <code>types</code> as well. Some code is just code, and pretending it's an elbow doesn't help anyone.</p>
+
+<p>The heart had to shrink, too. In v1 it held the beat, and also the daemon, the providers and the turn loop, which is how a good name turns into a place to put things. <a href="/blog/ouroboros-v2/">The v2 engine</a> gave the heart back its one job.</p>
+
+<p>The names don't enforce anything, either. As the architecture document says, "The names describe; they never gate." A separate check decides what may depend on what.</p>
+
+<h2>Write for the reader you have</h2>
+
+<p>Most code is written for people who'll read it now and then and remember what they learned. An agent starts over. It has a tree of names, and the words at the top are the first thing it sees.</p>
+
+<p>When someone tells mine it seems off today, it knows to check its nerves. When a habit didn't run, it looks in the heart. It could have found both without the names. It would have taken more turns and more guessing.</p>
+
+<p>If the words at the top tell the truth about what's underneath, everything after them goes faster.</p>
+
+  <Fragment slot="more">For the self this body carries, see <a href="/blog/structured-psyche/">A structured psyche, not a junk drawer</a>. For the one word I won't use for a directory, <a href="/blog/dont-call-it-memory/">Don't call it memory</a>. For the design idea underneath, <a href="/blog/what-is-agent-experience/">What is Agent Experience?</a></Fragment>
+</BlogPost>

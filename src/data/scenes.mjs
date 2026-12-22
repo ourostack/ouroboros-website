@@ -127,6 +127,19 @@ const pages = {
   '/blog/tell-the-agent': { hero: 'garden-line' },
   '/blog/trust-the-agent': { hero: 'playwright-focus-proof' },
   '/blog/take-the-agents-seat': { hero: 'ouro-ui-apple' },
+  // The archivist lifts one card from a long drawer: looking it up, not remembering it.
+  '/blog/dont-call-it-memory': { hero: 'm365crawl' },
+  // A kitchen where every ingredient has its own jar.
+  '/blog/structured-psyche': { hero: 'ouroboros-skills' },
+  // Each small robot steadies its own piece of the ship.
+  '/blog/the-codebase-is-a-creature': { hero: 'airship-line' },
+  // A person and an agent over one map: where are we?
+  '/blog/the-orientation-problem': { hero: 'chart-room' },
+  '/blog/friends-not-users': { hero: 'friends-relay' },
+  // The Butler minding the house on his own time.
+  '/blog/habits-not-cron': { hero: 'butler-steady' },
+  // An agent at the door of a home it could move into.
+  '/blog/no-one-told-them-what-to-look-for': { hero: 'airship-moored' },
   // The shell that grew into a home: the post about giving an agent one.
   '/blog/give-your-agent-a-home': { hero: 'ouro-native-apple-app-shell' },
   '/blog/what-is-agent-experience': { hero: 'ax-trail-map' },

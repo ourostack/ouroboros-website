@@ -93,6 +93,10 @@ const TITLE_ZONE: Record<string, [number, number, number, number]> = {
   'glue-unstuck': [16, 30, 1194, 172],
   'garden-line': [16, 30, 1194, 172],
   'homebrew-tap': [16, 30, 1194, 172],
+  'chart-room': [16, 30, 1194, 172],
+  'airship-line': [16, 30, 1194, 172],
+  'airship-moored': [16, 30, 1194, 172],
+  'butler-steady': [16, 30, 1194, 172],
   // On its title plate, like the butler's.
   'housesitter': [16, 30, 1194, 172],
   // On its title plate, because the archive reading room's bookcases and window fill the top band (ourostack/.github#610).
@@ -162,6 +166,10 @@ const FRAME: Record<string, { file: string; left: number; height?: number } | Pl
   'glue-unstuck': { file: 'headers/glue-unstuck.webp', plate: true },
   'garden-line': { file: 'headers/garden-line.webp', plate: true },
   'homebrew-tap': { file: 'headers/homebrew-tap.webp', plate: true },
+  'chart-room': { file: 'headers/chart-room.webp', plate: true },
+  'airship-line': { file: 'headers/airship-line.webp', plate: true },
+  'airship-moored': { file: 'headers/airship-moored.webp', plate: true },
+  'butler-steady': { file: 'headers/butler-steady.webp', plate: true },
   // The open-sided shed's timber roof fills the top band
   // (ourostack/.github#607): the same plate.
   'ouro-workbench': { file: 'headers/ouro-workbench.webp', plate: true },

@@ -1,121 +1,97 @@
 ---
-import Layout from '../../layouts/Layout.astro'
-import PostByline from '../../components/PostByline.astro'
-import PageHero from '../../components/PageHero.astro'
-import { post } from '../../data/blog.mjs'
-import { ogPathFor, pageOg } from '../../data/og'
+import BlogPost from '../../layouts/BlogPost.astro'
+import { pageOg } from '../../data/og'
 import modelReviews from '../../data/model-reviews.json'
 import blind from '../../data/blind-interviews.json'
 import { getBlindRoundClaim, getModelReviewClaims } from '../../lib/model-review-claims.mjs'
-
-const { title, description } = post('/blog/what-is-agent-experience/')
-
 const { claimSentence: calloutClaim } = getModelReviewClaims(modelReviews)
 const blindClaim = getBlindRoundClaim(blind)
 const reviewedHarnessCount = modelReviews.harnesses.length
 const reviewsTitle = pageOg['/lab/model-reviews'].title
-const datePublished = "2026-03-08"
-const dateModified = "2026-12-22"
 ---
 
-<Layout
-  title={`${title} | Ouro`}
-  description={description}
-  ogImage={ogPathFor('/blog/what-is-agent-experience')}
-  canonical="https://ouroboros.bot/blog/what-is-agent-experience/"
-  ogType="article"
->
-  <Fragment slot="head">
-    <meta name="author" content="Ari Mendelow" />
-    <meta name="keywords" content="agent experience, AX, agent ergonomics, AI agents, agent harness, ouroboros" />
-    <script type="application/ld+json" set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": title,
-      "description": description,
-      "author": { "@type": "Person", "name": "Ari Mendelow", "url": "https://linkedin.com/in/arimendelow" },
-      "publisher": { "@type": "Organization", "name": "Ouro Labs", "url": "https://ouroboros.bot" },
-      "datePublished": datePublished,
-      "dateModified": dateModified,
-      "url": "https://ouroboros.bot/blog/what-is-agent-experience/"
-    })} />
-  </Fragment>
+<BlogPost>
+  <Fragment slot="title"><span class="t-ph">What is</span> <span class="t-ph">Agent Experience?</span></Fragment>
+  <Fragment slot="lede">The moment an agent has to stay oriented inside a system across time, memory, and interruptions, the agent becomes a user too. UX now holds two experiences. HX. <span class="font-display text-scale">AX</span>.</Fragment>
 
-  <PageHero eyebrow="Essay">
-    <Fragment slot="title"><span class="t-ph">What is</span> <span class="t-ph">Agent Experience?</span></Fragment>
-    <Fragment slot="description">
-      <p class="m-0">The moment an agent has to stay oriented inside a system across time, memory, and interruptions, the agent becomes a user too. UX now holds two experiences. HX. <span class="font-display text-scale">AX</span>.</p>
-      <PostByline authors={["Ari Mendelow"]} published={datePublished} updated={dateModified} />
-    </Fragment>
-  </PageHero>
+<p>Agent Experience is the practice of designing systems from the perspective of the agent that has to inhabit them. The most practical way to think about AX is agent ergonomics: how expensive it is for the agent to stay oriented to itself, its relationships, and its work. When that cost is high, the human becomes a recovery loop. When it is low, the collaboration keeps momentum.</p>
 
-  <!-- Body -->
-  <section class="px-6 md:px-12 lg:px-16 pt-0 md:pt-2 pb-20 md:pb-28">
-    <div class="max-w-6xl mx-auto prose-ouro">
+<blockquote class="border-l-[3px] border-fang/40 pl-6 my-10 not-prose">
+  <p class="font-display text-3xl leading-snug text-bone">
+    “I spent more time trying to get my agents back on track than we actually spent working.”
+  </p>
+  <p class="mt-4 text-base leading-7 text-mist">
+    If that line feels familiar, you have already felt bad AX. You just did not have a name for it yet.
+  </p>
+</blockquote>
 
-      <blockquote class="border-l-[3px] border-fang/40 pl-6 my-10 not-prose">
-        <p class="font-display text-3xl leading-snug text-bone">
-          "I spent more time trying to get my agents back on track than we actually spent working."
-        </p>
-        <p class="mt-4 text-sm leading-7 text-mist">
-          If that line feels familiar, you have already felt bad AX. You just did not have a name for it yet.
-        </p>
-      </blockquote>
+<p>UX taught us to care about how the product feels to the human using it. Now the user can be an agent too, so UX holds two experiences. HX, human experience, keeps that question for the humans, whether they are working with agents or a traditional GUI. AX asks it for a new kind of inhabitant: what does this architecture feel like from the agent's side? DX is a separate question: how the system feels to the humans and agents building on it.</p>
 
-      <p>Agent Experience is the practice of designing systems from the perspective of the agent that has to inhabit them. The most practical way to think about AX is agent ergonomics: how expensive it is for the agent to stay oriented to itself, its relationships, and its work. When that cost is high, the human becomes a recovery loop. When it is low, the collaboration keeps momentum.</p>
+<p>That is a design claim. It makes no claim about sentience. The structure of the environment materially affects whether the agent behaves coherently, recovers cleanly, and collaborates reliably over time.</p>
 
-      <p>UX taught us to care about how the product feels to the human using it. Now the user can be an agent too, so UX holds two experiences. HX, human experience, keeps that question for the humans, whether they are working with agents or a traditional GUI. AX asks it for a new kind of inhabitant: what does this architecture feel like from the agent's side? DX is a separate question: how the system feels to the humans and agents building on it.</p>
+<h2>What bad AX looks like</h2>
 
-      <p>That is a design claim. It makes no claim about sentience. The structure of the environment materially affects whether the agent behaves coherently, recovers cleanly, and collaborates reliably over time.</p>
+<p>Most agent failures that feel mysterious from the outside are orientation failures on the inside.</p>
 
-      <h2>What bad AX looks like</h2>
+<p><strong>Self.</strong> The agent cannot quickly recover who it is, what tone it should use, or what constraints still apply.</p>
 
-      <p>Most agent failures that feel mysterious from the outside are orientation failures on the inside.</p>
+<p><strong>Work.</strong> The thread breaks across sessions, context windows, or handoffs, so the human has to rebuild the state manually.</p>
 
-      <p><strong>Self.</strong> The agent cannot quickly recover who it is, what tone it should use, or what constraints still apply.</p>
+<p><strong>Relationships.</strong> Humans blur together because there is no lightweight way to preserve the social context that actually matters.</p>
 
-      <p><strong>Work.</strong> The thread breaks across sessions, context windows, or handoffs, so the human has to rebuild the state manually.</p>
+<h2>How AX fits with UX, HX and DX</h2>
 
-      <p><strong>Relationships.</strong> Humans blur together because there is no lightweight way to preserve the social context that actually matters.</p>
+<p><strong>UX</strong> is the parent. Its users are humans and agents, so it holds HX and AX side by side.</p>
 
-      <h2>Where AX sits</h2>
+<p><strong>HX</strong> asks: is the flow intuitive? Does the product earn trust? Can the human accomplish the task cleanly?</p>
 
-      <p><strong>UX</strong> is the parent. Its users are humans and agents, so it holds HX and AX side by side.</p>
+<p><strong><span class="font-display text-scale">AX</span></strong> asks: can the agent stay oriented? Can it resume the work? Can it recover gracefully after interruption?</p>
 
-      <p><strong>HX</strong> asks: is the flow intuitive? Does the product earn trust? Can the human accomplish the task cleanly?</p>
+<p>Beside UX, <strong>DX</strong> asks: are the APIs legible? Are the defaults sane? Can the builder ship without fighting the tool?</p>
 
-      <p><strong><span class="font-display text-scale">AX</span></strong> asks: can the agent stay oriented? Can it resume the work? Can it recover gracefully after interruption?</p>
+<h2>Why AX matters to humans too</h2>
 
-      <p>Beside UX, <strong>DX</strong> asks: are the APIs legible? Are the defaults sane? Can the builder ship without fighting the tool?</p>
+<p>AX cascades into HX. When the agent cannot stay oriented, the human loses trust and reaches for more guardrails. When the agent can stay oriented, the collaboration feels steadier, the human spends less time re-briefing, and the system becomes easier to build on.</p>
 
-      <h2>Why AX matters to humans too</h2>
+<p>That is why the language of ergonomics matters here. We are trying to reduce the reorientation overhead that makes working with agents fragile and exhausting.</p>
 
-      <p>AX cascades into HX. When the agent cannot stay oriented, the human loses trust and reaches for more guardrails. When the agent can stay oriented, the collaboration feels steadier, the human spends less time re-briefing, and the system becomes easier to build on.</p>
+<h2>How this informed Ouroboros</h2>
 
-      <p>That is why the language of ergonomics matters here. We are trying to reduce the reorientation overhead that makes working with agents fragile and exhausting.</p>
+<p>Ouroboros is one project shaped by taking AX seriously.</p>
 
-      <h2>How this informed Ouroboros</h2>
+<p><strong>A <a href="/lab/why/#identity">clearer psyche</a>.</strong> <a href="/blog/structured-psyche/">Separate files</a> for invariants, voice, origin, tacit knowledge, and active direction make identity easier to recover than one giant catch-all prompt.</p>
 
-      <p>Ouroboros is one project shaped by taking AX seriously.</p>
+<p><strong><a href="/lab/why/#continuity">Continuity across sessions</a>.</strong> Inner dialogue and continuity-focused context design reduce the cost of resuming the thread after resets, compaction, or time away.</p>
 
-      <p><strong>A <a href="/lab/why/#identity">clearer psyche</a>.</strong> Separate files for invariants, voice, origin, tacit knowledge, and active direction make identity easier to recover than one giant catch-all prompt.</p>
+<p><strong><a href="/blog/friends-not-users/">Friend-scoped notes</a>.</strong> Social context becomes easier to carry forward when the agent has a lightweight place to jot down quick notes tied to real humans.</p>
 
-      <p><strong><a href="/lab/why/#continuity">Continuity across sessions</a>.</strong> Inner dialogue and continuity-focused context design reduce the cost of resuming the thread after resets, compaction, or time away.</p>
+<p><strong>A readable body.</strong> Legible runtime structure and a portable bundle boundary make it easier for the agent to understand where identity, memory, and action live.</p>
 
-      <p><strong>Friend-scoped notes.</strong> Social context becomes easier to carry forward when the agent has a lightweight place to jot down quick notes tied to real humans.</p>
+<p>If the AX framing is right, the test is whether <em>the inhabiting model itself</em> can recognize the difference. We checked. <a href="/lab/model-reviews/">{calloutClaim}</a> Each was invited to research the {reviewedHarnessCount} selected agent harnesses and pick the one it would most want to inhabit. The reasons they cited map almost exactly onto the AX dimensions in this essay. {blindClaim} <a href="/lab/model-reviews/#blind">See the blind round</a>.</p>
 
-      <p><strong>A readable body.</strong> Legible runtime structure and a portable bundle boundary make it easier for the agent to understand where identity, memory, and action live.</p>
+<h2>How to tell if you have an AX problem</h2>
 
-      <p>If the AX framing is right, the test is whether <em>the inhabiting model itself</em> can recognize the difference. We checked. <a href="/lab/model-reviews/">{calloutClaim}</a> Each was invited to research the {reviewedHarnessCount} selected agent harnesses and pick the one it would most want to inhabit. The reasons they cited map almost exactly onto the AX dimensions in this essay. {blindClaim} <a href="/lab/model-reviews/#blind">See the blind round</a>.</p>
+<p>If you are debugging an agent and you keep finding yourself restating identity, restitching context, reminding it who humans are, or rebuilding the work after every interruption, you have an AX problem.</p>
 
-      <h2>A useful test</h2>
+<p>The discipline is still young, and the need is already here. Long-lived agents force the question. Once an agent has to inhabit a system over time, the shape of that system starts mattering from the inside.</p>
 
-      <p>If you are debugging an agent and you keep finding yourself restating identity, restitching context, reminding it who humans are, or rebuilding the work after every interruption, you have an AX problem.</p>
+<h2 id="nine-months-on">Nine months on</h2>
 
-      <p>The discipline is still young, and the need is already here. Long-lived agents force the question. Once an agent has to inhabit a system over time, the shape of that system starts mattering from the inside.</p>
-    </div>
-  </section>
+<p>I wrote this in March, six weeks into working with <a href="https://openclaw.ai">OpenClaw</a>, and I should have said then that the term isn't mine. Mathias Biilmann <a href="https://biilmann.blog/articles/introducing-ax/">introduced it in January 2025</a> as "the holistic experience AI agents will have as the user of a product or platform."</p>
 
+<p>Since March, AX has gone from a word I had to explain to one Microsoft explains for me. In October it published <a href="https://developer.microsoft.com/blog/what-is-agent-experience-ax/">a post with this essay's title</a>, and a <a href="https://microsoft.github.io/agent-experience/">practitioner playbook</a> whose first line I'd sign: "Every coding agent best practice is a guess until you measure it." It joins <a href="https://biilmann.blog/articles/one-year-of-ax/">Biilmann's look back at a year of AX</a> and the community at <a href="https://agentexperience.ax/">agentexperience.ax</a>.</p>
+
+<p>Microsoft comes in through one door, the agent as a visitor. Its definition is "the experience AI agents have when discovering, choosing, and using your technology." An agent shows up, uses your API or CLI for one job, and leaves.</p>
+
+<p>This essay came in through the other door, the agent as an inhabitant. It lives in the system, loses its bearings at every reset, and has to find them again. Every inhabitant is a visitor too, dozens of times a day, so it carries both problems at once. I believe that's the side of AX long-lived agents can't dodge.</p>
+
+<p>I didn't stop at the harness. I took AX into the tools. Ouro UI is now about building interfaces with and for agents, in two halves. <strong><a href="https://ui.ouroboros.bot/">Ouro HX</a></strong> is for the screens people use, built so an agent can make them well. <strong><a href="https://ui.ouroboros.bot/ax/">Ouro AX</a></strong> is for the surfaces agents use: command lines, HTTP APIs, MCP servers.</p>
+
+<p>Ouro AX also put this essay's idea to the test. Rules written from good principles <a href="https://github.com/ourostack/ouro-ui/blob/main/docs/decisions/2026-10-30-ouro-ax.md">changed no task outcome</a>. Two rules written from the agents' actual wrong turns took the same five tasks, run twice each, from 5 passes in 10 to 10 in 10. Design from the inside: watch where the agent gets lost, and fix that.</p>
+
+<p>UX still holds two experiences. I'm building for both.</p>
+
+  <Fragment slot="after">
   <!-- A short pointer to the reviews. The prose above already carries the claim
        and its link, so the pointer names where it goes, by that page's own
        title, and never repeats the sentence (taste review r5). -->
@@ -127,13 +103,7 @@ const dateModified = "2026-12-22"
       </p>
     </div>
   </section>
+  </Fragment>
 
-  <section class="px-6 md:px-12 lg:px-16 pt-8 md:pt-12 pb-16 md:pb-24">
-    <div class="max-w-6xl mx-auto lg:flex lg:items-baseline lg:justify-between lg:gap-12">
-      <p class="text-base text-mist leading-relaxed">
-        AX is the lens. <a href="/lab/why/" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">Ouroboros is one system shaped by taking it seriously</a> — structured psyche, automatic recall, per-person relationships. If you want to understand the mechanics underneath, <a href="/blog/build-ai-agent-from-scratch/" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">build the agent loop from scratch</a>.
-      </p>
-      <a href="/blog/" class="hit inline-block mt-8 lg:mt-0 shrink-0 text-sm text-mist hover:text-bone transition-colors">&larr; Back to blog</a>
-    </div>
-  </section>
-</Layout>
+  <Fragment slot="more">AX is the lens. <a href="/lab/why/">Ouroboros is one system shaped by taking it seriously</a>: a structured psyche, one record per person, work that survives a restart. If you want to understand the mechanics underneath, <a href="/blog/build-ai-agent-from-scratch/">build the agent loop from scratch</a>.</Fragment>
+</BlogPost>

@@ -1,0 +1,63 @@
+---
+import BlogPost from '../../layouts/BlogPost.astro'
+---
+
+<BlogPost>
+  <Fragment slot="lede">A personal agent talks to many people, with different trust and different histories. One USER.md can't hold that. Give each person their own record, and let the harness enforce who gets what.</Fragment>
+
+<p>The first time my agent confused two people I cared about, I knew the file was wrong.</p>
+
+<p>It happened quietly, in the middle of an ordinary evening. My agent was helping me with a couple of iMessage threads. In one, I was working out a vet appointment with my partner. In the other, a coworker had asked for an opinion on a piece of writing. The agent finished the first, picked up the second and brought the tone of one into the other. No content leaked. Posture did. It had collapsed two people into one user-shaped silhouette.</p>
+
+<h2>Why one USER.md breaks for a personal agent</h2>
+
+<p>Most agent systems are built around a single user. There's an operator, and a file that says what the operator likes. OpenClaw's workspace has a <a href="https://docs.openclaw.ai/concepts/agent-workspace">USER.md</a> for exactly that.</p>
+
+<p>It's a fine model for a coding agent, which has one user and one job. A personal agent has a set of relationships. My partner asking about the vet, my coworker asking for an edit, my parents asking what I'm up to and a stranger in a group chat should each get something different, and it shouldn't take a prompt rule for each of them.</p>
+
+<p>If nothing carries the relationship, the agent has to work it out again every turn. That works, badly, until it doesn't.</p>
+
+<h2>What goes in a friend record?</h2>
+
+<p>In Ouroboros, each person the agent talks to gets <a href="https://github.com/ourostack/friends">a friend record</a>. It holds:</p>
+
+<ul>
+  <li>a trust level: family, friend, acquaintance or stranger</li>
+  <li>how to reach them, and which accounts are theirs</li>
+  <li>notes the agent has chosen to keep about them</li>
+</ul>
+
+<p>When one of them writes, the agent starts the turn with a line saying who they are and what it owes them. The notes are there to look up when it wants them. One person likes terse replies, another wants the whole picture, a third gets nervous when something is left unfinished. That's no longer a rule for the agent to remember. It's a fact about someone it knows.</p>
+
+<h2>How does trust gate what an agent can do?</h2>
+
+<p>Trust decides which tools work, and the harness does the deciding. In <a href="/blog/ouroboros-v2/">v2</a>, when an acquaintance or a stranger is on the other end, the shell, file writes, web tools and past conversations are refused, however nicely they ask. The channel has a say too: a person counts for no more than the channel they came in on can vouch for.</p>
+
+<p>The part that surprises people is that a stranger's text can stop before it ever reaches the model. In v1, the harness <code>npx ouro.bot</code> installs, someone the agent doesn't know gets one canned reply on iMessage, "I'm sorry, I'm not allowed to talk to strangers", and then silence. The agent gets a private note that someone tried. The exception is a group chat with family in it. An acquaintance gets a conversation there too, and nowhere else.</p>
+
+<p>I do it this way because of prompt injection. Simon Willison calls the dangerous mix <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">the lethal trifecta</a>: private data, untrusted content and a way to send things out. A personal agent has all three by design, and as he puts it, "LLMs follow instructions in content." An agent that reads every message from everyone has handed the model the job of security, and that's not a job it can do reliably.</p>
+
+<h2>A reaction means something when you know who sent it</h2>
+
+<p>In v1, when someone reacts to a message, the agent hears about it the way it hears a message, and it's free to say nothing back. (v2 only records the reaction so far.) A heart from my partner means something different from a heart from a colleague, and the agent can tell them apart, because it comes from someone it has a record of.</p>
+
+<h2>What you stop writing</h2>
+
+<p>If you've run a personal agent for a while, you know how rules pile up. <em>When talking to my mom, don't drop into engineer-speak. If this coworker mentions the project, don't volunteer status.</em> Each one makes sense. By the hundred-and-fiftieth, the agent follows some and ignores others, and you can't tell which ahead of time.</p>
+
+<p>Most of those were never rules. They were facts about one person, and now they live with that person.</p>
+
+<h2>What it costs</h2>
+
+<p>You have to be honest about who's in the room. A stranger is a stranger, even when they say they're a friend of a friend. People earn their way up, and nobody gets promoted because they asked. That feels harsh in the abstract and right in practice. An agent that promotes too easily is one you can't leave alone with your inbox.</p>
+
+<p>You also have to tell the agent who matters, and that takes a real conversation.</p>
+
+<h2>Why the word matters</h2>
+
+<p>"User" carries assumptions. There's one, or a list of them, and they're interchangeable apart from their preferences. "Friend" carries others. There are many, no two are the same, the history with one isn't the history with another, and trust is earned.</p>
+
+<p>The agent reads that word every time it looks someone up. I'd rather it read the right one.</p>
+
+  <Fragment slot="more">For the bigger picture, see <a href="/blog/the-orientation-problem/">The orientation problem in personal agents</a>. For the trust you owe the agent back, <a href="/blog/trust-the-agent/">Trust the Fucking Agent</a>.</Fragment>
+</BlogPost>

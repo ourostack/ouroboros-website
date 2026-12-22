@@ -1,19 +1,11 @@
 ---
-import Layout from '../../layouts/Layout.astro'
-import PostByline from '../../components/PostByline.astro'
-import PageHero from '../../components/PageHero.astro'
+import BlogPost from '../../layouts/BlogPost.astro'
 import { Button } from '../../components/ouro/button/button'
-import { post } from '../../data/blog.mjs'
-import { ogPathFor } from '../../data/og'
 import { v2Release, v2Stats, v2Commands } from '../../data/ouroboros-v2.mjs'
-
 // Field note on the Ouroboros v2 Rust engine (ourostack/ouroboros main: engine/,
 // docs/architecture/rust-v2-architecture.md, docs/rfc/0001-ouroboros-v2-rust-engine.md,
 // docs/migrations/v1-to-v2-cutover.md and engine/tools/lived-in/). The release and
 // its numbers are in src/data/ouroboros-v2.mjs.
-const { title, description } = post('/blog/ouroboros-v2/')
-const datePublished = '2026-12-08'
-const dateModified = '2026-12-13'
 const link = 'text-scale underline underline-offset-2 hover:text-glow transition-colors'
 const repo = 'https://github.com/ourostack/ouroboros'
 const cutover = `${repo}/blob/main/docs/migrations/v1-to-v2-cutover.md`
@@ -22,40 +14,9 @@ const engineDir = `${repo}/tree/main/engine`
 const npm = 'https://www.npmjs.com/package/@ouro.bot/cli'
 ---
 
-<Layout
-  title={`${title} | Ouro`}
-  description={description}
-  ogImage={ogPathFor('/blog/ouroboros-v2')}
-  canonical="https://ouroboros.bot/blog/ouroboros-v2/"
-  ogType="article"
->
-  <Fragment slot="head">
-    <meta name="author" content="Ari Mendelow" />
-    <meta name="keywords" content={`Ouroboros v2, Rust agent engine, ${v2Release.tag}, AI agent harness, personal agent memory, prompt caching, OS sandbox, lived-in release gate, AHP 1.0, MCP, ACP`} />
-    <script type="application/ld+json" set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": title,
-      "description": description,
-      "author": { "@type": "Person", "name": "Ari Mendelow", "url": "https://linkedin.com/in/arimendelow" },
-      "publisher": { "@type": "Organization", "name": "Ouro Labs", "url": "https://ouroboros.bot" },
-      "dateCreated": datePublished,
-      "datePublished": datePublished,
-      "dateModified": dateModified,
-      "url": "https://ouroboros.bot/blog/ouroboros-v2/"
-    })} />
-  </Fragment>
-
-  <PageHero eyebrow="Field note">
-    <Fragment slot="title"><span class="t-clause"><span class="t-ph">Ouroboros v2:</span></span> <span class="t-clause"><span class="t-ph">the Rust engine</span></span></Fragment>
-    <Fragment slot="description">
-      <p class="m-0">Ouroboros, rebuilt in Rust for the same agents, now in alpha as <code class="font-mono text-scale text-sm">{v2Release.tag}</code>.</p>
-      <PostByline authors={["Ari Mendelow"]} published={datePublished} updated={dateModified} />
-    </Fragment>
-  </PageHero>
-
-  <section class="px-6 md:px-12 lg:px-16 pb-20 md:pb-28">
-    <div class="max-w-6xl mx-auto prose-ouro">
+<BlogPost>
+  <Fragment slot="title"><span class="t-clause"><span class="t-ph">Ouroboros v2:</span></span> <span class="t-clause"><span class="t-ph">the Rust engine</span></span></Fragment>
+  <Fragment slot="lede">Ouroboros, rebuilt in Rust for the same agents, now in alpha as <code class="font-mono text-scale text-sm">{v2Release.tag}</code>. It starts in 18&nbsp;ms, idles in 14.4&nbsp;MB, and has to live through a rehearsed week before any release ships.</Fragment>
 
 <p>The TypeScript runtime proved the idea: an agent in a portable <code class="model-code">.ouro</code> bundle that reaches you on many channels, asks before consequential actions and trades signed messages with other agents. It also grew to 281.4k lines of Node, and memory overhead, sprawling single files, unpinned plugins and context trimmed before anything in it was saved began to fight daily reliability.</p>
 
@@ -64,46 +25,46 @@ const npm = 'https://www.npmjs.com/package/@ouro.bot/cli'
 <div class="not-prose my-10 grid min-[360px]:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
   {v2Stats.map((item) => (
     <div class="grid content-start gap-1 pt-4 border-t border-border">
-      <div class="font-display text-3xl md:text-4xl leading-none text-scale">{item.value}</div>
-      <div class="font-mono text-xs tracking-[0.14em] uppercase text-bone">{item.label}</div>
-      <p class="mt-1 text-sm leading-relaxed text-mist text-balance">{item.note}</p>
+<div class="font-display text-3xl md:text-4xl leading-none text-scale">{item.value}</div>
+<div class="font-mono text-xs tracking-[0.14em] uppercase text-bone">{item.label}</div>
+<p class="mt-1 text-sm leading-relaxed text-mist text-balance">{item.note}</p>
     </div>
   ))}
 </div>
 
-<h2>It keeps <span class="t-ph">its word</span></h2>
+<h2>How it keeps <span class="t-ph">its promises</span></h2>
 
-<p>Every turn opens with the person. Before it replies, the agent reads what it owes them, then the past episodes that best match what they just wrote, each one cited. <code class="model-code">recall_memory</code> searches the rest of its memory by full text and recency.</p>
+<p>Every turn opens with the person. Before it replies, the agent reads one line on who they are, then what it owes them. The rest of its memory stays out of the way until the agent asks: <code class="model-code">recall_memory</code> searches it by full text and recency, and every hit names the record it came from.</p>
 
-<p>Reflection reads back a conversation when asked through the daemon's API. It saves the episodes worth keeping, opens an obligation for each promise the agent made, and proposes new lines for the psyche files <code class="model-code">TACIT.md</code> and <code class="model-code">LORE.md</code> without writing them.</p>
+<p>What should last, the agent writes down as it goes: a promise it made, a note about a friend, a line in its diary. When a conversation outgrows the model's window, the oldest messages drop off. Nothing is summarized, so what's left in the window is <a href="https://github.com/ourostack/ouroboros/blob/main/docs/design/context.md">exactly what was said</a>.</p>
 
 <p>Habits run on the daemon's own scheduler. A reminder counts as done only when its message is actually sent: otherwise it tries again after a minute, then after five, and after the third miss it says what to check. Messages the agent starts land in that conversation's history, so a reply picks up the thread.</p>
 
-<p>Long work holds together too. The psyche and the sorted tool list stay byte-identical from turn to turn, so the provider's prompt cache keeps hitting, and every turn logs what it read from the cache. When a tool loop fills the context window, the agent compacts mid-turn around an Active Work Frame (the objective, decisions, promises, open questions and the next action) and carries on with the same work.</p>
+<p>Long work holds together too. The psyche and the sorted tool list stay byte-identical from turn to turn, so <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">the provider's prompt cache</a> keeps hitting, and every turn logs what it read from the cache. Its conversations share one board of what's in flight and what was just sent, so the agent on Teams knows what it said on iMessage.</p>
 
-<h2>It keeps up <span class="t-ph">with real work</span></h2>
+<h2>How it handles <span class="t-ph">long-running work</span></h2>
 
-<p>Read-only tool calls run together, up to eight at a time, and come back in the order they were asked. A running turn takes new guidance through the daemon's API before its next step, and a consequential call planned before the guidance arrived is skipped and re-planned. Stopping a turn in the GitHub Copilot app barges in: the reply is cancelled and never delivered.</p>
+<p>Read-only tool calls run together, up to eight at a time, and come back in the order they were asked. Send a follow-up while the agent is still working and the running turn takes it before its next step, on Teams, iMessage and Telegram too, and a consequential call planned before the guidance arrived is skipped and re-planned. Stopping a turn in the GitHub Copilot app barges in: the reply is cancelled and never delivered.</p>
 
 <p>Sub-agents outlive the turn that started them, so a later turn in the same conversation can wait for one with <code class="model-code">subagent_wait</code>, check on it or cancel it. <code class="model-code">read_file</code> reads line ranges of big files, <code class="model-code">grep</code> works like ripgrep, and when an edit or a patch misses, the error shows the closest lines and what differs.</p>
 
 <p>The same agent answers in the terminal through <code class="model-code">ouro-v2 chat</code>, in the GitHub Copilot app over AHP 1.0 with replies streaming in, in editors that speak ACP through <code class="model-code">ouro-v2 acp-serve</code>, and in Copilot CLI, Claude Code and Codex through <code class="model-code">ouro-v2 mcp-serve</code>. The native Mac and Windows companions build from source and find the running daemon on their own, with nothing to paste.</p>
 
-<h2>It lives <span class="t-ph">inside walls</span></h2>
+<h2>Every shell command <span class="t-ph">runs in a sandbox</span></h2>
 
-<p>Every shell command runs in the operating system's own sandbox: Seatbelt on macOS, Landlock with seccomp on Linux, AppContainer on Windows. Canaries check at startup that the walls hold, and when a guarantee is missing, the command doesn't run. On a Mac, the owner can open more of the machine to Family-trust turns with <code class="model-code">shell.ownerExecution</code>: seeing running processes, running Homebrew tools by name, or reading anywhere. Friend-trust turns get the workspace and no network, and a tool that needs sign-off waits for an approval bound to its exact arguments.</p>
+<p>Every shell command runs in the operating system's own sandbox: Seatbelt on macOS, <a href="https://docs.kernel.org/userspace-api/landlock.html">Landlock</a> with seccomp on Linux, AppContainer on Windows. Canaries check at startup that the walls hold, and when a guarantee is missing, the command doesn't run. On a Mac, the owner can open more of the machine to Family-trust turns with <code class="model-code">shell.ownerExecution</code>: seeing running processes, running Homebrew tools by name, or using the login Keychain. Friend-trust turns get the workspace and no network, and a tool that needs sign-off waits for an approval bound to its exact arguments.</p>
 
-<h2>Proof a person <span class="t-ph">would see</span></h2>
+<h2>How each release <span class="t-ph">is tested</span></h2>
 
-<p>Unit tests prove the parts. The <a href={livedIn} class={link}>lived-in gate</a> proves what a person would see: it runs the real <code class="model-code">ouro-v2</code>, <code class="model-code">sense-imessage</code> and <code class="model-code">sense-ahp</code> binaries through a synthetic week with invented data, including a stalled edit, a restart with a redelivered message, an inline reply, a photo, a proactive text and a reminder, habits, and a second sense dropping mid-reply. It runs on every engine pull request, and no release is packaged until it passes.</p>
+<p>Unit tests prove the parts. The <a href={livedIn} class={link}>lived-in gate</a> proves what a person would see: it runs the real <code class="model-code">ouro-v2</code> and sense binaries through a synthetic week with invented data, including a stalled edit, a restart with a redelivered message, an inline reply, a photo, a proactive text and a reminder, habits, a second sense dropping mid-reply and a tool server that crashes. It runs on every engine pull request, and no release is packaged until it passes.</p>
 
 <p>On a running machine, <code class="model-code">ouro-v2 doctor</code> checks the bundle, the model lanes, plugins, the sandbox and live senses. It flags turns stuck for 15 minutes, sends with no receipt after 5, and habits that failed three runs in a row. Each finding says who fixes it and how, and the scorecard holds counts, never message text.</p>
 
-<h2><span class="t-ph">Same bundle,</span> <span class="t-ph">a move you can undo</span></h2>
+<h2>Moving an agent <span class="t-ph">from v1 to v2</span></h2>
 
 <p>Every existing <code class="model-code">.ouro</code> bundle works with v2 without rewriting its psyche, friends, habits or notes. <code class="model-code">ouro-v2 migrate-arc</code> copies v1's <code class="model-code">arc/</code> memory into SQLite (<code class="model-code">state/ouro.db</code>, kept on the machine), and running it twice adds nothing. Corrupt v1 files are quarantined and reported, never dropped, and the original files stay where they are, so going back to v1 loses nothing. After the move, v2 writes its own deterministic JSON snapshots into <code class="model-code">arc/</code> for Git sync.</p>
 
-<h2>Try it</h2>
+<h2>Try Ouroboros v2</h2>
 
 <p><strong>v1 keeps working as-is.</strong> <code class="model-code">npx ouro.bot@latest</code> still installs <a href={npm} class={link}><code class="model-code">@ouro.bot/cli</code></a> on Node 22 and doesn't switch to the Rust binary on its own.</p>
 
@@ -116,15 +77,5 @@ const npm = 'https://www.npmjs.com/package/@ouro.bot/cli'
 
 <p>Add <code class="model-code">--synthetic</code> to <code class="model-code">up</code> and <code class="model-code">chat</code> to try it with no API key. <code class="model-code">ouro-v2 down</code> stops the daemon. Same snake, smaller footprint, harder walls.</p>
 
-    </div>
-  </section>
-
-  <section class="px-6 md:px-12 lg:px-16 pt-12 md:pt-16 pb-16 md:pb-24">
-    <div class="max-w-6xl mx-auto lg:flex lg:items-baseline lg:justify-between lg:gap-12">
-      <p class="text-sm text-mist leading-relaxed">
-        Explore the <a href="/lab/docs/architecture/" class={link}>architecture guide</a>, or <a href="/lab/docs/getting-started/" class={link}>get started with Ouroboros</a>.
-      </p>
-      <a href="/blog/" class="hit inline-block mt-8 lg:mt-0 shrink-0 text-sm text-shadow hover:text-mist transition-colors whitespace-nowrap">&larr;&nbsp;Back to blog</a>
-    </div>
-  </section>
-</Layout>
+  <Fragment slot="more">Two ideas behind it: <a href="/blog/tell-the-agent/">tell the agent, not the human</a>, and <a href="/blog/dont-call-it-memory/">don't call it memory</a>. Explore the <a href="/lab/docs/architecture/">architecture guide</a>, or <a href="/lab/docs/getting-started/">get started with Ouroboros</a>.</Fragment>
+</BlogPost>
