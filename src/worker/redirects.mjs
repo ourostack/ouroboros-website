@@ -23,9 +23,16 @@ const moved = [
   [/^\/anyhoo(\/.*)?$/, 'https://ourostack.github.io/anyhoo$1'],
 ]
 
+// Addresses people are given to keep, whose target moves: a 302, so no browser remembers today's target.
+// The Butler's installer is attached to every ouroboros release, and moves to the Butler's own repository later.
+const current = {
+  '/butler/install.sh': 'https://github.com/ourostack/ouroboros/releases/latest/download/install.sh',
+}
+
 /** The new path for an old one, or null. Page paths end in a slash, so a
     redirect lands in one hop instead of bouncing through the asset layer. */
 export function redirectFor(pathname) {
+  if (Object.hasOwn(current, pathname)) return current[pathname]
   for (const [pattern, target] of moved) {
     if (!pattern.test(pathname)) continue
     const next = pathname.replace(pattern, target)
@@ -51,12 +58,12 @@ export function hostRedirectFor(url) {
   return match[2] === 'index.md' ? `${home}index.md` : home
 }
 
-/** A 301 to the new home, keeping the query string, or null to fall through. */
+/** A 301 to the new home (a 302 for an address whose target moves), keeping the query string, or null to fall through. */
 export function redirectResponse(request) {
   const url = new URL(request.url)
   const moved = hostRedirectFor(url) ?? redirectFor(url.pathname)
   if (!moved) return null
   const target = new URL(moved, url)
   target.search = url.search
-  return Response.redirect(target.toString(), 301)
+  return Response.redirect(target.toString(), Object.hasOwn(current, url.pathname) ? 302 : 301)
 }

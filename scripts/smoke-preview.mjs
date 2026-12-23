@@ -25,6 +25,12 @@ for (const [from, to] of [
   const location = res.headers.get('location') || ''
   check(res.status === 301 && location.endsWith(to), `${from} → 301 ${to} (${res.status} ${location})`)
 }
+// The Butler's install command follows this address to a real shell script.
+{
+  const res = await fetch(base + '/butler/install.sh')
+  const text = await res.text()
+  check(res.status === 200 && text.startsWith('#!'), `/butler/install.sh leads to a shell script (${res.status}, ${text.slice(0, 20).split('\n')[0]})`)
+}
 // Published posts and the Desk RFC's links are served directly, no redirect.
 for (const path of ['/blog/', '/blog/stop-being-the-glue/', '/blog/designing-with-your-agent/', '/blog/what-is-agent-experience/']) {
   const res = await fetch(base + path, { redirect: 'manual' })

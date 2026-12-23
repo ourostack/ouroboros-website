@@ -16,7 +16,8 @@ const status = labelFor('butler')
 const statusDetail = entry('butler').detail
 const repo = 'https://github.com/ourostack/ouroboros/tree/main/deploy/unraid'
 const guide = 'https://github.com/ourostack/ouroboros/blob/main/deploy/unraid/INSTALL.md'
-const installer = 'https://github.com/ourostack/ouroboros/releases/latest/download/install.sh'
+// This address stays the same when the installer moves; the Worker sends it to the current one (src/worker/redirects.mjs).
+const installer = 'https://ouroboros.bot/butler/install.sh'
 
 const needs = [
   'Unraid 7.2 or newer, with Docker enabled.',
