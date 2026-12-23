@@ -17,6 +17,15 @@ const BOTH = 'Ari Mendelow & Slugger'
 
 export const posts = [
   {
+    route: '/blog/mac-mini-ai-agent/',
+    title: 'How to run an AI agent on a Mac mini all day',
+    description: 'What it takes to keep an AI agent running on a Mac mini with nobody home: restarts, FileVault, updates, power, memory and a way back in, from running mine.',
+    author: ARI,
+    eyebrow: 'Field note',
+    published: '2026-12-23',
+    keywords: ['Mac mini AI agent', 'run an AI agent on a Mac mini', 'headless Mac mini', 'FileVault restart', 'always-on AI agent', 'KVM for Mac mini', 'pmset'],
+  },
+  {
     route: '/blog/ouroboros-v2/',
     title: 'Ouroboros v2: the Rust engine',
     description: 'Ouroboros, rebuilt in Rust for the same agents. In alpha, it checks what it owes you before every reply and rehearses a week of its life before each release.',
