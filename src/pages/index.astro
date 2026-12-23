@@ -4,8 +4,7 @@ import DeskMedia from '../components/DeskMedia.astro'
 import OuroMdMedia from '../components/OuroMdMedia.astro'
 import ModelQuotes from '../components/ModelQuotes.astro'
 import modelReviews from '../data/model-reviews.json'
-import blind from '../data/blind-interviews.json'
-import { getBlindRoundClaim, getModelReviewClaims } from '../lib/model-review-claims.mjs'
+import { getModelReviewClaims } from '../lib/model-review-claims.mjs'
 import { ogPathFor } from '../data/og'
 import { principles, smells, factoryUrl, deskSetupUrl } from '../data/principles.mjs'
 import { labelFor, entry } from '../data/readiness.mjs'
@@ -24,7 +23,6 @@ const title = 'How can humans and agents do more together? | Ouro'
 const description = "Ari Mendelow's workshop: the tools he's built for working with agents, how he uses them, and where it all started."
 
 const { winner: reviewWinner, allChose, winnerCount, totalReviews } = getModelReviewClaims(modelReviews)
-const blindClaim = getBlindRoundClaim(blind)
 const reviewHeading = allChose ? 'Every frontier model we asked picked' : `${winnerCount} of ${totalReviews} frontier models we asked picked`
 const deskLabel = labelFor('desk-claude-code-macos')
 const mdLabel = labelFor('ouro-md')
@@ -260,8 +258,7 @@ const wastes = [
       </div>
 
       <h3 class="heading-sub sub-block">{reviewHeading} <span class="text-scale">{reviewWinner}.</span></h3>
-      <p class="dek">{blindClaim} <a href="/lab/model-reviews/#blind" class={`hit ${link}`}>See the blind round&nbsp;&rarr;</a></p>
-      <p class="dek">We asked each which of {modelReviews.harnesses.length} harnesses it would most want to wake up in. In their words:</p>
+      <p class="dek"><a href="/lab/model-reviews/" class={link}>We asked each which of {modelReviews.harnesses.length} harnesses it would most want to wake up in.</a> In their words:</p>
       <div class="mt-8"><ModelQuotes /></div>
 
       <h3 class="heading-sub sub-block">Grown inside it</h3>

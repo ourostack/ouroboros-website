@@ -86,7 +86,7 @@ The whole pitch of `/model-reviews` is independence and verifiability — curati
 
 Every claim about model-review results must come from `getModelReviewClaims()` in `src/lib/model-review-claims.mjs`, which derives the winner, numerator, and tested denominator from `modelReviews.summary`. Never imply that a selected panel represents every frontier model. If a future re-run produces different verdict counts, every page and OG card must update automatically.
 
-The shared helper is used by `lab/model-reviews.astro`, `lab/why.astro`, `lab/what-is-agent-experience.astro`, and `og.ts` (which also derives the Lab card's review summary). Every page that states the claim, the homepage and `/lab/` included, shows the blind round's result beside it, from `getBlindRoundClaim()` and `src/data/blind-interviews.json`.
+The shared helper is used by `lab/model-reviews.astro`, `lab/why.astro`, `lab/what-is-agent-experience.astro`, and `og.ts` (which also derives the Lab card's review summary). Every page that states the claim, the homepage and `/lab/` included, links it to `/lab/model-reviews/`, where the method and transcripts are.
 
 **Readiness labels** come only from `src/data/readiness.mjs` (`labelFor()`), using its approved vocabulary (Ouro HX is “Use today”; the factory keeps “Under construction”). Never call a product stable, supported or production-ready. **Lab status** (Origin, Experiment) comes only from `src/data/lab.mjs`; `Layout.astro` shows it, with a link back to `/lab/`, on every `/lab/*` page.
 

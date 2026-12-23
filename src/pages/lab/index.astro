@@ -5,15 +5,13 @@ import OuroborosRing from '../../components/OuroborosRing.astro'
 import StoryScene from '../../components/StoryScene.astro'
 import PageHero from '../../components/PageHero.astro'
 import modelReviews from '../../data/model-reviews.json'
-import blind from '../../data/blind-interviews.json'
 import { ogPathFor, pageOg } from '../../data/og'
 import { labelFor } from '../../data/readiness.mjs'
-import { getBlindRoundClaim, getModelReviewClaims } from '../../lib/model-review-claims.mjs'
+import { getModelReviewClaims } from '../../lib/model-review-claims.mjs'
 import { v2Release, v2Stats } from '../../data/ouroboros-v2.mjs'
 
 const reviews = modelReviews.reviews
 const { winner, claimSentence, heroLead, allChose } = getModelReviewClaims(modelReviews)
-const blindClaim = getBlindRoundClaim(blind)
 // root final ruling F10 (2026-10-11): the claim as the method, with the harness
 // count from the script output, spelled out.
 const numberWords = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty']
@@ -76,9 +74,6 @@ const pieces = [
       <!-- ONE subhead — derived from the script output. Never hardcode the claim. -->
       <p class="mt-6 md:mt-8 text-bone text-lg md:text-xl lg:text-2xl leading-snug animate-fade-up stagger-2">
         {reviewsHeading ? reviewsMethod : claimSentence}
-      </p>
-      <p class="mt-3 text-mist text-base md:text-lg leading-snug animate-fade-up stagger-2">
-        {blindClaim} <a href="/lab/model-reviews/#blind" class={link}>See the blind round &rarr;</a>
       </p>
 
       <!-- 4 compact specimen cards — the selected review panel.

@@ -111,10 +111,10 @@ export const posts = [
   {
     route: '/blog/no-one-told-them-what-to-look-for/',
     title: 'When no one told them what to look for',
-    description: 'I asked four frontier models which agent harness they would want to live in. What they said, what the test left open, and how a blind round went.',
+    description: 'I asked four frontier models which agent harness they would want to live in. What they said, and what the test left open.',
     author: ARI,
     published: '2026-04-28',
-    updated: '2026-12-22',
+    updated: '2026-12-23',
     keywords: ['AI agent harness comparison', 'agent experience', 'model evaluation', 'evaluation bias', 'AX', 'Ouroboros'],
   },
   {

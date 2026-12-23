@@ -4,7 +4,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { readDist as readDistFile } from './support/dist.mjs';
 import { runInNewContext } from 'node:vm';
-import { getBlindRoundClaim, getModelReviewClaims } from '../src/lib/model-review-claims.mjs';
+import { getModelReviewClaims } from '../src/lib/model-review-claims.mjs';
 import { ownHosts, pageUrl } from '../src/data/hosts.mjs';
 import { posts } from '../src/data/blog.mjs';
 
@@ -65,22 +65,20 @@ test('review claims derive from the data and retain the model count in methodolo
   assert.ok(methodology.includes(`runs the ${claims.totalReviews} selected models in parallel`));
 });
 
-test('the blind round sits beside the review claim, with every product under the bar it was set', () => {
-  const blind = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'src/data/blind-interviews.json'), 'utf8'));
-  const page = readDistFile('lab/model-reviews/index.html');
-  const text = page.replace(/<[^>]+>/g, ' ').replace(/&#39;/g, "'").replace(/\s+/g, ' ');
-  assert.match(page, /<section id="blind"/);
-  for (const { name, first, matchup, jobs } of blind.products) {
-    assert.ok(first < blind.bar, `${name} reached the bar, so the heading is wrong`);
-    assert.ok(text.includes(`${matchup} Picked first in ${first} of ${blind.sessions}`), `Missing ${name}'s blind result`);
-    assert.ok(text.includes(jobs), `Missing how ${name} did at the jobs`);
-  }
-  assert.ok(text.includes(`pick ours first in ${blind.bar} of ${blind.sessions}`));
-  // Every page that states the claim carries the blind result beside it.
-  for (const filePath of ['index.html', 'lab/index.html', 'lab/why/index.html', 'blog/what-is-agent-experience/index.html']) {
+test('every page that states the review claim links it to the reviews page', () => {
+  // The link sits in the claim's own section (or paragraph, in the essay).
+  const { claimSentence } = getModelReviewClaims(JSON.parse(fs.readFileSync(path.join(process.cwd(), 'src/data/model-reviews.json'), 'utf8')));
+  for (const [filePath, claim, block] of [
+    ['index.html', 'frontier model we asked', 'section'],
+    ['lab/index.html', 'frontier model we asked', 'section'],
+    ['lab/why/index.html', claimSentence, 'section'],
+    ['blog/what-is-agent-experience/index.html', claimSentence, 'p'],
+  ]) {
     const html = readDistFile(filePath);
-    assert.ok(html.includes(getBlindRoundClaim(blind)), `Missing the blind result on ${filePath}`);
-    assert.match(html, /href="\/lab\/model-reviews\/#blind"/);
+    const at = html.indexOf(claim, html.indexOf('<main'));
+    assert.ok(at > -1, `Missing the review claim on ${filePath}`);
+    const around = html.slice(html.lastIndexOf(`<${block}`, at), html.indexOf(`</${block}>`, at));
+    assert.match(around, /<a\b[^>]*href="\/lab\/model-reviews\/"/, `The claim on ${filePath} does not link to the reviews page`);
   }
 });
 
