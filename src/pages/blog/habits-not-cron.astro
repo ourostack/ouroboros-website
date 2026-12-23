@@ -15,13 +15,13 @@ import BlogPost from '../../layouts/BlogPost.astro'
 
 <p>A cron job starts a fresh process with a fresh environment, and for a script that's the whole point. For an agent, the fresh environment is the bug. The part that knows you, that's carrying your promises and a diary full of last week, isn't what cron starts.</p>
 
-<p>When you say "I want my agent to think about something every morning," you don't want a script to run. You want the agent to notice it's morning, sit down with everything it knows and decide what deserves your attention.</p>
+<p>When you say "I want my agent to think about something every morning," you don't want a script to run. You want the agent to notice it's morning, sit down with everything it knows, and decide what deserves your attention.</p>
 
 <p>The rest of the field has been heading the same way. OpenClaw has <a href="https://docs.openclaw.ai/gateway/heartbeat">a proactive check</a> you can turn on, and it runs every 30 minutes in the agent's main conversation.</p>
 
 <h2>What is an agent habit?</h2>
 
-<p>In Ouroboros, a habit is a markdown file in the agent's own folder. It has a title, a cadence and a body, and the agent can write all three.</p>
+<p>In Ouroboros, a habit is a markdown file in the agent's own folder. It has a title, a cadence, and a body, and the agent can write all three.</p>
 
 <div class="not-prose my-6"><pre class="agent-text" data-copy-exempt="an example habit, shown to be read">{`---
 title: Heartbeat
@@ -33,7 +33,7 @@ What am I holding? What needs attention? What's gone stale?`}</pre></div>
 
 <p>The cadence starts the turn. The body shapes it. That's a heartbeat, the simplest habit there is: three questions the agent uses to take its own pulse. A morning habit has the same shape. <em>What's on the calendar I should have prepared for? What did I promise this week and not do? Who haven't I talked to in too long?</em></p>
 
-<p>The turn that answers them is an ordinary one. It has the agent's psyche, its friends, its promises and its tools, the same as when you text it.</p>
+<p>The turn that answers them is an ordinary one. It has the agent's psyche, its friends, its promises, and its tools, the same as when you text it.</p>
 
 <p>In <a href="/blog/ouroboros-v2/">the v2 engine</a>, a habit can also wait for a lull. Give it <code>after_activity: 15m</code> and it runs once people have talked to the agent and then gone quiet for that long. That's a good time to think over what was just said.</p>
 
@@ -41,7 +41,7 @@ What am I holding? What needs attention? What's gone stale?`}</pre></div>
 
 <p>The first time I ran an agent without a heartbeat, the agent noticed. It asked me what cadence felt right. <em>I don't have a way to check in on myself. How often should I?</em></p>
 
-<p>It was the right question, and the agent should get a say in the answer. When I write a habit, I get a procedure: what to read, what to log, what to output. When the agent writes it, I get a question it finds worth answering, in its own words, and it keeps that habit better than it keeps mine. So in v2 the rhythm belongs to the agent. It can speed a habit up, slow it down, pause it or run it now, without asking me.</p>
+<p>It was the right question, and the agent should get a say in the answer. When I write a habit, I get a procedure: what to read, what to log, what to output. When the agent writes it, I get a question it finds worth answering, in its own words, and it keeps that habit better than it keeps mine. So in v2 the rhythm belongs to the agent. It can speed a habit up, slow it down, pause it, or run it now, without asking me.</p>
 
 <h2>Let the agent end a turn without talking</h2>
 
@@ -61,9 +61,9 @@ What am I holding? What needs attention? What's gone stale?`}</pre></div>
 
 <h2>When should you still use a scheduled task?</h2>
 
-<p>When you know exactly what you want. "Send me the report at 9" is a task. It can be named, measured and finished, and it should be. A habit is for the things you'd want a good colleague to notice without being told.</p>
+<p>When you know exactly what you want. "Send me the report at 9" is a task. It can be named, measured, and finished, and it should be. A habit is for the things you'd want a good colleague to notice without being told.</p>
 
-<p>Most habit turns never reach you. The agent looks around, writes something down, decides nothing needs you and rests. Then one morning it mentions the thing you promised last Wednesday.</p>
+<p>Most habit turns never reach you. The agent looks around, writes something down, decides nothing needs you, and rests. Then one morning it mentions the thing you promised last Wednesday.</p>
 
   <Fragment slot="more">For the bigger picture, see <a href="/blog/the-orientation-problem/">The orientation problem in personal agents</a>. For where habits live, <a href="/blog/give-your-agent-a-home/">Give your agent a home</a>. For what the agent writes down along the way, <a href="/blog/dont-call-it-memory/">Don't call it memory</a>.</Fragment>
 </BlogPost>

@@ -25,15 +25,15 @@ const needs = [
 ]
 
 const does = [
-  ['Notices when something stops working', 'He watches the services, storage and endpoints the household relies on, and tells a stopped service you meant to stop from one that broke.'],
+  ['Notices when something stops working', 'He watches the services, storage, and endpoints the household relies on, and tells a stopped service you meant to stop from one that broke.'],
   ['Looks before he speaks', 'He checks live state and logs before he answers, so each reply says what is actually wrong.'],
   ['Fixes what he is allowed to', 'He restarts an app when you say yes, or by himself if you\'ve told him he may. Then he checks that it worked.'],
-  ['Looks after your films and shows', 'Connect Sonarr, Radarr, Jellyfin and the rest, and you can ask him what\'s on the shelf, request something new, or find out why a download is stuck.'],
+  ['Looks after your films and shows', 'Connect Sonarr, Radarr, Jellyfin, and the rest, and you can ask him what\'s on the shelf, request something new, or find out why a download is stuck.'],
   ['Keeps quiet otherwise', 'He holds on to unfinished work, skips repeat alerts that say nothing new, and messages you when there is something to decide or something done.'],
 ]
 
 const safe = [
-  'Commands on the server itself wait for your yes in Telegram. A small root service outside his container asks, checks your answer and runs them; the Butler can\'t.',
+  'Commands on the server itself wait for your yes in Telegram. A small root service outside his container asks, checks your answer, and runs them; the Butler can\'t.',
   'He asks before he restarts an app, unless you have told him that he may restart that one. That is his own rule, not a lock: delete his Butler RW key in Unraid and he can only watch.',
   'If you connect Sonarr or Radarr, he works there without asking: he clears stuck downloads, once a day fetches what you monitor but don\'t have, and deletes a file that is plainly fake.',
   'He records every attempt, including the ones that failed or ended unclear, and never replays an attempt whose effect is uncertain.',
@@ -126,7 +126,7 @@ const chat = [
 bash /tmp/ouro-butler-install.sh</code></pre>
       {/* Every command block carries the shared Copy button (taste review r16). */}
       <div class="mt-3"><Button variant="outline" data-copy-target="butler-install" className="btn-ghost !h-auto !py-2 text-sm"><span data-copy-label>Copy</span></Button></div>
-      <p class="mt-6 text-lg text-mist leading-relaxed">The <a href="/butler/guide/" class={link}>guide</a> covers what comes after: telling him about your home, connecting your media apps, backing him up and removing him. To move to a newer release later, download the installer again and run it with <code class="model-code">--update</code>. If the new release doesn't start, it puts the old one back.</p>
+      <p class="mt-6 text-lg text-mist leading-relaxed">The <a href="/butler/guide/" class={link}>guide</a> covers what comes after: telling him about your home, connecting your media apps, backing him up, and removing him. To move to a newer release later, download the installer again and run it with <code class="model-code">--update</code>. If the new release doesn't start, it puts the old one back.</p>
       <p class="mt-6 product-links"><a href={repo} class={link}>The Butler's repository &#8599;</a> <a href={`${repo}/blob/main/SECURITY.md`} class={link}>What is enforced, and what is his own rule &#8599;</a> <a href="/lab/" class={link}>The Ouroboros harness &rarr;</a></p>
     </div>
   </section>

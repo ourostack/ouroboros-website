@@ -11,14 +11,14 @@ const status = labelFor('housesitter').label.toLowerCase()
 
 const restarts = [
   ['You type the password', 'Safest for your files. Every restart waits for you, wherever you are.'],
-  ['You unlock it over SSH', 'New in macOS 26. You need Remote Login on, a network cable, the account’s password (a key won’t work, it’s on the locked disk) and another computer on the same network.', 'https://github.com/apple-oss-distributions/OpenSSH/blob/main/apple_ssh_and_filevault.7', 'Apple’s manual page'],
+  ['You unlock it over SSH', 'New in macOS 26. You need Remote Login on, a network cable, the account’s password (a key won’t work, it’s on the locked disk), and another computer on the same network.', 'https://github.com/apple-oss-distributions/OpenSSH/blob/main/apple_ssh_and_filevault.7', 'Apple’s manual page'],
   ['A KVM types it for you', 'What I built. The best run took 70 seconds from Restart to a working desktop, with nobody touching it.', '/housesitter/', 'How it works'],
   ['You turn FileVault off', 'The simplest, and anyone who walks off with the Mac can open it. Then turn on automatic login in Users & Groups. The account has to have its own password, separate from your Apple Account’s.'],
 ]
 ---
 
 <BlogPost>
-  <Fragment slot="lede">Installing the agent is the easy part. The work is keeping the Mac awake, signed in and reachable when nobody’s there. This is what I set up on mine, and what still knocked one over for 11 hours.</Fragment>
+  <Fragment slot="lede">Installing the agent is the easy part. The work is keeping the Mac awake, signed in, and reachable when nobody’s there. This is what I set up on mine, and what still knocked one over for 11 hours.</Fragment>
 
 <p>My agents live on Mac minis. The models run somewhere else, so the mini doesn’t have to be fast. It has to be there.</p>
 
@@ -71,7 +71,7 @@ sudo pmset -a autorestart 1</pre>
 
 <p>So now the keys are on two Macs and in a password vault.</p>
 
-<p>Updates that go well still take a while. In November <a href={`${housesitter}/tree/main/docs/proof/2026-11-15-freeze-and-reboot`}>macOS stopped starting background jobs</a> 19 minutes before it restarted, and the agent’s app was back about 5 minutes after. This week a new mini finished its first update and then showed three screens that each wanted a person: a “complete” notice, an Apple Account password and a welcome.</p>
+<p>Updates that go well still take a while. In November <a href={`${housesitter}/tree/main/docs/proof/2026-11-15-freeze-and-reboot`}>macOS stopped starting background jobs</a> 19 minutes before it restarted, and the agent’s app was back about 5 minutes after. This week a new mini finished its first update and then showed three screens that each wanted a person: a “complete” notice, an Apple Account password, and a welcome.</p>
 
 <p>In System Settings, under Software Update, let the Mac download updates and turn off installing them. Then install them when you have ten minutes to watch. Some will go in anyway, so plan for a restart you didn’t choose.</p>
 
@@ -79,7 +79,7 @@ sudo pmset -a autorestart 1</pre>
 
 <p>One agent talking to a cloud model needs little. Several at once will take whatever you have. Later on 21 December the mini was freezing, and this time it was the agents. Their app reopened all 27 of its sessions, each one took a few gigabytes, and a 64&nbsp;GB Mac was down to 167&nbsp;MB free.</p>
 
-<p>The gauge I’d been watching said more than 80% was free. That was <code>memory_pressure</code>. The number that did fall before each freeze was “Pages free” in <code>vm_stat</code>. It’s often low on a healthy Mac, so watch for it collapsing.</p>
+<p>The gauge I’d been watching said more than 80% was free. That was <code>memory_pressure</code>. The number that did fall before each freeze was “Pages free” in <code>vm_stat</code>. It’s often low on a healthy Mac, so watch for a collapse.</p>
 
 <p>My first limit was three sessions at a time. It didn’t help, because the app was reopening its own. So now it has fewer to reopen, and <a href={`${housesitter}/pull/1352`}>my tool won’t relaunch it</a> with less than 8&nbsp;GB free. Before you leave yours alone, find out what it does when it starts with a full list of work.</p>
 
@@ -89,7 +89,7 @@ sudo pmset -a autorestart 1</pre>
 
 <ul>
   <li><strong>Plug it into the Mac itself.</strong> At the FileVault screen, don’t count on a dock or a hub.</li>
-  <li><strong>Don’t change its display settings while the Mac is running.</strong> One of my agents did, the login window crashed, and I was locked out from 10:11 in the morning to 17:54.</li>
+  <li><strong>Don’t change its display settings while the Mac is running.</strong> One of my agents did, the login window crashed, and I was locked out from 10:11 in the morning to 5:54 in the evening.</li>
   <li><strong>Don’t press Escape at the login window.</strong> It switches to the list of users, and what you type next goes nowhere.</li>
   <li><strong>Give it its own power.</strong> It has to stay up when the Mac goes down.</li>
   <li><strong>Watch it too.</strong> One of mine ran out of memory and shut off its own VPN. It was unreachable for 33 minutes.</li>
@@ -103,7 +103,7 @@ sudo pmset -a autorestart 1</pre>
 
 <p>Restart it and don’t touch it. Then message your agent from your phone.</p>
 
-<p>I did this on a mini this week. After its first update the VPN hadn’t come back, because nothing was set to open it. I fixed that and restarted again. This time the VPN, Messages and the agent’s passwords all came back without me.</p>
+<p>I did this on a mini this week. After its first update the VPN hadn’t come back, because nothing was set to open it. I fixed that and restarted again. This time the VPN, Messages, and the agent’s passwords all came back without me.</p>
 
 <p>Then try it in the middle of a task. Whether the agent picks up where it stopped is up to <a href="/lab/what-is-an-agent-harness/">its harness</a>, and that’s worth finding out while you’re sitting next to it.</p>
 

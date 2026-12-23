@@ -19,7 +19,7 @@ export const posts = [
   {
     route: '/blog/mac-mini-ai-agent/',
     title: 'How to run an AI agent on a Mac mini all day',
-    description: 'What it takes to keep an AI agent running on a Mac mini with nobody home: restarts, FileVault, updates, power, memory and a way back in, from running mine.',
+    description: 'What it takes to keep an AI agent running on a Mac mini with nobody home: restarts, FileVault, updates, power, memory, and a way back in, from running mine.',
     author: ARI,
     eyebrow: 'Field note',
     published: '2026-12-23',
@@ -93,7 +93,7 @@ export const posts = [
   {
     route: '/blog/the-orientation-problem/',
     title: 'The orientation problem in personal agents',
-    description: 'AI agents can already do the work. The hard part is staying oriented: who they are, who they are talking to and what they owe, across days, people and channels.',
+    description: 'AI agents can do the work. The hard part is staying oriented: who they are, who they are talking to, and what they owe, across days, people, and channels.',
     author: ARI,
     published: '2026-04-28',
     updated: '2026-12-22',
@@ -129,7 +129,7 @@ export const posts = [
   {
     route: '/blog/open-the-folder/',
     title: 'Open the folder, meet the agent',
-    description: "An agent bundle is one folder that holds an AI agent's identity, work, schedule and state. A tour of Slugger's, with real files, numbers and clutter.",
+    description: "An agent bundle is one folder that holds an AI agent's identity, work, schedule, and state. A tour of Slugger's, with real files, numbers, and clutter.",
     author: ARI,
     eyebrow: 'Field note',
     published: '2026-04-25',

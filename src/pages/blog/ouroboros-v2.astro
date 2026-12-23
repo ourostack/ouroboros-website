@@ -19,7 +19,7 @@ const npm = 'https://www.npmjs.com/package/@ouro.bot/cli'
   <Fragment slot="title"><span class="t-clause"><span class="t-ph">Ouroboros v2:</span></span> <span class="t-clause"><span class="t-ph">the Rust engine</span></span></Fragment>
   <Fragment slot="lede">Ouroboros, rebuilt in Rust for the same agents, now in alpha as <code class="font-mono text-scale text-sm">{v2Release.tag}</code>. It starts in 18&nbsp;ms, idles in 14.4&nbsp;MB, and has to live through a rehearsed week before any release ships.</Fragment>
 
-<p>The TypeScript runtime proved the idea: an agent in a portable <code class="model-code">.ouro</code> bundle that reaches you on many channels, asks before consequential actions and trades signed messages with other agents. It also grew to 281.4k lines of Node, and memory overhead, sprawling single files, unpinned plugins and context trimmed before anything in it was saved began to fight daily reliability.</p>
+<p>The TypeScript runtime proved the idea: an agent in a portable <code class="model-code">.ouro</code> bundle that reaches you on many channels, asks before consequential actions, and trades signed messages with other agents. It also grew to 281.4k lines of Node, and memory overhead, sprawling single files, unpinned plugins, and context trimmed before anything in it was saved began to fight daily reliability.</p>
 
 <p>Patching around a Node runtime cannot fix its floor, so we rebuilt the engine in Rust under <a href={engineDir} class={link}><code class="model-code">engine/</code></a>. Waves 1 and 2 brought it level with v1. Wave 3 is about living with it.</p>
 
@@ -35,7 +35,7 @@ const npm = 'https://www.npmjs.com/package/@ouro.bot/cli'
 
 <h2>Why rewrite an AI agent runtime <span class="t-ph">from Node.js to Rust?</span></h2>
 
-<p>To make it lighter, safer and easier to install. The model does the thinking either way, so Rust won't make it think faster. What changes is everything around the model: <a href={rfc} class={link}>our plan for v2</a> asked for a single binary whose core needs no Node, a daemon that idles under 35&nbsp;MB, and shell commands held in the operating system's own sandbox.</p>
+<p>To make it lighter, safer, and easier to install. The model does the thinking either way, so Rust won't make it think faster. What changes is everything around the model: <a href={rfc} class={link}>our plan for v2</a> asked for a single binary whose core needs no Node, a daemon that idles under 35&nbsp;MB, and shell commands held in the operating system's own sandbox.</p>
 
 <p>OpenAI <a href="https://github.com/openai/codex/discussions/1174" class={link}>gave much the same reasons</a> for moving Codex CLI from TypeScript to Rust: no Node to install, native sandboxing, less memory. If none of those hurt you today, stay on Node.</p>
 
@@ -51,11 +51,11 @@ const npm = 'https://www.npmjs.com/package/@ouro.bot/cli'
 
 <h2>How it handles <span class="t-ph">long-running work</span></h2>
 
-<p>Read-only tool calls run together, up to eight at a time, and come back in the order they were asked. Send a follow-up while the agent is still working and the running turn takes it before its next step, on Teams, iMessage and Telegram too, and a consequential call planned before the guidance arrived is skipped and re-planned. Stopping a turn in the GitHub Copilot app barges in: the reply is cancelled and never delivered.</p>
+<p>Read-only tool calls run together, up to eight at a time, and come back in the order they were asked. Send a follow-up while the agent is still working and the running turn takes it before its next step, on Teams, iMessage, and Telegram too, and a consequential call planned before the guidance arrived is skipped and re-planned. Stopping a turn in the GitHub Copilot app barges in: the reply is cancelled and never delivered.</p>
 
-<p>Sub-agents outlive the turn that started them, so a later turn in the same conversation can wait for one with <code class="model-code">subagent_wait</code>, check on it or cancel it. <code class="model-code">read_file</code> reads line ranges of big files, <code class="model-code">grep</code> works like ripgrep, and when an edit or a patch misses, the error shows the closest lines and what differs.</p>
+<p>Sub-agents outlive the turn that started them, so a later turn in the same conversation can wait for one with <code class="model-code">subagent_wait</code>, check on it, or cancel it. <code class="model-code">read_file</code> reads line ranges of big files, <code class="model-code">grep</code> works like ripgrep, and when an edit or a patch misses, the error shows the closest lines and what differs.</p>
 
-<p>The same agent answers in the terminal through <code class="model-code">ouro-v2 chat</code>, in the GitHub Copilot app over AHP 1.0 with replies streaming in, in editors that speak ACP through <code class="model-code">ouro-v2 acp-serve</code>, and in Copilot CLI, Claude Code and Codex through <code class="model-code">ouro-v2 mcp-serve</code>. The native Mac and Windows companions build from source and find the running daemon on their own, with nothing to paste.</p>
+<p>The same agent answers in the terminal through <code class="model-code">ouro-v2 chat</code>, in the GitHub Copilot app over AHP 1.0 with replies streaming in, in editors that speak ACP through <code class="model-code">ouro-v2 acp-serve</code>, and in Copilot CLI, Claude Code, and Codex through <code class="model-code">ouro-v2 mcp-serve</code>. The native Mac and Windows companions build from source and find the running daemon on their own, with nothing to paste.</p>
 
 <h2>Every shell command <span class="t-ph">runs in a sandbox</span></h2>
 
@@ -63,19 +63,19 @@ const npm = 'https://www.npmjs.com/package/@ouro.bot/cli'
 
 <h2>How each release <span class="t-ph">is tested</span></h2>
 
-<p>Unit tests prove the parts. The <a href={livedIn} class={link}>lived-in gate</a> proves what a person would see: it runs the real <code class="model-code">ouro-v2</code> and sense binaries through a synthetic week with invented data, including a stalled edit, a restart with a redelivered message, an inline reply, a photo, a proactive text and a reminder, habits, a second sense dropping mid-reply and a tool server that crashes. It runs on every engine pull request, and no release is packaged until it passes.</p>
+<p>Unit tests prove the parts. The <a href={livedIn} class={link}>lived-in gate</a> proves what a person would see: it runs the real <code class="model-code">ouro-v2</code> and sense binaries through a synthetic week with invented data, including a stalled edit, a restart with a redelivered message, an inline reply, a photo, a proactive text and a reminder, habits, a second sense dropping mid-reply, and a tool server that crashes. It runs on every engine pull request, and no release is packaged until it passes.</p>
 
-<p>On a running machine, <code class="model-code">ouro-v2 doctor</code> checks the bundle, the model lanes, plugins, the sandbox and live senses. It flags turns stuck for 15 minutes, sends with no receipt after 5, and habits that failed three runs in a row. Each finding says who fixes it and how, and the scorecard holds counts, never message text.</p>
+<p>On a running machine, <code class="model-code">ouro-v2 doctor</code> checks the bundle, the model lanes, plugins, the sandbox, and live senses. It flags turns stuck for 15 minutes, sends with no receipt after 5, and habits that failed three runs in a row. Each finding says who fixes it and how, and the scorecard holds counts, never message text.</p>
 
 <h2>Moving an agent <span class="t-ph">from v1 to v2</span></h2>
 
-<p>Every existing <code class="model-code">.ouro</code> bundle works with v2 without rewriting its psyche, friends, habits or notes. <code class="model-code">ouro-v2 migrate-arc</code> copies v1's <code class="model-code">arc/</code> memory into SQLite (<code class="model-code">state/ouro.db</code>, kept on the machine), and running it twice adds nothing. Corrupt v1 files are quarantined and reported, never dropped, and the original files stay where they are, so going back to v1 loses nothing. After the move, v2 writes its own deterministic JSON snapshots into <code class="model-code">arc/</code> for Git sync.</p>
+<p>Every existing <code class="model-code">.ouro</code> bundle works with v2 without rewriting its psyche, friends, habits, or notes. <code class="model-code">ouro-v2 migrate-arc</code> copies v1's <code class="model-code">arc/</code> memory into SQLite (<code class="model-code">state/ouro.db</code>, kept on the machine), and running it twice adds nothing. Corrupt v1 files are quarantined and reported, never dropped, and the original files stay where they are, so going back to v1 loses nothing. After the move, v2 writes its own deterministic JSON snapshots into <code class="model-code">arc/</code> for Git sync.</p>
 
 <h2>Try Ouroboros v2</h2>
 
 <p><strong>v1 keeps working as-is.</strong> <code class="model-code">npx ouro.bot@latest</code> still installs <a href={npm} class={link}><code class="model-code">@ouro.bot/cli</code></a> on Node 22 and doesn't switch to the Rust binary on its own.</p>
 
-<p>To try v2 on an agent, stop v1 first: the <a href={cutover} class={link}>v1-to-v2 cutover runbook</a> shows how, and how to go back. Then download <code class="model-code">ouro-v2</code> for macOS, Linux or Windows from <a href={v2Release.url} class={link}><code class="model-code">{v2Release.tag}</code></a> (with checksums), put it on your <code class="model-code">PATH</code> and run it from inside the agent's bundle. The binaries aren't notarized, so on a Mac a browser download needs <code class="model-code">xattr -dr com.apple.quarantine</code> on the unpacked folder first.</p>
+<p>To try v2 on an agent, stop v1 first: the <a href={cutover} class={link}>v1-to-v2 cutover runbook</a> shows how, and how to go back. Then download <code class="model-code">ouro-v2</code> for macOS, Linux, or Windows from <a href={v2Release.url} class={link}><code class="model-code">{v2Release.tag}</code></a> (with checksums), put it on your <code class="model-code">PATH</code>, and run it from inside the agent's bundle. The binaries aren't notarized, so on a Mac a browser download needs <code class="model-code">xattr -dr com.apple.quarantine</code> on the unpacked folder first.</p>
 
 <div class="not-prose my-6">
   <pre id="v2-migrate-cmds" class="agent-text">{v2Commands}</pre>

@@ -9,7 +9,7 @@ import { entry, labelFor } from '../src/data/readiness.mjs';
 const docs = 'https://ui.ouroboros.bot/docs/';
 const voyage = 'https://ui.ouroboros.bot/voyage/';
 const card = () => readDist('index.html').match(/<article\b[^>]*id="ouro-ui"[\s\S]*?<\/article>/)?.[0];
-const copy = 'Ouro UI is how a lesson in one of my apps reaches all of them. When I learn a better way to build an interface, or a better way for my agents to test one, it goes into the kit, and every product picks it up in its next pull request: screens for people and doors for agents, on the web, Apple, Windows and Android. A public board checks all of them hourly, and paying or deleting still waits for me.';
+const copy = 'Ouro UI is how a lesson in one of my apps reaches all of them. When I learn a better way to build an interface, or a better way for my agents to test one, it goes into the kit, and every product picks it up in its next pull request: screens for people and doors for agents, on the web, Apple, Windows, and Android. A public board checks all of them hourly, and paying or deleting still waits for me.';
 
 // Ari, 2026-10-19: AX is the half for interfaces an agent uses, after HX; it is not "still being defined".
 // 2026-11-22: AX is no longer only next. Ouroboros declares its agent doors with Ouro AX cards and its CI census

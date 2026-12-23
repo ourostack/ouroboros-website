@@ -147,8 +147,9 @@ Pages that should stay evergreen (e.g. `/model-reviews`) do not show visible pub
 
 ## Writing voice
 
-Ari's writing style guide lives at `~/clawd/skills/writing-style/SKILL.md`. Always consult it when writing or editing copy. The short version:
+Ari's writing style guide lives at `~/AgentBundles/slugger.ouro/skills/writing-style.md`. Always consult it when writing or editing copy. The short version:
 
+- Use the Oxford comma: every list of three or more has a comma before the last "and" or "or", in titles, deks, descriptions, and captions too. Quotes, model output, and official names stay as they are.
 - Understated > overstated. Let the reader conclude.
 - No redundancy — if a point is made, move on.
 - No LinkedIn-speak ("Written by X, improved by X, loved by X").

@@ -13,12 +13,6 @@
  },
  {
   "page": "approach",
-  "was": "Give agents meaningful authority, with clear boundaries Only I spend my money, speak in my name, use my private accounts or make calls that can't be undone.",
-  "now": "Give agents meaningful authority, with clear boundaries Only I spend my money, speak in my name, use my private accounts, or make calls that can't be undone.",
-  "why": "copy deck: principle titles in their original wording"
- },
- {
-  "page": "approach",
   "was": "Verify the actual result, not plausible progress I look where the result lives: the live page, the installed app, the merged change. need e2e working proof with visual receipts! — Ari, 8 October 2026 +1.",
   "now": "Verify the actual result I look where the result lives: the live page, the installed app, the merged change. I ask for proof that it works end to end, with screenshots I can check.",
   "why": "copy deck: principle titles in their original wording; round 2: no quoting Ari on his own site"
@@ -1603,12 +1597,6 @@
  },
  {
   "page": "lab/docs",
-  "was": "More → Bundle One folder holding an agent's identity, memory and tools, so you can back it up and move it.",
-  "now": "More → Bundle One folder holding an agent's identity, memory, and tools, so you can back it up and move it.",
-  "why": "Oxford comma"
- },
- {
-  "page": "lab/docs",
   "was": "Ask your agent Copy Inspect the latest local Ouroboros install or repo on this machine and answer this using the current source of truth, not cached assumptions: [your question here] Each docs page also has a more specific prompt.",
   "now": "Ask your agent Copy Inspect the latest local Ouroboros install or repo on this machine and answer this using the current source of truth: [your question here] Each docs page also has a more specific prompt.",
   "why": "approved antithesis rewrite"
@@ -1626,28 +1614,10 @@
   "why": "approved antithesis rewrite"
  },
  {
-  "page": "lab/docs/architecture",
-  "was": "More → Bundle One folder holding an agent's identity, memory and tools, so you can back it up and move it.",
-  "now": "More → Bundle One folder holding an agent's identity, memory, and tools, so you can back it up and move it.",
-  "why": "Oxford comma"
- },
- {
-  "page": "lab/docs/bundles-and-psyche",
-  "was": "More → Bundle One folder holding an agent's identity, memory and tools, so you can back it up and move it.",
-  "now": "More → Bundle One folder holding an agent's identity, memory, and tools, so you can back it up and move it.",
-  "why": "Oxford comma"
- },
- {
   "page": "lab/docs/bundles-and-psyche",
   "was": "The diary, journal, and habits complete it. → Want the full argument for five files instead of one? → Why bundles matter: the case for giving your agent a home. →",
   "now": "The diary, journal, and habits complete it. → Want the full argument for five files? → Why bundles matter: the case for giving your agent a home. →",
   "why": "approved antithesis rewrite"
- },
- {
-  "page": "lab/docs/continuity-and-memory",
-  "was": "More → Bundle One folder holding an agent's identity, memory and tools, so you can back it up and move it.",
-  "now": "More → Bundle One folder holding an agent's identity, memory, and tools, so you can back it up and move it.",
-  "why": "Oxford comma"
  },
  {
   "page": "lab/docs/continuity-and-memory",
@@ -1662,34 +1632,10 @@
   "why": "approved antithesis rewrite"
  },
  {
-  "page": "lab/docs/getting-started",
-  "was": "More → Bundle One folder holding an agent's identity, memory and tools, so you can back it up and move it.",
-  "now": "More → Bundle One folder holding an agent's identity, memory, and tools, so you can back it up and move it.",
-  "why": "Oxford comma"
- },
- {
-  "page": "lab/docs/getting-started",
-  "was": "Model provider Pick one: Anthropic, Azure OpenAI, MiniMax, OpenAI Codex or GitHub Copilot.",
-  "now": "Model provider Pick one: Anthropic, Azure OpenAI, MiniMax, OpenAI Codex, or GitHub Copilot.",
-  "why": "Oxford comma"
- },
- {
   "page": "lab/docs/skills-and-prompts",
   "was": "If the job has a repeatable sequence and common failure modes, point your agent at a skill instead.",
   "now": "If the job has a repeatable sequence and common failure modes, point your agent at a skill.",
   "why": "approved antithesis rewrite"
- },
- {
-  "page": "lab/docs/skills-and-prompts",
-  "was": "More → Bundle One folder holding an agent's identity, memory and tools, so you can back it up and move it.",
-  "now": "More → Bundle One folder holding an agent's identity, memory, and tools, so you can back it up and move it.",
-  "why": "Oxford comma"
- },
- {
-  "page": "lab/docs/tasks-and-work",
-  "was": "More → Bundle One folder holding an agent's identity, memory and tools, so you can back it up and move it.",
-  "now": "More → Bundle One folder holding an agent's identity, memory, and tools, so you can back it up and move it.",
-  "why": "Oxford comma"
  },
  {
   "page": "lab/docs/tasks-and-work",
@@ -1879,12 +1825,6 @@
  },
  {
   "page": "lab/why",
-  "was": "More → Bundle One folder holding an agent's identity, memory and tools, so you can back it up and move it.",
-  "now": "More → Bundle One folder holding an agent's identity, memory, and tools, so you can back it up and move it.",
-  "why": "Oxford comma"
- },
- {
-  "page": "lab/why",
   "was": "The human reconstructs the thread instead of continuing it.",
   "now": "The human has to reconstruct the thread.",
   "why": "approved antithesis rewrite"
@@ -2011,21 +1951,9 @@
  },
  {
   "page": "privacy",
-  "was": "Never transcript text, prompts, file contents, names or time of day.",
-  "now": "Never transcript text, prompts, file contents, names, or time of day.",
-  "why": "rulings: the factory list is bulleted; Oxford commas"
- },
- {
-  "page": "privacy",
   "was": "Ouro MD Builds from the installer or the download page send anonymous usage telemetry to PostHog, on by default: launches, update steps, and documents opened, saved, renamed or exported, with app and macOS version and a random install id.",
   "now": "Ouro MD Builds from the installer or the download page can send anonymous usage telemetry to PostHog, off by default: launches, update steps, and documents opened, saved, renamed, or exported, with app and macOS version and a random install id.",
   "why": "rulings: the factory list is bulleted; Oxford commas; Ouro MD telemetry became opt-in, off by default (ourostack/ouro-md#249, 2026-12-08)"
- },
- {
-  "page": "privacy",
-  "was": "Never document contents, filenames, folder paths, search queries or clipboard contents.",
-  "now": "Never document contents, filenames, folder paths, search queries, or clipboard contents.",
-  "why": "rulings: the factory list is bulleted; Oxford commas"
  },
  {
   "page": "terms",
@@ -2856,12 +2784,6 @@
   "why": "copy deck: Desk readiness, \"an alpha for Claude Code and GitHub Copilot CLI\"; copy deck round 2: \"…and a job is done when you've seen it work.\"; then (Desk + Crew handoff, 2026-10-15): core Desk + Crew is opt-in and not branded alpha; each host keeps its own evidence; Hosted Desk sign-in is by invitation.; Desk's one flagship page moved to desk.ouroboros.bot and speaks to the visitor (Ari, 2026-12-08)"
  },
  {
-  "page": "lab attributes",
-  "was": "Slugger, the Ouroboros harness and the model reviews. Our Agent Experience lab.",
-  "now": "Slugger, the Ouroboros harness, and the model reviews. Our Agent Experience lab.",
-  "why": "copy deck: Oxford commas in every list"
- },
- {
   "page": "lab/story attributes",
   "was": "Code a model can use — the Ouroboros origin story",
   "now": "Code a model can use: how Ouroboros started",
@@ -2886,12 +2808,6 @@
   "why": "copy deck round 2: the second demo (\"Harbor launch plan\") and its GIF are cut (it was rewritten first: approved antithesis rewrite; rulings: singular person to human)"
  },
  {
-  "page": "privacy attributes",
-  "was": "What this site, hosted Desk, the factory and Ouro MD collect, in plain language.",
-  "now": "What this site, hosted Desk, the factory, and Ouro MD collect, in plain language.",
-  "why": "review M5: Oxford comma"
- },
- {
   "page": "share card /",
   "was": "Here's how I believe it works, what I use to support it, and what you can try.",
   "now": "Ari Mendelow's workshop: tools for working with agents, how he uses them, and where it all started.",
@@ -2914,12 +2830,6 @@
   "was": "Give your agent one link and say \"set this up\". Opt-in alpha on Claude Code.",
   "now": "Desk keeps their work as plain Markdown in Git you own, for Claude Code and Copilot CLI, alone or with a team on Crew.",
   "why": "copy deck: Desk readiness, \"an alpha for Claude Code and GitHub Copilot CLI\"; then (Desk + Crew handoff, 2026-10-15): core Desk + Crew is opt-in and not branded alpha; each host keeps its own evidence; Hosted Desk sign-in is by invitation.; Desk's one flagship page moved to desk.ouroboros.bot and speaks to the visitor (Ari, 2026-12-08)"
- },
- {
-  "page": "share card /lab",
-  "was": "Slugger, the Ouroboros harness and the model reviews. Our Agent Experience lab.",
-  "now": "Slugger, the Ouroboros harness, and the model reviews. Our Agent Experience lab.",
-  "why": "copy deck: Oxford commas in every list"
  },
  {
   "page": "share card /lab/why",
@@ -2950,12 +2860,6 @@
   "was": "The task scanner produced 184 false errors. We could have patched the parser. Instead we asked the agent inside the system what was actually broken.",
   "now": "The task scanner produced 184 false errors. Before patching the parser, we asked the agent inside the system what was actually broken.",
   "why": "approved antithesis rewrite"
- },
- {
-  "page": "share card /privacy",
-  "was": "What this site, Desk, the factory and Ouro MD collect, in plain language.",
-  "now": "What this site, Desk, the factory, and Ouro MD collect, in plain language.",
-  "why": "copy deck: Oxford commas in every list"
  },
  {
   "page": "share card /lab/docs/continuity-and-memory",

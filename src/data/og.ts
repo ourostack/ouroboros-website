@@ -120,7 +120,7 @@ export const pageOg: Record<string, OgEntry> = {
   },
   '/apps': {
     title: 'Fresh from the workshop, ready to install.',
-    subtitle: 'Ouro MD, Ouroboros, Ouro Shepherd, Ouro UI, Desk and Butler: small, sharp tools for people and their agents.',
+    subtitle: 'Ouro MD, Ouroboros, Ouro Shepherd, Ouro UI, Desk, and Butler: small, sharp tools for people and their agents.',
     tag: 'Ouro apps',
   },
   '/lab': {
@@ -140,7 +140,7 @@ export const pageOg: Record<string, OgEntry> = {
   },
   '/lab/how-desk-started': {
     title: 'Slugger wrote himself a to-do list. It grew into Desk.',
-    subtitle: 'How an OpenClaw agent\'s task folder became Desk, Crew and every desk I run.',
+    subtitle: 'How an OpenClaw agent\'s task folder became Desk, Crew, and every desk I run.',
     tag: 'Origin story',
   },
   '/lab/what-is-an-agent-harness': {
@@ -175,7 +175,7 @@ export const pageOg: Record<string, OgEntry> = {
   },
   '/blog/mac-mini-ai-agent': {
     title: 'How to run an AI agent on a Mac mini all day.',
-    subtitle: 'Restarts, FileVault, updates, power, memory and a way back in, from running mine.',
+    subtitle: 'Restarts, FileVault, updates, power, memory, and a way back in, from running mine.',
     tag: 'Field note',
   },
   '/blog/tell-the-agent': {
@@ -210,7 +210,7 @@ export const pageOg: Record<string, OgEntry> = {
   },
   '/blog/the-orientation-problem': {
     title: 'The orientation problem in personal agents.',
-    subtitle: 'Agents can do the work. The hard part is staying clear on who they are, who you are and what they owe.',
+    subtitle: 'Agents can do the work. The hard part is staying clear on who they are, who you are, and what they owe.',
     tag: 'Essay',
   },
   '/blog/friends-not-users': {

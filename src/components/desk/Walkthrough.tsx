@@ -101,7 +101,7 @@ export default function Walkthrough({ handoff }: { handoff?: ReactNode }) {
         <div className="desk-view">
           <div className="desk-view-text">
             <h3 className="heading-sub">Start in one harness, finish in another</h3>
-            <p>The agent picks up from the card, so it doesn’t matter which harness or machine you open next. One <code className="model-code">desk_context</code> call hands it the card, its track and the lessons that apply, inside a token budget you set.</p>
+            <p>The agent picks up from the card, so it doesn’t matter which harness or machine you open next. One <code className="model-code">desk_context</code> call hands it the card, its track, and the lessons that apply, inside a token budget you set.</p>
           </div>
           <div className="desk-handoff">
             <div className="desk-handoff-play">{handoff}</div>

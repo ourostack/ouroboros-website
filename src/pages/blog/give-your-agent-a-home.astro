@@ -3,7 +3,7 @@ import BlogPost from '../../layouts/BlogPost.astro'
 ---
 
 <BlogPost>
-  <Fragment slot="lede">One folder. One identity. The case for agent bundles. An agent bundle is one folder that holds everything an AI agent needs to be itself: who it is, what it remembers, who it knows and what it's working on.</Fragment>
+  <Fragment slot="lede">One folder. One identity. The case for agent bundles. An agent bundle is one folder that holds everything an AI agent needs to be itself: who it is, what it remembers, who it knows, and what it's working on.</Fragment>
 
 <!-- Context box -->
 <aside class="post-note my-8">
@@ -16,7 +16,7 @@ import BlogPost from '../../layouts/BlogPost.astro'
 
 <p>How many directories did you just visit?</p>
 
-<h2>Where should an AI agent's memory, config and identity files live?</h2>
+<h2>Where should an AI agent's memory, config, and identity files live?</h2>
 
 <p>In one folder that belongs to the agent. It can read and write everything in there, and you can keep the whole thing in Git. Secrets are the exception: they go in a vault or a password manager.</p>
 
@@ -24,11 +24,11 @@ import BlogPost from '../../layouts/BlogPost.astro'
 
 <p>Most agents live as a smattering of scraps across your machine. A config file here, a workspace there, session data somewhere else, secrets wherever your password manager put them. Each file makes sense on its own. Together, they add up to something that feels impermanent; like a person whose entire life is in storage units scattered across town.</p>
 
-<p>Frameworks give agents tools and memory and planning capabilities. They rarely give agents a <em>place</em>. Claude Code and Codex each keep a hidden home directory, <a href="https://code.claude.com/docs/en/claude-directory"><code>~/.claude</code></a> and <a href="https://learn.chatgpt.com/docs/config-file/config-advanced#config-and-state-locations"><code>~/.codex</code></a>, with your settings, your sessions and your sign-in all together. That's the tool's home. The part that makes an agent <em>your</em> agent is a few files in there, mixed in with everything the tool needs to run.</p>
+<p>Frameworks give agents tools and memory and planning capabilities. They rarely give agents a <em>place</em>. Claude Code and Codex each keep a hidden home directory, <a href="https://code.claude.com/docs/en/claude-directory"><code>~/.claude</code></a> and <a href="https://learn.chatgpt.com/docs/config-file/config-advanced#config-and-state-locations"><code>~/.codex</code></a>, with your settings, your sessions, and your sign-in all together. That's the tool's home. The part that makes an agent <em>your</em> agent is a few files in there, mixed in with everything the tool needs to run.</p>
 
 <p>The fix turned out to be simple. Put everything in one folder.</p>
 
-<h2>Why one folder beats scattered config, memory and secrets</h2>
+<h2>Why one folder beats scattered config, memory, and secrets</h2>
 
 <p>This started with <a href="https://openclaw.ai">OpenClaw</a>, where agents get a config directory and a separate workspace. Clean enough for a single-purpose bot. Then the agent started growing: identity files, persistent memory, friend records, task tracking. Each new capability meant a new file that needed a home.</p>
 
@@ -84,5 +84,5 @@ import BlogPost from '../../layouts/BlogPost.astro'
 
 <p>Give your agent a place to keep its stuff. One folder. You'll be surprised how much more solid it feels when it has somewhere to come home to.</p>
 
-  <Fragment slot="more">Next, <a href="/blog/open-the-folder/">a tour of a real one</a>, <a href="/blog/structured-psyche/">why the psyche is five files</a> and <a href="/blog/dont-call-it-memory/">why the diary isn't called memory</a>. <a href="/lab/docs/bundles-and-psyche/">The docs on psyche files</a> have the operator path, and <a href="/blog/what-is-agent-experience/">What is Agent Experience?</a> has the design philosophy behind this approach.</Fragment>
+  <Fragment slot="more">Next, <a href="/blog/open-the-folder/">a tour of a real one</a>, <a href="/blog/structured-psyche/">why the psyche is five files</a>, and <a href="/blog/dont-call-it-memory/">why the diary isn't called memory</a>. <a href="/lab/docs/bundles-and-psyche/">The docs on psyche files</a> have the operator path, and <a href="/blog/what-is-agent-experience/">What is Agent Experience?</a> has the design philosophy behind this approach.</Fragment>
 </BlogPost>

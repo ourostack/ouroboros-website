@@ -22,7 +22,7 @@ const april = 'https://github.com/ourostack/ouroboros-website/blob/c35bb4fb/scri
 
 <h2>How do you ask a model which agent harness it prefers?</h2>
 
-<p>In April I gave four models from four vendors the same list of seven open-source harnesses, by name and repository link. Ouroboros was on it, and so were <a href="https://github.com/openclaw/openclaw">OpenClaw</a>, Claude Code, Codex CLI, Pi, OpenCode and Copilot CLI. The order was shuffled every time. Each model could search the web, open a page and submit a verdict. They worked alone.</p>
+<p>In April I gave four models from four vendors the same list of seven open-source harnesses, by name and repository link. Ouroboros was on it, and so were <a href="https://github.com/openclaw/openclaw">OpenClaw</a>, Claude Code, Codex CLI, Pi, OpenCode, and Copilot CLI. The order was shuffled every time. Each model could search the web, open a page, and submit a verdict. They worked alone.</p>
 
 <p><a href={april}>The prompt</a> told them who they were in this: "You are not evaluating these as a developer choosing a library. You are evaluating them as the model that will LIVE inside the framework long-term."</p>
 
@@ -30,7 +30,7 @@ const april = 'https://github.com/ourostack/ouroboros-website/blob/c35bb4fb/scri
 
 <h2>What did the models say?</h2>
 
-<p>All four picked Ouroboros. In September I ran it again with newer models, eleven harnesses and a frozen copy of every repository. {shortClaim} Each was asked for one line to stand for its answer. These are the September lines, exactly as they were submitted:</p>
+<p>All four picked Ouroboros. In September I ran it again with newer models, eleven harnesses, and a frozen copy of every repository. {shortClaim} Each was asked for one line to stand for its answer. These are the September lines, exactly as they were submitted:</p>
 
 <div class="not-prose my-10"><ModelQuotes /></div>
 
@@ -42,7 +42,7 @@ const april = 'https://github.com/ourostack/ouroboros-website/blob/c35bb4fb/scri
 
 <p>Four models is four models. And the prompt wasn't as neutral as I first thought. It said "persistent, long-running agent" in the first sentence, and "LIVE" in capitals. That tilts the question toward a harness built for long-running agents, and that's exactly how mine describes itself. A question about quick coding sessions might have gone differently.</p>
 
-<p>Models lean on their own, too. When researchers tested language models as judges, they found <a href="https://arxiv.org/abs/2306.05685">position, verbosity and self-enhancement biases</a>. Shuffling the order helps with the first. Nothing I did in April helps with a README that's good at describing itself.</p>
+<p>Models lean on their own, too. When researchers tested language models as judges, they found <a href="https://arxiv.org/abs/2306.05685">position, verbosity, and self-enhancement biases</a>. Shuffling the order helps with the first. Nothing I did in April helps with a README that's good at describing itself.</p>
 
 <h2>What I took from it</h2>
 
@@ -50,5 +50,5 @@ const april = 'https://github.com/ourostack/ouroboros-website/blob/c35bb4fb/scri
 
 <p>The script is open. Run it on your own harness.</p>
 
-  <Fragment slot="more">The verdicts, transcripts and method are in <a href="/lab/model-reviews/">the model reviews</a>. For another time we asked an agent instead of guessing, read <a href="/blog/designing-with-your-agent/">The work spoke back</a>. For the bigger picture, <a href="/blog/the-orientation-problem/">The orientation problem in personal agents</a>.</Fragment>
+  <Fragment slot="more">The verdicts, transcripts, and method are in <a href="/lab/model-reviews/">the model reviews</a>. For another time we asked an agent instead of guessing, read <a href="/blog/designing-with-your-agent/">The work spoke back</a>. For the bigger picture, <a href="/blog/the-orientation-problem/">The orientation problem in personal agents</a>.</Fragment>
 </BlogPost>
