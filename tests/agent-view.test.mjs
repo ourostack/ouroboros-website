@@ -23,8 +23,8 @@ test('index.md is the home page itself, written from its built HTML', () => {
 });
 
 test('index.md gives each picture once, as its description, and every link in full', () => {
-  const [, src, hero] = main.match(/<picture data-scheme="light"[\s\S]*?<img\b[^>]*\bsrc="([^"]+)"[^>]*\balt="([^"]+)"/);
-  const night = main.match(/<picture data-scheme="dark"[\s\S]*?alt="([^"]+)"/)[1];
+  const [, src, hero] = main.match(/<picture data-slot="hero-picture" data-scheme="light"[\s\S]*?<img\b[^>]*\bsrc="([^"]+)"[^>]*\balt="([^"]+)"/);
+  const night = main.match(/<picture data-slot="hero-picture" data-scheme="dark"[\s\S]*?alt="([^"]+)"/)[1];
   assert.ok(md.includes(`![${decode(hero)}](https://ouroboros.bot${src})`), 'the hero is its description, by day');
   assert.ok(!md.includes(decode(night)), 'the night twin of a picture is left out');
   assert.doesNotMatch(md, /!\[\]\(/, 'a decorative picture says nothing');
@@ -38,7 +38,7 @@ test('pageMarkdown keeps what an agent can use and leaves out what it can not', 
   const out = pageMarkdown(`<html><head><title>T | Ouro</title><meta name="description" content="D"><link rel="canonical" href="https://ouroboros.bot/x/"></head><body><nav>Primary nav</nav><main>
     <h1>Hi</h1>
     <p><span>Act 1</span><strong>Capability.</strong>Getting</p>
-    <picture data-scheme="light"><img src="/day.webp" alt="By day"></picture><picture data-scheme="dark"><img src="/night.webp" alt="By night"></picture>
+    <picture data-slot="hero-picture" data-scheme="light"><img src="/day.webp" alt="By day"></picture><picture data-slot="hero-picture" data-scheme="dark"><img src="/night.webp" alt="By night"></picture>
     <p><img src="/deco.svg" alt=""><span aria-hidden="true">glyph</span><span hidden>later</span><button>Pause</button><a href="/desk/"> Desk </a></p>
     <video aria-label="A clip"><source src="/c.webm" type="video/webm"><source src="/c.mp4" type="video/mp4"></video>
     <ul><li><div><h4>Friends</h4><p>Who an agent knows.</p></div></li><li><h4>Butler</h4><p>Looks after a server.</p></li></ul>
