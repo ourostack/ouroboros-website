@@ -16,7 +16,7 @@
 // replaces https://raw.githubusercontent.com/ourostack/.github (tests/sync-storybook.test.mjs).
 // The scenes to copy come from src/data/scenes.mjs (every scene a page uses).
 import { createHash } from 'node:crypto'
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync, existsSync } from 'node:fs'
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { usedScenes, largeAvifWidths, largeWebpWidths } from '../src/data/scenes.mjs'
@@ -60,7 +60,9 @@ let brand = positional
 let commit
 if (github) {
   commit = await commitOf(ref)
-  brand = mkdtempSync(join(tmpdir(), 'brand-'))
+  const downloads = mkdtempSync(join(tmpdir(), 'brand-'))
+  process.on('exit', () => rmSync(downloads, { recursive: true, force: true }))
+  brand = downloads
   await download(commit, 'provenance.json', join(brand, 'provenance.json'))
 }
 if (!brand || !existsSync(join(brand, 'provenance.json'))) {
