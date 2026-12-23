@@ -120,6 +120,8 @@ const pages = {
   '/shepherd': { hero: 'shepherd', content: true, product: true },
   '/flow-review': { hero: 'flow-review', content: true, product: true },
   '/blog': { hero: 'gatefold' },
+  // The cellar agent at a cask that never closes: an agent on tap all day.
+  '/blog/mac-mini-ai-agent': { hero: 'homebrew-tap' },
   // Slugger aloft with everything he owns in one basket: the tour of his bundle.
   '/blog/open-the-folder': { hero: 'slugger-balloon' },
   // A skylit design studio worktable: Ouro and a robot rebuilding the harness in Rust.

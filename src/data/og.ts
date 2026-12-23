@@ -173,6 +173,11 @@ export const pageOg: Record<string, OgEntry> = {
     subtitle: 'Same agents, new engine: it checks what it owes you before every reply and won’t call a reminder done until it’s sent.',
     tag: 'Ouroboros',
   },
+  '/blog/mac-mini-ai-agent': {
+    title: 'How to run an AI agent on a Mac mini all day.',
+    subtitle: 'Restarts, FileVault, updates, power, memory and a way back in, from running mine.',
+    tag: 'Field note',
+  },
   '/blog/tell-the-agent': {
     title: 'Tell the agent, not the human.',
     subtitle: 'When a request breaks, an Ouroboros agent now hears why and gets another try in the same turn.',

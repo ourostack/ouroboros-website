@@ -1,0 +1,120 @@
+---
+import BlogPost from '../../layouts/BlogPost.astro'
+import { Button } from '../../components/ouro/button/button'
+import { labelFor } from '../../data/readiness.mjs'
+// Every claim about my Mac minis is from a record made at the time: housesitter's README, docs/hardware.md,
+// docs/proof/ and pull request 1352 for what's linked, and my own private logs for the rest. The post links only to
+// pages with no machine names, addresses or account details in them; check that before adding another link.
+const housesitter = 'https://github.com/ourostack/housesitter'
+const hardware = `${housesitter}/blob/main/docs/hardware.md`
+const status = labelFor('housesitter').label.toLowerCase()
+
+const restarts = [
+  ['You type the password', 'Safest for your files. Every restart waits for you, wherever you are.'],
+  ['You unlock it over SSH', 'New in macOS 26. You need Remote Login on, a network cable, the account’s password (a key won’t work, it’s on the locked disk) and another computer on the same network.', 'https://github.com/apple-oss-distributions/OpenSSH/blob/main/apple_ssh_and_filevault.7', 'Apple’s manual page'],
+  ['A KVM types it for you', 'What I built. The best run took 70 seconds from Restart to a working desktop, with nobody touching it.', '/housesitter/', 'How it works'],
+  ['You turn FileVault off', 'The simplest, and anyone who walks off with the Mac can open it. Then turn on automatic login in Users & Groups. The account has to have its own password, separate from your Apple Account’s.'],
+]
+---
+
+<BlogPost>
+  <Fragment slot="lede">Installing the agent is the easy part. The work is keeping the Mac awake, signed in and reachable when nobody’s there. This is what I set up on mine, and what still knocked one over for 11 hours.</Fragment>
+
+<p>My agents live on Mac minis. The models run somewhere else, so the mini doesn’t have to be fast. It has to be there.</p>
+
+<h2>The short version</h2>
+
+<ol>
+  <li>Stop it sleeping, and have it start when the power comes back.</li>
+  <li>Decide how it gets past the password screen after a restart.</li>
+  <li>Make everything the agent needs start by itself, your way in first.</li>
+  <li>Let updates download, and install them when you’re around.</li>
+  <li>Limit how much work it can start at once.</li>
+  <li>Keep a second way in that doesn’t depend on the Mac.</li>
+  <li>Restart it, keep your hands off, and see what comes back.</li>
+</ol>
+
+<h2>Do you need a Mac mini to run an AI agent?</h2>
+
+<p>Only if the agent needs a Mac: iMessage, Xcode, or Mac apps it has to click through. If it doesn’t, a small Linux machine is less trouble.</p>
+
+<p>If it does, the mini is a good one to leave on. Apple measures the M6 model at <a href="https://support.apple.com/103253">4 watts when idle</a>, and the M5 Pro at 6. If your models run in the cloud, don’t worry about the chip. Memory is what ran out on mine.</p>
+
+<h2>Which settings keep a Mac mini on all day?</h2>
+
+<p>Run this once in Terminal. It stops the Mac sleeping, keeps the picture on so you can see it from somewhere else, and starts it again after a power cut:</p>
+
+<div class="not-prose my-6"><pre id="mini-pmset" class="agent-text">sudo pmset -a sleep 0 displaysleep 0
+sudo pmset -a autorestart 1</pre>
+  <div class="mt-3"><Button variant="outline" data-copy-target="mini-pmset" className="btn-ghost !h-auto !py-2 text-sm"><span data-copy-label>Copy</span></Button></div>
+</div>
+
+<p>Then run <code>pmset -g cap</code>. If the list has <code>autorestartatconnect</code>, use that in place of <code>autorestart</code>. It also starts a Mac that was shut down properly, so cutting the power and giving it back always turns it on.</p>
+
+<p>Next, go through everything the agent relies on and ask when it starts. Most Mac software waits for someone to sign in. The agent and its apps can go in Login Items, in System Settings. Your VPN matters most, because it’s your way in. If it can run as a system service, it’s up at the login window too. Tailscale’s <a href="https://github.com/tailscale/tailscale/wiki/Tailscaled-on-macOS">command-line version</a> can.</p>
+
+<h2>What happens when the Mac restarts?</h2>
+
+<p>FileVault encrypts the disk, so a restarted Mac stops at a password screen before macOS is even running. In November one of my minis crashed in the middle of the afternoon, restarted, and waited there for about an hour until I typed the password. You have four ways past it.</p>
+
+<dl class="mini-options">
+  {restarts.map(([name, what, href, label]) => (<div><dt>{name}</dt><dd>{what}{href && <> <a href={href}>{label}</a>.</>}</dd></div>))}
+</dl>
+
+<p>For a restart you’re planning, <code>sudo fdesetup authrestart</code> skips FileVault once. The Mac can still stop at the login window after it.</p>
+
+<h2>How an update cost me 11 hours</h2>
+
+<p>On 21 December a macOS update restarted a mini at nine minutes past midnight. It came back at 11:08 that morning, when someone pulled the power.</p>
+
+<p>It was past FileVault and sitting at the login window. Nobody had signed in, so nothing that starts at sign-in had started, and one of those things was the VPN I reach it through. There was a KVM right beside it, a small box that can see its screen and type. <a href="/housesitter/">housesitter</a>, the tool I wrote to type for me, was running on it and missed the restart. And the keys I needed to use the KVM myself were on the mini.</p>
+
+<p>So now the keys are on two Macs and in a password vault.</p>
+
+<p>Updates that go well still take a while. In November <a href={`${housesitter}/tree/main/docs/proof/2026-11-15-freeze-and-reboot`}>macOS stopped starting background jobs</a> 19 minutes before it restarted, and the agent’s app was back about 5 minutes after. This week a new mini finished its first update and then showed three screens that each wanted a person: a “complete” notice, an Apple Account password and a welcome.</p>
+
+<p>In System Settings, under Software Update, let the Mac download updates and turn off installing them. Then install them when you have ten minutes to watch. Some will go in anyway, so plan for a restart you didn’t choose.</p>
+
+<h2>How much memory does an agent need?</h2>
+
+<p>One agent talking to a cloud model needs little. Several at once will take whatever you have. Later on 21 December the mini was freezing, and this time it was the agents. Their app reopened all 27 of its sessions, each one took a few gigabytes, and a 64&nbsp;GB Mac was down to 167&nbsp;MB free.</p>
+
+<p>The gauge I’d been watching said more than 80% was free. That was <code>memory_pressure</code>. The number that did fall before each freeze was “Pages free” in <code>vm_stat</code>. It’s often low on a healthy Mac, so watch for it collapsing.</p>
+
+<p>My first limit was three sessions at a time. It didn’t help, because the app was reopening its own. So now it has fewer to reopen, and <a href={`${housesitter}/pull/1352`}>my tool won’t relaunch it</a> with less than 8&nbsp;GB free. Before you leave yours alone, find out what it does when it starts with a full list of work.</p>
+
+<h2>What if you can’t reach it?</h2>
+
+<p>Screen Sharing and SSH both need a Mac that’s working. A KVM doesn’t. It plugs into the Mac like a monitor and a keyboard, and you reach it over the network. Mine cost about $100 each, and there’s one beside each mini. What I learned <a href={hardware}>the slow way</a>:</p>
+
+<ul>
+  <li><strong>Plug it into the Mac itself.</strong> At the FileVault screen, don’t count on a dock or a hub.</li>
+  <li><strong>Don’t change its display settings while the Mac is running.</strong> One of my agents did, the login window crashed, and I was locked out from 10:11 in the morning to 17:54.</li>
+  <li><strong>Don’t press Escape at the login window.</strong> It switches to the list of users, and what you type next goes nowhere.</li>
+  <li><strong>Give it its own power.</strong> It has to stay up when the Mac goes down.</li>
+  <li><strong>Watch it too.</strong> One of mine ran out of memory and shut off its own VPN. It was unreachable for 33 minutes.</li>
+</ul>
+
+<p>A KVM still needs someone to notice and type. <a href="/housesitter/">housesitter</a> is the {status} tool that does that part for me. It has handled FileVault restarts by itself, and it missed the one in December.</p>
+
+<p>For a Mac that’s frozen solid you need to cut the power, and a smart plug can do that, as long as the Mac is set to start when power returns. I had one on 21 December. The mini wasn’t plugged into it.</p>
+
+<h2>How do you know it’ll come back?</h2>
+
+<p>Restart it and don’t touch it. Then message your agent from your phone.</p>
+
+<p>I did this on a mini this week. After its first update the VPN hadn’t come back, because nothing was set to open it. I fixed that and restarted again. This time the VPN, Messages and the agent’s passwords all came back without me.</p>
+
+<p>Then try it in the middle of a task. Whether the agent picks up where it stopped is up to <a href="/lab/what-is-an-agent-harness/">its harness</a>, and that’s worth finding out while you’re sitting next to it.</p>
+
+  <Fragment slot="more">If the agent on it will be yours for a while, <a href="/blog/give-your-agent-a-home/">give it a home you can back up</a>, so the Mac is the part you can replace. If you don’t have an agent yet, <a href="/blog/build-ai-agent-from-scratch/">build one</a>.</Fragment>
+</BlogPost>
+
+<style>
+  .mini-options { margin: calc(var(--spacing) * 6) 0; }
+  .mini-options > div { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: calc(var(--spacing) * 1) calc(var(--spacing) * 6); align-items: baseline; padding: calc(var(--spacing) * 3) 0; }
+  .mini-options > div + div { border-top: 1px solid var(--divider); }
+  .mini-options dt { color: var(--color-bone); font-size: 1.125rem; font-weight: 600; }
+  .mini-options dd { margin: 0; color: var(--color-mist); font-size: 1.125rem; line-height: 1.7; }
+  @media (max-width: 767.98px) { .mini-options > div { grid-template-columns: minmax(0, 1fr); } }
+</style>
