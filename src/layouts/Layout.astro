@@ -335,11 +335,13 @@ const familyBarAlign = 'ps-[max(env(safe-area-inset-left,0px),calc(max(0px,(100%
         }
         // The hero's image: a full-bleed scene's, or the twin Ouro HX's Hero shows.
         var hero = Array.prototype.filter.call(document.querySelectorAll('.story-hero img, [data-ouro="hero"] [data-slot="image"]'), function (img) { return img.getClientRects().length; })[0];
-        if (!hero || hero.complete) { start(); return; }
+        if (!hero) { start(); return; }
         var started = false;
         function once() { if (!started) { started = true; start(); } }
-        // Two frames on, so the hero is painted before anything else asks for the network.
-        hero.addEventListener('load', function() { requestAnimationFrame(function() { requestAnimationFrame(once); }); }); hero.addEventListener('error', once);
+        // A moment on, so the hero is on screen before anything else asks for the network.
+        function painted() { requestAnimationFrame(function() { setTimeout(once, 300); }); }
+        if (hero.complete) painted();
+        hero.addEventListener('load', painted); hero.addEventListener('error', once);
         setTimeout(once, 4000);
       })();
     </script>

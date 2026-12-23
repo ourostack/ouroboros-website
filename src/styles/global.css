@@ -731,6 +731,8 @@ html, body { overflow-x: clip; }
 
 /* The paper grain waits for the hero (data-arrived, Layout.astro), so it never competes with the first picture. */
 [data-arrived] .grain { background-image: url('/images/grain.png'); }
+/* So does a post's code font, since code never opens a post. Code blocks wrap to the real font, so a post with one doesn't wait. */
+:root:not([data-arrived]):has(.post-end):not(:has([data-ouro="code-block"])) { --font-mono: monospace; }
 
 /* Rich renders are the normal logos; the one-colour SVGs serve tiny uses. */
 .mark-render {
