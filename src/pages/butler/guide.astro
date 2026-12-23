@@ -112,13 +112,13 @@ const questions = [
 
       <section id="trouble" class="part">
         <h2 class="heading-sub">When something is wrong</h2>
-        <dl class="facts">{trouble.map(([q, a]) => <div><dt>{q}</dt><dd>{a}</dd></div>)}</dl>
+        <dl class="facts">{trouble.map(([q, a]) => <div><dt class="text-balance">{q}</dt><dd>{a}</dd></div>)}</dl>
         <p>Still stuck? <a href={`${repo}/issues`} class={link}>Open an issue</a> with what the installer printed and, if it got that far, <code class="model-code">/var/log/ouro-butler-install.log</code>. It never prints your keys.</p>
       </section>
 
       <section id="questions" class="part">
         <h2 class="heading-sub">Questions</h2>
-        <dl class="facts">{questions.map(([q, a]) => <div><dt>{q}</dt><dd>{a}</dd></div>)}</dl>
+        <dl class="facts">{questions.map(([q, a]) => <div><dt class="text-balance">{q}</dt><dd>{a}</dd></div>)}</dl>
         <p>What he can do alone, and what waits for your yes, is in <a href={`${repo}/blob/main/SECURITY.md`} class={link}>Security</a>.</p>
       </section>
     </div>

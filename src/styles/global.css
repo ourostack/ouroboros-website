@@ -744,6 +744,8 @@ html, body { overflow-x: clip; }
 .hero-mark-title { display: flex; align-items: center; gap: 1rem; }
 .hero-mark-title > img { width: 3.5rem; height: 3.5rem; }
 @media (min-width: 768px) { .hero-mark-title > img { width: 4rem; height: 4rem; } }
+/* A long product name takes the whole column on a phone, with its mark above, so it never breaks. */
+@media (max-width: 767px) { .hero-mark-title-long { flex-direction: column; align-items: flex-start; gap: 0.75rem; } }
 .spoonjoy-mark {
   display: inline-block;
   flex: none;
