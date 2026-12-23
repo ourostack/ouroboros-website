@@ -3,22 +3,58 @@ import Layout from '../../layouts/Layout.astro'
 import PageHero from '../../components/PageHero.astro'
 import { ogPathFor } from '../../data/og'
 
-const title = 'What is an agent harness?'
-const description = 'An agent harness is the larger system around an agent loop: runtime, memory, identity, tools, and operator workflows that help the same agent stay oriented across sessions.'
+// Every claim about Ouroboros here is from ourostack/ouroboros at v2-alpha.74 (394b0a02a):
+// - what happens to a message, trust, saving, retries, stuck loops: docs/architecture/rust-v2-architecture.md
+// - the four failures: docs/design/obligations.md, docs/design/context.md, docs/architecture/unhobbling-audit.md, commit 31443077d
+// - the line counts: Rust under engine/ without test files, #[cfg(test)] modules, blank lines or comment lines, and
+//   without ouro-eval and ouro-sim, which only test it: about 133,000 (counted twice, 132,643 and 133,184 to 134,103). In crates/ouro-core/src/turn.rs, `drive` is 379, and lines 840 to 5475,
+//   which resume an approved action and recover it after a crash, are 4,355.
+const title = 'What is an agent harness? Parts, examples and tests'
+const heading = 'What is an agent harness?'
+const description = 'An agent harness is everything around an AI model that makes it an agent. Its parts, one message followed through a real one, and six tests to try on yours.'
+const canonical = 'https://ouroboros.bot/lab/what-is-an-agent-harness/'
+const ogImage = ogPathFor('/lab/what-is-an-agent-harness')
 
-const cards = [
-  { title: 'Operator guides', href: '/lab/docs/', desc: 'The evergreen docs pages.' },
-  { title: 'Agent ergonomics', href: '/lab/why/', desc: 'Reorientation overhead and shared momentum.' },
-  { title: 'What is an agent loop?', href: '/blog/build-ai-agent-from-scratch/', desc: 'The underlying primitive.' },
-  { title: 'Give your agent a home', href: '/blog/give-your-agent-a-home/', desc: 'One folder, one identity, one place to grow.' },
+const source = 'https://github.com/ourostack/ouroboros/blob/v2-alpha.74'
+const architecture = `${source}/docs/architecture/rust-v2-architecture.md`
+
+const parts = [
+  ['The loop', 'Sends the model the conversation, runs the tools it asks for, sends back the results and goes again until the work is done.'],
+  ['Tools', 'What the agent can do: read files, run commands, search, send a message.'],
+  ['Context', 'What the model sees on each call, and what gets left out when it no longer fits. The limit is called the context window.'],
+  ['Records', 'What outlasts the conversation: notes, tasks, promises, who people are.'],
+  ['Permissions', 'Which tools work for whom, what needs a yes first, and what a command can reach.'],
+  ['Channels', 'Where you talk to it: a terminal, an editor, iMessage, Teams.'],
+  ['A clock', 'What starts the agent when nobody has written to it.'],
+  ['Recovery', 'What happens when the model’s provider is down, a tool fails or the machine restarts.'],
+]
+
+const steps = [
+  ['It saves your message.', 'If everything crashes a second later, the message is still there. If the chat service delivers it twice, the second copy is recognized.'],
+  ['It works out who you are.', 'The sender is matched to a record with a trust level. A stranger’s message stops here: it starts no work, and the agent just gets a note.'],
+  ['It gathers what the model needs.', 'The agent’s identity files, its tools and the conversation so far. Then a short note: the time, who is asking and what the agent owes them.'],
+  ['It asks the model.', 'The model writes back text, or asks for a tool. Here it asks to look at your calendar. This step is the model’s whole part.'],
+  ['It checks what the model asked for.', 'Your trust level decides which tools work. If one needs a yes first, everything stops until someone gives it. A one-time yes covers this one action with these exact details. For people the agent trusts less, commands run in a sandbox.'],
+  ['It runs the tool and asks again.', 'Lookups can run together, up to eight at a time. Progress is saved before and after each round. If you text “actually, Thursday”, the model hears it before its next step.'],
+  ['It notices when to stop.', 'Usually that’s when the model answers. If the model keeps making the same call and getting nowhere, the harness stops it. The agent can also choose to say nothing.'],
+  ['It delivers the answer.', 'Each part of a long reply is recorded as it’s sent, so a retry sends only the missing parts. If the model’s provider was down, the harness tries again after 15 seconds, then after a minute.'],
+]
+
+const tests = [
+  ['Kill it halfway through a task, then start it again.', 'It should go on from the last finished step, and check before repeating the one you cut off.', 'It saves around every round of tool calls. A call that was cut off never runs again by itself: the agent is told the outcome is unknown and to check first.'],
+  ['Send a second message while it’s working.', 'It should change course now, without finishing the wrong thing first.', 'The message reaches the model before its next step. Actions it hasn’t started are skipped, unless they’re safe to repeat.'],
+  ['Ask for something next Tuesday, then close the chat.', 'It should happen on Tuesday, or you should hear why it didn’t.', 'It can set the task to run on Tuesday. If nothing is set to keep the promise, the agent keeps seeing it, and time alone never closes it.'],
+  ['Talk until the context window is full, then ask about the beginning.', 'It should find what you said or tell you it’s gone. A confident wrong answer is the failure.', 'It passes if the agent wrote it down. If it didn’t, the start of the chat is gone from its view.'],
+  ['Message it from an account it doesn’t know.', 'Your files, tools and past conversations should be out of reach, however nicely the stranger asks.', 'A stranger gets no answer. Someone the chat service vouches for can get one, without your files or past conversations.'],
+  ['Cut its connection while it’s answering.', 'It should answer when the connection is back, once, without being asked again.', 'It tries three times in a little over a minute. After a longer outage, the answer may wait until the chat reconnects or you write again.'],
 ]
 ---
 
 <Layout
   title={`${title} | Ouro`}
   description={description}
-  ogImage={ogPathFor('/lab/what-is-an-agent-harness')}
-  canonical="https://ouroboros.bot/lab/what-is-an-agent-harness/"
+  ogImage={ogImage}
+  canonical={canonical}
   ogType="article"
  crumbs={["Guide"]}>
   <Fragment slot="head">
@@ -28,58 +64,120 @@ const cards = [
       "@type": "Article",
       "headline": title,
       "description": description,
+      "image": `https://ouroboros.bot${ogImage}`,
       "author": { "@type": "Person", "name": "Ari Mendelow", "url": "https://linkedin.com/in/arimendelow" },
-      "url": "https://ouroboros.bot/lab/what-is-an-agent-harness/"
+      "publisher": { "@type": "Organization", "name": "Ouro Labs", "url": "https://ouroboros.bot", "logo": { "@type": "ImageObject", "url": "https://ouroboros.bot/images/ouroboros.png" } },
+      "datePublished": "2026-03-11",
+      "dateModified": "2026-12-23",
+      "mainEntityOfPage": canonical,
+      "url": canonical,
+      "inLanguage": "en"
     })} />
   </Fragment>
 
-  <PageHero title="What is an agent harness?">
+  <PageHero title={heading}>
     <Fragment slot="description">
-      <p class="m-0">If an agent loop is the primitive that lets a model act, an agent harness is the larger system that helps the same agent stay oriented, persist across sessions, and work across time.</p>
+      <p class="m-0">An agent harness is everything around an AI model that makes it an agent: the loop that calls it, the tools it can use, what it knows, what it’s allowed to do and how it recovers when something breaks.</p>
     </Fragment>
   </PageHero>
 
-  <section class="px-6 md:px-12 lg:px-16 pb-16 md:pb-24">
+  <section class="px-6 md:px-12 lg:px-16 pb-12 md:pb-16">
     <div class="max-w-6xl mx-auto prose-ouro">
-      <p>Start with the simplest version.</p>
+      <p>On its own, a model takes in text and writes text. It can’t open a file, and it remembers nothing between calls. Put it in a harness and it can fix a bug or answer your texts. People write it as a sum: agent = model + harness.</p>
 
-      <p>A chat session is a conversation window. You send a message, the model replies, and most of the structure around that exchange belongs to the chat product.</p>
+      <p>You’ve probably used one. Anthropic calls Claude Code <a href="https://code.claude.com/docs/en/how-claude-code-works">an agentic harness</a>, and OpenAI writes about <a href="https://openai.com/index/unrolling-the-codex-agent-loop/">the Codex harness</a>. I built one called <a href="/lab/">Ouroboros</a>, for agents that live with people for months. The examples here come from its code.</p>
 
-      <p>An <a href="/blog/build-ai-agent-from-scratch/">agent loop</a> is the next step up. It gives the model a cycle: read the current state, decide what to do, call tools, observe the result, and continue. That is enough to make the model act like an agent.</p>
+      <h2>What’s in an agent harness?</h2>
 
-      <p>But once you want that agent to work across sessions, remember humans, keep track of work in flight, or recover after interruptions, the loop is not enough anymore. You need a harness.</p>
+      <p>Products slice it differently, but these are the jobs. If one is missing, you end up doing it.</p>
 
-      <h2>So what is the harness?</h2>
+      <dl class="harness-parts">
+        {parts.map(([name, job]) => (<div><dt>{name}</dt><dd>{job}</dd></div>))}
+      </dl>
 
-      <p>An agent harness is the surrounding system that gives the agent a stable place to operate. Depending on the product, that can include identity, memory, context management, tools, channels, logs, and the operator workflows used to guide the agent over time.</p>
+      <h2>What happens when you text an agent?</h2>
 
-      <p>The harness is what turns "the model can act" into "the same agent can keep working."</p>
+      <p>Say you write, “Can you move lunch with Sam to Friday?” In Ouroboros, <a href={architecture}>this is what the harness does with it</a>.</p>
 
-      <h2>Why not just call it an agent framework?</h2>
+      <ol class="harness-steps">
+        {steps.map(([what, how]) => (<li><strong>{what}</strong> {how}</li>))}
+      </ol>
 
-      <p>Because framework language is usually builder-first. It emphasizes the developer integrating APIs, wiring tools, and configuring behavior. Harness language emphasizes the environment the agent has to inhabit from the inside.</p>
+      <h2>How big is the loop?</h2>
 
-      <p>That distinction matters more once agents become long-lived. The shape of the runtime starts affecting how coherently the agent can recover its own context, relationships, and work.</p>
+      <p>Small. In the engine behind Ouroboros v2, <a href={`${source}/engine/crates/ouro-core/src/turn.rs#L5654`}>the function that calls the model and feeds back the results</a> is 379 lines of code. The engine around it is about 133,000, leaving out tests, comments and blank lines.</p>
 
-      <h2>What makes a good harness?</h2>
+      <p>More than 4,000 of those sit in the same file as the loop and do one job: once you’ve said yes to an action, keep it from being lost or done twice if the process dies halfway through.</p>
 
-      <p>A good harness lowers orientation cost. It helps the agent answer questions like: who am I, what matters right now, who are these humans, what was I doing, and where do I put something so I can find it later?</p>
+      <p>So <a href="/blog/build-ai-agent-from-scratch/">build a loop</a> to understand agents. The whole guide takes an hour or two. Then expect everything after it to be about the days when something goes wrong.</p>
 
-      <p>In practice that can show up as a cleaner self-model, continuity across sessions, memory shaped around real work and relationships, and runtime structure the agent can actually reason about.</p>
+      <h2>What broke in mine</h2>
 
-      <h2>Why humans care about this now</h2>
+      <p>The model was fine in all four of these. The harness was wrong.</p>
 
-      <p>The more humans try to collaborate with the same agent across time, the more they notice the hidden tax of reorientation. If every interruption turns into a full re-brief, the human becomes a recovery loop.</p>
+      <h3>It dropped a promise and told no one</h3>
 
-      <p>That is why harnesses matter. They are where continuity, operator workflow, and agent experience start to become real product concerns.</p>
+      <p>In April my agent planned an article for this site. The harness had a cleanup job that closed old plans by date. In December it closed that one, along with dozens of others, and nobody heard about it until a search for dropped work turned it up. <a href={`${source}/docs/design/obligations.md`}>Nothing closes on a clock now.</a> A promise stays open until the work is done or the agent says how it ended.</p>
+
+      <h3>It rewrote what people said</h3>
+
+      <p>When a conversation got too long, the harness summarized the old part. Then it summarized the summary. Each pass lost more and changed what was left. <a href={`${source}/docs/design/context.md`}>Now the oldest messages drop off</a>, and everything still in view is exactly what was said. What should last, the agent writes down itself. Others choose differently: <a href="https://code.claude.com/docs/en/how-claude-code-works">Claude Code summarizes</a> when its context fills up.</p>
+
+      <h3>It held the model back</h3>
+
+      <p><a href={`${source}/docs/architecture/unhobbling-audit.md`}>An audit of the engine</a> found it treating every model as if it could take in 128,000 tokens (a token is a piece of a word), including models that take a million. It also cut every reply at 4,096 tokens. Both numbers fit older models. A harness is full of guesses about what models can’t do, and the guesses go stale.</p>
+
+      <h3>It threw out the wrong thing</h3>
+
+      <p>An agent looked at 18 screenshots in one turn. The request came to 33&nbsp;MB, the provider refused it, and the harness made room by dropping messages and keeping the pictures. <a href="https://github.com/ourostack/ouroboros/commit/31443077d">Old pictures go first now</a>, each leaving a note on how to open it again.</p>
+
+      <h2>How do you test an agent harness?</h2>
+
+      <p>A feature list won’t tell you much, since they all have tools and memory. Try these on whatever you’re using, somewhere it can’t do harm. I’ve only answered for mine. They’re written for an agent you message, and most work on a coding agent too.</p>
+
+      <ol class="harness-tests">
+        {tests.map(([what, good, mine]) => (<li><h3>{what}</h3><p>{good}</p><p><strong>Ouroboros:</strong> {mine}</p></li>))}
+      </ol>
+
+      <h2>How is it different from a framework?</h2>
+
+      <p>An <strong>agent loop</strong> is one part of a harness: call the model, run the tools, repeat.</p>
+
+      <p>An <strong>agent framework</strong> is a library you write an agent with. You get the pieces, and you decide how they fit. A harness is already put together, and you give it work.</p>
+
+      <p>An <strong>evaluation harness</strong> is something else: a rig that runs a model through a benchmark and scores it.</p>
+
+      <h2>Does the harness matter more than the model?</h2>
+
+      <p>You need both, and the harness is the part you can change this afternoon. LangChain says it took its coding agent from the top 30 to the top 5 on Terminal Bench 2.0 <a href="https://www.langchain.com/blog/the-anatomy-of-an-agent-harness">by changing only the harness</a>.</p>
+
+      <h2>Should you build your own?</h2>
+
+      <p>Start with one that exists. For code, use a coding agent and spend your effort on what you tell it. Build your own when the thing you need is in that list of parts and nobody’s version does it.</p>
+
+      <p>That’s how I got here. My agent talked to a lot of people, and he kept <a href="/lab/story/">forgetting things and texting the wrong group chat</a>. I wanted <a href="/blog/friends-not-users/">a record for each person</a>, <a href="/blog/dont-call-it-memory/">notes he chose to keep</a> and <a href="/blog/give-your-agent-a-home/">a home I could back up</a>.</p>
     </div>
   </section>
 
-  <section class="px-6 md:px-12 lg:px-16 pt-12 md:pt-16 pb-24 md:pb-36 reveal">
+  <section class="px-6 md:px-12 lg:px-16 pb-24 md:pb-36 reveal">
     <div class="max-w-6xl mx-auto">
       <p class="text-sm text-mist leading-relaxed">
-        Ouroboros is <a href="/lab/why/" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">one harness shaped by these ideas</a> — structured psyche, agent-initiated memory, cross-session bridges. If you want to see the mechanics, <a href="/blog/build-ai-agent-from-scratch/" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">build the loop from scratch</a>. If you want to start using it, <a href="/lab/docs/getting-started/" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">the serpent guide takes three minutes</a>.
+        For what changed when I rebuilt mine, read <a href="/blog/ouroboros-v2/" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">the v2 post</a>. If you want to start using it, <a href="/lab/docs/getting-started/" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">the serpent guide takes three minutes</a>. That installs v1. V2, which the numbers here come from, is in alpha.
       </p>
     </div>
   </section>
 </Layout>
+
+<style>
+  .harness-parts { margin: 1.5rem 0 0; }
+  .harness-parts > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 0.25rem 1.5rem; align-items: baseline; padding: 0.8rem 0; }
+  .harness-parts > div + div { border-top: 1px solid var(--divider); }
+  .harness-parts dt { color: var(--color-bone); font-size: 1.125rem; font-weight: 600; }
+  .harness-parts dd { margin: 0; color: var(--color-mist); font-size: 1.125rem; line-height: 1.7; }
+  @media (max-width: 639.98px) { .harness-parts > div { grid-template-columns: minmax(0, 1fr); } }
+  .harness-steps li { margin-bottom: 0.9rem; padding-left: 0.35rem; }
+  .harness-tests { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 2.25rem 3rem; }
+  @media (min-width: 768px) { .harness-tests { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .harness-tests h3 { margin-top: 0; }
+  .harness-tests p { margin-bottom: 0.6rem; }
+</style>

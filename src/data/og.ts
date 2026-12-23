@@ -145,7 +145,7 @@ export const pageOg: Record<string, OgEntry> = {
   },
   '/lab/what-is-an-agent-harness': {
     title: 'What is an agent harness?',
-    subtitle: 'The system around the loop: runtime, memory, identity, tools, and the workflows that keep an agent oriented across time.',
+    subtitle: 'Everything around an AI model that makes it an agent. Its parts, one message followed through a real one, and what broke in mine.',
     tag: 'Guide',
   },
   '/lab/model-reviews': {
