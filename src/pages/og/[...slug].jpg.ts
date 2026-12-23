@@ -381,14 +381,12 @@ async function featureCard({ title, tag, mark, scene, deck }: { title: string; t
       div({
         position: 'absolute',
         left: `${PAD}px`,
-        top: '0px',
+        top: '48px',
         width: `${colWidth}px`,
-        height: '630px',
+        height: '530px',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
-        paddingTop: '48px',
-        paddingBottom: '52px',
       }, [
         div({ display: 'flex', alignItems: 'center', gap: '12px', height: `${HEAD}px` }, [
           { type: 'img', props: { src: markSrc(mark), width: HEAD, height: HEAD } },

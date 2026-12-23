@@ -24,7 +24,11 @@ export default defineConfig({
   redirects: {
     '/origin': '/blog/build-ai-agent-from-scratch/',
   },
+  // Keeps the space between inline elements; Astro 7's default, 'jsx', drops it and joins words.
+  compressHTML: true,
   vite: {
+    // Vite 8 drops the prefixes older browsers need (Safari's -webkit-backdrop-filter) unless told which to support.
+    build: { cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'] },
     css: { postcss: { plugins: [squircleCorners()] } },
     plugins: [tailwindcss()]
   },

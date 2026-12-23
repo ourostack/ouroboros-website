@@ -151,6 +151,8 @@ test('the agent loop guide card stands a large title on a plate beside its scene
   const near = (a, b, tol) => a.every((v, i) => Math.abs(v - b[i]) <= tol);
   const paper = hex(PLATE.paper);
   for (let y = 2; y < H - 2; y += 5) for (const x of [2, 8, plateW - PLATE.rule - 6]) assert.ok(near(px(x, y), paper, 6), `plate at ${x},${y} is ${px(x, y)}, not the page colour`);
+  // The words end inside the card: a Satori update once pushed the deck off its foot.
+  for (let y = H - 40; y < H; y++) for (let x = 2; x < plateW - PLATE.rule - 6; x++) assert.ok(near(px(x, y), paper, 6), `the words run into the card's foot at ${x},${y}`);
   const gold = hex(PLATE.gold);
   for (let y = 4; y < H - 4; y += 7) assert.ok(near(px(plateW - PLATE.rule + 1, y), gold, 18), `no gold rule at y=${y}`);
   const scaled = await sharp(`public/brand/storybook/headers/agent-workbench.webp`).resize({ height }).removeAlpha().toBuffer();
