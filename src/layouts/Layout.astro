@@ -122,7 +122,7 @@ const familyBarAlign = 'ps-[max(env(safe-area-inset-left,0px),calc(max(0px,(100%
       document.addEventListener('DOMContentLoaded', function () { document.querySelectorAll('.story-scene img').forEach(function (img) { if (img.complete) landed(img); }); });
       document.addEventListener('error', function (e) {
         var img = e.target, pic = img && img.parentElement;
-        if (!img || img.tagName !== 'IMG' || !img.closest || !img.closest('.story-scene, [data-ouro="hero"] [data-slot="media"]')) return;
+        if (!img || img.tagName !== 'IMG' || !img.closest || !img.closest('.story-scene, [data-ouro="hero"] [data-slot="hero-media"]')) return;
         var abs = function (u) { return new URL(u, location.href).href; };
         var failed = abs(img.currentSrc || img.getAttribute('src') || '');
         var tried = img.__tried || (img.__tried = {});
@@ -334,7 +334,7 @@ const familyBarAlign = 'ps-[max(env(safe-area-inset-left,0px),calc(max(0px,(100%
           deferred.forEach(function(p) { io.observe(p); });
         }
         // The hero's image: a full-bleed scene's, or the twin Ouro HX's Hero shows.
-        var hero = Array.prototype.filter.call(document.querySelectorAll('.story-hero img, [data-ouro="hero"] [data-slot="image"]'), function (img) { return img.getClientRects().length; })[0];
+        var hero = Array.prototype.filter.call(document.querySelectorAll('.story-hero img, [data-ouro="hero"] [data-slot="hero-image"]'), function (img) { return img.getClientRects().length; })[0];
         if (!hero) { start(); return; }
         var started = false;
         function once() { if (!started) { started = true; start(); } }

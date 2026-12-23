@@ -181,7 +181,7 @@ function changes() {
   const footer = document.querySelector('footer');
   // The footer's own hairline marks its top, where a tinted last section ends right on it.
   if (footer) out.set(y(footer.getBoundingClientRect().top), out.get(y(footer.getBoundingClientRect().top)) || trailed(footer));
-  const scenes = [...document.querySelectorAll('.story-scene img, .story-scene, [data-ouro="hero"] [data-slot="media"]')].map((el) => {
+  const scenes = [...document.querySelectorAll('.story-scene img, .story-scene, [data-ouro="hero"] [data-slot="hero-media"]')].map((el) => {
     const r = el.getBoundingClientRect();
     return [y(r.top), y(r.bottom), el.tagName === 'IMG' ? el.currentSrc.replace(location.origin, '') : el.className];
   });

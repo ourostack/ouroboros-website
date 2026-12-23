@@ -86,7 +86,7 @@ function measure() {
   // section (the docs pages' split layout), or else the h1's <section> or
   // <header>.
   const head = h1.closest('[data-hero-text], section, header') || h1.parentElement;
-  const art = [...head.querySelectorAll('[data-ouro="hero"] [data-slot="media"]')];
+  const art = [...head.querySelectorAll('[data-ouro="hero"] [data-slot="hero-media"]')];
   const end = Math.max(...[h1, ...content(head), ...art].map((el) => el.getBoundingClientRect().bottom));
   const main = document.querySelector('main') || document.body;
   const next = content(main)

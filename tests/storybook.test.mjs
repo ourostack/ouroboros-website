@@ -54,9 +54,9 @@ test('every phone crop is the size the phone hero box is drawn at, so the art is
 // two <picture data-scheme> twins, shown by the Hero's dark: variant, which follows
 // the .dark class Layout.astro's pre-paint script mirrors from data-theme and the system.
 const heroPictures = (html) => {
-  const media = html.match(/<header\b[^>]*data-ouro="hero"[\s\S]*?<div data-slot="media"[\s\S]*?<\/header>/)?.[0];
+  const media = html.match(/<header\b[^>]*data-ouro="hero"[\s\S]*?<div data-slot="hero-media"[\s\S]*?<\/header>/)?.[0];
   if (!media) return null;
-  return Object.fromEntries([...media.matchAll(/<picture data-scheme="(light|dark)"([^>]*)>([\s\S]*?)<\/picture>/g)].map(([, scheme, attrs, body]) => [scheme, { attrs, body }]));
+  return Object.fromEntries([...media.matchAll(/<picture data-slot="hero-picture" data-scheme="(light|dark)"([^>]*)>([\s\S]*?)<\/picture>/g)].map(([, scheme, attrs, body]) => [scheme, { attrs, body }]));
 };
 
 test('every page opens on its scene: AVIF then WebP, the phone crop under 640px, loaded first', () => {
@@ -192,7 +192,7 @@ test('the products show their own scenes on the shelf and on the homepage', () =
 
 test('the 404 opens at the mountain lookout with signposts home', () => {
   const html = readDist('404.html');
-  assert.match(html, /data-ouro="hero"[\s\S]*?<picture data-scheme="light"[\s\S]*?\/headers\/ouroboros-website\.webp"[\s\S]*?<picture data-scheme="dark"[\s\S]*?\/headers\/ouroboros-website-dark\.webp"/);
+  assert.match(html, /data-ouro="hero"[\s\S]*?<picture data-slot="hero-picture" data-scheme="light"[\s\S]*?\/headers\/ouroboros-website\.webp"[\s\S]*?<picture data-slot="hero-picture" data-scheme="dark"[\s\S]*?\/headers\/ouroboros-website-dark\.webp"/);
   assert.doesNotMatch(html, /story-meadow/);
   assert.match(html, /mountain lookout/);
   assert.doesNotMatch(html, /rose arch|glowing trail/);
@@ -308,14 +308,14 @@ test('every scene on every page is painted with its own colour behind the art', 
       count++;
     }
     // Each Hero picture, day and night, waits on its own art's colour.
-    for (const [, img] of html.matchAll(/<img data-slot="image"([^>]*)>/g)) {
+    for (const [, img] of html.matchAll(/<img data-slot="hero-image"([^>]*)>/g)) {
       assert.match(img, /background-color:#[0-9a-f]{6}/, `${pageOf(file)}: a Hero picture has no placeholder colour`);
     }
     // A failed scene image falls back to a smaller size, and steps aside for
     // the paint only when every size has failed (Layout.astro's head script;
     // taste review r12). scripts/image-fallback.mjs proves it in a browser.
     if (/class="story-scene/.test(html)) {
-      assert.match(html, /addEventListener\('error', function \(e\) \{\s+var img = e\.target[\s\S]{0,400}closest\('\.story-scene, \[data-ouro="hero"\] \[data-slot="media"\]'\)/, `${pageOf(file)} has no failed-image handler`);
+      assert.match(html, /addEventListener\('error', function \(e\) \{\s+var img = e\.target[\s\S]{0,400}closest\('\.story-scene, \[data-ouro="hero"\] \[data-slot="hero-media"\]'\)/, `${pageOf(file)} has no failed-image handler`);
       assert.match(html, /c\.f === 'webp' && c\.w === 960[\s\S]{0,300}if \(!next\) \{ img\.setAttribute\('data-failed', ''\); return; \}/, `${pageOf(file)}: the failed-image handler does not step down to the 960 WebP before the paint`);
     }
   }
@@ -323,5 +323,5 @@ test('every scene on every page is painted with its own colour behind the art', 
   const css = fs.readFileSync(new URL('../src/styles/global.css', import.meta.url), 'utf8');
   assert.match(css, /\.story-scene \{ background: var\(--paint, #E9C9A0\); \}/);
   assert.match(css, /\.story-scene img \{ border: 0; color: transparent; \}/);
-  assert.match(css, /\.story-scene img\[data-failed\], \[data-ouro="hero"\] \[data-slot="image"\]\[data-failed\] \{ visibility: hidden; \}/);
+  assert.match(css, /\.story-scene img\[data-failed\], \[data-ouro="hero"\] \[data-slot="hero-image"\]\[data-failed\] \{ visibility: hidden; \}/);
 });
