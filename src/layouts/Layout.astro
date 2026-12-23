@@ -16,6 +16,8 @@ import { usesPageHero, heroSizesFor } from '../data/page-hero.mjs'
 
 interface Props {
   title: string
+  /** The page's <title>, for search results, where the headline alone doesn't say what the page is about. */
+  searchTitle?: string
   description?: string
   ogImage?: string
   canonical?: string
@@ -26,6 +28,7 @@ interface Props {
 
 const {
   title,
+  searchTitle = title,
   description = "How can humans and agents do more together? Here's how I believe it works, what I use to support it, and what you can try.",
   ogImage = '/og/og-home.jpg',
   canonical = `https://ouroboros.bot${Astro.url.pathname}`,
@@ -176,7 +179,7 @@ const familyBarAlign = 'ps-[max(env(safe-area-inset-left,0px),calc(max(0px,(100%
         <link rel="preload" as="image" type="image/avif" media="(min-width: 641px)" imagesrcset={wideSrcset(scene.hero, 'avif')} imagesizes={heroSizes} fetchpriority="high" />
       </>
     )}
-    <title>{title}</title>
+    <title>{searchTitle}</title>
 
     <meta property="og:title" content={shareTitle} />
     <meta property="og:description" content={description} />

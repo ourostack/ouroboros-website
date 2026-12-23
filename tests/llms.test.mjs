@@ -17,7 +17,7 @@ const SITE = 'https://ouroboros.bot';
 const llms = () => readDist('llms.txt');
 const textOf = (node) => (node.type === 'text' ? node.value : (node.children ?? []).map(textOf).join(''));
 const page = (route) => fromHtml(readDist(`${route.slice(1)}index.html`));
-const pageTitle = (route) => textOf(select('title', page(route))).replace(/ \| Ouro( docs| blog)?$/, '');
+const pageTitle = (route) => select('meta[property="og:title"]', page(route)).properties.content;
 const pageDescription = (route) => select('meta[name="description"]', page(route)).properties.content;
 const twinOf = (route) => `${route}index.md`;
 

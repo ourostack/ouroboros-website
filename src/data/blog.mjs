@@ -7,7 +7,8 @@
 // `updateNote` links the byline's "Updated" to the section that says what did.
 // Titles are quoted exactly as written; "Trust the Fucking Agent" keeps its
 // swear on every surface (Ari, 2026-11-16). `heading` is the H1 where it is
-// shorter than the title. `dek` is the line under a post on the blog index,
+// shorter than the title. `searchTitle` is the page's <title>, for search
+// results, where the title alone doesn't say what the post is about. `dek` is the line under a post on the blog index,
 // where the copy deck gave it one different from the page's description;
 // tests/approved-rewrites.test.mjs holds those words. Search results cut a
 // title past 60 characters and a description past 160 (tests/post-quality.test.mjs).
@@ -57,6 +58,7 @@ export const posts = [
   {
     route: '/blog/dont-call-it-memory/',
     title: "Don't call it memory",
+    searchTitle: 'Most AI agent memory is note-taking and search',
     description: 'Most AI agent memory is note-taking and search. Calling it memory hides the work, and the design goes wrong. What to call each part, and what to build instead.',
     author: ARI,
     published: '2026-05-12',
@@ -158,7 +160,7 @@ export const posts = [
   {
     route: '/blog/what-is-agent-experience/',
     title: 'What is Agent Experience (AX)?',
-    description: 'Agent Experience is the design surface that appears when an agent has to stay oriented inside the system it inhabits.',
+    description: 'Agent Experience (AX) is designing a system from the side of the agent that works in it. What bad AX looks like, and how it fits with UX, HX, and DX.',
     dek: 'Why long-lived agents become users too: Agent Experience beside HX under UX, reorientation overhead, and shared momentum.',
     author: ARI,
     published: '2026-03-08',
@@ -169,6 +171,7 @@ export const posts = [
   {
     route: '/blog/build-ai-agent-from-scratch/',
     title: 'Just give the model a keyboard',
+    searchTitle: 'Build an AI agent from scratch in TypeScript',
     description: 'Build an AI agent from scratch in small steps. Learn what an agent loop is and how agents work, then hand yours the keyboard and watch it grow itself.',
     dek: 'A one-hour, hands-on walk: you prompt GitHub Copilot CLI to build your own agent loop in TypeScript, a model that can think, remember, read, write, and run commands. Then you hand off to it, and it names itself, writes its own system message, and grows its own skills. No API keys: your GitHub Copilot sign-in is enough.',
     author: ARI,

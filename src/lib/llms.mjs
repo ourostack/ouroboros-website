@@ -16,12 +16,11 @@ import { labelFor } from '../data/readiness.mjs';
 import { ownHosts, pageUrl, twinUrl } from '../data/hosts.mjs';
 
 const dataDir = fileURLToPath(new URL('../data/', import.meta.url));
-const textOf = (node) => (node.type === 'text' ? node.value : (node.children ?? []).map(textOf).join(''));
 
-/** A built page's own title (without the site's " | Ouro" suffix) and description. */
+/** A built page's own title, as its share card gives it, and description. */
 export function pageMeta(dist, route) {
   const tree = fromHtml(fs.readFileSync(path.join(dist, route, 'index.html'), 'utf8'));
-  const title = textOf(select('title', tree) ?? { type: 'text', value: '' }).replace(/ \| Ouro( docs| blog)?$/, '').trim();
+  const title = select('meta[property="og:title"]', tree)?.properties?.content;
   const description = select('meta[name="description"]', tree)?.properties?.content;
   if (!title || !description) throw new Error(`llms: ${route} has no title or description`);
   return { title, description };

@@ -15,7 +15,7 @@ const main = html.slice(html.indexOf('<main'), html.indexOf('</main>')).replace(
 
 test('index.md is the home page itself, written from its built HTML', () => {
   assert.equal(md, pageMarkdown(html, '/'), 'the twin is exactly what the built page converts to');
-  assert.match(md, /^---\ntitle: "How can humans and agents do more together\? \| Ouro"\ndescription: "[^"]+"\nurl: https:\/\/ouroboros\.bot\/\n---\n\n# How can humans and agents do more together\?\n/);
+  assert.match(md, /^---\ntitle: "How can humans and agents do more together\?"\ndescription: "[^"]+"\nurl: https:\/\/ouroboros\.bot\/\n---\n\n# How can humans and agents do more together\?\n/);
   for (const [, level, inner] of main.matchAll(/<h([1-4])\b[^>]*>([\s\S]*?)<\/h\1>/g)) {
     const words = textOf(inner).replace(/\s+/g, ' ').trim();
     assert.ok(md.split('\n').some((line) => line.trim() === `${'#'.repeat(Number(level))} ${words}`), `index.md is missing the heading "${words}"`);
@@ -35,7 +35,7 @@ test('index.md gives each picture once, as its description, and every link in fu
 });
 
 test('pageMarkdown keeps what an agent can use and leaves out what it can not', () => {
-  const out = pageMarkdown(`<html><head><title>T | Ouro</title><meta name="description" content="D"><link rel="canonical" href="https://ouroboros.bot/x/"></head><body><nav>Primary nav</nav><main>
+  const out = pageMarkdown(`<html><head><title>S | Ouro</title><meta property="og:title" content="T"><meta name="description" content="D"><link rel="canonical" href="https://ouroboros.bot/x/"></head><body><nav>Primary nav</nav><main>
     <h1>Hi</h1>
     <p><span>Act 1</span><strong>Capability.</strong>Getting</p>
     <picture data-slot="hero-picture" data-scheme="light"><img src="/day.webp" alt="By day"></picture><picture data-slot="hero-picture" data-scheme="dark"><img src="/night.webp" alt="By night"></picture>
@@ -44,7 +44,7 @@ test('pageMarkdown keeps what an agent can use and leaves out what it can not', 
     <ul><li><div><h4>Friends</h4><p>Who an agent knows.</p></div></li><li><h4>Butler</h4><p>Looks after a server.</p></li></ul>
     <ul><li>Plain item</li><li>Another</li></ul>
   </main></body></html>`, '/x/');
-  assert.match(out, /^---\ntitle: "T \| Ouro"\ndescription: "D"\nurl: https:\/\/ouroboros\.bot\/x\/\n---\n\n# Hi\n/);
+  assert.match(out, /^---\ntitle: "T"\ndescription: "D"\nurl: https:\/\/ouroboros\.bot\/x\/\n---\n\n# Hi\n/);
   assert.ok(out.includes('Act 1 **Capability.** Getting'), 'pieces set as blocks keep a space between them');
   assert.ok(out.includes('![By day](https://ouroboros.bot/day.webp)'));
   assert.ok(out.includes('[Desk](https://ouroboros.bot/desk/)'));
