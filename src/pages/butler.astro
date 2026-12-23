@@ -27,14 +27,15 @@ const needs = [
 const does = [
   ['Notices when something stops working', 'He watches the services, storage and endpoints the household relies on, and tells a stopped service you meant to stop from one that broke.'],
   ['Looks before he speaks', 'He checks live state and logs before he answers, so each reply says what is actually wrong.'],
-  ['Fixes what he is allowed to', 'A restart happens only when you have said a service should be on, granted that action, and a fresh request or health event calls for it. Each one is rate-limited and verified afterwards.'],
+  ['Fixes what he is allowed to', 'He restarts an app when you say yes, or by himself if you\'ve told him he may. Then he checks that it worked.'],
+  ['Looks after your films and shows', 'Connect Sonarr, Radarr, Jellyfin and the rest, and you can ask him what\'s on the shelf, request something new, or find out why a download is stuck.'],
   ['Keeps quiet otherwise', 'He holds on to unfinished work, skips repeat alerts that say nothing new, and messages you when there is something to decide or something done.'],
 ]
 
 const safe = [
   'Commands on the server itself wait for your yes in Telegram. A small root service outside his container asks, checks your answer and runs them; the Butler can\'t.',
-  'He asks before he restarts an app, unless you have told him that he may restart that one.',
-  'If you connect Sonarr or Radarr, he clears stuck downloads, asks for another copy, and deletes a file that is plainly fake, all without asking you.',
+  'He asks before he restarts an app, unless you have told him that he may restart that one. That is his own rule, not a lock: delete his Butler RW key in Unraid and he can only watch.',
+  'If you connect Sonarr or Radarr, he works there without asking: he clears stuck downloads, once a day fetches what you monitor but don\'t have, and deletes a file that is plainly fake.',
   'He records every attempt, including the ones that failed or ended unclear, and never replays an attempt whose effect is uncertain.',
 ]
 
@@ -53,7 +54,7 @@ const chat = [
     <span slot="eyebrow" class="flex flex-wrap items-center gap-x-3 gap-y-1"><span class={`tag ${status.tone}`}>{status.label}</span><span>{statusDetail}.</span></span>
     <span slot="title" class="hero-mark-title"><img src="/brand/butler-render.webp" srcset="/brand/butler-render-128.webp 128w, /brand/butler-render-256.webp 256w" sizes="(min-width: 768px) 64px, 56px" width="64" height="64" alt="" class="mark-render" />Media Server Butler</span>
     <Fragment slot="description">
-      <p class="product-lede" data-hero-lede>An Ouroboros agent that looks after a home server. He notices when something your household counts on stops working, fixes what he is allowed to, and tells you the rest on Telegram.</p>
+      <p class="product-lede" data-hero-lede>An AI agent that looks after your Unraid server. He notices when something your household counts on stops working, fixes what he is allowed to, and tells you the rest on Telegram.</p>
       <div class="mt-6 btn-row" data-primary-action>
         <a href="#install" class="btn-primary">Install him</a>
       </div>
@@ -68,7 +69,6 @@ const chat = [
           <li><h3 class="does-name">{name}</h3><p>{body}</p></li>
         ))}
       </ul>
-      <p class="mt-8 text-lg text-mist leading-relaxed">Butler minds a home server. On an agents’ Mac, Housesitter and <a href="/shepherd/" class={link}>Ouro Shepherd</a> do the minding, and the Butler never touches either.</p>
     </div>
   </section>
 
@@ -95,7 +95,7 @@ const chat = [
         <div class="split-head">
           <h2 id="slips-heading" class="heading-section">He catches his own <span class="text-scale">slips</span></h2>
           <p class="mt-4 text-lg text-mist leading-relaxed">A good butler doesn't wake you to say the lid slipped.</p>
-          <p class="mt-4 text-lg text-mist leading-relaxed">When the model provider turns a request down, or a tool call is left without its answer, the Butler is told what went wrong, the request is put right, and he tries again in the same reply. He used to leave you a note asking you to switch providers. Now that note is a last resort, and what comes to you is what needs a person: a sign-in, a usage limit, a provider that's down.</p>
+          <p class="mt-4 text-lg text-mist leading-relaxed">When the model provider turns a request down, or a tool call is left without its answer, the Butler is told what went wrong, the request is put right, and he tries again in the same reply. What comes to you is what needs a person: a sign-in, a usage limit, a provider that's down.</p>
           <p class="mt-6 product-links"><a href="/blog/tell-the-agent/" class={link}>Why it works this way &rarr;</a></p>
         </div>
         <StoryScene scene="butler-steady" class="split-body" sizes="(min-width: 2000px) 47rem, (min-width: 1024px) 40rem, 100vw" />
@@ -127,8 +127,7 @@ bash /tmp/ouro-butler-install.sh</code></pre>
       {/* Every command block carries the shared Copy button (taste review r16). */}
       <div class="mt-3"><Button variant="outline" data-copy-target="butler-install" className="btn-ghost !h-auto !py-2 text-sm"><span data-copy-label>Copy</span></Button></div>
       <p class="mt-6 text-lg text-mist leading-relaxed">The <a href="/butler/guide/" class={link}>guide</a> covers what comes after: telling him about your home, connecting your media apps, backing him up and removing him. To move to a newer release later, download the installer again and run it with <code class="model-code">--update</code>. If the new release doesn't start, it puts the old one back.</p>
-      <p class="mt-6 product-links"><a href="/butler/guide/" class={link}>The full guide &rarr;</a> <a href={repo} class={link}>The Butler's repository &#8599;</a> <a href={`${repo}/blob/main/SECURITY.md`} class={link}>What is enforced, and what is his own rule &#8599;</a> <a href="/lab/" class={link}>The Ouroboros harness &rarr;</a></p>
-      <p class="mt-4 text-sm text-mist leading-relaxed">This installer runs the v1 alpha today. In the <a href="/blog/ouroboros-v2/" class={link}>Ouroboros v2 Rust engine</a> on <code class="model-code">main</code>, Butler’s Unraid authority moves out of core into the SHA-256-pinned Agent Plugins 1.0 package <code class="model-code">plugins/sanctuary-butler/</code> while keeping existing <code class="model-code">house/house.json</code> and policy paths.</p>
+      <p class="mt-6 product-links"><a href={repo} class={link}>The Butler's repository &#8599;</a> <a href={`${repo}/blob/main/SECURITY.md`} class={link}>What is enforced, and what is his own rule &#8599;</a> <a href="/lab/" class={link}>The Ouroboros harness &rarr;</a></p>
     </div>
   </section>
 </Layout>
@@ -139,7 +138,7 @@ bash /tmp/ouro-butler-install.sh</code></pre>
   @media (min-width: 768px) { .page-mark img { width: var(--hero-mark-lg, 4.5rem); height: var(--hero-mark-lg, 4.5rem); } }
   .does { display: grid; gap: 1.75rem 3rem; margin-top: 2rem; }
   @media (min-width: 768px) { .does { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .does li { display: grid; gap: 0.4rem; padding-top: 1rem; border-top: 1px solid color-mix(in srgb, var(--color-canopy) 60%, transparent); color: var(--color-mist); line-height: 1.6; font-size: 1rem; }
+  .does li { display: grid; align-content: start; gap: 0.4rem; padding-top: 1rem; border-top: 1px solid color-mix(in srgb, var(--color-canopy) 60%, transparent); color: var(--color-mist); line-height: 1.6; font-size: 1rem; }
   .does-name { font-family: var(--font-display); font-size: 1.5rem; line-height: 1.2; color: var(--color-bone); }
   .chat { margin: 2rem 0 0; }
   .chat-lines { display: grid; gap: 0.75rem; }

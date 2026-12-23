@@ -215,7 +215,7 @@ export const HYPHEN_WHOLE_MAX = 16;
 // Compound terms and product names never break across lines in a heading
 // (Ari's ruling on taste review r18: "Ouro / MD" on /apps/ at 1024). Each is
 // held in a .nobr span. scripts/heading-lines.mjs checks the same list.
-export const TERMS = ['agent harness', 'agent experience', 'Ouro MD', 'Ouro HX', 'Ouro UI', 'Ouro AX', 'Ouro Feel', 'Media Server Butler', 'Ouro Shepherd', 'Claude Code', 'GitHub Copilot', 'Copilot CLI', 'model reviews'];
+export const TERMS = ['agent harness', 'agent experience', 'Ouro MD', 'Ouro HX', 'Ouro UI', 'Ouro AX', 'Ouro Feel', 'Ouro Shepherd', 'Claude Code', 'GitHub Copilot', 'Copilot CLI', 'model reviews'];
 const TERM_RE = new RegExp(`\\b(${TERMS.map((t) => t.replace(/ /g, '(?: |&nbsp;)')).join('|')})\\b`, 'gi');
 // A word that opens with a quote, backtick or bracket, then a flag's dashes or
 // another opening mark ('"-Command"]', '"(PowerShell'): Chromium breaks between
