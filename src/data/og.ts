@@ -79,9 +79,15 @@ export const pageOg: Record<string, OgEntry> = {
     mark: 'desk',
   },
   '/butler': {
-    title: 'Ouro Butler: an agent that looks after your home server.',
-    subtitle: 'It notices when something your household counts on stops working, fixes what it is allowed to, and tells you the rest.',
-    tag: 'Ouro Butler',
+    title: 'Media Server Butler looks after your home server.',
+    subtitle: 'He notices when something your household counts on stops working, fixes what he is allowed to, and tells you the rest.',
+    tag: 'Media Server Butler',
+    mark: 'butler',
+  },
+  '/butler/guide': {
+    title: 'Looking after your Butler.',
+    subtitle: 'Install him, connect your media apps, back him up, update him, and remove him if you ever want to.',
+    tag: 'Media Server Butler',
     mark: 'butler',
   },
   '/housesitter': {
@@ -114,7 +120,7 @@ export const pageOg: Record<string, OgEntry> = {
   },
   '/apps': {
     title: 'Fresh from the workshop, ready to install.',
-    subtitle: 'Ouro MD, Ouroboros, Ouro Shepherd, Ouro UI, Desk and Ouro Butler: small, sharp tools for people and their agents.',
+    subtitle: 'Ouro MD, Ouroboros, Ouro Shepherd, Ouro UI, Desk and Butler: small, sharp tools for people and their agents.',
     tag: 'Ouro apps',
   },
   '/lab': {

@@ -11,7 +11,7 @@ export const pageHeroRoutes = [
   /^\/desk\/?$/,
   /^\/apps\/?$/,
   /^\/(approach|brief|privacy|terms)\/?$/,
-  /^\/butler\/?$/,
+  /^\/butler(\/guide)?\/?$/,
   /^\/ouro-md(\/download)?\/?$/,
   /^\/housesitter\/?$/,
   /^\/shepherd\/?$/,

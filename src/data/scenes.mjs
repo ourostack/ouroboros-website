@@ -72,8 +72,8 @@ export const scenes = {
   'chart-room-dark': 'In a lamplit airship chart room at night, a faceless glass person in a moss-green scarf and Loop, a small jade-glass agent in goggles holding a leather satchel, study a big map on an oak plan chest by the oil lamp, with Ouro curled beside them and the full moon in the round porthole.',
   'airship-line': 'In an airship’s sunlit workshop, three small glass robots (amber in a red knit cap, sea-blue in a leather apron, and pale-jade Loop in goggles) each steady a little cream airship in its cradle along one long oak bench, while a faceless frosted-glass person in a moss-green scarf and canvas apron watches the line with hands in the apron pockets, and Ouro, a small green snake, watches from a folded cloth at the bench’s end; a tall arched window above them shows clear sky.',
   'airship-line-dark': 'The same airship workshop at night by two brass wall lamps: the three small glass robots still steady their little airships along the oak bench, the faceless person in the moss-green scarf watches with hands in the apron pockets, Ouro rests on his cloth, and the tall arched window shows a starry navy sky.',
-  'butler-steady': 'A calm, sunlit living room. Ouro Butler, a small green snake curled into an open ring, holds a silver tray up on the tip of his tail and nudges its slipping cloche back into place with his nose, while his person naps undisturbed on the cream sofa behind him under a sage-green throw.',
-  'butler-steady-dark': 'The same living room at night, lit by the floor lamp: Ouro Butler steadies the slipping cloche on his tray with his nose while his person sleeps on, undisturbed, on the sofa behind him.',
+  'butler-steady': 'A calm, sunlit living room. The Butler, a small green snake curled into an open ring, holds a silver tray up on the tip of his tail and nudges its slipping cloche back into place with his nose, while his person naps undisturbed on the cream sofa behind him under a sage-green throw.',
+  'butler-steady-dark': 'The same living room at night, lit by the floor lamp: the Butler steadies the slipping cloche on his tray with his nose while his person sleeps on, undisturbed, on the sofa behind him.',
   'garden-line': 'A sunny back garden with a little railway. A small apricot-glass agent in a navy conductor’s cap lifts a fallen oak branch off the rails, while its green steam engine and cream mail wagon wait just behind it and Ouro, a small green snake in a red scarf, watches from the wagon’s roof.',
   'garden-line-dark': 'The same garden railway at night under a full moon: the small conductor agent lifts the fallen branch off the rails while the little train waits behind it with its headlamp lit, and Ouro watches from the wagon’s roof.',
   'slugger-balloon': 'Slugger, a small glass raccoon in a moss-green scarf, lifts off from a dawn meadow in a little patchwork hot-air balloon, his long to-do list streaming over the basket’s rim in the breeze, with Ouro, an emerald-glass snake, riding on the rim beside him.',
@@ -115,6 +115,7 @@ const pages = {
   // its scene; the neighbour rule below stands everywhere else.
   '/ouro-md/download': { hero: 'ouro-md', content: true, product: true },
   '/butler': { hero: 'butler', content: true, product: true },
+  '/butler/guide': { hero: 'butler', content: true, product: true },
   '/housesitter': { hero: 'housesitter', content: true, product: true },
   '/shepherd': { hero: 'shepherd', content: true, product: true },
   '/flow-review': { hero: 'flow-review', content: true, product: true },

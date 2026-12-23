@@ -26,7 +26,7 @@ const moved = [
 // Addresses people are given to keep, whose target moves: a 302, so no browser remembers today's target.
 // The Butler's installer is attached to every ouroboros release, and moves to the Butler's own repository later.
 const current = {
-  '/butler/install.sh': 'https://github.com/ourostack/ouroboros/releases/latest/download/install.sh',
+  '/butler/install.sh': 'https://github.com/ourostack/butler/releases/latest/download/install.sh',
 }
 
 /** The new path for an old one, or null. Page paths end in a slash, so a

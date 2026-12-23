@@ -84,7 +84,7 @@ test('homepage introduces Ouroboros, then shows that every frontier model picked
     // Ari, 2026-10-20: accurate statuses, and every entry has a link that looks like one.
     'Friends Experimental On npm, and used by Ouroboros every day Who an agent knows, and how far it trusts them. A personal agent needs that more than a coding agent does, so Friends began in Ouroboros. Now any harness can use it. Friends on GitHub ↗',
     'Ouro Shepherd Experimental Watches, messages and archives the Copilot app’s sessions; terminals through Ouroboros Keeps the flock: the Copilot app’s sessions, as work. It knows which are busy and why, sends them a word, and tucks a finished one’s history away small. Next door, housesitter keeps the house. Ouro Shepherd →',
-    'Ouro Butler Alpha Installs on Unraid 7.2 or newer with one script An Ouroboros agent that looks after a home server. When something your household counts on breaks, it fixes what it is allowed to and tells you the rest. Ouro Butler →',
+    'Butler Alpha Installs on Unraid 7.2 or newer with one script An Ouroboros agent that looks after a home server. When something your household counts on breaks, it fixes what it is allowed to and tells you the rest. Butler →',
   ]);
   // Each model's own verdict, from the published data, linked to its transcript.
   for (const review of reviews.reviews) {
@@ -92,7 +92,7 @@ test('homepage introduces Ouroboros, then shows that every frontier model picked
     assert.ok(hrefsOf(section).includes(`/lab/model-reviews/${review.provider}/`));
   }
   assert.doesNotMatch(text, /four frontier models|four models/i);
-  // Ari, 2026-10-20: the product is Ouro Butler; Mendelow Cloud Butler is only our install of it.
+  // Ari, 2026-11-05: the product is Butler, in full Media Server Butler; Mendelow Cloud Butler is only our install of it.
   assert.doesNotMatch(text, /Mendelow Cloud Butler/);
   // Shepherd, Friends and the butler grew inside Ouroboros; here they are its offspring, not product cards.
   for (const id of ['friends', 'shepherd', 'butler']) assert.match(section, new RegExp(`<li id="${id}"`));
@@ -381,7 +381,7 @@ test('homepage sections appear in reading order', () => {
     'It started with Slugger.',
     "Ouroboros is the agent harness I built from scratch",
     'Every frontier model we asked picked Ouroboros.',
-    'Grown inside it', 'Friends', 'Ouro Shepherd', 'Ouro Butler',
+    'Grown inside it', 'Friends', 'Ouro Shepherd', 'Butler',
     'Start with what you need.',
   ];
   let at = -1;
