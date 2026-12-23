@@ -11,6 +11,10 @@ import postcss from 'postcss';
 // modules its islands load. Element, attribute and state rules, and classes inside :is(), :not() and
 // the like, always stay. A script that builds a class name from pieces must spell it out somewhere.
 // Custom properties and keyframes go when neither the kept rules nor the page name them.
+//
+// Squircle corners for browsers without corner-shape (Safari) take 3 KB, so no page carries them: those
+// browsers get the site's own stylesheet, which holds them, once the hero is on screen (story:arrived,
+// Layout.astro). It goes where its link was, so every rule keeps its order.
 
 const LINK = /<link rel="stylesheet" href="(\/_astro\/[^"]+\.css)"[^>]*>/g;
 export const decode = (html) => html.replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&quot;/g, '"').replace(/&#(?:39|x27);/g, "'").replace(/&amp;/g, '&');
@@ -32,6 +36,9 @@ export function usedRules(css, text) {
     const kept = rule.selectors.filter((selector) => requiredClasses(selector).every(named));
     if (!kept.length) rule.remove();
     else if (kept.length < rule.selectors.length) rule.selectors = kept;
+  });
+  root.walkAtRules('layer', (layer) => {
+    if (layer.params === 'squircle-corners') layer.each((rule) => { if (/^\(not \(corner-shape/.test(rule.params)) rule.remove(); });
   });
   // Dropping one token can leave another unused, so this repeats until nothing more goes.
   for (let before; before !== (before = root.toString());) {
@@ -63,7 +70,8 @@ export default function postStyles() {
           }
           const sheets = await Promise.all([...html.matchAll(LINK)].map(([, href]) => read(href)));
           if (!sheets.length) throw new Error(`${file} links no stylesheet, so its styles could not be moved into it`);
-          let style = `<style>${usedRules(sheets.join('\n'), text)}</style>`;
+          const links = JSON.stringify([...html.matchAll(LINK)].map(([link]) => link).join(''));
+          let style = `<style id="post-styles">${usedRules(sheets.join('\n'), text)}</style><script>CSS.supports('corner-shape','squircle')||document.addEventListener('story:arrived',function(){document.getElementById('post-styles').insertAdjacentHTML('beforebegin',${links})})</script>`;
           await writeFile(fileURLToPath(new URL(`.${file}`, dir)), html
             .replace(/<script>[\s\S]*?<\/script>/g, (script) => script.replace(/^\s*(?:\/\/.*)?\n/gm, '').replace(/^\s+/gm, ''))
             .replace(LINK, () => { const first = style; style = ''; return first; }));

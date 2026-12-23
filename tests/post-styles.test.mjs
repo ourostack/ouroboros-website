@@ -8,7 +8,7 @@ test('every post carries its own styles and links no stylesheet', () => {
   for (const { route } of posts) {
     const html = readDist(`${route.slice(1)}index.html`)
     assert.doesNotMatch(html, /<link rel="stylesheet"/, route)
-    assert.match(html, /<style>(?:(?!<\/style>)[\s\S])*\.prose-ouro/, route)
+    assert.match(html, /<style id="post-styles">(?:(?!<\/style>)[\s\S])*\.prose-ouro/, route)
   }
 })
 
@@ -20,6 +20,11 @@ test('a rule stays unless it needs a class the page never names', () => {
   assert.equal(usedRules(css, 'class="ab"'), '[data-open]{top:1px}')
   const quoted = String.raw`.\[\&\>svg\:not\(\[class\*\=\'size-\'\]\)\]\:p-1{top:0}`
   assert.equal(usedRules(quoted, `class="[&>svg:not([class*='size-'])]:p-1"`), quoted)
+})
+
+test('the corners only Safari draws are left to the stylesheet it loads later', () => {
+  const css = '@layer squircle-corners;@layer squircle-corners{@supports (not (corner-shape: squircle)) and (top:0){.a{top:0}}.a{left:0}}'
+  assert.equal(usedRules(css, 'class="a"'), '@layer squircle-corners;@layer squircle-corners{.a{left:0}}')
 })
 
 test('a token or an animation stays only while a kept rule or the page names it', () => {
