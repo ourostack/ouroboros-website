@@ -10,5 +10,8 @@ updates:
       default-days: 3
     labels: [merge-when-green]
     groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
       minor-and-patch:
         update-types: [minor, patch]

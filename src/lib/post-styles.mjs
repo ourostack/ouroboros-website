@@ -8,8 +8,8 @@ import postcss from 'postcss';
 // lose their indentation and comment lines too.
 //
 // A rule goes only when it needs a class that appears nowhere in the page, its inline scripts or the
-// modules its islands load. Element, attribute and state rules, and classes inside :is(), :not() and
-// the like, always stay. A script that builds a class name from pieces must spell it out somewhere.
+// modules its islands load. Element, attribute and state rules, and classes inside :not(),
+// an :is() list and the like, always stay. A script that builds a class name from pieces must spell it out somewhere.
 // Custom properties and keyframes go when neither the kept rules nor the page name them.
 //
 // Squircle corners for browsers without corner-shape (Safari) take 3 KB, so no page carries them: those
@@ -19,10 +19,11 @@ import postcss from 'postcss';
 const LINK = /<link rel="stylesheet" href="(\/_astro\/[^"]+\.css)"[^>]*>/g;
 export const decode = (html) => html.replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&quot;/g, '"').replace(/&#(?:39|x27);/g, "'").replace(/&amp;/g, '&');
 
-// The classes a selector can't match without: the ones outside any parentheses.
+// The classes a selector can't match without: the ones outside any parentheses, or in an :is() with
+// one selector in it, which is how Vite's CSS minifier writes a nested rule's parent.
 export function requiredClasses(selector) {
   let plain = selector.replace(/\\[0-9a-f]{1,6}\s?/gi, (hex) => `\\${String.fromCodePoint(parseInt(hex.slice(1), 16))}`);
-  for (let before; before !== plain;) { before = plain; plain = plain.replace(/(?<!\\)\((?:\\.|[^()\\])*(?<!\\)\)/g, ''); }
+  for (let before; before !== plain;) { before = plain; plain = plain.replace(/(?<!\\):is\(((?:\\.|[^(),\\])*)\)/g, ' $1').replace(/(?<!\\)\((?:\\.|[^()\\])*(?<!\\)\)/g, ''); }
   return [...plain.matchAll(/(?<!\\)\.((?:\\.|[^\s\\.:#[\]()>+~,&*])+)/gs)].map(([, name]) => name.replace(/\\(.)/gs, '$1'));
 }
 
