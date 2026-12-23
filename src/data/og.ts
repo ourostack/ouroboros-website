@@ -80,7 +80,13 @@ export const pageOg: Record<string, OgEntry> = {
   },
   '/butler': {
     title: 'Ouro Butler: an agent that looks after your home server.',
-    subtitle: 'It notices when something your household counts on stops working, fixes what it is allowed to, and tells you the rest.',
+    subtitle: 'He notices when something your household counts on stops working, fixes what he is allowed to, and tells you the rest.',
+    tag: 'Ouro Butler',
+    mark: 'butler',
+  },
+  '/butler/guide': {
+    title: 'Looking after your Butler.',
+    subtitle: 'Install him, connect your media apps, back him up, update him, and remove him if you ever want to.',
     tag: 'Ouro Butler',
     mark: 'butler',
   },

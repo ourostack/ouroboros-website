@@ -115,6 +115,7 @@ const pages = {
   // its scene; the neighbour rule below stands everywhere else.
   '/ouro-md/download': { hero: 'ouro-md', content: true, product: true },
   '/butler': { hero: 'butler', content: true, product: true },
+  '/butler/guide': { hero: 'butler', content: true, product: true },
   '/housesitter': { hero: 'housesitter', content: true, product: true },
   '/shepherd': { hero: 'shepherd', content: true, product: true },
   '/flow-review': { hero: 'flow-review', content: true, product: true },

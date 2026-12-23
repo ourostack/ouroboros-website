@@ -32,6 +32,7 @@ export const tools = [
   { name: 'Ouro Shepherd', route: '/shepherd/', readiness: 'shepherd' },
   { name: 'flow-review', route: '/flow-review/', readiness: 'flow-review' },
   { name: 'Ouro Butler', route: '/butler/', readiness: 'butler' },
+  { name: 'Ouro Butler guide', route: '/butler/guide/' },
   { name: 'housesitter', route: '/housesitter/', readiness: 'housesitter' },
   { name: 'Apps', route: '/apps/' },
   {
