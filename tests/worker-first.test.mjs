@@ -23,7 +23,7 @@ const redirecting = [
   '/lab/what-is-agent-experience', '/lab/what-is-agent-experience/', '/lab/give-your-agent-a-home/',
   '/lab/build-ai-agent-from-scratch/', '/og/og-why.png', '/og/og-docs-architecture.png', '/og/og-home.png',
   '/og/og-ouro-hx.jpg', '/og/og-ouro-hx.png', '/sitemap.xml', '/ouro-hx', '/ouro-hx/', '/ouro-hx/index.html',
-  '/anyhoo', '/anyhoo/', '/anyhoo/privacy/', '/anyhoo/support',
+  '/anyhoo', '/anyhoo/', '/anyhoo/privacy/', '/anyhoo/support', '/butler/install.sh',
 ];
 
 test('every redirect reaches the Worker before the assets answer a browser', () => {
