@@ -99,7 +99,7 @@ const reach = (v: View, c: Chip) => {
           <path d={`M ${v.neck[0] + 12} ${v.neck[1] - v.r - 4} C ${v.neck[0] + 40} ${(v.you[1] + v.neck[1]) / 2}, ${v.you[0] + 40} ${(v.you[1] + v.neck[1]) / 2}, ${v.you[0] + 12} ${v.you[1] + 30}`} class="hg-loop" marker-end={`url(#${id}-${v.kind}-arrow)`} />
           <text x={v.neck[0] - 50} y={(v.you[1] + v.neck[1]) / 2} class="hg-verb" text-anchor="end" dominant-baseline="middle">plan together</text>
           <text x={v.neck[0] + 50} y={(v.you[1] + v.neck[1]) / 2} class="hg-verb" dominant-baseline="middle">results</text>
-          <image href="/brand/storybook/icons/ouro-192.png" x={v.neck[0] - v.r} y={v.neck[1] - v.r} width={v.r * 2} height={v.r * 2} clip-path={`url(#${id}-${v.kind}-disc)`} />
+          <image data-href="/brand/storybook/icons/ouro-192.png" x={v.neck[0] - v.r} y={v.neck[1] - v.r} width={v.r * 2} height={v.r * 2} clip-path={`url(#${id}-${v.kind}-disc)`} />
           <circle cx={v.neck[0]} cy={v.neck[1]} r={v.r} class="hg-agent" />
           <text x={v.neck[0] + v.r + 12} y={v.neck[1] - 10} class="hg-name" dominant-baseline="middle">Your agent</text>
           <text x={v.neck[0] + v.r + 12} y={v.neck[1] + 16} class="hg-verb" dominant-baseline="middle">{v.kind === 'wide' ? 'goes in and does the work' : 'does the work'}</text>
@@ -117,3 +117,9 @@ const reach = (v: View, c: Chip) => {
   ))}
   <figcaption id={`${id}-caption`} class="glue-caption">{caption}</figcaption>
 </figure>
+{/* The agent's picture is far below the hero, so it loads once the hero is on screen (story:arrived, Layout.astro). */}
+{agent && <script is:inline>
+  document.addEventListener('story:arrived', function () {
+    document.querySelectorAll('.glue-diagram image').forEach(function (image) { image.setAttribute('href', image.dataset.href); });
+  });
+</script>}

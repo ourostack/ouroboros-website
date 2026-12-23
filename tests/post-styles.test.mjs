@@ -15,6 +15,14 @@ test('every post carries its own styles and links no stylesheet', () => {
 test('a rule stays unless it needs a class the page never names', () => {
   assert.deepEqual(requiredClasses(String.raw`.sm\:w-\[1\.5rem\]:not(.off) > .\32xl\:p-1:is(.q .r)`), ['sm:w-[1.5rem]', '2xl:p-1'])
   assert.equal(decode('[&amp;&gt;svg:not([class*=&#x27;size-&#x27;])]:p-1'), "[&>svg:not([class*='size-'])]:p-1")
-  const css = '.a,.gone{color:red}.gone{color:blue}@media print{.gone b{top:0}}[data-open]{top:1px}@keyframes k{0%{top:0}}'
-  assert.equal(usedRules(css, 'class="a"'), '.a{color:red}[data-open]{top:1px}@keyframes k{0%{top:0}}')
+  const css = '.a,.gone{color:red}.gone{color:blue}@media print{.gone b{top:0}}[data-open]{top:1px}'
+  assert.equal(usedRules(css, 'class="a"'), '.a{color:red}[data-open]{top:1px}')
+  assert.equal(usedRules(css, 'class="ab"'), '[data-open]{top:1px}')
+  const quoted = String.raw`.\[\&\>svg\:not\(\[class\*\=\'size-\'\]\)\]\:p-1{top:0}`
+  assert.equal(usedRules(quoted, `class="[&>svg:not([class*='size-'])]:p-1"`), quoted)
+})
+
+test('a token or an animation stays only while a kept rule or the page names it', () => {
+  const css = ':root{--one:var(--two);--two:1px;--set:2px;--far:3px}@property --far{syntax:"*";inherits:false}.b{animation:spin 1s}.gone{top:var(--one);animation:fade 1s}@keyframes spin{to{top:0}}@keyframes fade{to{top:0}}'
+  assert.equal(usedRules(css, 'class="b" style="--set:4px"'), ':root{--set:2px}.b{animation:spin 1s}@keyframes spin{to{top:0}}')
 })
