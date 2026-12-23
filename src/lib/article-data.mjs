@@ -4,6 +4,16 @@ import { authorsOf } from '../data/blog.mjs'
 const profiles = { 'Ari Mendelow': 'https://linkedin.com/in/arimendelow', Slugger: 'https://ouroboros.bot' }
 const people = (entry) => authorsOf(entry).map((name) => ({ '@type': 'Person', name, url: profiles[name] }))
 
+// Which Ouroboros a post means: other projects share the name.
+const ouroboros = {
+  '@type': 'SoftwareApplication',
+  name: 'Ouroboros',
+  description: 'An AI agent harness by Ari Mendelow. Each agent lives in a portable .ouro bundle.',
+  applicationCategory: 'DeveloperApplication',
+  url: 'https://ouroboros.bot/lab/',
+  sameAs: ['https://github.com/ourostack/ouroboros', 'https://www.npmjs.com/package/@ouro.bot/cli'],
+}
+
 export const articleData = (entry, { canonical, image }) => {
   const authors = people(entry)
   return {
@@ -20,6 +30,7 @@ export const articleData = (entry, { canonical, image }) => {
     mainEntityOfPage: canonical,
     url: canonical,
     keywords: entry.keywords,
+    mentions: ouroboros,
     inLanguage: 'en',
     isAccessibleForFree: true,
   }

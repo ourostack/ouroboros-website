@@ -49,6 +49,17 @@ const reviewsTitle = pageOg['/lab/model-reviews'].title
 
 <p>Beside UX, <strong>DX</strong> asks: are the APIs legible? Are the defaults sane? Can the builder ship without fighting the tool?</p>
 
+<h2>How is designing for AI agents different from designing for people?</h2>
+
+<p>A person sees your whole screen, remembers last week and can ask a colleague. Beyond its training, an agent knows only what's in its context window, and every word a tool hands back uses some of it up. Anthropic makes the same point about <a href="https://www.anthropic.com/engineering/writing-tools-for-agents">writing tools for agents</a>: their context is limited, "whereas computer memory is cheap and abundant." So a few things change:</p>
+
+<ul>
+  <li><strong>Return what the next step needs.</strong> A person skims past a long list. An agent reads all of it.</li>
+  <li><strong>Make errors say what to do.</strong> Anthropic asks for "specific and actionable improvements, rather than opaque error codes or tracebacks."</li>
+  <li><strong>Write the state down.</strong> After a reset, whatever isn't somewhere the agent will look is gone.</li>
+  <li><strong>Watch it work.</strong> Give an agent a real task and see where it takes a wrong turn.</li>
+</ul>
+
 <h2>Why AX matters to humans too</h2>
 
 <p>AX cascades into HX. When the agent cannot stay oriented, the human loses trust and reaches for more guardrails. When the agent can stay oriented, the collaboration feels steadier, the human spends less time re-briefing, and the system becomes easier to build on.</p>

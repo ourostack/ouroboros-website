@@ -191,6 +191,7 @@ src/
   lib/
     model-review-claims.mjs ← getModelReviewClaims()
     page-markdown.mjs    ← after the build, writes each listed page's Markdown twin (<route>index.md) from its built HTML; the nav's Agent view switch (components/AgentView.astro) shows the home page's
+    post-styles.mjs      ← last after the build, puts each blog post's own share of the stylesheet in its page in place of the link, so a phone paints sooner; a class only a script adds must be spelled out in that script
     llms.mjs             ← then writes /llms.txt (llmstxt.org v2) and /llms-full.txt from the built pages' own titles and descriptions, and adds each twin's Link and Content-Type rules to dist/_headers (tests/llms.test.mjs)
     ouro/                ← helpers the Ouro HX components import (installed with them)
   pages/
