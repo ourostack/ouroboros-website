@@ -12,6 +12,10 @@ const ways = [
   ['/blog/', 'The essays'],
   ['/lab/', 'The Lab, where it all started'],
 ]
+const pointed = {
+  'data-ouro-allow': 'uneven-padding',
+  'data-ouro-allow-why': "the sign's pointed end is cut from its padding, so that side has more room to keep the words clear of the point",
+}
 ---
 
 <Layout title="Not found | Ouro" description="At the mountain lookout, a jade robot checks its compass by the signpost and lantern while Ouro rests on the bench." ogImage={ogPathFor('/404')}>
@@ -31,8 +35,8 @@ const ways = [
             review r16). */}
         {ways.map(([href, label], i) => (
           <li>{i % 2
-            ? <a href={href} class="sign sign-left"><span aria-hidden="true">← </span>{label}</a>
-            : <a href={href} class="sign sign-right">{label}<span aria-hidden="true"> →</span></a>}</li>
+            ? <a href={href} class="sign sign-left" {...pointed}><span aria-hidden="true">← </span>{label}</a>
+            : <a href={href} class="sign sign-right" {...pointed}>{label}<span aria-hidden="true"> →</span></a>}</li>
         ))}
       </ul>
     </div>
