@@ -4,10 +4,10 @@ import PageHero from '../../components/PageHero.astro'
 import PromptCard from '../../components/PromptCard.astro'
 import { ogPathFor } from '../../data/og'
 
-// Everything an owner does with Ouro Butler, on one page, so there is one place to look. Each step is what
+// Everything an owner does with the Butler, on one page, so there is one place to look. Each step is what
 // deploy/unraid/install.sh in ourostack/butler does; change this page when that script changes.
-const title = 'Ouro Butler guide: install him, connect your media, keep him well | Ouro'
-const description = 'Set up Ouro Butler on Unraid, tell him about your home, connect Sonarr and Radarr, then back him up, update him or remove him.'
+const title = 'Media Server Butler guide: install him, connect your media, keep him well | Ouro'
+const description = 'Set up Media Server Butler on Unraid, tell him about your home, connect Sonarr and Radarr, then back him up, update him or remove him.'
 const repo = 'https://github.com/ourostack/butler'
 const fetchIt = 'curl -fsSLo /tmp/ouro-butler-install.sh https://ouroboros.bot/butler/install.sh'
 const run = (option = '') => `${fetchIt}\nbash /tmp/ouro-butler-install.sh${option}`
@@ -19,7 +19,7 @@ const parts = [
   ['media', 'Connect your media apps'],
   ['backup', 'Back him up'],
   ['update', 'Update him'],
-  ['remove', 'Pause or remove him'],
+  ['remove', 'Remove him'],
   ['trouble', 'When something is wrong'],
   ['questions', 'Questions'],
 ]
@@ -50,7 +50,7 @@ const questions = [
 ]
 ---
 
-<Layout title={title} description={description} ogImage={ogPathFor('/butler/guide')} canonical="https://ouroboros.bot/butler/guide/" crumbs={['Ouro Butler']}>
+<Layout title={title} description={description} ogImage={ogPathFor('/butler/guide')} canonical="https://ouroboros.bot/butler/guide/" crumbs={['Butler']}>
   <PageHero>
     <Fragment slot="title">Looking after your Butler</Fragment>
     <Fragment slot="description"><p class="m-0">Everything you do with him, in the order you're likely to need it. New here? <a href="/butler/" class={link}>Meet him first</a>.</p></Fragment>
@@ -84,7 +84,7 @@ const questions = [
         <p>Connect Sonarr, Radarr, Prowlarr, Jellyseerr or Jellyfin, and he can tell you what's playing up, handle requests and look after downloads. Each one is optional.</p>
         <PromptCard label="In the Unraid terminal" prompt={run(' --media')} />
         <p>It asks for each app's address and API key, and checks that the app answers before it saves anything. The key is in the app under Settings, General. In Jellyfin it's under Dashboard, API Keys. Press Enter to leave an app as it is.</p>
-        <p>Once Sonarr or Radarr is connected, he clears stuck downloads and asks for another copy without asking you first.</p>
+        <p>Once Sonarr or Radarr is connected, he does two things there without asking you first. He clears stuck downloads and asks for another copy. He also deletes a film or episode that is plainly fake: far too short, or a film from before its digital release. Tag a title <code class="model-code">runtime-ok</code> in Sonarr or Radarr and he leaves its file alone.</p>
       </section>
 
       <section id="backup" class="part">
@@ -100,8 +100,8 @@ const questions = [
       </section>
 
       <section id="remove" class="part">
-        <h2 class="heading-sub">Pause or remove him</h2>
-        <p>To pause him, stop the <code class="model-code">ouro-butler</code> container on the Docker tab. Start it again when you want him back.</p>
+        <h2 class="heading-sub">Remove him</h2>
+        <p>Stopping his container isn't enough: his root service starts it again within a few minutes.</p>
         <PromptCard label="In the Unraid terminal" prompt={run(' --uninstall')} />
         <p>It asks before it removes anything, and asks separately about his files. Keep them, and a later install picks up what he knew. At the end it tells you what's left to close yourself: the Telegram bot and the Anthropic key.</p>
       </section>

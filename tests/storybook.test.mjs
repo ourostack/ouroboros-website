@@ -213,7 +213,7 @@ test('every page has the Ouro favicon bytes, the touch icon and a manifest', () 
 });
 
 test('every scene has words for people who cannot see it', () => {
-  for (const [scene, alt] of Object.entries(scenes)) assert.ok(alt.length > 40 && /Ouro/.test(alt), scene);
+  for (const [scene, alt] of Object.entries(scenes)) assert.ok(alt.length > 40 && /Ouro|[Tt]he Butler/.test(alt), scene);
 });
 
 // Taste review r3 (2026-11-06): 24 scenes for about 37 pages, so some reuse is

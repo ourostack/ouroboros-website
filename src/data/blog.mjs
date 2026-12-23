@@ -34,7 +34,7 @@ export const posts = [
     eyebrow: 'Field note',
     published: '2026-11-16',
     updated: '2026-12-22',
-    keywords: ['AI agent error handling', 'tool call errors', 'Ouroboros', 'agent harness', 'error recovery', 'Ouro Butler'],
+    keywords: ['AI agent error handling', 'tool call errors', 'Ouroboros', 'agent harness', 'error recovery', 'Media Server Butler'],
   },
   {
     route: '/blog/take-the-agents-seat/',

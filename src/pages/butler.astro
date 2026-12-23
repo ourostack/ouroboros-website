@@ -6,10 +6,10 @@ import { labelFor, entry } from '../data/readiness.mjs'
 import { Button } from '../components/ouro/button/button'
 import StoryScene from '../components/StoryScene.astro'
 
-// Ouro Butler: an Ouroboros agent that looks after a home server. Every claim here is
+// Media Server Butler: an Ouroboros agent that looks after a home server. Every claim here is
 // sourced from ourostack/butler (its README, SECURITY.md and deploy/unraid) and the
 // Butler's UX contract. The install steps mirror deploy/unraid/INSTALL.md and install.sh in that repository.
-const title = 'Ouro Butler: an agent that looks after your home server | Ouro'
+const title = 'Media Server Butler: an agent that looks after your home server | Ouro'
 const description = 'An Ouroboros agent that watches the services your household counts on, fixes what he is allowed to, and tells you the rest on Telegram.'
 const link = 'text-scale underline underline-offset-4 decoration-scale/40 hover:text-glow hover:decoration-current hover:decoration-2 transition-colors'
 const status = labelFor('butler')
@@ -34,7 +34,7 @@ const does = [
 const safe = [
   'Commands on the server itself wait for your yes in Telegram. A small root service outside his container asks, checks your answer and runs them; the Butler can\'t.',
   'He asks before he restarts an app, unless you have told him that he may restart that one.',
-  'If you connect Sonarr or Radarr, he clears stuck downloads and asks for another copy without asking you.',
+  'If you connect Sonarr or Radarr, he clears stuck downloads, asks for another copy, and deletes a file that is plainly fake, all without asking you.',
   'He records every attempt, including the ones that failed or ended unclear, and never replays an attempt whose effect is uncertain.',
 ]
 
@@ -51,7 +51,7 @@ const chat = [
       The install link follows the lede inside the description, so on a phone it is the lede's next sibling. */}
   <PageHero>
     <span slot="eyebrow" class="flex flex-wrap items-center gap-x-3 gap-y-1"><span class={`tag ${status.tone}`}>{status.label}</span><span>{statusDetail}.</span></span>
-    <span slot="title" class="hero-mark-title"><img src="/brand/butler-render.webp" srcset="/brand/butler-render-128.webp 128w, /brand/butler-render-256.webp 256w" sizes="(min-width: 768px) 64px, 56px" width="64" height="64" alt="" class="mark-render" />Ouro Butler</span>
+    <span slot="title" class="hero-mark-title"><img src="/brand/butler-render.webp" srcset="/brand/butler-render-128.webp 128w, /brand/butler-render-256.webp 256w" sizes="(min-width: 768px) 64px, 56px" width="64" height="64" alt="" class="mark-render" />Media Server Butler</span>
     <Fragment slot="description">
       <p class="product-lede" data-hero-lede>An Ouroboros agent that looks after a home server. He notices when something your household counts on stops working, fixes what he is allowed to, and tells you the rest on Telegram.</p>
       <div class="mt-6 btn-row" data-primary-action>
