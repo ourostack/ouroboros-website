@@ -1,6 +1,6 @@
 {
-  "tag": "v1.3.1345",
-  "tagCommit": "a8849d0a6e75f438f1e642be839234cee399d1eb",
+  "tag": "v1.3.1346",
+  "tagCommit": "605f5004ca30473a275d39e99ec5b28bbaf80993",
   "files": {
     "lib/ouro/ax/ax-command.ts": "b7bdc02614c21187bf6c3147bce2d52865af869a64d46474ad94c876c857bba2",
     "lib/ouro/ax/ax-moved.d.ts": "878ff338c7eb2c273854635c354c6bbfc63a8536e33ea5db5b14f770c2353445",
@@ -58,7 +58,7 @@
     "scripts/ouro/check/repository-check.ts": "4b80068040eae24e4ce47002351095c975178e01c0888c750dcb845371d51eef",
     "scripts/ouro/check/rounded-check.ts": "208f25dcde604e74f89dcc6c5e0e415d5db7c9dfe193d26be85523b64aa1708b",
     "scripts/ouro/check/run.kit.mts": "4487637511d50a710ff37d6ce6592be452a63a05b40f514b76ca6968c2b2b533",
-    "scripts/ouro/check/run.ts": "6d1be9a2169bdac9cebd4cb33101c529e40401a6ed0aae246784c3e287b38d2a",
+    "scripts/ouro/check/run.ts": "8a507e4e9445dad37066af7c744cd6ced52e7c33adc1d64ce807ebaac64a008e",
     "scripts/ouro/check/serve.ts": "0e564b2fadad376181d2ef23beccbb7ab44a30a5a829fc076ce59bfcf4b77953",
     "scripts/ouro/check/size-check.ts": "ae6a90a1658f79dee774818293b25508fecd9b717534850ce3f3fd07020bf8fb",
     "scripts/ouro/check/squircle-paint.ts": "4e93e1af2e8153c3ab4b7c1f413b35667f059e5daee27610ee417f6b285b604d",
@@ -113,7 +113,7 @@
     "src/lib/ouro/control-ref.ts": "1bbe41198b08459b212158edfc9b0a1068ef0585caa8a5e8e7832495ad3dfe30",
     "src/lib/ouro/copy-text.ts": "b24a93a4d53b6d0eb029382f68cca06892ef921170e1a04796c6d2298915c1a1",
     "src/lib/ouro/current-path.ts": "bbb63ed157c7458ddec1d11ccf615da1f0978a5f224eeffb7c8fe0ab7a2cc3f6",
-    "src/lib/ouro/dev.ts": "7e4524ba8cdd5c4b3182c1364dcd45e6edb2a651a4c70af18cc452585549e4cc",
+    "src/lib/ouro/dev.ts": "e261b80391a8fcd4d9c1735054516c7369b655596d4ab5a5f994d0be60f72d90",
     "src/lib/ouro/disabled-reason.tsx": "72737119caf8070444f18b17baacbc7b604368c692046e15e3ebd0236b31a3e0",
     "src/lib/ouro/env.d.ts": "b9b1f9fbff01e0acecd2452110007846804d4d30e159a302f56312d2771fe90c",
     "src/lib/ouro/exit-handoff.ts": "8b13e98848eca48eca5d247e3d7aad5980f3c0f2cc8a1f081631924d13ebf426",
