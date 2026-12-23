@@ -169,15 +169,15 @@ const tests = [
 </Layout>
 
 <style>
-  .harness-parts { margin: 1.5rem 0 0; }
-  .harness-parts > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 0.25rem 1.5rem; align-items: baseline; padding: 0.8rem 0; }
+  .harness-parts { margin: calc(var(--spacing) * 6) 0 0; }
+  .harness-parts > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: calc(var(--spacing) * 1) calc(var(--spacing) * 6); align-items: baseline; padding: calc(var(--spacing) * 3) 0; }
   .harness-parts > div + div { border-top: 1px solid var(--divider); }
   .harness-parts dt { color: var(--color-bone); font-size: 1.125rem; font-weight: 600; }
   .harness-parts dd { margin: 0; color: var(--color-mist); font-size: 1.125rem; line-height: 1.7; }
   @media (max-width: 639.98px) { .harness-parts > div { grid-template-columns: minmax(0, 1fr); } }
-  .harness-steps li { margin-bottom: 0.9rem; padding-left: 0.35rem; }
-  .harness-tests { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 2.25rem 3rem; }
+  .harness-steps li { margin-bottom: calc(var(--spacing) * 4); padding-left: calc(var(--spacing) * 1); }
+  .harness-tests { list-style: none; padding: 0; margin: calc(var(--spacing) * 8) 0 0; display: grid; gap: calc(var(--spacing) * 9) calc(var(--spacing) * 12); }
   @media (min-width: 768px) { .harness-tests { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .harness-tests h3 { margin-top: 0; }
-  .harness-tests p { margin-bottom: 0.6rem; }
+  .harness-tests p { margin-bottom: calc(var(--spacing) * 2); }
 </style>
