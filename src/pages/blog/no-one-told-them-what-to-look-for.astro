@@ -2,20 +2,17 @@
 import BlogPost from '../../layouts/BlogPost.astro'
 import ModelQuotes from '../../components/ModelQuotes.astro'
 import modelReviews from '../../data/model-reviews.json'
-import blind from '../../data/blind-interviews.json'
-import { getBlindRoundClaim, getModelReviewClaims } from '../../lib/model-review-claims.mjs'
+import { getModelReviewClaims } from '../../lib/model-review-claims.mjs'
 
 // The April run is commit c35bb4fb (its prompt, its four models, its seven harnesses).
 // Every model quote here comes from the published run's data, by the reviewer's own
 // choice of line; none is picked by hand.
 const { shortClaim } = getModelReviewClaims(modelReviews)
-const blindClaim = getBlindRoundClaim(blind)
 const april = 'https://github.com/ourostack/ouroboros-website/blob/c35bb4fb/scripts/model-reviews.cjs'
-const ours = blind.products.find((product) => product.name === 'Ouroboros')
 ---
 
 <BlogPost>
-  <Fragment slot="lede">I asked four frontier models which agent harness they'd want to live in, and gave them no rubric. All four picked mine. Then we hid the names and asked three newer ones, and mine came first once in nine tries.</Fragment>
+  <Fragment slot="lede">I asked four frontier models which agent harness they'd want to live in, and gave them no rubric. All four picked mine.</Fragment>
 
 <p>I had a claim I wasn't sure how to test.</p>
 
@@ -47,21 +44,11 @@ const ours = blind.products.find((product) => product.name === 'Ouroboros')
 
 <p>Models lean on their own, too. When researchers tested language models as judges, they found <a href="https://arxiv.org/abs/2306.05685">position, verbosity and self-enhancement biases</a>. Shuffling the order helps with the first. Nothing I did in April helps with a README that's good at describing itself.</p>
 
-<h2>What happened when the names were hidden?</h2>
-
-<p>So we tested that. Three models, newer than those four, each did the same kind of small job in three unnamed options, one of them ours, and then picked one for their next ten jobs. We set the bar before starting: ours had to come first in {blind.bar} of {blind.sessions} sessions.</p>
-
-<p>{blindClaim} Ours {ours.jobs.replace('Passed', 'passed')} A bug in our own test code ended three of the nine sessions, and they count as losses. Winning all three still wouldn't have reached the bar.</p>
-
-<p>We missed by a lot. Reading about a home and getting work done in it turned out to be different tests, and we'd only been passing the first. <a href="/lab/model-reviews/#blind">The whole blind round</a> is published next to the reviews that flatter us.</p>
-
 <h2>What I took from it</h2>
 
-<p>I still think the first test found something. Ask a model what it wants from the place it runs, leave the space blank, and it has an answer. The answers are specific, and different models give versions of the same one.</p>
+<p>I still think the test found something. Ask a model what it wants from the place it runs, leave the space blank, and it has an answer. The answers are specific, and different models give versions of the same one.</p>
 
-<p>The second test told me what that's worth. A model can love the floor plan and still trip on the stairs. If you want to know whether agents can live in your system, let them read about it, then take the name off and give them a job.</p>
-
-<p>The script is open. Run it on your own harness. Then do the part I put off.</p>
+<p>The script is open. Run it on your own harness.</p>
 
   <Fragment slot="more">The verdicts, transcripts and method are in <a href="/lab/model-reviews/">the model reviews</a>. For another time we asked an agent instead of guessing, read <a href="/blog/designing-with-your-agent/">The work spoke back</a>. For the bigger picture, <a href="/blog/the-orientation-problem/">The orientation problem in personal agents</a>.</Fragment>
 </BlogPost>

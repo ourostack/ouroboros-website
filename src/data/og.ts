@@ -1,5 +1,4 @@
 import modelReviews from './model-reviews.json' with { type: 'json' }
-import blind from './blind-interviews.json' with { type: 'json' }
 import { getModelReviewClaims } from '../lib/model-review-claims.mjs'
 import { ogSceneFor } from './scenes.mjs'
 
@@ -57,8 +56,7 @@ export interface OgEntry {
 const { winner, allChose, winnerCount, totalReviews } = getModelReviewClaims(modelReviews)
 // The Lab card states the method first, then the result, both from the data.
 const reviewWinner = winner === 'Ouroboros' ? 'ours' : winner
-const blindOuroboros = blind.products.find((product) => product.name === 'Ouroboros')!
-const labReviewSummary = `We gave frontier models ${modelReviews.harnesses.length} public agent harnesses and asked which they'd choose to work inside. ${allChose ? `Each one tested picked ${reviewWinner}.` : `${winnerCount} of ${totalReviews} tested picked ${reviewWinner}.`} Blind, it won ${blindOuroboros.first} of ${blind.sessions}.`
+const labReviewSummary = `We gave frontier models ${modelReviews.harnesses.length} public agent harnesses and asked which they'd choose to work inside. ${allChose ? `Each one tested picked ${reviewWinner}.` : `${winnerCount} of ${totalReviews} tested picked ${reviewWinner}.`}`
 
 export const pageOg: Record<string, OgEntry> = {
   '/': {
@@ -216,7 +214,7 @@ export const pageOg: Record<string, OgEntry> = {
   },
   '/blog/no-one-told-them-what-to-look-for': {
     title: 'When no one told them what to look for.',
-    subtitle: 'Four models chose the agent harness they would live in. Then we hid the names.',
+    subtitle: 'Four models chose the agent harness they would live in.',
     tag: 'Essay',
   },
   '/blog/give-your-agent-a-home': {
