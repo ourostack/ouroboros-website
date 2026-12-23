@@ -7,15 +7,15 @@ import { Button } from '../components/ouro/button/button'
 import StoryScene from '../components/StoryScene.astro'
 
 // Ouro Butler: an Ouroboros agent that looks after a home server. Every claim here is
-// sourced from ourostack/ouroboros (deploy/unraid, its README and template) and the
+// sourced from ourostack/butler (its README, SECURITY.md and deploy/unraid) and the
 // Butler's UX contract. The install steps mirror deploy/unraid/INSTALL.md and install.sh in that repository.
 const title = 'Ouro Butler: an agent that looks after your home server | Ouro'
 const description = 'An Ouroboros agent that watches the services your household counts on, fixes what it is allowed to, and tells you the rest on Telegram.'
 const link = 'text-scale underline underline-offset-4 decoration-scale/40 hover:text-glow hover:decoration-current hover:decoration-2 transition-colors'
 const status = labelFor('butler')
 const statusDetail = entry('butler').detail
-const repo = 'https://github.com/ourostack/ouroboros/tree/main/deploy/unraid'
-const guide = 'https://github.com/ourostack/ouroboros/blob/main/deploy/unraid/INSTALL.md'
+const repo = 'https://github.com/ourostack/butler'
+const guide = 'https://github.com/ourostack/butler/blob/main/deploy/unraid/INSTALL.md'
 // This address stays the same when the installer moves; the Worker sends it to the current one (src/worker/redirects.mjs).
 const installer = 'https://ouroboros.bot/butler/install.sh'
 
@@ -34,10 +34,10 @@ const does = [
 ]
 
 const safe = [
-  'Its personality and instructions are mounted read-only, so the agent cannot rewrite who it is.',
-  'Grants live in a root-owned folder outside the agent, and it honors a grant only when the whole path to it is closed to other writers.',
+  'Commands on the server itself wait for your yes in Telegram. A small root service outside its container asks, checks your answer and runs them; the Butler can\'t.',
+  'It asks before it restarts an app, unless you have told it that it may restart that one.',
+  'If you connect Sonarr or Radarr, it clears stuck downloads and asks for another copy without asking you.',
   'It records every attempt, including the ones that failed or ended unclear, and never replays an attempt whose effect is uncertain.',
-  'Anything without a grant waits for you to approve it.',
 ]
 
 const chat = [
@@ -128,7 +128,8 @@ const chat = [
 bash /tmp/ouro-butler-install.sh</code></pre>
       {/* Every command block carries the shared Copy button (taste review r16). */}
       <div class="mt-3"><Button variant="outline" data-copy-target="butler-install" className="btn-ghost !h-auto !py-2 text-sm"><span data-copy-label>Copy</span></Button></div>
-      <p class="mt-6 product-links"><a href={guide} class={link}>The full install guide &#8599;</a> <a href={repo} class={link}>The Butler's deployment files &#8599;</a> <a href="/lab/" class={link}>The Ouroboros harness &rarr;</a></p>
+      <p class="mt-6 text-lg text-mist leading-relaxed">To move to a newer release later, download the installer again and run it with <code class="model-code">--update</code>. If the new release doesn't start, it puts the old one back.</p>
+      <p class="mt-6 product-links"><a href={guide} class={link}>The full install guide &#8599;</a> <a href={repo} class={link}>The Butler's repository &#8599;</a> <a href={`${repo}/blob/main/SECURITY.md`} class={link}>What is enforced, and what is its own rule &#8599;</a> <a href="/lab/" class={link}>The Ouroboros harness &rarr;</a></p>
       <p class="mt-4 text-sm text-mist leading-relaxed">This installer runs the v1 alpha today. In the <a href="/blog/ouroboros-v2/" class={link}>Ouroboros v2 Rust engine</a> on <code class="model-code">main</code>, Butler’s Unraid authority moves out of core into the SHA-256-pinned Agent Plugins 1.0 package <code class="model-code">plugins/sanctuary-butler/</code> while keeping existing <code class="model-code">house/house.json</code> and policy paths.</p>
     </div>
   </section>

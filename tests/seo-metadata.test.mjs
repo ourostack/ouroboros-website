@@ -315,7 +315,7 @@ test('the worker answers an old URL with a 301 that keeps the query string', asy
   assert.equal(redirectResponse(new Request('https://ouroboros.bot/approach/')), null);
   const installer = redirectResponse(new Request('https://ouroboros.bot/butler/install.sh'));
   assert.equal(installer.status, 302, 'The installer will move, so no browser may remember this target');
-  assert.equal(installer.headers.get('location'), 'https://github.com/ourostack/ouroboros/releases/latest/download/install.sh');
+  assert.equal(installer.headers.get('location'), 'https://github.com/ourostack/butler/releases/latest/download/install.sh');
   assert.equal(redirectFor('/butler/'), null, 'The Butler page stays put');
   const hx = redirectResponse(new Request('https://ouroboros.bot/ouro-hx/?x=1'));
   assert.equal(hx.status, 301);
