@@ -30,8 +30,8 @@ const npm = 'https://www.npmjs.com/package/@ouro.bot/cli'
 
 <ul>
   <li><strong>Something in the request is wrong</strong> (400, or 413 when it's too large). Sending it again unchanged gets the same answer. Fix the request, tell the agent what was refused, and try again.</li>
-  <li><strong>The provider is busy</strong> (429, 500 or 529). Wait as long as its <code>retry-after</code> header says, or a little longer each time if there isn't one, and send the same request again. Set a limit on the tries, then tell a person: a spending limit can look the same, and waiting won't clear it.</li>
-  <li><strong>The account needs something</strong> (401, 402 or 403). Tell a person, and say what to fix.</li>
+  <li><strong>The provider is busy</strong> (429, 500, or 529). Wait as long as its <code>retry-after</code> header says, or a little longer each time if there isn't one, and send the same request again. Set a limit on the tries, then tell a person: a spending limit can look the same, and waiting won't clear it.</li>
+  <li><strong>The account needs something</strong> (401, 402, or 403). Tell a person, and say what to fix.</li>
 </ul>
 
 <h2>What happens when an agent hits an error</h2>

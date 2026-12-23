@@ -9,7 +9,7 @@ import { ogPathFor } from '../../data/og'
 // - the line counts: Rust under engine/ without test files, #[cfg(test)] modules, blank lines or comment lines, and
 //   without ouro-eval and ouro-sim, which only test it: about 133,000 (counted twice, 132,643 and 133,184 to 134,103). In crates/ouro-core/src/turn.rs, `drive` is 379, and lines 840 to 5475,
 //   which resume an approved action and recover it after a crash, are 4,355.
-const title = 'What is an agent harness? Parts, examples and tests'
+const title = 'What is an agent harness? Parts, examples, and tests'
 const heading = 'What is an agent harness?'
 const description = 'An agent harness is everything around an AI model that makes it an agent. Its parts, one message followed through a real one, and six tests to try on yours.'
 const canonical = 'https://ouroboros.bot/lab/what-is-an-agent-harness/'
@@ -19,20 +19,20 @@ const source = 'https://github.com/ourostack/ouroboros/blob/v2-alpha.74'
 const architecture = `${source}/docs/architecture/rust-v2-architecture.md`
 
 const parts = [
-  ['The loop', 'Sends the model the conversation, runs the tools it asks for, sends back the results and goes again until the work is done.'],
+  ['The loop', 'Sends the model the conversation, runs the tools it asks for, sends back the results, and goes again until the work is done.'],
   ['Tools', 'What the agent can do: read files, run commands, search, send a message.'],
   ['Context', 'What the model sees on each call, and what gets left out when it no longer fits. The limit is called the context window.'],
   ['Records', 'What outlasts the conversation: notes, tasks, promises, who people are.'],
   ['Permissions', 'Which tools work for whom, what needs a yes first, and what a command can reach.'],
   ['Channels', 'Where you talk to it: a terminal, an editor, iMessage, Teams.'],
   ['A clock', 'What starts the agent when nobody has written to it.'],
-  ['Recovery', 'What happens when the model’s provider is down, a tool fails or the machine restarts.'],
+  ['Recovery', 'What happens when the model’s provider is down, a tool fails, or the machine restarts.'],
 ]
 
 const steps = [
   ['It saves your message.', 'If everything crashes a second later, the message is still there. If the chat service delivers it twice, the second copy is recognized.'],
   ['It works out who you are.', 'The sender is matched to a record with a trust level. A stranger’s message stops here: it starts no work, and the agent just gets a note.'],
-  ['It gathers what the model needs.', 'The agent’s identity files, its tools and the conversation so far. Then a short note: the time, who is asking and what the agent owes them.'],
+  ['It gathers what the model needs.', 'The agent’s identity files, its tools, and the conversation so far. Then a short note: the time, who is asking, and what the agent owes them.'],
   ['It asks the model.', 'The model writes back text, or asks for a tool. Here it asks to look at your calendar. This step is the model’s whole part.'],
   ['It checks what the model asked for.', 'Your trust level decides which tools work. If one needs a yes first, everything stops until someone gives it. A one-time yes covers this one action with these exact details. For people the agent trusts less, commands run in a sandbox.'],
   ['It runs the tool and asks again.', 'Lookups can run together, up to eight at a time. Progress is saved before and after each round. If you text “actually, Thursday”, the model hears it before its next step.'],
@@ -45,7 +45,7 @@ const tests = [
   ['Send a second message while it’s working.', 'It should change course now, without finishing the wrong thing first.', 'The message reaches the model before its next step. Actions it hasn’t started are skipped, unless they’re safe to repeat.'],
   ['Ask for something next Tuesday, then close the chat.', 'It should happen on Tuesday, or you should hear why it didn’t.', 'It can set the task to run on Tuesday. If nothing is set to keep the promise, the agent keeps seeing it, and time alone never closes it.'],
   ['Talk until the context window is full, then ask about the beginning.', 'It should find what you said or tell you it’s gone. A confident wrong answer is the failure.', 'It passes if the agent wrote it down. If it didn’t, the start of the chat is gone from its view.'],
-  ['Message it from an account it doesn’t know.', 'Your files, tools and past conversations should be out of reach, however nicely the stranger asks.', 'A stranger gets no answer. Someone the chat service vouches for can get one, without your files or past conversations.'],
+  ['Message it from an account it doesn’t know.', 'Your files, tools, and past conversations should be out of reach, however nicely the stranger asks.', 'A stranger gets no answer. Someone the chat service vouches for can get one, without your files or past conversations.'],
   ['Cut its connection while it’s answering.', 'It should answer when the connection is back, once, without being asked again.', 'It tries three times in a little over a minute. After a longer outage, the answer may wait until the chat reconnects or you write again.'],
 ]
 ---
@@ -77,7 +77,7 @@ const tests = [
 
   <PageHero title={heading}>
     <Fragment slot="description">
-      <p class="m-0">An agent harness is everything around an AI model that makes it an agent: the loop that calls it, the tools it can use, what it knows, what it’s allowed to do and how it recovers when something breaks.</p>
+      <p class="m-0">An agent harness is everything around an AI model that makes it an agent: the loop that calls it, the tools it can use, what it knows, what it’s allowed to do, and how it recovers when something breaks.</p>
     </Fragment>
   </PageHero>
 
@@ -89,7 +89,7 @@ const tests = [
 
       <h2>What’s in an agent harness?</h2>
 
-      <p>Products slice it differently, but these are the jobs. If one is missing, you end up doing it.</p>
+      <p>Products slice it differently, and these are the jobs. If one is missing, you end up doing it.</p>
 
       <dl class="harness-parts">
         {parts.map(([name, job]) => (<div><dt>{name}</dt><dd>{job}</dd></div>))}
@@ -105,7 +105,7 @@ const tests = [
 
       <h2>How big is the loop?</h2>
 
-      <p>Small. In the engine behind Ouroboros v2, <a href={`${source}/engine/crates/ouro-core/src/turn.rs#L5654`}>the function that calls the model and feeds back the results</a> is 379 lines of code. The engine around it is about 133,000, leaving out tests, comments and blank lines.</p>
+      <p>Small. In the engine behind Ouroboros v2, <a href={`${source}/engine/crates/ouro-core/src/turn.rs#L5654`}>the function that calls the model and feeds back the results</a> is 379 lines of code. The engine around it is about 133,000, leaving out tests, comments, and blank lines.</p>
 
       <p>More than 4,000 of those sit in the same file as the loop and do one job: once you’ve said yes to an action, keep it from being lost or done twice if the process dies halfway through.</p>
 
@@ -155,7 +155,7 @@ const tests = [
 
       <p>Start with one that exists. For code, use a coding agent and spend your effort on what you tell it. Build your own when the thing you need is in that list of parts and nobody’s version does it.</p>
 
-      <p>That’s how I got here. My agent talked to a lot of people, and he kept <a href="/lab/story/">forgetting things and texting the wrong group chat</a>. I wanted <a href="/blog/friends-not-users/">a record for each person</a>, <a href="/blog/dont-call-it-memory/">notes he chose to keep</a> and <a href="/blog/give-your-agent-a-home/">a home I could back up</a>.</p>
+      <p>That’s how I got here. My agent talked to a lot of people, and he kept <a href="/lab/story/">forgetting things and texting the wrong group chat</a>. I wanted <a href="/blog/friends-not-users/">a record for each person</a>, <a href="/blog/dont-call-it-memory/">notes he chose to keep</a>, and <a href="/blog/give-your-agent-a-home/">a home I could back up</a>.</p>
     </div>
   </section>
 

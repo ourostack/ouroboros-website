@@ -77,13 +77,13 @@ test('homepage introduces Ouroboros, then shows that every frontier model picked
   // Ari, 2026-10-19: the headline is that every frontier model we asked picked Ouroboros, not a count.
   assertLines(text, [
     // Ari, 2026-10-20: introduce Ouroboros before the proof that it's good.
-    "Ouroboros Ouroboros is the agent harness I built from scratch, and it's where I test what agents need. Most harnesses are built for a coding session. Ouroboros is built for a personal agent that lives with you for months, across iMessage, Teams, mail and the terminal. It keeps its identity, memory and people in one folder it can read and change, so it stays oriented from one conversation to the next.",
+    "Ouroboros Ouroboros is the agent harness I built from scratch, and it's where I test what agents need. Most harnesses are built for a coding session. Ouroboros is built for a personal agent that lives with you for months, across iMessage, Teams, mail, and the terminal. It keeps its identity, memory, and people in one folder it can read and change, so it stays oriented from one conversation to the next.",
     'Every frontier model we asked picked Ouroboros.',
     `We asked each which of ${reviews.harnesses.length} harnesses it would most want to wake up in. In their words:`,
     'Grown inside it',
     // Ari, 2026-10-20: accurate statuses, and every entry has a link that looks like one.
     'Friends Experimental On npm, and used by Ouroboros every day Who an agent knows, and how far it trusts them. A personal agent needs that more than a coding agent does, so Friends began in Ouroboros. Now any harness can use it. Friends on GitHub ↗',
-    'Ouro Shepherd Experimental Watches, messages and archives the Copilot app’s sessions; terminals through Ouroboros Keeps the flock: the Copilot app’s sessions, as work. It knows which are busy and why, sends them a word, and tucks a finished one’s history away small. Next door, housesitter keeps the house. Ouro Shepherd →',
+    'Ouro Shepherd Experimental Watches, messages, and archives the Copilot app’s sessions; terminals through Ouroboros Keeps the flock: the Copilot app’s sessions, as work. It knows which are busy and why, sends them a word, and tucks a finished one’s history away small. Next door, housesitter keeps the house. Ouro Shepherd →',
     'Butler Alpha Installs on Unraid 7.2 or newer with one script An Ouroboros agent that looks after a home server. When something your household counts on breaks, it fixes what it is allowed to and tells you the rest. Butler →',
   ]);
   // Each model's own verdict, from the published data, linked to its transcript.

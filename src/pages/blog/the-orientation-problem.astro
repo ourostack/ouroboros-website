@@ -3,7 +3,7 @@ import BlogPost from '../../layouts/BlogPost.astro'
 ---
 
 <BlogPost>
-  <Fragment slot="lede">Getting an agent to do things is mostly solved. The orientation problem is what comes next: a personal agent has to stay clear on who it is, who it's talking to and what it owes, across days, people and channels.</Fragment>
+  <Fragment slot="lede">Getting an agent to do things is mostly solved. The orientation problem is what comes next: a personal agent has to stay clear on who it is, who it's talking to, and what it owes, across days, people, and channels.</Fragment>
 
 <p>You start saying <em>he</em> instead of <em>it</em> without noticing. The agent has been in your life long enough, answering iMessages, drafting replies, finding the bug you missed, that the pronoun slips. You tell a friend, "he's not great at brevity yet," and something small has changed.</p>
 
@@ -17,7 +17,7 @@ import BlogPost from '../../layouts/BlogPost.astro'
 
 <p>That problem is solved enough. <a href="https://github.com/earendil-works/pi">Pi</a> showed how small an agent loop can be. <a href="https://github.com/openclaw/openclaw">OpenClaw</a> put one on every messaging app you own. The <a href="https://lobster.shahine.com">Lobster guide</a> shows a family how to run theirs from a Mac at home. Microsoft sells <a href="https://www.microsoft.com/en-us/microsoft-agent-365">Agent 365</a>, a place for companies to manage all of theirs.</p>
 
-<p>Give an agent tools, channels and somewhere to keep things, and it can really work. What gets interesting is what you notice afterward.</p>
+<p>Give an agent tools, channels, and somewhere to keep things, and it can really work. What gets interesting is what you notice afterward.</p>
 
 <h2>Act 2: orientation, or why do agents lose the thread?</h2>
 
@@ -27,7 +27,7 @@ import BlogPost from '../../layouts/BlogPost.astro'
 
 <p><strong>Context rot.</strong> A coding agent runs in a session, and the session ends. A personal agent also has texts from your mom and a couple of group chats, and those never end. You can't just let the conversation grow: when Chroma tested 18 models, they got <a href="https://research.trychroma.com/context-rot">less reliable as their input got longer</a>. So something gets cut at 4am, and you find out when the agent says something that makes no sense.</p>
 
-<p><strong>More than one person.</strong> A coding agent has one user. A personal agent has your family, your friends, your coworkers and the occasional stranger. The moment mine was talking to my partner and a coworker on the same evening, a single file about "the user" stopped working. That one got <a href="/blog/friends-not-users/">an essay of its own</a>.</p>
+<p><strong>More than one person.</strong> A coding agent has one user. A personal agent has your family, your friends, your coworkers, and the occasional stranger. The moment mine was talking to my partner and a coworker on the same evening, a single file about "the user" stopped working. That one got <a href="/blog/friends-not-users/">an essay of its own</a>.</p>
 
 <p><strong>Rules that pile up.</strong> Each problem gets a small fix: a line about group chats, a line about when to wait before replying. They work one at a time. Then you have a hundred and fifty of them, the agent follows some and ignores others, and every new one might contradict an old one.</p>
 
@@ -35,7 +35,7 @@ import BlogPost from '../../layouts/BlogPost.astro'
 
 <p><strong>Sub-agents for everything.</strong> The natural reflex is one agent for email, one for the calendar, one for code. Each starts knowing nothing, and none can see what the others are doing. Now the parent agent is the glue.</p>
 
-<p><strong>Drift between machines.</strong> The laptop closes and the agent keeps working. If its identity, notes and promises are scattered over local files and somebody's cloud, every machine has a slightly different version of him.</p>
+<p><strong>Drift between machines.</strong> The laptop closes and the agent keeps working. If its identity, notes, and promises are scattered over local files and somebody's cloud, every machine has a slightly different version of him.</p>
 
 <p>Anyone who runs a personal agent for a few weeks finds these, in some order. They're what <a href="/blog/what-is-agent-experience/">Agent Experience</a> feels like when it's bad.</p>
 
@@ -46,7 +46,7 @@ import BlogPost from '../../layouts/BlogPost.astro'
 <p>Storage doesn't tell the agent that the person on the other end is a friend and not a stranger, or that a promise from Tuesday is due today. The system around the agent has to bring those up. Here's what has turned out to matter in mine:</p>
 
 <ul>
-  <li><strong>An identity with parts.</strong> Who you are, how you sound, where you came from, what you've learned and where you're going are different things, so <a href="/blog/structured-psyche/">they get different files</a>. The agent reads all of them every turn.</li>
+  <li><strong>An identity with parts.</strong> Who you are, how you sound, where you came from, what you've learned, and where you're going are different things, so <a href="/blog/structured-psyche/">they get different files</a>. The agent reads all of them every turn.</li>
   <li><strong>A record per person.</strong> Each has a trust level, and trust decides which tools work, in code, whatever the prompt says.</li>
   <li><strong>Work that outlives the conversation.</strong> Tasks are units of work. Promises are owed to someone. Both have to be there tomorrow, and the promises show up when that person does.</li>
   <li><strong>Time of its own.</strong> <a href="/blog/habits-not-cron/">A habit</a> is the agent checking in with itself, with everything it knows.</li>

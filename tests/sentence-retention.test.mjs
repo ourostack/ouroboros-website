@@ -18,6 +18,8 @@ import { pageOg } from '../src/data/og.ts';
 // the text that replaced it (null when the deck or a ruling removed it outright).
 
 const fixture = (name) => JSON.parse(fs.readFileSync(new URL(`./fixtures/${name}`, import.meta.url), 'utf8'));
+// The site's Oxford commas (AGENTS.md, Writing voice) are punctuation, not a changed sentence.
+const plain = (text) => text.replace(/ ?,(?= (?:and|or)\b)/g, '');
 const snapshot = { ...fixture('published-sentences.json'), ...fixture('published-attributes.json') };
 const changes = fixture('published-sentence-changes.json');
 
@@ -32,7 +34,7 @@ const surfaceText = (key) => {
 };
 const cache = new Map();
 const current = (key) => {
-  if (!cache.has(key)) cache.set(key, surfaceText(key));
+  if (!cache.has(key)) cache.set(key, plain(surfaceText(key)));
   return cache.get(key);
 };
 const key = (page, sentence) => `${page}\u0000${sentence}`;
@@ -54,7 +56,7 @@ test('every published sentence is still on its page, unless a listed change repl
   for (const [page, sentences] of Object.entries(snapshot)) {
     const text = current(page);
     for (const sentence of sentences) {
-      if (!text.includes(sentence) && !allowed.has(key(page, sentence))) lost.push(`${page}: ${sentence}`);
+      if (!text.includes(plain(sentence)) && !allowed.has(key(page, sentence))) lost.push(`${page}: ${sentence}`);
     }
   }
   assert.deepEqual(lost, [], 'Published sentences went missing without a listed change');
@@ -67,8 +69,8 @@ test('each listed change happened exactly as listed', () => {
     assert.ok(change.why, `${change.page}: "${change.was}" needs a reason`);
     assert.ok(snapshot[change.page]?.includes(change.was), `${change.page}: "${change.was}" is not a published sentence`);
     const text = current(change.page);
-    if (text.includes(change.was)) stale.push(`${change.page}: ${change.was}`);
-    if (change.now !== null && !text.includes(change.now)) missingReplacement.push(`${change.page}: ${change.now}`);
+    if (text.includes(plain(change.was))) stale.push(`${change.page}: ${change.was}`);
+    if (change.now !== null && !text.includes(plain(change.now))) missingReplacement.push(`${change.page}: ${change.now}`);
   }
   assert.deepEqual(stale, [], 'These listed changes did not happen, so the allowance must go');
   assert.deepEqual(missingReplacement, [], 'These replacements are missing');

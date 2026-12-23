@@ -37,7 +37,7 @@ export const installs = [
     label: 'Any MCP client',
     title: 'In a terminal',
     code: 'git clone --branch release https://github.com/ourostack/desk.git ~/.local/share/desk-plugin\nnode ~/.local/share/desk-plugin/plugins/desk/mcp/bootstrap.cjs --root ~/desk',
-    note: 'Point your client’s MCP config at that command: Cursor, Windsurf, Codex or your own harness. It gets every Desk tool, without the hooks and agent a plugin brings.',
+    note: 'Point your client’s MCP config at that command: Cursor, Windsurf, Codex, or your own harness. It gets every Desk tool, without the hooks and agent a plugin brings.',
   },
 ]
 
@@ -146,7 +146,7 @@ export const decision = {
   path: '_shared/decisions/2026-11-30-launch-date.md',
   title: 'Launch on December 12',
   date: 'November 30, 2026',
-  by: 'Maya, Theo and Ari',
+  by: 'Maya, Theo, and Ari',
   status: 'Agreed',
   body: [
     'We launch on Friday, December 12, with the printed menus.',

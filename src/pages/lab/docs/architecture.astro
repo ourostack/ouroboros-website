@@ -9,10 +9,10 @@ const rfc = 'https://github.com/ourostack/ouroboros/blob/main/docs/rfc/0001-ouro
 const cutover = 'https://github.com/ourostack/ouroboros/blob/main/docs/migrations/v1-to-v2-cutover.md'
 
 const v2Layers = [
-  ['Turn, mind and memory', 'ouro-core runs the turn: it runs read-only tools in parallel, hands the model guidance that arrives mid-turn before its next step, and gives sub-agents their own budgets. ouro-mind assembles the psyche into a prompt that stays byte-identical from turn to turn, compacts long loops around an Active Work Frame, and reflects conversations into episodes and promises. ouro-arc keeps memory in SQLite with full-text recall and writes deterministic snapshots to arc/ for Git sync.'],
+  ['Turn, mind, and memory', 'ouro-core runs the turn: it runs read-only tools in parallel, hands the model guidance that arrives mid-turn before its next step, and gives sub-agents their own budgets. ouro-mind assembles the psyche into a prompt that stays byte-identical from turn to turn, compacts long loops around an Active Work Frame, and reflects conversations into episodes and promises. ouro-arc keeps memory in SQLite with full-text recall and writes deterministic snapshots to arc/ for Git sync.'],
   ['Tools and walls', 'ouro-sandbox confines every shell command (Seatbelt on macOS, Landlock with seccomp on Linux, AppContainer on Windows) and refuses to run when a guarantee is missing; on a Mac the owner can open more of the machine to Family-trust turns with shell.ownerExecution. ouro-tools reads line ranges of big files, greps like ripgrep, and shows the closest lines when an edit misses. ouro-mcp speaks MCP and ACP.'],
   ['Seven senses', 'ouro-sense-host runs seven senses as their own processes on one turn pipeline and decides how far to trust each sender: the GitHub Copilot app over AHP 1.0, Teams, iMessage, Telegram, mail, signed agent-to-agent messages, and voice, which for now turns calls away and says so.'],
-  ['Daemon, companions and proof', 'ouro-daemon runs it all behind a loopback Control API: it schedules habits and reminders and keeps sub-agents working across turns. The native Mac and Windows companions build from source and find the daemon through the bundle. ouro-v2 doctor reports stuck turns, unconfirmed sends and failing habits. ouro-eval, ouro-sim and the lived-in gate run on every engine pull request.'],
+  ['Daemon, companions, and proof', 'ouro-daemon runs it all behind a loopback Control API: it schedules habits and reminders and keeps sub-agents working across turns. The native Mac and Windows companions build from source and find the daemon through the bundle. ouro-v2 doctor reports stuck turns, unconfirmed sends, and failing habits. ouro-eval, ouro-sim, and the lived-in gate run on every engine pull request.'],
 ]
 ---
 
@@ -44,7 +44,7 @@ const v2Layers = [
       ))}
     </dl>
     <p class="text-sm text-mist leading-relaxed">
-      Read the <a href="/blog/ouroboros-v2/" class={link}>Ouroboros v2 overview</a>, <a href={rfc} class={link}>RFC 0001</a> or the <a href={cutover} class={link}>v1-to-v2 cutover runbook</a>.
+      Read the <a href="/blog/ouroboros-v2/" class={link}>Ouroboros v2 overview</a>, <a href={rfc} class={link}>RFC 0001</a>, or the <a href={cutover} class={link}>v1-to-v2 cutover runbook</a>.
     </p>
   </div>
 

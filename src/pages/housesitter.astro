@@ -41,7 +41,7 @@ const does = [
   ['Tells you only when it needs you', 'One message when it’s stuck, saying what to fix, a reminder every six hours at most, and “back” when the Mac is.'],
   ['The Mac watches its KVM', 'A dead KVM can’t message you, so the Mac does. Every minute it checks on the sitter; after 5 quiet minutes (about 8 after the KVM’s last look) it tells you once, and again when the KVM is back. No outside service.'],
   ['Brings Ouroboros back', 'The Mac’s peer watch tells Housesitter when Ouroboros’s daemon stops answering, and Housesitter can ask for it back: the peer watch runs ouro up and reports what happened. Run so far against fakes, not a real outage.'],
-  ['Restarts the app and resumes every session', 'housesitter restart-copilot restarts the GitHub Copilot app from outside it, after each working session has reached a safe point, then sends every session that was working one message and checks it took a turn. It also resumes the sessions after a crash, an update or a login.'],
+  ['Restarts the app and resumes every session', 'housesitter restart-copilot restarts the GitHub Copilot app from outside it, after each working session has reached a safe point, then sends every session that was working one message and checks it took a turn. It also resumes the sessions after a crash, an update, or a login.'],
   ['Keeps plugins current', 'The app keeps a plugin’s skills as they were when it started. When a plugin has a newer release than the app loaded, housesitter runs that same restart, unless someone is at the Mac or one ran in the last 6 hours.'],
 ]
 
@@ -59,9 +59,9 @@ const cables = [
 
 const safe = [
   'It types only where the password prompt is on the KVM’s own picture: read with OCR, or matched against the prompt you taught it from three frames at the FileVault screen (on our mini, the avatar and name just above the field). That lesson matches every FileVault frame of our restart and never the lock screen or a bare wallpaper. A desktop is a hard no, and so is a prompt on another display.',
-  'Agents click, press keys and type only on a desktop, read fresh from the KVM’s picture. At a password screen, only the sitter types.',
+  'Agents click, press keys, and type only on a desktop, read fresh from the KVM’s picture. At a password screen, only the sitter types.',
   'Typing ships disarmed. A stored password is unverified until one supervised try reaches the desktop; a new password starts over, and a desktop appearing on its own never counts.',
-  'The password lives in two places: your Keychain and the KVM, sealed and root-only. Never in argv, a log, a gist or a cloud. Nothing types it remotely.',
+  'The password lives in two places: your Keychain and the KVM, sealed and root-only. Never in argv, a log, a gist, or a cloud. Nothing types it remotely.',
   'Whoever has root on the KVM, or the Mac and the KVM stolen together, has the password. Keep the KVM where the Mac is, on a network you trust.',
   'It never changes the KVM’s EDID or the Mac’s display mode. Doing that once crashed our mini’s login window.',
   'On your tailnet the KVM is tag:kvm and reaches nothing. GL.iNet’s cloud binding is off, and read back as off.',
@@ -70,7 +70,7 @@ const safe = [
 
 const verified = [
   ['Done on a real Mac', 'FileVault after a restart, hands-off, by housesitter 0.2: Mac mini (M5 Pro) and GL.iNet Comet, 70 seconds from Restart to desktop. In the KVM’s own access log of those minutes, the only key and click events are the Restart clicks and the sitter’s three keys; the rest are video sessions, whose contents kvmd doesn’t log, and the log we publish is an extract (see the proof). Earlier that night, on 0.1, we taught it the FileVault screen once and proved its password, then it did the same hands-off in 79 seconds.'],
-  ['Run on real hardware', 'housesitter doctor, look and status, read-only, against that Comet. It found a real bug, now fixed with a test.'],
+  ['Run on real hardware', 'housesitter doctor, look, and status, read-only, against that Comet. It found a real bug, now fixed with a test.'],
   ['Done on a real Mac, too', 'When an agent needs the UI, if you allow it: housesitter unlocked the lock screen in 9 seconds, and the login window’s list of users in 16, clicking the account’s tile first.'],
   ['Sent for real', 'One TEST alert, end to end: the sitter’s own rules decided a Mac stuck at FileVault and sent that exact message, marked TEST. With --email it reached our HEY Imbox 2 seconds later.'],
   ['Done on a real Mac, both ways', 'The Mac watching its KVM: we stopped only the sitter on our Comet at 01:13 on 9 November, with the quiet limit cut from 5 minutes to 2 for the test. Four minutes and 44 seconds later the mini sent “TEST: mini’s KVM is silent”, in our HEY Imbox 2 seconds after; we started the sitter again, and “back” came 34 seconds later. At the default 5, expect the message about 8 minutes after the KVM’s last look.'],
@@ -108,7 +108,7 @@ const verified = [
       </div>
       <figure class="min-w-0 restart-clip">
         <WorkshopVideo src="/images/workshop/housesitter-restart.mp4" poster="/images/workshop/housesitter-restart-poster.webp" width={960} height={604} alt="The KVM's own picture of our Mac mini during a restart, with a caption under each frame: logging out 3 seconds after Restart, which our agent pressed, the only touch; shutting down; boot seen, the Mac found the KVM's keyboard again; FileVault, the screen it was taught, steady, now it may type, the prompt zoomed twice; typed once, by itself, the field blurred; logging in; then a card: 70 s from Restart to desktop, nobody at the Mac, housesitter 0.2 on the KVM beside it." />
-        <figcaption class="night-caption"><span class="caption-note">Real run</span> <span>Unlocked by housesitter 0.2 at 22:56 on 8 November. Only the shutdown, boot and FileVault frames are shown, and the typed field is blurred, because its dots would give away the password’s length.</span></figcaption>
+        <figcaption class="night-caption"><span class="caption-note">Real run</span> <span>Unlocked by housesitter 0.2 at 22:56 on 8 November. Only the shutdown, boot, and FileVault frames are shown, and the typed field is blurred, because its dots would give away the password’s length.</span></figcaption>
       </figure>
     </div>
   </section>
@@ -156,7 +156,7 @@ const verified = [
       <p class="story">If your agents live on a Mac with FileVault, every restart (an update, a power blip, a panic) stops at the password screen until someone types. A smart plug can’t type. A KVM can, if you’re awake. Here’s how we found out.</p>
       <p class="story">On Sunday morning one of our agents changed a display setting on the KVM beside our Mac mini. Ten seconds later macOS’s login window and its sign-in services crashed, and every agent on the mini went down with them. We typed the right password through the KVM three times, and none of it reached a password field.</p>
       <p class="story">Our first key was Escape. At a macOS login window, Escape switches to the list of users, where no field has focus. And the display the KVM was watching didn’t show the field at all. The mini sat locked from 10:11 until I logged in by hand at 17:54.</p>
-      <p class="story">So housesitter types only where it sees the password prompt on its own picture, and never presses Escape. That morning it would have refused and sent me one message. That night we put housesitter’s own sitter on the KVM. The first restart we watched: it refused the FileVault screen, because it had never seen it, so we taught it that screen once, and its one supervised try reached the desktop. After that we only pressed Restart. It saw the boot, recognised FileVault and typed once, and on housesitter 0.2 the desktop was back 70 seconds after Restart, with nobody touching it.</p>
+      <p class="story">So housesitter types only where it sees the password prompt on its own picture, and never presses Escape. That morning it would have refused and sent me one message. That night we put housesitter’s own sitter on the KVM. The first restart we watched: it refused the FileVault screen, because it had never seen it, so we taught it that screen once, and its one supervised try reached the desktop. After that we only pressed Restart. It saw the boot, recognised FileVault, and typed once, and on housesitter 0.2 the desktop was back 70 seconds after Restart, with nobody touching it.</p>
     </div>
   </section>
 
@@ -164,7 +164,7 @@ const verified = [
     <div class="max-w-6xl mx-auto">
       <h2 id="doctor-heading" class="heading-section"><code class="heading-code">housesitter doctor</code></h2>
       <figure class="mt-8">
-        <div class="product-media media-shot shot-dark-only"><img src="/images/workshop/housesitter-doctor.webp" width="1800" height="944" loading="lazy" decoding="async" alt="housesitter doctor mini --private, a real run at 09:32 on 9 November against our mini and its Comet, with the gradient pixel wordmark. The picture is hidden; it reads as a desktop from a decoded frame, the taught prompt not on the picture, and the clock moving: it reads 9:32 AM, on the KVM’s NPU in 1.39 ms. Looked 20 seconds ago, next look in 39 seconds, and it answers: the Mac’s own heartbeat is 1.2 minutes old. The Mac is up at its desktop for at least 10 hours (since 22:57). The KVM is a GL.iNet Comet on kvmd 4.82 over the LAN, keyboard online, HDMI 2560 by 1440 read by the sitter with no viewer open. The password is verified; it has been taught FileVault, the lock screen and the list of users; the lock screen is unlocked when an agent asks. Budgets: 2 of 2 tries left before it stops, 3 of 3 this hour; no plug, so a frozen Mac is reported, never cycled, an open dot. Last incident 22:56: a restart’s FileVault, unlocked by the sitter, nobody woken. Recent: 01:19 and 01:18, the Mac’s TEST messages that its KVM went silent and came back, emailed; 23:30, a TEST alert, posted and emailed. Alerts go to ntfy and by email, the address shortened to its first letter; and the KVM is watched by the Mac itself, aris-mac-mini, last check 70 seconds ago." /></div>
+        <div class="product-media media-shot shot-dark-only"><img src="/images/workshop/housesitter-doctor.webp" width="1800" height="944" loading="lazy" decoding="async" alt="housesitter doctor mini --private, a real run at 09:32 on 9 November against our mini and its Comet, with the gradient pixel wordmark. The picture is hidden; it reads as a desktop from a decoded frame, the taught prompt not on the picture, and the clock moving: it reads 9:32 AM, on the KVM’s NPU in 1.39 ms. Looked 20 seconds ago, next look in 39 seconds, and it answers: the Mac’s own heartbeat is 1.2 minutes old. The Mac is up at its desktop for at least 10 hours (since 22:57). The KVM is a GL.iNet Comet on kvmd 4.82 over the LAN, keyboard online, HDMI 2560 by 1440 read by the sitter with no viewer open. The password is verified; it has been taught FileVault, the lock screen, and the list of users; the lock screen is unlocked when an agent asks. Budgets: 2 of 2 tries left before it stops, 3 of 3 this hour; no plug, so a frozen Mac is reported, never cycled, an open dot. Last incident 22:56: a restart’s FileVault, unlocked by the sitter, nobody woken. Recent: 01:19 and 01:18, the Mac’s TEST messages that its KVM went silent and came back, emailed; 23:30, a TEST alert, posted and emailed. Alerts go to ntfy and by email, the address shortened to its first letter; and the KVM is watched by the Mac itself, aris-mac-mini, last check 70 seconds ago." /></div>
         <figcaption class="night-caption"><span class="caption-note">Real run</span> <span>The real housesitter doctor of our mini and its Comet at 09:32 on 9 November, drawn with --private, so my desktop stays out and my email address is cut to its first letter. The clock line is new: the KVM’s NPU read 9:32 AM off the menu bar in 1.39 ms. The one open dot is true: no plug yet.</span></figcaption>
       </figure>
       <figure class="mt-8">
@@ -234,7 +234,7 @@ const verified = [
           <li><h3 class="does-name">{name}</h3><p>{body}</p></li>
         ))}
       </ul>
-      <p class="mt-8 text-lg text-mist leading-relaxed">Your agents get the same eyes and hands: screenshots from before login, and click, type and key on the desktop, over your tailnet or LAN, in Anthropic’s computer-use actions as-is.</p>
+      <p class="mt-8 text-lg text-mist leading-relaxed">Your agents get the same eyes and hands: screenshots from before login, and click, type, and key on the desktop, over your tailnet or LAN, in Anthropic’s computer-use actions as-is.</p>
     </div>
   </section>
 

@@ -9,7 +9,7 @@ import { Button } from '../components/ouro/button/button'
 // ourostack/shepherd (its README, llms.txt and the library's documented behaviour), and the terminal
 // paragraph from ourostack/ouroboros docs/shepherd-sense.md. Only what its README marks "here now" is listed as today.
 const title = 'Ouro Shepherd: your Copilot app’s sessions, kept as work | Ouro'
-const description = 'Ouro Shepherd keeps the GitHub Copilot app’s sessions as work: which are busy and why, how big each history has grown, messages, archives, resumes after a restart, quota and the sidebar. Experimental, and it runs always on a Mac.'
+const description = 'Ouro Shepherd keeps the GitHub Copilot app’s sessions as work: which are busy and why, how big each history has grown, messages, archives, resumes after a restart, quota, and the sidebar. Experimental, and it runs always on a Mac.'
 const link = 'text-scale underline underline-offset-4 decoration-scale/40 hover:text-glow hover:decoration-current hover:decoration-2 transition-colors'
 const status = labelFor('shepherd')
 const statusDetail = entry('shepherd').detail
@@ -19,7 +19,7 @@ const tryIt = 'npx github:ourostack/shepherd#v0.8.1 status'
 const here = [
   ['Which sessions are busy, and why', 'Every local session on one line: busy or idle, and the reason.'],
   ['How big each history is', 'How much each session’s history has grown, so the huge ones are easy to spot.'],
-  ['Sending a message', 'Sends a session a message, and says whether it was accepted, queued or failed.'],
+  ['Sending a message', 'Sends a session a message, and says whether it was accepted, queued, or failed.'],
   ['Archiving', 'Archives a session, or its workspace with it. A worktree goes too unless you ask to keep it.'],
   ['Compressing old history', 'Compresses an archived session’s history, never a live one. Restoring brings it back.'],
   ['Resuming after a restart or crash', 'After a restart or crash, sends each session that was running one message to carry on.'],
@@ -38,7 +38,7 @@ const gated = here.filter(([, body]) => body.includes('Off until')).length
 
 const neighbours = [
   ['Housesitter keeps the house', 'The Mac, and the GitHub Copilot app as a running process: awake, unlocked, restarted when it freezes, at a safe point it asks each session for through Shepherd, and Ouroboros brought back when it stops. Shepherd never quits or relaunches the app.'],
-  ['Shepherd keeps the flock', 'The app’s sessions, as work: which are busy, how big, messages, archives, resumes and quota. Its CLI does the same for agents.'],
+  ['Shepherd keeps the flock', 'The app’s sessions, as work: which are busy, how big, messages, archives, resumes, and quota. Its CLI does the same for agents.'],
   ['Ouroboros is an agent, not their home', 'In v1 it reaches the app through Shepherd’s CLI, hears its notices, and decides what reaches its person. In Ouroboros v2, native sense-ahp connects directly over AHP 1.0.0 so Shepherd’s old Haiku relay can retire once live checks pass, keeping Shepherd focused on session operations. Housesitter brings it back when it stops.'],
   ['Butler minds a different house', 'An Ouroboros agent that looks after a home server, on Unraid and Telegram. It never touches the Mac or the app.'],
 ]
@@ -73,7 +73,7 @@ const neighbours = [
   <section class="px-6 md:px-12 lg:px-16 py-12 md:py-16 border-t border-canopy/20" aria-labelledby="always-heading">
     <div class="max-w-6xl mx-auto">
       <h2 id="always-heading" class="heading-section">Run it <span class="text-scale">always</span></h2>
-      <p class="mt-6 text-lg text-mist leading-relaxed"><code class="model-code">shepherd install</code> writes one launch agent, <code class="model-code">bot.ouro.shepherd</code>, loads it and keeps it alive. Every 60 seconds it runs <code class="model-code">shepherd watch</code>: one pass of the health watch, the quota balancer, the sidebar tidy, and the retirement, wake and stuck-resume duties its config enables, with no one at a terminal. <code class="model-code">shepherd install --dry-run</code> prints the launch agent and changes nothing.</p>
+      <p class="mt-6 text-lg text-mist leading-relaxed"><code class="model-code">shepherd install</code> writes one launch agent, <code class="model-code">bot.ouro.shepherd</code>, loads it, and keeps it alive. Every 60 seconds it runs <code class="model-code">shepherd watch</code>: one pass of the health watch, the quota balancer, the sidebar tidy, and the retirement, wake, and stuck-resume duties its config enables, with no one at a terminal. <code class="model-code">shepherd install --dry-run</code> prints the launch agent and changes nothing.</p>
     </div>
   </section>
 
@@ -104,7 +104,7 @@ const neighbours = [
       {/* Every command block carries the shared Copy button (taste review r16). */}
       <div class="mt-3"><Button variant="outline" data-copy-target="shepherd-try" className="btn-ghost !h-auto !py-2 text-sm"><span data-copy-label>Copy</span></Button></div>
       <h3 class="does-name mt-10">For agents</h3>
-      <p class="mt-4 text-lg text-mist leading-relaxed">Plain ESM, no build step and no runtime dependencies. Every verb takes flags, or one JSON object on stdin with <code class="model-code">--input -</code>, and <code class="model-code">--json</code> prints one line of JSON. The contract is in the <a href={`${repo}#for-agents-the-cli-contract`} class={link}>README &#8599;</a>, and the library’s guide for agents is its <a href={`${repo}/blob/main/llms.txt`} class={link}>llms.txt</a>.</p>
+      <p class="mt-4 text-lg text-mist leading-relaxed">Plain ESM, no build step, and no runtime dependencies. Every verb takes flags, or one JSON object on stdin with <code class="model-code">--input -</code>, and <code class="model-code">--json</code> prints one line of JSON. The contract is in the <a href={`${repo}#for-agents-the-cli-contract`} class={link}>README &#8599;</a>, and the library’s guide for agents is its <a href={`${repo}/blob/main/llms.txt`} class={link}>llms.txt</a>.</p>
     </div>
   </section>
 </Layout>

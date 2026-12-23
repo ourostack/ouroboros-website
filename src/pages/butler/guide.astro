@@ -7,7 +7,7 @@ import { ogPathFor } from '../../data/og'
 // Everything an owner does with the Butler, on one page, so there is one place to look. Each step is what
 // deploy/unraid/install.sh in ourostack/butler does; change this page when that script changes.
 const title = 'Media Server Butler guide: install him, connect your media, keep him well | Ouro'
-const description = 'Set up Media Server Butler on Unraid, tell him about your home, connect Sonarr and Radarr, then back him up, update him or remove him.'
+const description = 'Set up Media Server Butler on Unraid, tell him about your home, connect Sonarr and Radarr, then back him up, update him, or remove him.'
 const repo = 'https://github.com/ourostack/butler'
 const fetchIt = 'curl -fsSLo /tmp/ouro-butler-install.sh https://ouroboros.bot/butler/install.sh'
 const run = (option = '') => `${fetchIt}\nbash /tmp/ouro-butler-install.sh${option}`
@@ -45,7 +45,7 @@ const trouble = [
 const questions = [
   ['What does he cost to run?', 'He uses your own Anthropic key, so you pay Anthropic for what he reads and writes. That includes a look around the house once a day, even when you haven\'t asked for anything. You can set a spending limit in the Anthropic console.'],
   ['What leaves my server?', 'What he reads to answer you goes to Anthropic, and his messages go through Telegram. His files and his vault stay on your server. If you turn on the GitHub backup, his files also go to your own private repository, without the keys.'],
-  ['Can other people in the house talk to him?', 'Yes, once you allow them. When someone new messages his bot, he doesn\'t read it: you get a card with Allow, Deny and Block. The name on it is whatever they call themselves on Telegram, so check with them first. Someone you allow can ask about the house, and request and manage films and shows. Commands on the server stay yours.'],
+  ['Can other people in the house talk to him?', 'Yes, once you allow them. When someone new messages his bot, he doesn\'t read it: you get a card with Allow, Deny, and Block. The name on it is whatever they call themselves on Telegram, so check with them first. Someone you allow can ask about the house, and request and manage films and shows. Commands on the server stay yours.'],
   ['Does he run on anything besides Unraid?', 'Not yet. He needs Unraid 7.2 or newer.'],
 ]
 ---
@@ -69,7 +69,7 @@ const questions = [
         <p>Open the Unraid web terminal, the <code class="model-code">&gt;_</code> icon at the top right, and run:</p>
         <PromptCard label="In the Unraid terminal" prompt={run()} />
         <p>Want to read it first? Run only the first line, then <code class="model-code">less /tmp/ouro-butler-install.sh</code>. It adds two containers (him and his vault), a small root service that starts with the server, and two Unraid API keys.</p>
-        <p>It asks for your name, his name, the key and the token. What you type for the key and the token stays hidden. Then it asks you to send your bot a message, so he knows which Telegram account is yours. When it says he is running, say hello.</p>
+        <p>It asks for your name, his name, the key, and the token. What you type for the key, and the token stays hidden. Then it asks you to send your bot a message, so he knows which Telegram account is yours. When it says he is running, say hello.</p>
       </section>
 
       <section id="home" class="part">
@@ -83,7 +83,7 @@ const questions = [
 
       <section id="media" class="part">
         <h2 class="heading-sub">Connect your media apps</h2>
-        <p>Connect Sonarr, Radarr, Prowlarr, Jellyseerr or Jellyfin, and he can tell you what's playing up, handle requests and look after downloads. Each one is optional.</p>
+        <p>Connect Sonarr, Radarr, Prowlarr, Jellyseerr, or Jellyfin, and he can tell you what's playing up, handle requests, and look after downloads. Each one is optional.</p>
         <PromptCard label="In the Unraid terminal" prompt={run(' --media')} />
         <p>It asks for each app's address and API key, and checks that the app answers before it saves anything. The key is in the app under Settings, General. In Jellyfin it's under Dashboard, API Keys. Press Enter to leave an app as it is.</p>
         <p>Once Sonarr or Radarr is connected, he does three things there without asking you first. He clears stuck downloads and asks for another copy. Once a day he looks for films and episodes you monitor but don't have, and downloads them; stop monitoring a title and he leaves it be. And he deletes a film or episode that is plainly fake: far too short, or a film from before its digital release. Tag a title <code class="model-code">runtime-ok</code> in Sonarr or Radarr and he leaves its file alone.</p>
@@ -99,14 +99,14 @@ const questions = [
       <section id="update" class="part">
         <h2 class="heading-sub">Update him</h2>
         <PromptCard label="In the Unraid terminal" prompt={run(' --update')} />
-        <p>This moves him to the newest <a href={`${repo}/releases`} class={link}>release</a> and keeps what he has learned, his vault and his bot. If the new release doesn't start, it puts the old one back.</p>
+        <p>This moves him to the newest <a href={`${repo}/releases`} class={link}>release</a> and keeps what he has learned, his vault, and his bot. If the new release doesn't start, it puts the old one back.</p>
       </section>
 
       <section id="remove" class="part">
         <h2 class="heading-sub">Remove him</h2>
         <p>Stopping his container isn't enough: his root service starts it again within a few minutes.</p>
         <PromptCard label="In the Unraid terminal" prompt={run(' --uninstall')} />
-        <p>It asks before it removes anything, and asks separately about his files. Keep them, and a later install picks up what he knew. At the end it tells you what's left to close yourself: the Telegram bot, the Anthropic key and the keys of the apps you connected.</p>
+        <p>It asks before it removes anything, and asks separately about his files. Keep them, and a later install picks up what he knew. At the end it tells you what's left to close yourself: the Telegram bot, the Anthropic key, and the keys of the apps you connected.</p>
         <p>To cut him off this minute instead, take away his keys. Send <code class="model-code">/revoke</code> to @BotFather for his bot, delete the two Butler keys in Unraid under Settings, Management Access, API Keys, and delete his Anthropic key. Then give the apps you connected new keys, and remove him.</p>
       </section>
 

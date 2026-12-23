@@ -9,7 +9,7 @@ import { Button } from '../components/ouro/button/button'
 // The pictures are one real run of that demo, a made-up page. Filmstrip capture is on main and not yet in a tagged release,
 // so the demo runs from a checkout; the install line below is the tagged release.
 const title = 'flow-review: see what your users would see, before you merge | Ouro'
-const description = 'flow-review plays your flows across browser engines, viewports, themes and reduced motion, measures every screen with fixed checks, and writes JSON findings with a cropped picture of each failure. A frame-by-frame filmstrip catches what a single screenshot misses.'
+const description = 'flow-review plays your flows across browser engines, viewports, themes, and reduced motion, measures every screen with fixed checks, and writes JSON findings with a cropped picture of each failure. A frame-by-frame filmstrip catches what a single screenshot misses.'
 const link = 'text-scale underline underline-offset-4 decoration-scale/40 hover:text-glow hover:decoration-current hover:decoration-2 transition-colors'
 const status = labelFor('flow-review')
 const statusDetail = entry('flow-review').detail
@@ -18,8 +18,8 @@ const tryIt = 'npm install --save-dev github:ourostack/flow-review#v0.6.3 && npx
 const demo = 'git clone https://github.com/ourostack/flow-review && cd flow-review\nnpm ci && npx playwright install --only-shell chromium\nnode bin/flow-review.mjs run examples/lantern-bakery/order.flow.json --filmstrip'
 
 const here = [
-  ['Every cell of the matrix', 'Each flow runs at the viewports and themes you list, with and without reduced motion, and on Chromium, WebKit and Edge when you name them with --engine. Every finding names the cell it came from.'],
-  ['Fixed checks', 'Accessibility with axe, keyboard and focus, contrast, target size, overflow, dead space, repeated sentences, layout shift and jank. Where a check has a threshold, you set it once, and a run measures the same way every time.'],
+  ['Every cell of the matrix', 'Each flow runs at the viewports and themes you list, with and without reduced motion, and on Chromium, WebKit, and Edge when you name them with --engine. Every finding names the cell it came from.'],
+  ['Fixed checks', 'Accessibility with axe, keyboard and focus, contrast, target size, overflow, dead space, repeated sentences, layout shift, and jank. Where a check has a threshold, you set it once, and a run measures the same way every time.'],
   ['Findings an agent can read', 'One JSON report, with a small cropped picture of each failure and the failing box drawn in red. A person opens the picture; an agent reads the file.'],
   ['The filmstrip', 'With --filmstrip it photographs the page every 100 ms through a transition and for a second after it settles, and flags content that moves after the page looked done.'],
   ['Shards and merges', 'Splits a big matrix across CI jobs, balances them by recorded time, and merges the reports. For flows that gate, a shard that never ran fails the merge instead of passing quietly.'],
@@ -32,7 +32,7 @@ const here = [
     <span slot="eyebrow" class="flex flex-wrap items-center gap-x-3 gap-y-1"><span class={`tag ${status.tone}`}>{status.label}</span><span>{statusDetail}.</span></span>
     <span slot="title">flow-review</span>
     <Fragment slot="description">
-      <p class="product-lede" data-hero-lede>flow-review sees what your users would see, before you merge. It plays your flows in real browsers, at every size, theme and motion setting you list, measures each screen, and hands back findings with a picture of each failure.</p>
+      <p class="product-lede" data-hero-lede>flow-review sees what your users would see, before you merge. It plays your flows in real browsers, at every size, theme, and motion setting you list, measures each screen, and hands back findings with a picture of each failure.</p>
       <div class="mt-6 btn-row" data-primary-action>
         <a href="#try" class="btn-primary">Try it</a>
       </div>
@@ -64,7 +64,7 @@ const here = [
         <li><figure><div class="product-media media-shot shot-light-only"><img src="/images/workshop/hop-2-sliding.png" width="780" height="640" loading="lazy" decoding="async" alt="At +246 ms the basket has appeared above the note and is still fading in" /></div><figcaption class="night-caption"><span class="caption-note">+246 ms</span> <span>The basket is still settling in.</span></figcaption></figure></li>
         <li><figure><div class="product-media media-shot shot-light-only"><img src="/images/workshop/hop-3-dropped.png" width="780" height="640" loading="lazy" decoding="async" alt="At +547 ms the note has dropped 44 px below where it was, marked with a dashed red line and a bracket" /></div><figcaption class="night-caption"><span class="caption-note">+547 ms</span> <span>The note has dropped 44 px. The red marks are drawn on the frame.</span></figcaption></figure></li>
       </ol>
-      <p class="mt-8 text-lg text-mist leading-relaxed">The <code class="model-code">post-settle-jump</code> finding names the container that moved, the 44 px and the frame, and keeps a crop of that frame. These are crops of one real run; times count from the filmstrip’s first frame and shift a few tens of milliseconds from run to run. The whole run is <a href="/images/workshop/flow-review-filmstrip.webp" class={link}>one contact sheet of fourteen frames &#8599;</a>.</p>
+      <p class="mt-8 text-lg text-mist leading-relaxed">The <code class="model-code">post-settle-jump</code> finding names the container that moved, the 44 px, and the frame, and keeps a crop of that frame. These are crops of one real run; times count from the filmstrip’s first frame and shift a few tens of milliseconds from run to run. The whole run is <a href="/images/workshop/flow-review-filmstrip.webp" class={link}>one contact sheet of fourteen frames &#8599;</a>.</p>
     </div>
   </section>
 
@@ -78,7 +78,7 @@ const here = [
       <pre id="flow-review-demo" class="install"><code>{demo}</code></pre>
       <div class="mt-3"><Button variant="outline" data-copy-target="flow-review-demo" className="btn-ghost !h-auto !py-2 text-sm"><span data-copy-label>Copy</span></Button></div>
       <h3 class="does-name mt-10">For agents</h3>
-      <p class="mt-4 text-lg text-mist leading-relaxed">The report is JSON, and <code class="model-code">flow-review schema report</code> prints its schema, with the finding and flow schemas beside it. The <a href={repo} class={link}>README &#8599;</a> has the flow format, every check and the Action.</p>
+      <p class="mt-4 text-lg text-mist leading-relaxed">The report is JSON, and <code class="model-code">flow-review schema report</code> prints its schema, with the finding and flow schemas beside it. The <a href={repo} class={link}>README &#8599;</a> has the flow format, every check, and the Action.</p>
     </div>
   </section>
 </Layout>
