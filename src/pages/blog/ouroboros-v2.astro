@@ -11,6 +11,7 @@ const repo = 'https://github.com/ourostack/ouroboros'
 const cutover = `${repo}/blob/main/docs/migrations/v1-to-v2-cutover.md`
 const livedIn = `${repo}/blob/main/engine/tools/lived-in/README.md`
 const engineDir = `${repo}/tree/main/engine`
+const rfc = `${repo}/blob/main/docs/rfc/0001-ouroboros-v2-rust-engine.md`
 const npm = 'https://www.npmjs.com/package/@ouro.bot/cli'
 ---
 
@@ -31,6 +32,12 @@ const npm = 'https://www.npmjs.com/package/@ouro.bot/cli'
     </div>
   ))}
 </div>
+
+<h2>Why rewrite an AI agent runtime <span class="t-ph">from Node.js to Rust?</span></h2>
+
+<p>To make it lighter, safer and easier to install. The model does the thinking either way, so Rust won't make it think faster. What changes is everything around the model: <a href={rfc} class={link}>our plan for v2</a> asked for a single binary whose core needs no Node, a daemon that idles under 35&nbsp;MB, and shell commands held in the operating system's own sandbox.</p>
+
+<p>OpenAI <a href="https://github.com/openai/codex/discussions/1174" class={link}>gave much the same reasons</a> for moving Codex CLI from TypeScript to Rust: no Node to install, native sandboxing, less memory. If none of those hurt you today, stay on Node.</p>
 
 <h2>How it keeps <span class="t-ph">its promises</span></h2>
 

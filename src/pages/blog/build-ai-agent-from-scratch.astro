@@ -147,6 +147,14 @@ const faq = [
     a: "An agent loop is the cycle that makes an AI agent work: the model reads the conversation, decides on an action (like reading a file or running a command), your program runs it and hands back the result, and the model decides again. It repeats until the model answers without asking for anything. The loop turns a model that can only talk into an agent that can act.",
   },
   {
+    q: "How do I build an AI agent from scratch?",
+    a: "Build it in four steps, running it after each one. Send a model one message and print the answer. Keep the conversation in a list and send the whole list every time. Describe one tool the model can ask for. Then loop: run the tool it asks for, add the result to the list and call the model again, until it answers without asking for a tool.",
+  },
+  {
+    q: "How do I build a simple coding agent in TypeScript without a framework?",
+    a: `Call the model's API directly from one TypeScript file and write the loop yourself. ${file} in this guide does that with three tools: read file, write file and run shell. That's enough for it to read your code, change it and run your tests.`,
+  },
+  {
     q: "How do AI agents work?",
     a: "An AI agent is a language model with tools, inside a loop. To a model, a tool is just a name, a description and its parameters. The model can't run anything itself; it asks for a tool call, the program runs it and adds the result to the conversation, and the model goes again. Three tools, read file, write file and run shell, let an agent do almost anything a developer can do at a terminal, including change its own code.",
   },
@@ -339,31 +347,31 @@ const outputExempt = "program output, shown as evidence"
           <li><strong>The GitHub CLI</strong>, from <a href="https://cli.github.com">cli.github.com</a>. Your agent uses it to reach a model with your Copilot access. In Ubuntu, follow its Linux instructions.</li>
           <li><strong>GitHub Copilot CLI</strong>, the coding agent that builds the first version with you:</li>
         </ul>
-        <CodeBlock client:load code="npm install -g @github/copilot" language="shell" title="terminal" />
+        <CodeBlock client:visible code="npm install -g @github/copilot" language="shell" title="terminal" />
         <p>
           Copilot CLI's <a href={copilotDocs}>install guide</a> has every other way to get it. When you're done, close the
           terminal and open a new one, so it can find what you just installed.
         </p>
         <p>To check you're ready, run these one at a time. Each should print a version number:</p>
-        <CodeBlock client:load code={versions} language="shell" title="terminal" wrap />
+        <CodeBlock client:visible code={versions} language="shell" title="terminal" wrap />
 
         <h3>Sign in and make a home</h3>
         <p>Sign in to GitHub from the terminal:</p>
-        <CodeBlock client:load code="gh auth login" language="shell" title="terminal" />
+        <CodeBlock client:visible code="gh auth login" language="shell" title="terminal" />
         <p>
           It asks a few questions. Pick GitHub.com (or your company's GHE.com host, if that's where your Copilot lives),
           then HTTPS, then Yes, then Login with a web browser. Copy the one-time code it shows, press
           <Kbd client:visible keys={["enter"]} />, and paste the code into the browser page that opens.
         </p>
         <p>Now make a folder for your agent, move into it and make it a git repo, one line at a time:</p>
-        <CodeBlock client:load code={makeFolder} language="shell" title="terminal" wrap />
+        <CodeBlock client:visible code={makeFolder} language="shell" title="terminal" wrap />
         <p>
           Git keeps every version of every file, so any change an agent makes can be seen and undone. Each commit is a
           saved snapshot of your files. Your agent will soon run any command it likes in here, so keep nothing private in
           this folder.
         </p>
         <p>Tell git who you are, so your commits carry your name. Use your own name and email:</p>
-        <CodeBlock client:load code={gitIdentity} language="shell" title="terminal" wrap />
+        <CodeBlock client:visible code={gitIdentity} language="shell" title="terminal" wrap />
         <p>
           Last, leave a note for the agents that will work here. <code>AGENTS.md</code> is a file of instructions for any
           agent working in a folder, and most general-purpose agents, Copilot included, read it on their own at the start of
@@ -371,10 +379,10 @@ const outputExempt = "program output, shown as evidence"
           dense code; this note asks for code short and plain enough for you to read every line. Soon you'll ask your own agent what it says, and it won't have a clue. Download it into your
           folder:
         </p>
-        <CodeBlock client:load code={getAgentsMd} language="shell" title="terminal" wrap />
-        <CodeBlock client:load code={agentsMd} language="markdown" title="AGENTS.md" copy={false} data-copy-exempt="the file the command above downloads" wrap />
+        <CodeBlock client:visible code={getAgentsMd} language="shell" title="terminal" wrap />
+        <CodeBlock client:visible code={agentsMd} language="markdown" title="AGENTS.md" copy={false} data-copy-exempt="the file the command above downloads" wrap />
         <p>Start your coding agent:</p>
-        <CodeBlock client:load code="copilot" language="shell" title="terminal" />
+        <CodeBlock client:visible code="copilot" language="shell" title="terminal" />
         <p>
           When it asks whether you trust the files in this folder, say yes: it shows a short numbered menu, so press
           <Kbd client:visible keys={["enter"]} /> on Yes (or type its number). If it asks you to sign in, type
@@ -475,13 +483,13 @@ const outputExempt = "program output, shown as evidence"
           window and this one your agent's window. A new terminal starts in your home folder, where you made
           <code>my-agent</code>, so this moves you into it:
         </p>
-        <CodeBlock client:load code="cd my-agent" language="shell" title="terminal" />
+        <CodeBlock client:visible code="cd my-agent" language="shell" title="terminal" />
         <p>
           No such folder? Type <code>!pwd</code> in the Copilot window (the <code>!</code> runs it as a command, not a
           prompt), then <code>cd</code> to the path it prints.
         </p>
         <p id="m1-try">Now run your agent:</p>
-        <CodeBlock client:load code={run} language="shell" title="terminal" />
+        <CodeBlock client:visible code={run} language="shell" title="terminal" />
         <CodeBlock code={outM1} language="ansi" title="What I saw" copy={false} data-copy-exempt={outputExempt} data-expected-output="" wrap />
         <p>
           The dimmed part is the model thinking: picking words, checking each one for an e. Then it answers. Your words will
@@ -519,7 +527,7 @@ const outputExempt = "program output, shown as evidence"
           When it's done, run your agent again in your agent's window. Tell it your name, ask what your name is, then ask
           for a short summary of <code>AGENTS.md</code>:
         </p>
-        <CodeBlock client:load code={run} language="shell" title="terminal" />
+        <CodeBlock client:visible code={run} language="shell" title="terminal" />
         <CodeBlock code={outM2} language="ansi" title="What I saw" copy={false} data-copy-exempt={outputExempt} data-expected-output="" wrap />
         <p>
           It knows your name, because your name is in the list. It even knows what an <code>AGENTS.md</code> is, from its training. But it can't know what yours says: it has never seen your folder.
@@ -528,8 +536,8 @@ const outputExempt = "program output, shown as evidence"
           Now open <code>what-the-model-sees.json</code> in your editor, next to the terminal. If you installed Zed,
           <code>zed .</code> opens the whole folder in it. No editor handy? Stop your agent with <Kbd client:visible keys={["ctrl", "c"]} /> and print the file instead:
         </p>
-        <CodeBlock client:load code="cat what-the-model-sees.json" language="shell" title="terminal" />
-        <CodeBlock client:load code={outMessagesExcerpt} language="json" title="what-the-model-sees.json" copy={false} data-copy-exempt={outputExempt} data-expected-output="" wrap />
+        <CodeBlock client:visible code="cat what-the-model-sees.json" language="shell" title="terminal" />
+        <CodeBlock client:visible code={outMessagesExcerpt} language="json" title="what-the-model-sees.json" copy={false} data-copy-exempt={outputExempt} data-expected-output="" wrap />
         <p>
           This is a context window: your words, its thinking, its replies, exactly as the model received them. There's no
           hidden memory anywhere else.
@@ -586,7 +594,7 @@ const outputExempt = "program output, shown as evidence"
         <p>The model can't run anything itself. It can only ask. Let's watch it ask…</p>
         <div class="my-6"><PromptCard label={toCoder} prompt={promptTool} /></div>
         <p>Run your agent and ask for that summary again:</p>
-        <CodeBlock client:load code={run} language="shell" title="terminal" />
+        <CodeBlock client:visible code={run} language="shell" title="terminal" />
         <CodeBlock code={outM3} language="ansi" title="What I saw" copy={false} data-copy-exempt={outputExempt} data-expected-output="" wrap />
         <p>
           It stops there on purpose, waiting for a result nobody sends, so typing anything (like my <code>hello?</code>)
@@ -604,7 +612,7 @@ const outputExempt = "program output, shown as evidence"
           So answer it. Run the tool, add the result to the conversation, and call the model again. If it asks for another
           tool, do that too. When it answers without asking for anything, it's done. Here's the whole shape of it:
         </p>
-        <CodeBlock client:load code={loopCode} language="ts" title={`the shape of the loop in ${file}`} copy={false} data-copy-exempt="a sketch of the loop to read; Copilot writes the real one" />
+        <CodeBlock code={loopCode} language="ts" title={`the shape of the loop in ${file}`} copy={false} data-copy-exempt="a sketch of the loop to read; Copilot writes the real one" wrap />
         <p>
           While we're there, give it two more keys: one to write files, and one to run commands in your shell.
         </p>
@@ -612,7 +620,7 @@ const outputExempt = "program output, shown as evidence"
         <p>With these three tools, a model can do almost anything a developer can do at a terminal. Including modify its own code…</p>
         <div class="my-6"><PromptCard label={toCoder} prompt={promptLoop} /></div>
         <p>Run your agent, ask for the summary once more, then ask it to write a haiku to <code>hello.txt</code>:</p>
-        <CodeBlock client:load code={run} language="shell" title="terminal" />
+        <CodeBlock client:visible code={run} language="shell" title="terminal" />
         <CodeBlock code={outM4} language="ansi" title="What I saw" copy={false} data-copy-exempt={outputExempt} data-expected-output="" wrap />
         <p>
           Copilot takes a few minutes over this one; mine took about three. When you run your agent, watch the dimmed
@@ -643,14 +651,14 @@ const outputExempt = "program output, shown as evidence"
           Do the <a href="#before-you-start">setup</a> first, but skip making a folder and downloading
           <code>AGENTS.md</code>: the starter has both. Then, in a command line, one line at a time:
         </p>
-        <CodeBlock client:load code={getStarter} language="shell" title="terminal" wrap />
+        <CodeBlock client:visible code={getStarter} language="shell" title="terminal" wrap />
         <p>Now read it, top to bottom. The loop comes first, under <code>THE AGENT</code>: you say something, the model answers, and any tool it asks for gets used and handed back until it's your turn again. Everything below the loop is the plumbing it uses.</p>
         <CodeBlock code={starterCodeColored} language="ansi" title={file} copy={false} data-copy-exempt="the starter's own file; clone it to get a copy" wrap />
         <p>
           That's an agent: a conversation, three tools and a loop. Run it, ask for a short summary of <code>AGENTS.md</code>, and keep Copilot
           open in another window in case your agent ever needs a hand.
         </p>
-        <CodeBlock client:load code={run} language="shell" title="terminal" />
+        <CodeBlock client:visible code={run} language="shell" title="terminal" />
         <CodeBlock code={outStart} language="ansi" title="What I saw" copy={false} data-copy-exempt={outputExempt} data-expected-output="" wrap />
 
         <h3 id="handoff">Let it name itself</h3>
@@ -670,7 +678,7 @@ const outputExempt = "program output, shown as evidence"
           so badly it won't start, it can't fix itself: ask Copilot, in the other window, to fix it.
         </p>
         <p>Start your agent if it isn't running, and let it name itself…</p>
-        <CodeBlock client:load code={run} language="shell" title="terminal" />
+        <CodeBlock client:visible code={run} language="shell" title="terminal" />
         <div class="my-6"><PromptCard label={toAgent} prompt={promptName} /></div>
         <CodeBlock code={outName} language="ansi" title="What I saw" copy={false} data-copy-exempt={outputExempt} data-expected-output="" wrap />
         <p>Restart it and say hello. It has a name now, and it chose it. You'll see its name, <code>Pip:</code> in my case, in front of its replies only after the restart.</p>
@@ -737,7 +745,7 @@ const outputExempt = "program output, shown as evidence"
           <code>AGENTS.md</code>. This copy is my agent at the end of chapter 2: it has a name, reads <code>AGENTS.md</code>
           and has a system message it wrote itself. In a command line, one line at a time:
         </p>
-        <CodeBlock client:load code={getChapter3} language="shell" title="terminal" wrap />
+        <CodeBlock client:visible code={getChapter3} language="shell" title="terminal" wrap />
         <p>
           Run it with <code>node agent.ts</code> and say hello. Its system message is about me, so your first ask can be
           to rewrite it for you.
@@ -894,8 +902,6 @@ const outputExempt = "program output, shown as evidence"
 
 <style>
   .prose-ouro :global([data-ouro="code-block"]) { margin: 1.5rem 0; }
-  /* Readers type => and === themselves; the font must not draw them as arrows and bars. */
-  .prose-ouro :global([data-ouro="code-block"] pre), .prose-ouro :global([data-ouro="code-block"] code) { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
   .prose-ouro :global([data-expected-output]) { margin-bottom: 0.5rem; }
   .prose-ouro :global(.side-quest) { margin: 1.5rem 0; }
   .output-note { font-size: 0.875rem; color: var(--color-shadow); margin-top: 0; }

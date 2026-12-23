@@ -16,6 +16,10 @@ import BlogPost from '../../layouts/BlogPost.astro'
 
 <p>How many directories did you just visit?</p>
 
+<h2>Where should an AI agent's memory, config and identity files live?</h2>
+
+<p>In one folder that belongs to the agent. It can read and write everything in there, and you can keep the whole thing in Git. Secrets are the exception: they go in a vault or a password manager.</p>
+
 <h2>Where do AI agents keep their files?</h2>
 
 <p>Most agents live as a smattering of scraps across your machine. A config file here, a workspace there, session data somewhere else, secrets wherever your password manager put them. Each file makes sense on its own. Together, they add up to something that feels impermanent; like a person whose entire life is in storage units scattered across town.</p>
@@ -54,6 +58,19 @@ import BlogPost from '../../layouts/BlogPost.astro'
 <h2>What you get when an agent has one home</h2>
 
 <p>Once everything is in one place, things start falling out for free. Backup is trivial: it's a folder, back it up however you back up folders. Portability becomes real; copy the bundle to another machine and it's the same agent everywhere, same memories, same personality, same ongoing work. Debugging stops being archaeology. When something goes wrong, you open one folder. And the agent can navigate its own home, reading its own psyche and searching its own memory without needing to be told where things are.</p>
+
+<h2>How do I back up an AI agent or move it to another computer?</h2>
+
+<ol>
+  <li>Keep the agent's folder in a private Git repository, and push it often. That's the backup.</li>
+  <li>On the new computer, install whatever runs the agent and clone the repository.</li>
+  <li>Sign in again there, since the secrets were never in the folder.</li>
+  <li>Run it in one place at a time, so two copies don't both answer you.</li>
+</ol>
+
+<p>Ouroboros has a command for each move: <code>ouro clone</code> with the repository's address brings the bundle over, and <code>ouro move &lt;agent&gt; here</code> makes that computer its home. <a href="https://github.com/ourostack/ouroboros/blob/main/docs/cross-machine-setup.md">The setup guide</a> has the rest.</p>
+
+<h2>Why the agent should be able to write to its own folder</h2>
 
 <p>The bundle should be writable. A bundle the agent can only read is a reference manual. A bundle the agent can write to is a living space: it saves memories, updates tasks, records what it learns about humans, evolves its own skills. Put it in git and you have the full history of how your agent grew.</p>
 

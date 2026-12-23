@@ -5,6 +5,7 @@ import sitemap from '@astrojs/sitemap';
 import react from '@astrojs/react';
 import codeWrap from './src/lib/code-wrap.mjs';
 import pageMarkdown from './src/lib/page-markdown.mjs';
+import postStyles from './src/lib/post-styles.mjs';
 import { squircleCorners } from './src/lib/ouro/squircle-corners';
 import { ownHosts } from './src/data/hosts.mjs';
 
@@ -16,9 +17,10 @@ export default defineConfig({
   // pageMarkdown writes each page /llms.txt lists as a Markdown twin from its
   // built HTML, after codeWrap has finished with it; src/lib/llms.mjs then
   // writes llms.txt, llms-full.txt and the twins' _headers rules.
+  // postStyles then puts each post's own share of the stylesheet in its page.
   // A page with an address of its own (src/data/hosts.mjs) is listed by that host's sitemap, not
   // this one, since its path here is a 301.
-  integrations: [sitemap({ filter: (page) => !Object.keys(ownHosts).some((route) => page === `https://ouroboros.bot${route}`) }), codeWrap(), pageMarkdown(), react()],
+  integrations: [sitemap({ filter: (page) => !Object.keys(ownHosts).some((route) => page === `https://ouroboros.bot${route}`) }), codeWrap(), pageMarkdown(), postStyles(), react()],
   redirects: {
     '/origin': '/blog/build-ai-agent-from-scratch/',
   },
