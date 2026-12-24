@@ -280,7 +280,7 @@ Ouro MD's download page lives here now, so every change to it (and every taste r
 - **Moving a page:** add the old path to `src/worker/redirects.mjs` and a case to the redirect test (`tests/seo-metadata.test.mjs`). Any path with no built file reaches the Worker.
 - **Eyebrows:** use `.eyebrow` (mono uppercase fang-red tracking) or `.caption-mono` (mono uppercase shadow tracking).
 - **Colors:** the dark organic palette is defined in `@theme` in `global.css`. Use the named colors (`text-bone`, `bg-deep`, `text-scale`, `text-fang`, etc.), not raw hex.
-- **Animations:** `.animate-fade-up` with `.stagger-1` through `.stagger-5` for staggered reveals. `.reveal` for scroll-triggered.
+- **Animations:** `.animate-fade-up` with `.stagger-1` through `.stagger-4` for staggered reveals. `.reveal` for scroll-triggered.
 
 ## Git & commits
 
