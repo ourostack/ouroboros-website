@@ -30,7 +30,6 @@ jobs:
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: 4b157323bc7b08c0f6b0dc9c23b1e2b1
-      # deploy --message needs a newer wrangler than this repository's own (4.59).
       WRANGLER: npx --yes wrangler@4.156.2
     steps:
       - uses: actions/setup-node@v4

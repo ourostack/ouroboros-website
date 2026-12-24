@@ -231,7 +231,7 @@ test('homepage Desk playback renders its final frame without JS, shows scene 1 a
   const moduleSrc = fs.readFileSync(new URL('../src/components/DeskPlayback.astro', import.meta.url), 'utf8');
   assert.match(moduleSrc, /<script>[\s\S]*hasAttribute\('data-opening'\)[\s\S]*still\(\)\s*root\.setAttribute\('data-armed', ''\)/);
   assert.match(moduleSrc, /skipButton\.hidden = false/);
-  assert.match(html, /\["Enter"," ","Escape"\]/);
+  assert.match(html, /\[(["'`])Enter\1,\1 \1,\1Escape\1\]/);
   // Scene 1 holds for at least 5 seconds. Both scenes share one grid cell and unshown lines keep their space, so the box holds the final frame's height and nothing pins it taller.
   assert.match(moduleSrc, /\.dp-body \{ grid-area: 1 \/ 1; \}/);
   assert.match(moduleSrc, /\.dp-line\[data-off\] \{ visibility: hidden; \}/);

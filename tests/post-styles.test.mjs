@@ -13,7 +13,8 @@ test('every post carries its own styles and links no stylesheet', () => {
 })
 
 test('a rule stays unless it needs a class the page never names', () => {
-  assert.deepEqual(requiredClasses(String.raw`.sm\:w-\[1\.5rem\]:not(.off) > .\32xl\:p-1:is(.q .r)`), ['sm:w-[1.5rem]', '2xl:p-1'])
+  assert.deepEqual(requiredClasses(String.raw`.sm\:w-\[1\.5rem\]:not(.off) > .\32xl\:p-1:is(.q,.r)`), ['sm:w-[1.5rem]', '2xl:p-1'])
+  assert.deepEqual(requiredClasses('.a:not(:is(.off)) :is(:is(.x,.y) .b):hover'), ['a', 'b'])
   assert.equal(decode('[&amp;&gt;svg:not([class*=&#x27;size-&#x27;])]:p-1'), "[&>svg:not([class*='size-'])]:p-1")
   const css = '.a,.gone{color:red}.gone{color:blue}@media print{.gone b{top:0}}[data-open]{top:1px}'
   assert.equal(usedRules(css, 'class="a"'), '.a{color:red}[data-open]{top:1px}')
