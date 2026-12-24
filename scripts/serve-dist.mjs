@@ -5,7 +5,7 @@
 //  - a directory path serves its index.html, a page path without its slash
 //    gets a 307 to the slash, like Cloudflare's asset layer;
 //  - any unknown path serves dist/404.html with status 404
-//    ("not_found_handling": "404-page" in wrangler-worker.jsonc);
+//    (src/worker/index.ts);
 //  - a page that lives at its own address (src/data/hosts.mjs, such as Desk's)
 //    is served at its path, as a preview serves it, and sitemap-0.xml lists it,
 //    so every check that reads the sitemap checks it too. The production

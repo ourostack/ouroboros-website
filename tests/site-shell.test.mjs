@@ -933,16 +933,6 @@ test('the full serpent conversation still renders where it lived before', () => 
   }
 });
 
-test('unknown URLs get the custom 404 page in production and in previews', () => {
-  // Final review (2026-10-11): without not_found_handling the Worker's assets return an empty 404 body.
-  const worker = fs.readFileSync(new URL('../wrangler-worker.jsonc', import.meta.url), 'utf8');
-  const preview = fs.readFileSync(new URL('../.github/workflows/preview.yml', import.meta.url), 'utf8');
-  assert.match(worker, /"not_found_handling":\s*"404-page"/);
-  // The preview config is production's (wrangler-worker.jsonc) under its own name, so it carries the same 404 handling.
-  assert.match(preview, /readFileSync\("wrangler-worker\.jsonc"/);
-  assert.match(readDist('404.html'), /Lost in the coils/);
-});
-
 // ── Internal links ──
 
 test('every internal page link ends in a slash, so no click takes a redirect (taste review r2, 2026-11-06)', () => {
