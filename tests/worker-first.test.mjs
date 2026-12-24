@@ -23,7 +23,7 @@ test('a path with no built file reaches the Worker, and no built file is at an o
   assert.deepEqual(built.filter((f) => !ownHostPaths.includes(f) && (redirectFor(f) || redirectFor(f.replace(/index\.html$/, '')))), []);
 });
 
-test("a script or style of another version is served from the files Worker while a deploy spreads", async () => {
+test("a script or style the site no longer has is served from the files Worker", async () => {
   const env = { ASSETS: files({ '/_astro/new.css': 'new' }), FILES: files({ '/_astro/old.css': 'old' }) };
   assert.equal(await (await get('/_astro/new.css', env)).text(), 'new');
   const old = await get('/_astro/old.css', env);
@@ -33,10 +33,8 @@ test("a script or style of another version is served from the files Worker while
   const same = await get('/_astro/new.css', { ASSETS: { fetch: async () => new Response(null, { status: 304 }) } });
   assert.match(same.headers.get('cache-control'), /immutable/, 'an unchanged file stays remembered');
   assert.equal((await get('/_astro/old.css', { ASSETS: env.ASSETS })).status, 404, 'a preview has no files Worker');
-  const deploy = read('.github/workflows/deploy.yml');
   assert.deepEqual(config.services, [{ binding: 'FILES', service: JSON.parse(read('wrangler-files.jsonc')).name }]);
-  const steps = ['cache/restore@', 'restore-keys: files-', 'cp -R dist/_astro files/', 'cache/save@', 'wrangler-files.jsonc', 'wrangler-worker.jsonc'].map((step) => deploy.indexOf(step));
-  assert.ok(steps[0] > 0 && steps.every((at, i) => !i || at > steps[i - 1]), 'older files are restored, added to, saved and live before the site that needs them');
+  assert.match(read('.github/workflows/deploy.yml'), /uses: ourostack\/\.github\/tools\/deploy-site@main\n\s+with:\n\s+site: dist\n\s+hashed: _astro\n/, 'the site deploys in two steps, so its files are live before the pages that name them');
 });
 
 test('an unknown address gets the custom 404 page', async () => {
