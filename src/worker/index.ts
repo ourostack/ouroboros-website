@@ -13,8 +13,8 @@ export default {
     const path = url.pathname;
     let response = await env.ASSETS.fetch(request);
     if (response.status === 404) {
-      // A page and its scripts and styles can come from different versions while a deploy spreads, or when the page
-      // was already open (#990). FILES (wrangler-files.jsonc) holds every recent version's; a preview has none.
+      // A page opened on or before 2026-12-24 can still ask for a file only FILES has: the ouroboros-website-files Worker,
+      // which no deploy updates any more (#990). A preview has none.
       if (path.startsWith('/_astro/')) response = (await env.FILES?.fetch(request)) ?? response;
       else response = new Response((await env.ASSETS.fetch(new URL('/404', url))).body, { status: 404, headers: { 'content-type': 'text/html; charset=utf-8' } });
     }
