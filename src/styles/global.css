@@ -677,26 +677,6 @@ html, body { overflow-x: clip; }
   .split.split-media > .split-head { grid-column: 1; }
   .split.split-media > .split-body { grid-column: 2; margin-top: 0; max-width: none; }
 }
-/* A product hero whose copy runs long (/ouro-md/) stays stacked until 1280px,
-   so in a 5/12 column at 1024 its lede doesn't push the Download button below
-   the fold (Ari's ruling on taste review r20: a product page's primary action
-   is fully in the first view; scripts/primary-action.mjs). */
-@media (min-width: 1024px) and (max-width: 1279.98px) {
-  .split.split-media.product-hero { grid-template-columns: minmax(0, 1fr); }
-  .split.split-media.product-hero > .split-body { grid-column: 1; }
-}
-/* Laptop screens are wide and short (1280x720, 1366x768, 1536x864): the
-   scene, full bleed at its floor, takes over half the window, and the
-   Download button sat 7 to 25px into the view (taste review r21). There a
-   product hero whose copy runs long (/ouro-md/, /ouro-md/download/, /desk/)
-   stacks as it does at 1024: the words take the full column, so the lede
-   runs two or three lines instead of four, and the demo follows below. The
-   same query sits in src/pages/ouro-md/download.astro; keep them in step.
-   scripts/primary-action.mjs checks every one of these sizes. */
-@media (min-width: 1280px) and (max-height: 960px) and (min-aspect-ratio: 33 / 20) {
-  .split.split-media.product-hero, .product-hero { grid-template-columns: minmax(0, 1fr); }
-  .split.split-media.product-hero > .split-body, .product-hero > .hero-media { grid-column: 1; }
-}
 
 /* A list of posts or pages, read top to bottom: no cards, a hairline between
    entries, an underlined title that thickens on hover. Used by /blog/ and /lab/. */
@@ -1109,9 +1089,8 @@ a.underline:hover { text-decoration-color: currentColor; text-decoration-thickne
   @media (max-width: 359.98px) { .heading-section { --hs: min(1.875rem, 8.75vw); } }
   @media (min-width: 640px) { .heading-section { --hs: 2.25rem; } }
   @media (min-width: 768px) { .heading-section { --hs: 3.5rem; } }
-  /* From 1024px a section heading stays about 0.8 of the page's title at
-     every window height (the product title eases from 4.4rem down to 3rem
-     on a short laptop), so no page's h2 outranks its h1 (Ive, round two). */
+  /* From 1024px a section heading eases down with a short window, so no
+     page's h2 outranks its h1 (Ive, round two). */
   @media (min-width: 1024px) { .heading-section { --hs: clamp(2.5rem, calc(2.5rem + (100svh - 720px) / 10), 3.5rem); } }
 
   /* Sub-section headline (h3) */
