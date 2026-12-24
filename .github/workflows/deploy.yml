@@ -92,7 +92,7 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           command: deploy --config wrangler-https.jsonc
 
-      # Two deploys 30 s apart, so no page is live before its scripts and styles are, and pages already open keep theirs (#990).
+      # Two deploys 30 s apart, so scripts and styles go live before the pages that name them, and pages already open keep theirs (#990).
       - name: Deploy to Cloudflare Workers
         if: steps.head.outputs.current == 'true'
         uses: ourostack/.github/tools/deploy-site@main
