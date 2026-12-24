@@ -2,6 +2,7 @@
 import Glossary from './Glossary.astro'
 interface Props {
   title: string
+  searchTitle?: string
   description: string
   eyebrow?: string
   canonical?: string
@@ -15,6 +16,7 @@ interface Props {
 
 const {
   title,
+  searchTitle = title,
   description,
   eyebrow = 'Operator guide',
   canonical,
@@ -30,6 +32,7 @@ import PageHero from './PageHero.astro'
 
 <Layout
   title={`${title} | Ouro docs`}
+  searchTitle={`${searchTitle} | Ouro docs`}
   description={description}
   canonical={canonical}
   ogImage={ogImage}

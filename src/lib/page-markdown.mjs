@@ -147,7 +147,7 @@ export function pageMarkdown(html, route) {
   if (!main) throw new Error(`page-markdown: ${route} has no <main>`);
   prune(main, route);
   unwrapSectionLists(main);
-  const title = select('title', tree)?.children?.[0]?.value ?? '';
+  const title = select('meta[property="og:title"]', tree)?.properties?.content ?? '';
   const description = select('meta[name="description"]', tree)?.properties?.content ?? '';
   const url = select('link[rel="canonical"]', tree)?.properties?.href ?? SITE + route;
   const mdast = toMdast(main);

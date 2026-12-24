@@ -20,7 +20,7 @@ interface Props { bare?: boolean }
 const { bare = false } = Astro.props
 
 const entry = post(Astro.url.pathname)
-const { route, title, heading = title, description, eyebrow = 'Essay', keywords, published, updated, updateNote } = entry
+const { route, title, searchTitle = title, heading = title, description, eyebrow = 'Essay', keywords, published, updated, updateNote } = entry
 const canonical = `https://ouroboros.bot${route}`
 const body = await Astro.slots.render('default')
 // A body that opens on a heading takes the section gap on a phone (check:gap).
@@ -28,7 +28,7 @@ const opensOnHeading = /^\s*<h2/.test(body)
 const ogImage = ogPathFor(route.replace(/\/$/, ''))
 ---
 
-<Layout title={`${title} | Ouro`} description={description} ogImage={ogImage} canonical={canonical} ogType="article">
+<Layout title={`${title} | Ouro`} searchTitle={`${searchTitle} | Ouro`} description={description} ogImage={ogImage} canonical={canonical} ogType="article">
   <Fragment slot="head">
     <meta name="author" content={entry.author} />
     <meta name="keywords" content={keywords.join(', ')} />
