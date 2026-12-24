@@ -697,27 +697,6 @@ html, body { overflow-x: clip; }
   .split.split-media.product-hero, .product-hero { grid-template-columns: minmax(0, 1fr); }
   .split.split-media.product-hero > .split-body, .product-hero > .hero-media { grid-column: 1; }
 }
-/* On a wide screen a product hero follows the window's height, so a short
-   laptop keeps its primary action in the first view: the steps between title,
-   lede and action are as set from 848px tall and close to 4px at 720 (the
-   words start just under the hero's hard edge, so they no longer rise into
-   it to save the room); the
-   title and its mark are as set from 900px tall and ease to 3rem and 3rem
-   at 720 (--hero-mark-lg for the 4.5rem marks on /butler/ and /ouro-hx/).
-   The lede keeps its 24px (taste review r9); its leading eases from 33px at
-   800 to 30px at 720. Never on a phone. */
-@media (min-width: 1024px) {
-  .hero-copy, .hero-flow {
-    --hero-step: clamp(0.25rem, calc((100svh - 688px) / 8), 1.25rem);
-    --hero-mark: clamp(3rem, calc(3rem + (100svh - 720px) / 11.25), 4rem);
-    --hero-mark-lg: clamp(3.5rem, calc(3.5rem + (100svh - 720px) / 11.25), 4.5rem);
-  }
-  .hero-copy { row-gap: var(--hero-step); }
-  .hero-flow > :is([data-hero-lede], [data-primary-action]) { margin-top: clamp(0.25rem, calc((100svh - 688px) / 8), 1.5rem); }
-  :is(.hero-copy, .hero-flow) .heading-lead { font-size: clamp(3rem, calc(3rem + (100svh - 720px) / 8), 4.4rem); }
-  :is(.hero-copy, .hero-flow) :is(.mark-tile, .mark-render) { width: var(--hero-mark); height: var(--hero-mark); }
-  :is(.hero-copy, .hero-flow) .product-lede { line-height: clamp(1.875rem, calc(1.875rem + (100svh - 720px) / 26.667), 2.0625rem); }
-}
 
 /* A list of posts or pages, read top to bottom: no cards, a hairline between
    entries, an underlined title that thickens on hover. Used by /blog/ and /lab/. */
@@ -787,7 +766,6 @@ html, body { overflow-x: clip; }
 .tag-alpha  { --tag-tone: var(--color-amber); }
 .tag-exp    { --tag-tone: var(--color-shadow); }
 .tag-closed { --tag-tone: var(--color-fang); }
-.tag-plain  { --tag-tone: var(--color-mist); }
 
 /* ── Product media: a demo standing open on the page (shared kit) ──
    The homepage, /apps/, /desk/ and /ouro-md/ share these, so the media looks the
@@ -948,11 +926,6 @@ a.product-media:hover, a.product-media:focus-visible { outline: none; box-shadow
    Shared idea with mendelow.me: a reader can always tell what is clickable. */
 a.underline:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
 
-/* ── Hover gating ── */
-@media (hover: hover) and (pointer: fine) {
-  .hover-lift:hover { transform: translateY(-3px); }
-}
-
 ::selection {
   background: color-mix(in srgb, var(--color-scale) 30%, transparent);
   color: var(--color-bone);
@@ -962,14 +935,6 @@ a.underline:hover { text-decoration-color: currentColor; text-decoration-thickne
 @keyframes fade-up {
   from { transform: translateY(16px); }
   to { transform: translateY(0); }
-}
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-@keyframes glow-pulse {
-  0%, 100% { opacity: 0.12; transform: scale(1); }
-  50% { opacity: 0.25; transform: scale(1.05); }
 }
 
 /* Text is visible from the first frame: the entrance moves, it never fades
@@ -981,12 +946,6 @@ a.underline:hover { text-decoration-color: currentColor; text-decoration-thickne
 .stagger-2 { animation-delay: 250ms; }
 .stagger-3 { animation-delay: 400ms; }
 .stagger-4 { animation-delay: 550ms; }
-.stagger-5 { animation-delay: 700ms; }
-
-@media (prefers-reduced-motion: no-preference) {
-  .animate-float { animation: float 5s ease-in-out infinite; }
-  .animate-glow-pulse { animation: glow-pulse 4s ease-in-out infinite; }
-}
 
 /* ── Scroll reveal ── */
 .reveal { opacity: 1; transform: translateY(0); }
@@ -1062,9 +1021,6 @@ a.underline:hover { text-decoration-color: currentColor; text-decoration-thickne
   transition: color 0.2s;
 }
 .prose-ouro a:hover { color: var(--color-glow); }
-/* A filled button inside prose keeps its own text colour, not the link green. */
-.prose-ouro a.bg-bone,
-.prose-ouro a.bg-bone:hover { color: var(--color-void); text-decoration: none; }
 /* A blockquote marked not-prose is a pull quote that sets its own type, so
    neither this rule nor the paragraph rule above may restyle it. */
 .prose-ouro blockquote:not(.not-prose) {
