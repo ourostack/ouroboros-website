@@ -38,8 +38,8 @@ jobs:
       - name: Generate preview wrangler config
         run: |
           PREVIEW_NAME="ouroboros-website-pr-${{ github.event.pull_request.number }}"
-          # Same Worker settings as production (assets.run_worker_first included), under its own name and without routes.
-          node -e 'const fs=require("fs");const c=JSON.parse(fs.readFileSync("wrangler-worker.jsonc","utf8"));c.name=process.argv[1];delete c.routes;fs.writeFileSync("wrangler-preview.jsonc",JSON.stringify(c,null,2))' "$PREVIEW_NAME"
+          # Same Worker settings as production (assets.run_worker_first included), under its own name, without routes or older files.
+          node -e 'const fs=require("fs");const c=JSON.parse(fs.readFileSync("wrangler-worker.jsonc","utf8"));c.name=process.argv[1];delete c.routes;delete c.services;fs.writeFileSync("wrangler-preview.jsonc",JSON.stringify(c,null,2))' "$PREVIEW_NAME"
           echo "PREVIEW_NAME=$PREVIEW_NAME" >> $GITHUB_ENV
 
       - name: Deploy preview to Cloudflare Workers

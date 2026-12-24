@@ -6,29 +6,16 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "not_found_handling": "404-page",
     "run_worker_first": [
-      "/docs*",
-      "/model-reviews*",
-      "/story*",
-      "/why*",
-      "/what-is-an-agent-harness*",
-      "/essays*",
-      "/lab/what-is-agent-experience*",
-      "/lab/give-your-agent-a-home*",
-      "/lab/build-ai-agent-from-scratch*",
-      "/og/*.png",
-      "/og/og-ouro-hx.*",
-      "/sitemap.xml",
-      "/ouro-hx*",
-      "/anyhoo*",
-      "/butler/install.sh",
       "/desk",
       "/desk/",
       "/desk/index.html",
       "/desk/index.md"
     ]
   },
+  "services": [
+    { "binding": "FILES", "service": "ouroboros-website-files" }
+  ],
   "routes": [
     {
       "pattern": "ouroboros.bot/*",
