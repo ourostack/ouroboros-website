@@ -30,10 +30,13 @@ test("a script or style of another version is served from the files Worker while
   assert.deepEqual([old.status, await old.text()], [200, 'old']);
   const gone = await get('/_astro/gone.css', env);
   assert.deepEqual([gone.status, gone.headers.get('cache-control')], [404, 'no-store'], 'a missing file is never remembered');
+  const same = await get('/_astro/new.css', { ASSETS: { fetch: async () => new Response(null, { status: 304 }) } });
+  assert.match(same.headers.get('cache-control'), /immutable/, 'an unchanged file stays remembered');
   assert.equal((await get('/_astro/old.css', { ASSETS: env.ASSETS })).status, 404, 'a preview has no files Worker');
   const deploy = read('.github/workflows/deploy.yml');
   assert.deepEqual(config.services, [{ binding: 'FILES', service: JSON.parse(read('wrangler-files.jsonc')).name }]);
-  assert.ok(deploy.indexOf('wrangler-files.jsonc') > 0 && deploy.indexOf('wrangler-files.jsonc') < deploy.indexOf('wrangler-worker.jsonc'), 'the files are live before the site that needs them');
+  const steps = ['cache/restore@', 'restore-keys: files-', 'cp -R dist/_astro files/', 'cache/save@', 'wrangler-files.jsonc', 'wrangler-worker.jsonc'].map((step) => deploy.indexOf(step));
+  assert.ok(steps[0] > 0 && steps.every((at, i) => !i || at > steps[i - 1]), 'older files are restored, added to, saved and live before the site that needs them');
 });
 
 test('an unknown address gets the custom 404 page', async () => {

@@ -24,7 +24,7 @@ export default {
     headers.set('X-Worker', 'ouroboros');
     headers.set('Strict-Transport-Security', hsts);
 
-    if (!response.ok) headers.set('Cache-Control', 'no-store');
+    if (response.status >= 400) headers.set('Cache-Control', 'no-store');
     // Hashed assets (JS/CSS with content hashes) — cache aggressively
     else if (path.match(/\/_astro\//)) {
       headers.set('Cache-Control', 'public, max-age=31536000, immutable');

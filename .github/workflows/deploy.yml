@@ -84,16 +84,22 @@ jobs:
       - run: npx astro build
         if: steps.head.outputs.current == 'true'
 
-      # The last 30 days' scripts and styles, live before the site that needs them (#990): while a deploy spreads, and on
-      # a page left open, a page can ask for another version's (src/worker/index.ts). Without the cache, only this one's.
-      - uses: actions/cache@v4
+      # Recent versions' scripts and styles, live before the site that needs them (#990): while a deploy spreads, and on a
+      # page left open, a page can ask for another version's (src/worker/index.ts). The newest 2,000 files are kept, and
+      # saved before the site deploys, so a deploy that fails later loses none. Without the cache, only this version's.
+      - uses: actions/cache/restore@v4
         if: steps.head.outputs.current == 'true'
         with:
           path: files
           key: files-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: files-
-      - run: mkdir -p files && cp -R dist/_astro files/ && find files -type f -mtime +30 -delete
+      - run: mkdir -p files && cp -R dist/_astro files/ && cd files/_astro && find . -type f -printf '%T@ %p\n' | sort -rn | tail -n +2001 | cut -d' ' -f2- | xargs -r rm --
         if: steps.head.outputs.current == 'true'
+      - uses: actions/cache/save@v4
+        if: steps.head.outputs.current == 'true'
+        with:
+          path: files
+          key: files-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Deploy the files Worker
         if: steps.head.outputs.current == 'true'
         uses: cloudflare/wrangler-action@v3
