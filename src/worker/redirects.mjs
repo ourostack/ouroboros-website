@@ -21,6 +21,8 @@ const moved = [
   // Anyhoo's site is ourostack/anyhoo's docs/, on GitHub Pages. The app and its listing link here, so a repository
   // rename can't break them (Pages addresses don't redirect).
   [/^\/anyhoo(\/.*)?$/, 'https://ourostack.github.io/anyhoo$1'],
+  // Drift Remote's site is ourostack/drift's docs/, kept the same way.
+  [/^\/drift(\/.*)?$/, 'https://ourostack.github.io/drift$1'],
 ]
 
 // Addresses people are given to keep, whose target moves: a 302, so no browser remembers today's target.

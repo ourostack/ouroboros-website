@@ -302,6 +302,10 @@ test('old URLs redirect to their new homes and published posts keep theirs', asy
   // Anyhoo's pages keep this address whatever its repository is called.
   for (const p of ['/', '/privacy/', '/support/']) assert.equal(redirectFor(`/anyhoo${p}`), `https://ourostack.github.io/anyhoo${p}`);
   assert.equal(redirectFor('/anyhoo'), 'https://ourostack.github.io/anyhoo/');
+  // So do Drift Remote's.
+  for (const p of ['/', '/privacy/', '/support/']) assert.equal(redirectFor(`/drift${p}`), `https://ourostack.github.io/drift${p}`);
+  assert.equal(redirectFor('/drift'), 'https://ourostack.github.io/drift/');
+  assert.equal(redirectFor('/drifting/'), null);
   assert.ok(!fs.existsSync(path.join(distDir, 'ouro-hx')), 'ouro-hx/ is still built, so its static page would answer before the redirect');
 });
 
