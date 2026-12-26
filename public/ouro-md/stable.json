@@ -2,10 +2,10 @@
   "appName": "Ouro MD",
   "subtitle": "The Markdown App",
   "channel": "stable",
-  "version": "0.9.182",
-  "releaseTag": "v0.9.182",
-  "releaseURL": "https://github.com/ourostack/ouro-md/releases/tag/v0.9.182",
-  "publishedAt": "2026-12-26T10:23:29Z",
+  "version": "0.9.183",
+  "releaseTag": "v0.9.183",
+  "releaseURL": "https://github.com/ourostack/ouro-md/releases/tag/v0.9.183",
+  "publishedAt": "2026-12-26T18:00:15Z",
   "bundleIdentifier": "bot.ouro.md",
   "minimumMacOS": "15.0",
   "signingMode": "developer-id",
@@ -15,24 +15,24 @@
       "url": "https://ouroboros.bot/ouro-md-install.sh"
     },
     "zip": {
-      "name": "Ouro-MD-0.9.182.zip",
-      "url": "https://github.com/ourostack/ouro-md/releases/download/v0.9.182/Ouro-MD-0.9.182.zip",
-      "bytes": 10562189,
-      "sha256": "eb8cec24e91e5be462fb180cf4a331e90c9bb433173a245c670aba25cf28d90c",
+      "name": "Ouro-MD-0.9.183.zip",
+      "url": "https://github.com/ourostack/ouro-md/releases/download/v0.9.183/Ouro-MD-0.9.183.zip",
+      "bytes": 10562185,
+      "sha256": "95bb6af3c82986fe00e3e71f28e15b265185c686ead5d61209845d4800372f04",
       "role": "auto-update"
     },
     "dmg": {
-      "name": "Ouro-MD-0.9.182.dmg",
-      "url": "https://github.com/ourostack/ouro-md/releases/download/v0.9.182/Ouro-MD-0.9.182.dmg",
-      "bytes": 13293919,
-      "sha256": "9857cbdbefe7f84af73bb5d4564aa95ad184a46234545b4086b17e7efe2d0c11",
+      "name": "Ouro-MD-0.9.183.dmg",
+      "url": "https://github.com/ourostack/ouro-md/releases/download/v0.9.183/Ouro-MD-0.9.183.dmg",
+      "bytes": 13182291,
+      "sha256": "42917bd4d4803de3439fa465511b3a0252eae0fff25be27492dcfeb1f4034693",
       "role": "interactive-install"
     },
     "manifest": {
-      "name": "Ouro-MD-0.9.182.manifest.json",
-      "url": "https://github.com/ourostack/ouro-md/releases/download/v0.9.182/Ouro-MD-0.9.182.manifest.json",
+      "name": "Ouro-MD-0.9.183.manifest.json",
+      "url": "https://github.com/ourostack/ouro-md/releases/download/v0.9.183/Ouro-MD-0.9.183.manifest.json",
       "bytes": 813,
-      "sha256": "2d30dc37a8e61f904368ee1d03e58e57527f7f67623e787f5ef09c829273bd9e",
+      "sha256": "c1dcd546fb84e757a873107f77c7b432412b8f52490e7778b09421124ae3d443",
       "role": "metadata"
     }
   }
