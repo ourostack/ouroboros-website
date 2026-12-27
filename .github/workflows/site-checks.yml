@@ -58,6 +58,13 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  # A fetch from GitHub that connects and then goes silent gives up after 30 seconds, so actions/checkout fetches again
+  # instead of hanging until the job's time limit. One stuck while still connecting isn't covered (git has no limit for it).
+  # tests/stalled-checkout.test.mjs checks this.
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 30
+
 jobs:
   tests:
     name: tests and brand audit
