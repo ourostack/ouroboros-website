@@ -3,7 +3,7 @@ export type { Budgets, CheckOptions, CheckResult, Finding, FreezeCdp, Gate, Imag
 
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
-import { appendFile, copyFile, mkdir, mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
+import { appendFile, copyFile, mkdir, mkdtemp, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -37,6 +37,7 @@ import { findEyeIssues, findIconIssues, toggleMoved, togglePlace, toggleStill, w
 import { findFirstRunIssues, listenForPresses, type FirstRunOptions } from "./first-run-check.ts";
 import { quietPipes, runCli, defineCli, defineCommand, parse, toArgv, type Cli, type CommandDef, type FlagSpec, type Input, BASE_EXIT_CODES, defineExitCodes, FINDINGS_EXIT_CODE, DEFAULT_OUTCOME_EXITS, outcome, type Outcome, AxError, commandLine, didYouMean, isAxError } from "./run.kit.mts";
 import { findWrapIssues, readHeroArt, type HeroArt } from "./wrap-check.ts";
+import { holdLastWords } from "./hold-words.ts";
 import { repositoryIssues, repositoryOf, type RepositoryIssue } from "./repository-check.ts";
 
 // A capture that has not returned by then fails by name, so one surface cannot hold a page.
@@ -50,6 +51,7 @@ const PAINT_CAPTURE_MS = 10_000;
 //        [--themes light,dark] [--before <old report.json>] [--config ouro-check.json] [--no-axe]
 //        [--no-measured] [--engine chromium|webkit|wkwebview] [--ready-event <name>] [--shard k/n] [--images-report <file.json>] [--handoff]
 //   node scripts/ouro/check/check.ts watch <url | built folder>… [--watch <folder>…] [--every <seconds>] [--times <n>] [--sizes WxH,…] [--themes light,dark]
+//   node scripts/ouro/check/check.ts hold-words <built folder | file.html>…
 //   node scripts/ouro/check/check.ts merge <out folder>… [--out <folder>] [--config ouro-check.json] [--images-report <file.json>] [--handoff]
 //
 // Exits as every Ouro tool does (EXIT): 0 ok, 1 error (the check could not run), 2 usage, 3 findings. Playwright comes
@@ -270,6 +272,11 @@ interface CheckOptions {
   /** Downloads the browser when Playwright lacks it; without it, a missing browser stops the check. */
   install?: () => Promise<void>;
   readyTimeout?: number;
+  /**
+   * How long in milliseconds a page nobody pressed is open, at one size and theme, before the last look for a modal that
+   * opened by itself. The check command gives STAY_MS, though not when it watches; without it, the last look comes when the other checks end.
+   */
+  stay?: number;
   /** The time in milliseconds a page may take at a size and theme before it fails by name. */
   pageDeadline?: number;
   /** How many painted surfaces one tab judges before a page is split into slices in tabs of their own. */
@@ -514,7 +521,7 @@ const HINTS: Record<string, string> = {
   "empty-modal": "put the content in the dialog (what it opens for), or show a Spinner or Skeleton with a name while it loads; if there is nothing to show, don't open it, or say why in words that explain, with a way forward",
   "opens-unasked": "open it from the control that asks for it, and put the words on the page at the moment a person would ask; where the page's own address names the dialog, opt it out with data-ouro-allow and say so in data-ouro-allow-why",
   "signed-out-empty": "signed out, replace the empty state with the way in: say the person is signed out and offer Sign in",
-  "lone-word": "wrap it with text-wrap: pretty (balance for a heading or centred text), or keep a short phrase together",
+  "lone-word": "balance a heading or centred text (text-wrap: balance); in prose, hold the last two words together with a no-break space, as Ouro HX's text does and `ouro-check hold-words <folder>` does for a folder of HTML, since Chromium's text-wrap: pretty leaves a long word alone",
   "tall-heading": "say it in fewer words, or draw it a step smaller on this screen",
   "one-word-line": "balance it (text-wrap: balance), and give it the column's full width",
   "hard-break": "take out the <br> or the block-level line spans, and let text-wrap: balance break it",
@@ -854,6 +861,9 @@ export const watchFreeze = <T,>(work: Promise<T>, ticks: () => number, limit: nu
 // One page's whole check, at one size and theme. A page that never finishes fails here, named, rather than holding the job to its own timeout.
 // Twice the slowest page with the paint scan in slices (run 48019545280, probe/paint-slices): about 87 s for one size and theme of /docs/message/, so 175 s.
 const PAGE_DEADLINE_MS = 175_000;
+// How long the check command keeps each page nobody pressed open before its last look for a modal nobody asked for: a small page is otherwise
+// checked in a second or two, and left before slow data arrives. It costs a small page this once, not at every size.
+const STAY_MS = 5_000;
 /** Where the painted-corner scans last said they were, by page, size, theme and slice, for a page deadline to report. */
 const paintMarks = new Map<string, string>();
 /** The count of marks set per slice, which the host compares between polls. */
@@ -1291,7 +1301,7 @@ function coverageOf(shots: Shot[], pages: number, sizes: number, themes: number)
 const HIDE_CORNER_SHAPE = `const supports = CSS.supports.bind(CSS); CSS.supports = (...query) => !/corner-shape/.test(query.join(" ")) && supports(...query);`;
 
 async function check(options: CheckOptions): Promise<CheckResult> {
-  const { out, chromium, engine = "chromium", executablePath, install, sizes = SIZES, themes = ["light", "dark"], shard = [1, 1], before = [], config = {}, axe = false, measured = true, readyEvents = [], readyTimeout = 15000, pageDeadline = PAGE_DEADLINE_MS, paintSlice = PAINT_SLICE, frozenAfter = 30_000, log = console.log, fetch: ask = fetch, calibration = RUNNER_CALIBRATION } = options;
+  const { out, chromium, engine = "chromium", executablePath, install, sizes = SIZES, themes = ["light", "dark"], shard = [1, 1], before = [], config = {}, axe = false, measured = true, readyEvents = [], readyTimeout = 15000, stay = 0, pageDeadline = PAGE_DEADLINE_MS, paintSlice = PAINT_SLICE, frozenAfter = 30_000, log = console.log, fetch: ask = fetch, calibration = RUNNER_CALIBRATION } = options;
   const budgets: Budgets = { ...BUDGETS, ...config.budgets };
   const repeats = config.pressRepeat ?? PRESS_REPEAT;
   const { list: opened, close } = await targetsOf(options.targets, options.pages);
@@ -1764,17 +1774,26 @@ async function check(options: CheckOptions): Promise<CheckResult> {
     const issues: PageIssue[] = [];
     const findFirstRun = (found: string[] = []) => page.evaluate(findFirstRunIssues, { ...config.firstRun, nothingPressed: !pressedIn.has(page), found });
     // opens-unasked again, for what opened by itself since the rules read the page, as when data arrives.
+    // A page that has since reloaded or gone elsewhere, as one that redirects does, is not the one the rules read, and is
+    // not judged: where it went is a page of its own.
+    let loadedAt: unknown;
+    const stillHere = async () => (await page.evaluate("performance.timeOrigin")) === loadedAt;
     const openedSince = async () => {
       if (stopped(target, failed)) return;
-      // One still fading in is judged once it is drawn.
-      await settle(page);
-      const made = issues.filter(({ rule }) => rule === "opens-unasked").map(({ ref }) => ref);
-      const late = (await findFirstRun(made)).filter((issue) => issue.rule === "opens-unasked" && !issues.some(({ rule, element }) => rule === issue.rule && element === issue.element));
-      const refs = late.map(({ ref }) => ref);
-      const hidden = new Set([...(await page.evaluate(behindModal, refs)), ...(await page.evaluate(veiled, refs))]);
-      for (const issue of late.filter(({ ref }) => !hidden.has(ref))) {
-        issues.push(issue);
-        await record(page, target, issue, width, height, theme);
+      try {
+        // One still fading in is judged once it is drawn.
+        await settle(page);
+        const made = issues.filter(({ rule }) => rule === "opens-unasked").map(({ ref }) => ref);
+        const late = (await findFirstRun(made)).filter((issue) => issue.rule === "opens-unasked" && !issues.some(({ rule, element }) => rule === issue.rule && element === issue.element));
+        const refs = late.map(({ ref }) => ref);
+        const hidden = new Set([...(await page.evaluate(behindModal, refs)), ...(await page.evaluate(veiled, refs))]);
+        if (!(await stillHere())) return;
+        for (const issue of late.filter(({ ref }) => !hidden.has(ref))) {
+          issues.push(issue);
+          await record(page, target, issue, width, height, theme);
+        }
+      } catch (problem) {
+        if (await stillHere()) throw problem;
       }
     };
     // Counted once a rule here, whether or not it finds anything, so scanned.rules says what ran even when
@@ -1937,6 +1956,7 @@ async function check(options: CheckOptions): Promise<CheckResult> {
         shown.push(issue);
       }
       shown.push(...(await findFirstRun()));
+      loadedAt = await page.evaluate("performance.timeOrigin");
       shown.push(...(await page.evaluate(findEyeIssues, {})));
       // Last, as it scrolls the window to each linked card to hit-test it, and puts the scroll back.
       shown.push(...(await page.evaluate(findDeadZones)));
@@ -2008,7 +2028,10 @@ async function check(options: CheckOptions): Promise<CheckResult> {
       } finally {
         await own.close();
       }
-      // The walk ran in a tab of its own while this page sat untouched: one last look at it.
+    }
+    // The walk ran in a tab of its own while this page sat untouched: one last look at it, once it has been open a while.
+    if (inpAt === `${width}x${height} ${theme}`) {
+      if (!stopped(target, failed) && !pressedIn.has(page)) await page.waitForTimeout(Math.max(0, stay - (Date.now() - (loadedAt as number))));
       await openedSince();
     }
     const count = issues.length + pressed + walked + paintFound;
@@ -2837,7 +2860,7 @@ async function runCheck(context: Env, cli: Cli, cmd: CommandDef, input: Input, j
         log,
       };
       if (args.watching) return await watchChecks(args, options, log);
-      result = await check(options);
+      result = await check({ ...options, stay: STAY_MS });
       if (!result.pages.length && args.shard[1] === 1)
         throw refusal("no-pages", "check", `No pages to check in ${args.targets.join(", ")}${args.pages === undefined ? "" : ` matching ${args.pages}`}`, null);
     }
@@ -2904,6 +2927,44 @@ async function runRepository(context: Env, cli: Cli, cmd: CommandDef, input: Inp
   return outcome({ action: cmd.name, state: gated ? "needs-human" : "done", summary: lines.join("\n") });
 }
 
+// The hold-words command: writes a no-break space between the last two words of each block of text in a folder's HTML, for
+// pages no component draws. It says how many it held in how many files; a second run holds none.
+async function runHoldWords(context: Env, cli: Cli, cmd: CommandDef, input: Input): Promise<Outcome> {
+  const files = new Set<string>();
+  for (const target of input["target"] as string[]) {
+    const path = resolve(context.cwd, target);
+    const found = await stat(path).catch(() => null);
+    if (!found) throw refusal("not-a-target", target, "is not a folder or a file", `name a folder of HTML: ${commandLine([cli.name, cmd.name, "<folder>"])}`);
+    if (found.isFile()) files.add(path);
+    else
+      for (const entry of await readdir(path, { recursive: true, withFileTypes: true })) {
+        const file = join(entry.parentPath, entry.name);
+        if (entry.isFile() && file.endsWith(".html") && !/(^|[/\\])(node_modules|\.git)[/\\]/.test(relative(path, file))) files.add(file);
+      }
+  }
+  // A page in another encoding would lose the characters UTF-8 can't read, so it is left alone and named.
+  const utf8 = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true });
+  const unread: string[] = [];
+  let held = 0;
+  let changed = 0;
+  for (const file of files) {
+    let html: string;
+    try {
+      html = utf8.decode(await readFile(file));
+    } catch {
+      unread.push(relative(context.cwd, file));
+      continue;
+    }
+    const next = holdLastWords(html);
+    if (next === html) continue;
+    await writeFile(file, next);
+    changed++;
+    held += next.split("&nbsp;").length - html.split("&nbsp;").length;
+  }
+  const left = unread.length ? ` Left alone, not UTF-8: ${unread.join(", ")}.` : "";
+  return outcome({ action: cmd.name, state: "done", summary: `Held the last two words together in ${held} block(s) of ${changed} file(s), of ${files.size} read.${left}` });
+}
+
 // Watch: the fast rules and the config's decisions, headless, again and again; each run prints only the findings it
 // opened and closed. The pictures of a run go to a scratch folder that is removed, so the person's windows are never touched.
 async function watchChecks(args: Args, options: CheckOptions, log: (line: string) => void): Promise<Outcome> {
@@ -2964,13 +3025,22 @@ function checkTool(context: Env): Cli {
     output: "each finding with its fix; an outcome: state needs-human when gated findings remain (exit 3), else done",
     run: (input) => runRepository(context, cli, repositoryCommand, input),
   });
+  const holdWordsCommand: CommandDef<Outcome> = defineCommand<Outcome>({
+    name: "hold-words",
+    summary: "Writes a no-break space between the last two words of each paragraph, list item, caption and quote in a folder's HTML, so none ends on one word alone.",
+    effect: "private",
+    examples: ["ouro-check hold-words public"],
+    args: [{ name: "target", description: "A folder of HTML, or an .html file, to change in place. Not for pages React hydrates: Ouro HX's text does it there.", required: true, rest: "list", missing: "Name a folder of HTML." }],
+    output: "an outcome: state done; its summary counts the blocks and files changed",
+    run: (input) => runHoldWords(context, cli, holdWordsCommand, input),
+  });
   const cli: Cli = defineCli({
     name: "ouro-check",
     about: ABOUT,
     exits: defineExitCodes([...BASE_EXIT_CODES, FINDINGS_EXIT_CODE]),
     outcomeExits: { ...DEFAULT_OUTCOME_EXITS, "needs-human": "findings" },
     command: checkCommand,
-    commands: [mergeCommand, watchCommand, repositoryCommand],
+    commands: [mergeCommand, watchCommand, repositoryCommand, holdWordsCommand],
   });
   return cli;
 }
