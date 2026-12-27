@@ -19,7 +19,9 @@ import { labelFor } from './readiness.mjs'
 export const v2State = labelFor('harness').label.toLowerCase()
 export const v2Meaning = 'Our own agents run on it every day and you can go back a release if one breaks something, but commands and settings may still change, and a message to or from a busy agent can arrive late or get lost.'
 
-export const v2Install = 'https://github.com/ourostack/ouroboros#install-v2'
+// The README gets this section when ourostack/ouroboros#4200 merges. Until then this is that
+// pull request's copy; afterwards, go back to https://github.com/ourostack/ouroboros#install-v2.
+export const v2Install = 'https://github.com/ourostack/ouroboros/blob/53120a592/README.md#install-v2'
 // Newest first. A link to one release goes stale within a day.
 export const v2Releases = 'https://github.com/ourostack/ouroboros/releases?q=%22Ouroboros+v2%22&expanded=true'
 
