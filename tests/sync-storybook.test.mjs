@@ -97,7 +97,12 @@ test('a local brand folder needs --commit, and without it the sync stops before 
   assert.equal(fs.existsSync(pin), false);
 });
 
-test('sync-brand.yml reads ourostack/.github with the run\'s own token, not the token limited to this repository', () => {
+test('sync-brand.yml reads ourostack/.github with the run\'s own token, and proposes and merges as the app', () => {
   const wf = fs.readFileSync(path.join(root, '.github/workflows/sync-brand.yml'), 'utf8');
   assert.match(wf, /- run: node scripts\/sync-storybook\.mjs --from-github main\n\s+env:\n\s+GH_TOKEN: \$\{\{ github\.token \}\}/);
+  // The app can't read or start runs, so only the wait for site-checks uses the run's own token.
+  const token = (name) => wf.split(`- name: ${name}\n`)[1].match(/GH_TOKEN: \$\{\{ (\S+) \}\}/)[1];
+  assert.equal(token('Open the pull request'), 'steps.app.outputs.token');
+  assert.equal(token('Wait for site-checks on it'), 'github.token');
+  assert.equal(token('Merge it'), 'steps.app.outputs.token');
 });

@@ -4,7 +4,8 @@
 // It answers --json and --jq as gh does (jq -r over the fields asked for), and it reads and
 // deletes branches on the git remote "origin" of its working directory, as GitHub would.
 // Set "autoMerge" in the state to "refuse" (an error, auto-merge stays off) or
-// "refuse-but-on" (an error, though auto-merge turned on all the same).
+// "refuse-but-on" (an error, though auto-merge turned on all the same), and "spent" to true
+// to refuse every call as GitHub does once the hourly allowance is used up.
 import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 
@@ -41,6 +42,7 @@ const print = (value) => {
 };
 const find = () => state.prs.find((pr) => String(pr.number) === selector) ?? fail(`no pull request found for ${selector}`);
 
+if (state.spent) fail('GraphQL: API rate limit already exceeded for installation ID 1.');
 if (group !== 'pr') fail(`fake gh does not know: gh ${argv.join(' ')}`);
 switch (command) {
   case 'list': {
