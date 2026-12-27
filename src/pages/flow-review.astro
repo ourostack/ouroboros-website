@@ -7,7 +7,7 @@ import { Button } from '../components/ouro/button/button'
 
 // flow-review: every claim is sourced from ourostack/flow-review (its README and the bakery demo in examples/).
 // The pictures are one real run of that demo, a made-up page. The demo runs from a checkout because the bakery's
-// flow serves its page by a path in that repository. The install line is the README's own: it takes the newest release, so it needs no edit per release.
+// flow serves its page by a path in that repository. The install line is the README's own and takes the newest release.
 const title = 'flow-review: see what your users see before you merge | Ouro'
 const description = 'Plays your flows in the browsers, sizes, and themes you list, measures each screen with fixed checks, and gives you a cropped picture of each failure.'
 const link = 'text-scale underline underline-offset-4 decoration-scale/40 hover:text-glow hover:decoration-current hover:decoration-2 transition-colors'
@@ -21,7 +21,7 @@ const here = [
   ['Every cell of the matrix', 'Each flow runs at the viewports and themes you list, with and without reduced motion, and on Chromium, WebKit, and Edge when you name them with --engine. Every finding names the cell it came from.'],
   ['Fixed checks', 'Accessibility with axe, keyboard and focus, contrast, target size, overflow, dead space, repeated sentences, layout shift, and jank. Where a check has a threshold, you set it once, and a run measures the same way every time.'],
   ['Findings an agent can read', 'One JSON report, with a small cropped picture of each failure and the failing box drawn in red. A person opens the picture; an agent reads the file.'],
-  ['The filmstrip', 'With --filmstrip it photographs the page every 100 ms through a transition and for a second after it settles, and flags content that moves after the page looked done.'],
+  ['The filmstrip', 'With --filmstrip it captures the page frame by frame through a transition and for a second after it settles, and flags content that moves after the page looked done.'],
   ['Shards and merges', 'Splits a big matrix across CI jobs, balances them by recorded time, and merges the reports. For flows that gate, a shard that never ran fails the merge instead of passing quietly.'],
   ['A GitHub Action', 'The same run in CI, with the install done for you.'],
 ]
@@ -58,7 +58,7 @@ const here = [
       <h3 class="does-name mt-10">The faint line</h3>
       <p class="mt-4 text-lg text-mist leading-relaxed">The contrast check measured the “Sold out for today” text at 1.82:1, where it needs 4.5:1, and kept a crop of the page with the culprit boxed in red.</p>
       <h3 class="does-name mt-10">The hop</h3>
-      <p class="mt-4 text-lg text-mist leading-relaxed">A screenshot taken after the animation shows a tidy page. The filmstrip photographs it every 100 ms, and three of its frames show the hop: the page before the click, the basket still settling in, and the page at +547 ms, where the note below the basket has dropped 44 px.</p>
+      <p class="mt-4 text-lg text-mist leading-relaxed">A screenshot taken after the animation shows a tidy page. The filmstrip captures it frame by frame, and three of its frames show the hop: the page before the click, the basket still settling in, and the page at +547 ms, where the note below the basket has dropped 44 px.</p>
       <ol class="hop mt-6">
         <li><figure><div class="product-media media-shot shot-light-only"><img src="/images/workshop/hop-1-before.png" width="780" height="640" loading="lazy" decoding="async" alt="The bakery page before the click: the Ember rye row, then the note “Collect at the blue door on Wick Lane.”" /></div><figcaption class="night-caption"><span class="caption-note">Before the click</span> <span>The note sits under the menu.</span></figcaption></figure></li>
         <li><figure><div class="product-media media-shot shot-light-only"><img src="/images/workshop/hop-2-sliding.png" width="780" height="640" loading="lazy" decoding="async" alt="At +246 ms the basket has appeared above the note and is still fading in" /></div><figcaption class="night-caption"><span class="caption-note">+246 ms</span> <span>The basket is still settling in.</span></figcaption></figure></li>
