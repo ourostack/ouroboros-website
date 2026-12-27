@@ -18,11 +18,10 @@ const moved = [
   [/^\/sitemap\.xml$/, '/sitemap-index.xml'],
   // Ouro HX's page joined the Ouro UI site, its one home for HX, UI and AX (Ari, 2026-11-07: "let's unify").
   [/^\/ouro-hx(?:\/(?:index\.html)?)?$/, 'https://ui.ouroboros.bot/'],
-  // Anyhoo's site is ourostack/anyhoo's docs/, on GitHub Pages. The app and its listing link here, so a repository
-  // rename can't break them (Pages addresses don't redirect).
-  [/^\/anyhoo(\/.*)?$/, 'https://ourostack.github.io/anyhoo$1'],
-  // Drift Remote's site is ourostack/drift's docs/, kept the same way.
-  [/^\/drift(\/.*)?$/, 'https://ourostack.github.io/drift$1'],
+  // Anyhoo and Drift Remote are Ari's own apps, so their pages are on mendelow.me (Ari, 2026-12-27). Older versions of the
+  // apps and their App Store listings link here, so these stay.
+  [/^\/anyhoo(\/.*)?$/, 'https://mendelow.me/anyhoo$1'],
+  [/^\/drift(\/.*)?$/, 'https://mendelow.me/drift$1'],
 ]
 
 // Addresses people are given to keep, whose target moves: a 302, so no browser remembers today's target.
