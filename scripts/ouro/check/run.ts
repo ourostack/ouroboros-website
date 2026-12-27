@@ -34,7 +34,7 @@ import { waitForChange, watchLoop } from "./watch.ts";
 import { findInteractionIssues } from "./interaction-check.ts";
 import { findDeadZones, markReveals, movedSince, revealLayout } from "./reach-check.ts";
 import { findEyeIssues, findIconIssues, toggleMoved, togglePlace, toggleStill, watchToggle } from "./eye-check.ts";
-import { findFirstRunIssues, type FirstRunOptions } from "./first-run-check.ts";
+import { findFirstRunIssues, listenForPresses, type FirstRunOptions } from "./first-run-check.ts";
 import { quietPipes, runCli, defineCli, defineCommand, parse, toArgv, type Cli, type CommandDef, type FlagSpec, type Input, BASE_EXIT_CODES, defineExitCodes, FINDINGS_EXIT_CODE, DEFAULT_OUTCOME_EXITS, outcome, type Outcome, AxError, commandLine, didYouMean, isAxError } from "./run.kit.mts";
 import { findWrapIssues, readHeroArt, type HeroArt } from "./wrap-check.ts";
 import { repositoryIssues, repositoryOf, type RepositoryIssue } from "./repository-check.ts";
@@ -235,7 +235,7 @@ interface Gate {
   states?: Record<string, Record<string, string[]>>;
   // The app's own words for the first-run rules, as regular expressions' sources read without case: a control that signs
   // in, words that say there is nothing, and words that name progress. Each replaces Ouro's default.
-  firstRun?: Pick<FirstRunOptions, "signIn" | "empty" | "progress">;
+  firstRun?: Pick<FirstRunOptions, "signIn" | "empty" | "progress" | "putAway">;
   // The sessions a person runs after the check: each a task to give them, the question that tells whether they got
   // there, and what to watch for. handoff.md lists them beside what the check measured.
   usability?: UsabilitySession[];
@@ -1362,10 +1362,14 @@ async function check(options: CheckOptions): Promise<CheckResult> {
     if (shot) earlier.set(f.closeUp, shot);
   }
 
+  // The tabs somebody clicked, tapped or pressed a key in, as the browser itself reports it (listenForPresses).
+  const pressedIn = new WeakSet<Page>();
   // Pages are checked with reduced motion, so a screenshot holds still; the walk moves as most people see a page.
   const contextFor = async (width: number, height: number, theme: string, motion: "reduce" | "no-preference" = "reduce") => {
     const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: dprAt(width), colorScheme: theme as "light" | "dark", reducedMotion: motion });
     await context.addInitScript(listenForReady, ["ouro:ready", ...readyEvents]);
+    await context.exposeBinding("__ouroPress", ({ page }) => void pressedIn.add(page));
+    await context.addInitScript(listenForPresses);
     if (engine === "wkwebview") await context.addInitScript(HIDE_CORNER_SHAPE);
     if (measured) {
       await context.addInitScript(listenForMeasures);
@@ -1758,6 +1762,21 @@ async function check(options: CheckOptions): Promise<CheckResult> {
     };
     const { failed, ready } = await reach(page, target);
     const issues: PageIssue[] = [];
+    const findFirstRun = (found: string[] = []) => page.evaluate(findFirstRunIssues, { ...config.firstRun, nothingPressed: !pressedIn.has(page), found });
+    // opens-unasked again, for what opened by itself since the rules read the page, as when data arrives.
+    const openedSince = async () => {
+      if (stopped(target, failed)) return;
+      // One still fading in is judged once it is drawn.
+      await settle(page);
+      const made = issues.filter(({ rule }) => rule === "opens-unasked").map(({ ref }) => ref);
+      const late = (await findFirstRun(made)).filter((issue) => issue.rule === "opens-unasked" && !issues.some(({ rule, element }) => rule === issue.rule && element === issue.element));
+      const refs = late.map(({ ref }) => ref);
+      const hidden = new Set([...(await page.evaluate(behindModal, refs)), ...(await page.evaluate(veiled, refs))]);
+      for (const issue of late.filter(({ ref }) => !hidden.has(ref))) {
+        issues.push(issue);
+        await record(page, target, issue, width, height, theme);
+      }
+    };
     // Counted once a rule here, whether or not it finds anything, so scanned.rules says what ran even when
     // scanned.rules * 0 findings looks like an empty report: the always-run rules below, plus the loading budgets
     // (when measured), axe (at its sizes) and off-theme/fragment-focus (at inp's size and theme).
@@ -1917,7 +1936,7 @@ async function check(options: CheckOptions): Promise<CheckResult> {
         panelsSeen.add(JSON.stringify([target.site, target.page, width, height, theme, issue.rule, issue.element]));
         shown.push(issue);
       }
-      shown.push(...(await page.evaluate(findFirstRunIssues, { ...config.firstRun, nothingPressed: !target.steps?.length })));
+      shown.push(...(await findFirstRun()));
       shown.push(...(await page.evaluate(findEyeIssues, {})));
       // Last, as it scrolls the window to each linked card to hit-test it, and puts the scroll back.
       shown.push(...(await page.evaluate(findDeadZones)));
@@ -1970,6 +1989,8 @@ async function check(options: CheckOptions): Promise<CheckResult> {
       pressed += await recordHeard(stage, transitHeard);
       await moving.close();
     }
+    // Before the check opens this page's popups below, since nothing is judged after a press.
+    await openedSince();
     let walked = 0;
     // On the page as checked, after its picture: what a press opens there is judged, then put away.
     if (measured && !failed && config.walk !== false && panelsAt === `${width}x${height} ${theme}` && panelsAt !== inpAt) {
@@ -1987,6 +2008,8 @@ async function check(options: CheckOptions): Promise<CheckResult> {
       } finally {
         await own.close();
       }
+      // The walk ran in a tab of its own while this page sat untouched: one last look at it.
+      await openedSince();
     }
     const count = issues.length + pressed + walked + paintFound;
     log(`${count ? "✗" : "✓"} ${`${width}×${height}`.padEnd(9)} ${theme.padEnd(5)} ${pageOf(target)}${count ? `: ${count}` : ""}`);
@@ -2718,8 +2741,8 @@ function configProblem({ press, pressRepeat, pageWeights, pressAll, pressLimit, 
       return false;
     }
   };
-  if (firstRun !== undefined && !(named(firstRun) && Object.entries(firstRun).every(([key, source]) => ["signIn", "empty", "progress"].includes(key) && pattern(source))))
-    return '"firstRun" takes signIn, empty and progress, each a regular expression\'s source, such as {"signIn": "^(sign in|log in)\\\\b", "empty": "nothing new|all caught up"}.';
+  if (firstRun !== undefined && !(named(firstRun) && Object.entries(firstRun).every(([key, source]) => ["signIn", "empty", "progress", "putAway"].includes(key) && pattern(source))))
+    return '"firstRun" takes signIn, empty, progress and putAway, each a regular expression\'s source, such as {"signIn": "^(sign in|log in)\\\\b", "empty": "nothing new|all caught up"}.';
   const text = (value: unknown) => typeof value === "string" && value.trim() !== "";
   if (usability !== undefined && !(Array.isArray(usability) && usability.every((u) => named(u) && text(u.task) && text(u.outcome) && text(u.observe) && (u.page === undefined || text(u.page)))))
     return '"usability" takes sessions, each with a task, the outcome question to ask afterwards and what to observe, such as [{"task": "Book an appointment", "outcome": "What appointment do you have now?", "observe": "Where they hesitate before the confirm button"}].';
