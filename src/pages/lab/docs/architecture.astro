@@ -2,7 +2,7 @@
 import DocsPageShell from '../../../components/DocsPageShell.astro'
 import PromptCard from '../../../components/PromptCard.astro'
 import { ogPathFor } from '../../../data/og'
-import { v2Release } from '../../../data/ouroboros-v2.mjs'
+import { v2State, v2Releases } from '../../../data/ouroboros-v2.mjs'
 
 const link = 'text-scale underline underline-offset-2 hover:text-glow transition-colors'
 const rfc = 'https://github.com/ourostack/ouroboros/blob/main/docs/rfc/0001-ouroboros-v2-rust-engine.md'
@@ -34,7 +34,7 @@ const v2Layers = [
   <div class="space-y-6">
     <h2 class="heading-sub">Two engines, one bundle</h2>
     <p class="text-sm text-mist leading-relaxed">
-      <code class="model-code">npx ouro.bot@latest</code> runs the v1 TypeScript runtime (<code class="model-code">src/arc</code>, <code class="model-code">src/heart</code>, <code class="model-code">src/mind</code>, <code class="model-code">src/repertoire</code>, <code class="model-code">src/senses</code>, <code class="model-code">src/nerves</code>). The v2 Rust engine under <code class="model-code">engine/</code> carries the same body into 22 crates in an acyclic graph, with <code class="model-code">unsafe_code</code> forbidden, and <code class="model-code">ouro-v2</code> runs it on existing <code class="model-code">.ouro</code> bundles. Its newest alpha is <a href={v2Release.url} class={link}><code class="model-code">{v2Release.tag}</code></a>.
+      v1 is the TypeScript runtime (<code class="model-code">src/arc</code>, <code class="model-code">src/heart</code>, <code class="model-code">src/mind</code>, <code class="model-code">src/repertoire</code>, <code class="model-code">src/senses</code>, <code class="model-code">src/nerves</code>). The v2 Rust engine under <code class="model-code">engine/</code> carries the same body into 22 crates in an acyclic graph, with <code class="model-code">unsafe_code</code> forbidden, and <code class="model-code">ouro-v2</code> runs it on existing <code class="model-code">.ouro</code> bundles. It's in {v2State}, and it's <a href={v2Releases} class={link}>released on GitHub</a>.
     </p>
     <dl class="grid gap-6 sm:grid-cols-2">
       {v2Layers.map(([name, body]) => (

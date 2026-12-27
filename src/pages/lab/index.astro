@@ -8,7 +8,7 @@ import modelReviews from '../../data/model-reviews.json'
 import { ogPathFor, pageOg } from '../../data/og'
 import { labelFor } from '../../data/readiness.mjs'
 import { getModelReviewClaims } from '../../lib/model-review-claims.mjs'
-import { v2Release, v2Stats } from '../../data/ouroboros-v2.mjs'
+import { v2State, v2Meaning, v2Install, v2Stats } from '../../data/ouroboros-v2.mjs'
 
 const reviews = modelReviews.reviews
 const { winner, claimSentence, heroLead, allChose } = getModelReviewClaims(modelReviews)
@@ -34,7 +34,7 @@ const pieces = [
   ['/blog/give-your-agent-a-home', 'Essay'],
   ['/blog/build-ai-agent-from-scratch', 'Tutorial'],
   ['/lab/model-reviews', 'Experimental'],
-  ['/lab/docs', 'Experimental'],
+  ['/lab/docs', harness.label],
   ['/blog/ouroboros-v2', 'Field note'],
 ].map(([route, kind]) => ({ href: `${route}/`, kind, title: pageOg[route].title, summary: pageOg[route].subtitle }))
 ---
@@ -176,7 +176,7 @@ const pieces = [
         Now rebuilt <span class="t-ph text-scale">in Rust.</span>
       </h2>
       <p class="mt-6 text-lg md:text-xl text-mist leading-relaxed">
-        <code class="model-code">ouro-v2</code> runs the same <code class="model-code">.ouro</code> bundles on a Rust engine, with memory in SQLite, every shell command in the operating system's own sandbox, and seven senses, from iMessage to the GitHub Copilot app. In its newest alpha, <a href={v2Release.url} class={link}><code class="model-code">{v2Release.tag}</code></a>, the agent checks what it owes you before every reply, counts a reminder done only once it's sent, and says through <code class="model-code">ouro-v2 doctor</code> when something is stuck.
+        <code class="model-code">ouro-v2</code> runs the same <code class="model-code">.ouro</code> bundles on a Rust engine, with memory in SQLite, every shell command in the operating system's own sandbox, and seven senses, from iMessage to the GitHub Copilot app. The agent checks what it owes you before every reply, counts a reminder done only once it's sent, and says through <code class="model-code">ouro-v2 doctor</code> when something is stuck.
       </p>
 
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 mt-10">
@@ -190,7 +190,7 @@ const pieces = [
       </div>
 
       <p class="mt-8 text-sm md:text-base text-mist leading-relaxed">
-        <code class="model-code">npx ouro.bot@latest</code> still installs the v1 harness. <code class="model-code">ouro-v2</code> ships as GitHub pre-releases for macOS, Linux, and Windows.
+        <strong class="text-bone font-medium">v2 is in {v2State}.</strong> {v2Meaning} New here? <a href={v2Install} class={link}>Install v2</a>. v1 is for agents already running on it.
       </p>
 
       <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
@@ -198,7 +198,7 @@ const pieces = [
           Read the v2 overview
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
         </a>
-        <a href="/lab/docs/getting-started/#try-v2" class={`hit whitespace-nowrap text-sm ${link}`}>Try v2&nbsp;&rarr;</a>
+        <a href="/lab/docs/getting-started/" class={`hit whitespace-nowrap text-sm ${link}`}>Get started&nbsp;&rarr;</a>
         <a href="/lab/docs/architecture/" class={`hit whitespace-nowrap text-sm ${link}`}>Architecture&nbsp;&rarr;</a>
       </div>
     </div>

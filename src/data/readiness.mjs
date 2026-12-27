@@ -7,6 +7,7 @@
 
 export const allowedLabels = {
   'Alpha': 'tag-alpha',
+  'Beta': 'tag-alpha',
   'Use today': 'tag-today',
   'Experimental': 'tag-exp',
   'Not open yet': 'tag-closed',
@@ -31,7 +32,7 @@ export const readiness = [
   { id: 'friends', name: 'Friends', label: 'Experimental', detail: 'On npm, and used by Ouroboros every day' },
   { id: 'butler', name: 'Butler', label: 'Alpha', detail: 'Installs on Unraid 7.2 or newer with one script' },
   { id: 'housesitter', name: 'housesitter', label: 'Experimental', detail: 'Unlocked FileVault on a real Mac mini, hands-off' },
-  { id: 'harness', name: 'The Ouroboros harness', label: 'Experimental', detail: 'Our Agent Experience lab' },
+  { id: 'harness', name: 'The Ouroboros harness', label: 'Beta', detail: 'Our Agent Experience lab' },
   { id: 'factory', name: 'The factory', label: 'Under construction', detail: 'Dashboard and method in development' },
 ]
 
