@@ -58,7 +58,7 @@ const rfc = `${repo}/blob/main/docs/rfc/0001-ouroboros-v2-rust-engine.md`
 
 <h2>Whose commands <span class="t-ph">run in a sandbox</span></h2>
 
-<p>When you or your family ask, the agent's shell commands run as they would in your own terminal, with no sandbox. Everyone else's run in the operating system's own sandbox: Seatbelt on macOS, <a href="https://docs.kernel.org/userspace-api/landlock.html">Landlock</a> with seccomp on Linux, AppContainer on Windows. Canaries check at startup that the walls hold, and when a guarantee is missing, the command doesn't run. Friend-trust turns get the workspace and no network, and a tool that needs sign-off waits for an approval bound to its exact arguments.</p>
+<p>When the agent knows it's you or your family asking, its shell commands run as they would in your own terminal, with no sandbox. Everyone else's run in the operating system's own sandbox: Seatbelt on macOS, <a href="https://docs.kernel.org/userspace-api/landlock.html">Landlock</a> with seccomp on Linux. On native Windows, which has no sandbox yet, they're refused. Canaries check at startup that the walls hold, and when a guarantee is missing, the command doesn't run. A friend's commands get no network and can't read the agent's private files, and a tool that needs sign-off waits for an approval bound to its exact arguments.</p>
 
 <h2>How each release <span class="t-ph">is tested</span></h2>
 
