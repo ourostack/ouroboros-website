@@ -157,6 +157,27 @@ test('a newer release moves the same branch and pull request, and turns auto-mer
   assert.ok(merges[1].includes('--auto'));
 });
 
+test('a run stopped by a spent allowance after its push is finished by the next one, title and auto-merge included', () => {
+  const repo = remote();
+  ok(hourly(repo, '1.0.1'));
+  const number = JSON.parse(fs.readFileSync(repo.state, 'utf8')).prs[0].number;
+
+  const stopped = hourly(repo, '1.0.2', { spent: true });
+  assert.notEqual(stopped.status, 0);
+  const pushed = head(repo, BRANCH);
+  assert.equal(versionAt(repo, pushed), '1.0.2');
+
+  const next = hourly(repo, '1.0.2', { spent: false });
+  ok(next);
+  assert.equal(head(repo, BRANCH), pushed, 'the branch already holds the release');
+  const [pr] = open(next);
+  assert.equal(pr.number, number);
+  assert.equal(pr.title, 'Point the Ouro MD download at v1.0.2');
+  assert.match(pr.body, /v1\.0\.2/);
+  assert.equal(pr.autoMergeRequest.commitHeadline, `Point the Ouro MD download at v1.0.2 (#${number})`);
+  assert.equal(pr.autoMergeRequest.expectedHeadOid, pushed);
+});
+
 test('when main moved on, the branch is rebuilt on top of it and auto-merge is tied to the new head', () => {
   const repo = remote();
   ok(hourly(repo, '1.0.1'));
@@ -217,12 +238,12 @@ test('the script makes every gh call through gh_retry and parses as bash', () =>
   execFileSync('bash', ['-n', script]);
 });
 
-test('refresh-ouromd-release.yml proposes with BRAND_SYNC_TOKEN, reads the release with its own token, and dispatches nothing', () => {
+test('refresh-ouromd-release.yml proposes as the app, reads the release with its own token, and dispatches nothing', () => {
   const wf = workflow();
   // A pull request the workflow's own token opens gets no checks main's ruleset counts.
-  assert.match(wf, /- uses: actions\/checkout@v4\n\s+with:\n\s+ref: main\n\s+token: \$\{\{ secrets\.BRAND_SYNC_TOKEN \}\}/);
-  assert.match(wf, /run: bash scripts\/ouromd-refresh-pr\.sh\n\s+env:\n\s+GH_TOKEN: \$\{\{ secrets\.BRAND_SYNC_TOKEN \}\}/);
-  // BRAND_SYNC_TOKEN is limited to this repository; Ouro MD's release is read with the run's own token.
+  assert.match(wf, /- uses: actions\/checkout@v4\n\s+with:\n\s+ref: main\n\s+token: \$\{\{ steps\.app\.outputs\.token \}\}/);
+  assert.match(wf, /run: bash scripts\/ouromd-refresh-pr\.sh\n\s+env:\n\s+GH_TOKEN: \$\{\{ steps\.app\.outputs\.token \}\}\n\s+GH_RETRY_RESET_WAIT: 3600\n/);
+  // The app's token is limited to this repository; Ouro MD's release is read with the run's own token.
   assert.match(wf, /- run: node scripts\/refresh-ouromd-release\.mjs\n\s+env:\n\s+GH_TOKEN: \$\{\{ github\.token \}\}/);
   assert.match(wf, /permissions:\n\s+contents: read\n/);
   // The pull request's own site-checks run is the one main requires, and the merge's push run deploys.

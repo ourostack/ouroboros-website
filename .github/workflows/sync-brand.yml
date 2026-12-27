@@ -7,10 +7,12 @@ name: Sync brand art
 # serves, this workflow opens a pull request with the new art and the new pin, runs site-checks
 # on it (which audits against the new pin), merges it when that passes, and runs site-checks
 # on main, which deploys.
-# It pushes, opens the pull request and merges as Ari's account (the BRAND_SYNC_TOKEN
-# secret, a token limited to this repository), not as github-actions[bot]: the bot's pull
-# request runs wait for a person's approval (action_required), which stalled every art merge.
-# A push made with that token starts site-checks on the pull request and on main by itself.
+# It pushes, opens the pull request and merges as the Ouro Merge Keeper GitHub App
+# (MERGE_KEEPER_PRIVATE_KEY), not as github-actions[bot]: the bot's pull request runs wait for
+# a person's approval (action_required), which stalled every art merge. A push made with the
+# app's token starts site-checks on the pull request and on main by itself. The app has its own
+# hourly API allowance; Ari's account, used before, shares one with every agent (#1058).
+# The app can't read or start workflow runs, so the wait for site-checks uses this run's own token.
 
 on:
   schedule:
@@ -18,8 +20,8 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
+  actions: write
 
 concurrency:
   group: sync-brand
@@ -31,25 +33,33 @@ env:
   # tests/stalled-checkout.test.mjs checks this.
   GIT_HTTP_LOW_SPEED_LIMIT: 1000
   GIT_HTTP_LOW_SPEED_TIME: 30
-  GH_TOKEN: ${{ secrets.BRAND_SYNC_TOKEN }}
 
 jobs:
   propose:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
+      - id: app
+        name: Sign in as the Ouro Merge Keeper app
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: Iv23lieT9cDMxqkJuA11 # Ouro Merge Keeper
+          private-key: ${{ secrets.MERGE_KEEPER_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
       - uses: actions/checkout@v4
         with:
           ref: main
-          token: ${{ secrets.BRAND_SYNC_TOKEN }}
+          token: ${{ steps.app.outputs.token }}
 
       - uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      # Reading ourostack/.github uses this run's own token, not BRAND_SYNC_TOKEN: that token is
-      # limited to this repository, and from 21:22Z on 2026-11-17 GitHub answered it 403 for
-      # ourostack/.github's main, so every sync failed before it read any art.
+      # Reading ourostack/.github uses this run's own token: the app's token is limited to this
+      # repository. With another token limited that way, GitHub answered 403 for ourostack/.github's
+      # main from 21:22Z on 2026-11-17, so every sync failed before it read any art.
       - run: node scripts/sync-storybook.mjs --from-github main
         env:
           GH_TOKEN: ${{ github.token }}
@@ -73,6 +83,8 @@ jobs:
       - name: Open the pull request
         id: pr
         if: steps.changes.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
         run: |
           source scripts/gh-retry.sh
           # The commit the sync just copied from, recorded in brand-pin.json; the audit checks against it.
@@ -96,6 +108,7 @@ jobs:
       - name: Wait for site-checks on it
         if: steps.changes.outputs.changed == 'true'
         env:
+          GH_TOKEN: ${{ github.token }}
           SHA: ${{ steps.pr.outputs.sha }}
           BRANCH: ${{ steps.pr.outputs.branch }}
         run: |
@@ -107,7 +120,7 @@ jobs:
             [ -n "$run" ] && break
             sleep 10
           done
-          # A push with this token normally starts site-checks by itself. When it did not, start it by hand
+          # A push with the app's token normally starts site-checks by itself. When it did not, start it by hand
           # rather than failing and leaving the pull request unchecked until a person looks.
           if [ -z "$run" ]; then
             echo "::warning::site-checks didn't start on $SHA; starting it."
@@ -133,6 +146,7 @@ jobs:
       - name: Merge it
         if: steps.changes.outputs.changed == 'true'
         env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
           BRANCH: ${{ steps.pr.outputs.branch }}
           SHA: ${{ steps.pr.outputs.sha }}
         run: |

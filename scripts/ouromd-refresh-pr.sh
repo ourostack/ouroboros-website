@@ -3,12 +3,13 @@
 # ouromd-refresh/latest, with auto-merge on, so it merges when its site-checks pass.
 # .github/workflows/refresh-ouromd-release.yml runs it in a checkout of main right after
 # scripts/refresh-ouromd-release.mjs rewrote the file. The checkout's git credentials and GH_TOKEN are
-# both BRAND_SYNC_TOKEN's; the workflow says why it isn't the workflow's own token.
+# both the Ouro Merge Keeper app's; the workflow says why it isn't the workflow's own token.
 #
 #   - main already names the newest release: an open refresh pull request is closed and its branch deleted.
 #   - Otherwise the change is committed on top of main and force-pushed to the branch, unless the branch
 #     already holds that exact tree: pushing it again would only restart the pull request's checks.
-#     The pull request is opened, or retitled for a newer release, so releases never pile up as
+#     The pull request is opened, or retitled when it names another release (a newer one came, or an
+#     earlier run stopped after its push), so releases never pile up as
 #     separate pull requests. Auto-merge goes on with the title as the squash subject, and after a
 #     push it goes off and on again, so it names the new head and title.
 #
@@ -62,7 +63,7 @@ number=$(open_pr)
 if [ -z "$number" ]; then
   url=$(gh_retry gh pr create --base main --head "$branch" --title "$title" --body "$body")
   number=${url##*/}
-elif [ "$pushed" = true ]; then
+elif [ "$pushed" = true ] || [ "$(gh_retry gh pr view "$number" --json title --jq .title)" != "$title" ]; then
   gh_retry gh pr edit "$number" --title "$title" --body "$body" > /dev/null
 fi
 [[ "$number" =~ ^[0-9]+$ ]] || { echo "::error::No pull request number for $branch (got '$number')."; exit 1; }

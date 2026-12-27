@@ -57,6 +57,34 @@ test('a rate limit that never clears gives up after GH_RETRY_TRIES', () => {
   assert.equal(f.calls(), 4);
 });
 
+// A fake gh whose allowance is spent until `seconds` from now, and which says so when asked for its rate limit.
+function spentFor(seconds) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gh-spent-'));
+  const reset = Math.floor(Date.now() / 1000) + seconds;
+  const limits = JSON.stringify({ resources: { core: { remaining: 9, reset: reset + 9000 }, graphql: { remaining: 0, reset } } });
+  fs.writeFileSync(
+    path.join(dir, 'gh'),
+    `#!/bin/bash
+if [ "$1 $2" = "api rate_limit" ]; then echo '${limits}' | jq -r "$4"; exit; fi
+if [ "$(date +%s)" -lt ${reset} ]; then echo "GraphQL: API rate limit already exceeded for installation ID 1." >&2; exit 1; fi
+echo ok
+`,
+    { mode: 0o755 },
+  );
+  return dir;
+}
+
+test('a spent allowance is waited out until the reset GitHub reports, within GH_RETRY_RESET_WAIT', () => {
+  const waited = run(spentFor(3), { GH_RETRY_TRIES: '2', GH_RETRY_RESET_WAIT: '60' });
+  assert.equal(waited.status, 0, waited.stderr);
+  assert.equal(waited.stdout.trim(), 'ok');
+
+  const tooFar = run(spentFor(600), { GH_RETRY_TRIES: '2', GH_RETRY_RESET_WAIT: '60' });
+  assert.notEqual(tooFar.status, 0);
+  const unasked = run(spentFor(600), { GH_RETRY_TRIES: '2' });
+  assert.notEqual(unasked.status, 0);
+});
+
 test('sync-brand.yml makes every gh call through gh_retry', () => {
   const yml = fs.readFileSync(path.join(root, '.github/workflows/sync-brand.yml'), 'utf8');
   const bare = yml.split('\n').filter((l) => /(^|[\s$(|])gh (api|pr|run|workflow)\b/.test(l) && !/gh_retry gh /.test(l) && !/^\s*#/.test(l));
