@@ -19,7 +19,7 @@ const harness = labelFor('harness')
   intro="Setup is a conversation. The serpent guide walks you through provider setup, naming, and personality — you just answer its questions."
 >
   <section class="space-y-4" aria-label="Install Ouroboros">
-    <p class="text-sm text-mist leading-relaxed">You'll need <a href="https://nodejs.org/en/download/" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">Node.js 22.12 or newer</a>. If you're new here, <a href={v2Install} class="text-scale underline underline-offset-2 hover:text-glow transition-colors">install Ouroboros v2</a> first, on a Mac, on Linux, or inside WSL2 on Windows. The command below then hatches your agent on it.</p>
+    <p class="text-sm text-mist leading-relaxed">You'll need <a href="https://nodejs.org/en/download/" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">Node.js 22.12 or newer</a>. If you're new here, <a href={v2Install} class="text-scale underline underline-offset-2 hover:text-glow transition-colors">install Ouroboros v2</a> first, on a Mac, on Linux, or inside WSL2 on Windows. On Linux and in WSL2 you also need an unlocked keyring, or your agent won't start; the install steps show how to get one. The command below then hatches your agent on it.</p>
     <PromptCard label="Open Terminal" prompt="npx ouro.bot" />
   </section>
 

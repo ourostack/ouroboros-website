@@ -56,9 +56,9 @@ const rfc = `${repo}/blob/main/docs/rfc/0001-ouroboros-v2-rust-engine.md`
 
 <p>The same agent answers in the terminal through <code class="model-code">ouro-v2 chat</code>, in the GitHub Copilot app over AHP 1.0 with replies streaming in, in editors that speak ACP through <code class="model-code">ouro-v2 acp-serve</code>, and in Copilot CLI, Claude Code, and Codex through <code class="model-code">ouro-v2 mcp-serve</code>. The native Mac and Windows companions build from source and find the running daemon on their own, with nothing to paste.</p>
 
-<h2>Every shell command <span class="t-ph">runs in a sandbox</span></h2>
+<h2>Whose commands <span class="t-ph">run in a sandbox</span></h2>
 
-<p>Every shell command runs in the operating system's own sandbox: Seatbelt on macOS, <a href="https://docs.kernel.org/userspace-api/landlock.html">Landlock</a> with seccomp on Linux, AppContainer on Windows. Canaries check at startup that the walls hold, and when a guarantee is missing, the command doesn't run. On a Mac, the owner can open more of the machine to Family-trust turns with <code class="model-code">shell.ownerExecution</code>: seeing running processes, running Homebrew tools by name, or using the login Keychain. Friend-trust turns get the workspace and no network, and a tool that needs sign-off waits for an approval bound to its exact arguments.</p>
+<p>When you or your family ask, the agent's shell commands run as they would in your own terminal, with no sandbox. Everyone else's run in the operating system's own sandbox: Seatbelt on macOS, <a href="https://docs.kernel.org/userspace-api/landlock.html">Landlock</a> with seccomp on Linux, AppContainer on Windows. Canaries check at startup that the walls hold, and when a guarantee is missing, the command doesn't run. Friend-trust turns get the workspace and no network, and a tool that needs sign-off waits for an approval bound to its exact arguments.</p>
 
 <h2>How each release <span class="t-ph">is tested</span></h2>
 
