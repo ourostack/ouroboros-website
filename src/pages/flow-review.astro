@@ -6,15 +6,15 @@ import { labelFor, entry } from '../data/readiness.mjs'
 import { Button } from '../components/ouro/button/button'
 
 // flow-review: every claim is sourced from ourostack/flow-review (its README and the bakery demo in examples/).
-// The pictures are one real run of that demo, a made-up page. Filmstrip capture is on main and not yet in a tagged release,
-// so the demo runs from a checkout; the install line below is the tagged release.
+// The pictures are one real run of that demo, a made-up page. The demo runs from a checkout because the bakery's
+// flow serves its page by a path in that repository. The install line is the README's own: it takes the newest release, so it needs no edit per release.
 const title = 'flow-review: see what your users see before you merge | Ouro'
 const description = 'Plays your flows in the browsers, sizes, and themes you list, measures each screen with fixed checks, and gives you a cropped picture of each failure.'
 const link = 'text-scale underline underline-offset-4 decoration-scale/40 hover:text-glow hover:decoration-current hover:decoration-2 transition-colors'
 const status = labelFor('flow-review')
 const statusDetail = entry('flow-review').detail
 const repo = 'https://github.com/ourostack/flow-review'
-const tryIt = 'npm install --save-dev github:ourostack/flow-review#v0.6.3 && npx playwright install --only-shell chromium\nnpx flow-review run'
+const tryIt = 'npm install --save-dev --allow-git=root github:ourostack/flow-review#semver:0.x && npx playwright install --only-shell chromium\nnpx flow-review run'
 const demo = 'git clone https://github.com/ourostack/flow-review && cd flow-review\nnpm ci && npx playwright install --only-shell chromium\nnode bin/flow-review.mjs run examples/lantern-bakery/order.flow.json --filmstrip'
 
 const here = [
@@ -42,7 +42,7 @@ const here = [
   <section class="px-6 md:px-12 lg:px-16 py-12 md:py-16 border-t border-canopy/20" aria-labelledby="here-heading">
     <div class="max-w-6xl mx-auto">
       <h2 id="here-heading" class="heading-section">What it does <span class="text-scale">today</span></h2>
-      <p class="mt-6 text-lg text-mist leading-relaxed">Everything here is merged on main. The filmstrip is not in a tagged release yet, so it runs from a checkout.</p>
+      <p class="mt-6 text-lg text-mist leading-relaxed">Everything here is in the latest release.</p>
       <ul class="does">
         {here.map(([name, body]) => (
           <li><h3 class="does-name">{name}</h3><p>{body}</p></li>
