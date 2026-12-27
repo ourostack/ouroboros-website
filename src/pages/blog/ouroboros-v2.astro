@@ -1,7 +1,7 @@
 ---
 import BlogPost from '../../layouts/BlogPost.astro'
 import { Button } from '../../components/ouro/button/button'
-import { v2Release, v2Stats, v2Commands } from '../../data/ouroboros-v2.mjs'
+import { v2State, v2Meaning, v2Install, v2Stats, v2Commands } from '../../data/ouroboros-v2.mjs'
 // Field note on the Ouroboros v2 Rust engine (ourostack/ouroboros main: engine/,
 // docs/architecture/rust-v2-architecture.md, docs/rfc/0001-ouroboros-v2-rust-engine.md,
 // docs/migrations/v1-to-v2-cutover.md and engine/tools/lived-in/). The release and
@@ -12,12 +12,11 @@ const cutover = `${repo}/blob/main/docs/migrations/v1-to-v2-cutover.md`
 const livedIn = `${repo}/blob/main/engine/tools/lived-in/README.md`
 const engineDir = `${repo}/tree/main/engine`
 const rfc = `${repo}/blob/main/docs/rfc/0001-ouroboros-v2-rust-engine.md`
-const npm = 'https://www.npmjs.com/package/@ouro.bot/cli'
 ---
 
 <BlogPost>
   <Fragment slot="title"><span class="t-clause"><span class="t-ph">Ouroboros v2:</span></span> <span class="t-clause"><span class="t-ph">the Rust engine</span></span></Fragment>
-  <Fragment slot="lede">Ouroboros, rebuilt in Rust for the same agents, now in alpha as <code class="font-mono text-scale text-sm">{v2Release.tag}</code>. It starts in 18&nbsp;ms, idles in 14.4&nbsp;MB, and has to live through a rehearsed week before any release ships.</Fragment>
+  <Fragment slot="lede">Ouroboros, rebuilt in Rust for the same agents, now in {v2State}. It starts in {v2Stats[0].value}, idles in {v2Stats[1].value}, and has to live through a rehearsed week before any release ships.</Fragment>
 
 <p>The TypeScript runtime proved the idea: an agent in a portable <code class="model-code">.ouro</code> bundle that reaches you on many channels, asks before consequential actions, and trades signed messages with other agents. It also grew to 281.4k lines of Node, and memory overhead, sprawling single files, unpinned plugins, and context trimmed before anything in it was saved began to fight daily reliability.</p>
 
@@ -37,7 +36,7 @@ const npm = 'https://www.npmjs.com/package/@ouro.bot/cli'
 
 <p>To make it lighter, safer, and easier to install. The model does the thinking either way, so Rust won't make it think faster. What changes is everything around the model: <a href={rfc} class={link}>our plan for v2</a> asked for a single binary whose core needs no Node, a daemon that idles under 35&nbsp;MB, and shell commands held in the operating system's own sandbox.</p>
 
-<p>OpenAI <a href="https://github.com/openai/codex/discussions/1174" class={link}>gave much the same reasons</a> for moving Codex CLI from TypeScript to Rust: no Node to install, native sandboxing, less memory. If none of those hurt you today, stay on Node.</p>
+<p>OpenAI <a href="https://github.com/openai/codex/discussions/1174" class={link}>gave much the same reasons</a> for moving Codex CLI from TypeScript to Rust: no Node to install, native sandboxing, less memory.</p>
 
 <h2>How it keeps <span class="t-ph">its promises</span></h2>
 
@@ -73,9 +72,11 @@ const npm = 'https://www.npmjs.com/package/@ouro.bot/cli'
 
 <h2>Try Ouroboros v2</h2>
 
-<p><strong>v1 keeps working as-is.</strong> <code class="model-code">npx ouro.bot@latest</code> still installs <a href={npm} class={link}><code class="model-code">@ouro.bot/cli</code></a> on Node 22 and doesn't switch to the Rust binary on its own.</p>
+<p><strong>v2 is in {v2State}.</strong> {v2Meaning} If you're new, <a href={v2Install} class={link}>install v2</a>, and <code class="model-code">npx ouro.bot@latest</code> hatches your first agent on it.</p>
 
-<p>To try v2 on an agent, stop v1 first: the <a href={cutover} class={link}>v1-to-v2 cutover runbook</a> shows how, and how to go back. Then download <code class="model-code">ouro-v2</code> for macOS, Linux, or Windows from <a href={v2Release.url} class={link}><code class="model-code">{v2Release.tag}</code></a> (with checksums), put it on your <code class="model-code">PATH</code>, and run it from inside the agent's bundle. The binaries aren't notarized, so on a Mac a browser download needs <code class="model-code">xattr -dr com.apple.quarantine</code> on the unpacked folder first.</p>
+<p>v1 is for agents already running on it, and it doesn't switch to the Rust binary on its own.</p>
+
+<p>To move an agent from v1, stop v1 first: the <a href={cutover} class={link}>v1-to-v2 cutover runbook</a> shows how, and how to go back. Then install v2 and run these from inside the agent's bundle.</p>
 
 <div class="not-prose my-6">
   <pre id="v2-migrate-cmds" class="agent-text">{v2Commands}</pre>

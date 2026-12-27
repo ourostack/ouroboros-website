@@ -274,7 +274,7 @@ export const pageOg: Record<string, OgEntry> = {
   // ── Docs sub-pages ──
   '/lab/docs/getting-started': {
     title: 'Get started with Ouroboros in 3 minutes.',
-    subtitle: 'Run one command. The serpent guide handles the rest.',
+    subtitle: 'Install v2 and run one command. The serpent guide handles the rest.',
     tag: 'Operator guide',
   },
   '/lab/docs/bundles-and-psyche': {

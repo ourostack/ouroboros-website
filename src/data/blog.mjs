@@ -29,11 +29,11 @@ export const posts = [
   {
     route: '/blog/ouroboros-v2/',
     title: 'Ouroboros v2: the Rust engine',
-    description: 'Ouroboros, rebuilt in Rust for the same agents. In alpha, it checks what it owes you before every reply and rehearses a week of its life before each release.',
+    description: 'Ouroboros, rebuilt in Rust for the same agents. It checks what it owes you before every reply and rehearses a week of its life before each release.',
     author: ARI,
     eyebrow: 'Field note',
     published: '2026-12-08',
-    updated: '2026-12-22',
+    updated: '2026-12-27',
     keywords: ['Ouroboros v2', 'Rust agent engine', 'AI agent harness', 'personal agent memory', 'prompt caching', 'OS sandbox', 'lived-in release gate', 'AHP 1.0', 'MCP', 'ACP'],
   },
   {

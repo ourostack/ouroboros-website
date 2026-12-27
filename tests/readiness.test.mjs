@@ -5,7 +5,7 @@ import test from 'node:test';
 import { readiness, allowedLabels } from '../src/data/readiness.mjs';
 import { readDist, textOf, hrefsOf, listHtmlFiles, distDir, distExists, withoutNavs } from './support/dist.mjs';
 
-const allowed = ['Alpha', 'Use today', 'Experimental', 'Not open yet', 'Under construction', 'Coming soon'];
+const allowed = ['Alpha', 'Beta', 'Use today', 'Experimental', 'Not open yet', 'Under construction', 'Coming soon'];
 
 test('Desk readiness: Copilot CLI tested daily, OpenClaw and Codex experimental', async () => {
   const { entry } = await import('../src/data/readiness.mjs');

@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { posts } from '../src/data/blog.mjs';
+import { labelFor } from '../src/data/readiness.mjs';
 import { readDist, textOf, hrefsOf, distExists, listHtmlFiles, distDir, loadDenyList } from './support/dist.mjs';
 
 // Copy deck round 2 (2026-10-11): "Story" leaves the nav, and "Try it" joins it.
@@ -877,7 +878,8 @@ test('the harness setup guide says what setup asks for before the command runs',
   const facts = html.match(/<dl\b[^>]*data-setup-facts[\s\S]*?<\/dl>/);
   assert.ok(facts, 'Missing the setup facts strip');
   const text = textOf(facts[0]);
-  for (const fact of [/Experimental/, /Anthropic/, /GitHub Copilot/, /0\.1\.0 alpha/, /Release notes/, /Architecture/]) assert.match(text, fact);
+  assert.ok(text.includes(labelFor('harness').label), 'The facts do not say what state the harness is in');
+  for (const fact of [/Anthropic/, /GitHub Copilot/, /0\.1\.0 alpha/, /Release notes/, /Architecture/]) assert.match(text, fact);
   assert.ok(hrefsOf(facts[0]).includes('/lab/docs/architecture/'));
 });
 

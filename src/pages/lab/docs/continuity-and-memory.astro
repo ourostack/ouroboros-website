@@ -2,7 +2,6 @@
 import DocsPageShell from '../../../components/DocsPageShell.astro'
 import PromptCard from '../../../components/PromptCard.astro'
 import { ogPathFor } from '../../../data/og'
-import { v2Release } from '../../../data/ouroboros-v2.mjs'
 ---
 
 <DocsPageShell
@@ -21,7 +20,7 @@ import { v2Release } from '../../../data/ouroboros-v2.mjs'
   <div class="space-y-4">
     <h2 class="heading-sub">In the v2 Rust engine</h2>
     <p class="text-sm text-mist leading-relaxed">
-      In <a href={v2Release.url} class="text-scale underline underline-offset-2 hover:text-glow transition-colors"><code class="model-code">{v2Release.tag}</code></a>, memory lives in SQLite on the machine (<code class="model-code">state/ouro.db</code>). Each turn opens with one line on the person and what the agent owes them; <code class="model-code">recall_memory</code> searches the rest when the agent asks. When a conversation outgrows the model's window, the oldest messages drop off and nothing is summarized, so the agent writes down what should last as it goes. A reminder counts as done only once it's sent. <a href="/blog/ouroboros-v2/" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">Read the v2 overview&nbsp;&rarr;</a>
+      In v2, memory lives in SQLite on the machine (<code class="model-code">state/ouro.db</code>). Each turn opens with one line on the person and what the agent owes them; <code class="model-code">recall_memory</code> searches the rest when the agent asks. When a conversation outgrows the model's window, the oldest messages drop off and nothing is summarized, so the agent writes down what should last as it goes. A reminder counts as done only once it's sent. <a href="/blog/ouroboros-v2/" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">Read the v2 overview&nbsp;&rarr;</a>
     </p>
   </div>
 
