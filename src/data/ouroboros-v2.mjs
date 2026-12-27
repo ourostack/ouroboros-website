@@ -3,7 +3,7 @@
 //
 // The state's word is the harness's label in readiness.mjs, and what it means is the
 // block between the v2-state markers in ourostack/ouroboros's README.md, which every v2
-// release page also opens with. When v2 leaves beta, change those two, and v2Meaning here.
+// release page also opens with. When v2 leaves beta, change those two, and v2Meaning here; the tests read both from here.
 //
 // Sources for the numbers, all in ourostack/ouroboros at v2-2.0.7 (commit c1fcb4cab):
 // - its release run (52141508979) passed the strict lived-in gate (engine/tools/lived-in),

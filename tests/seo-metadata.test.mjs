@@ -97,7 +97,7 @@ test('start links lead directly to the setup guide', () => {
 test('setup guide provides prerequisites and a copyable command before the demo', () => {
   const html = readDistFile('lab/docs/getting-started/index.html');
   const text = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
-  assert.match(text, /Node\.js 22 or newer/);
+  assert.match(text, /Node\.js 22\.12 or newer/);
   assert.match(html, /href="https:\/\/nodejs\.org\/en\/download\/?"/);
   assert.match(html, /<button\b[^>]*data-prompt="npx ouro\.bot"[^>]*>/);
   assert.match(text, /Open Terminal/i);

@@ -4,6 +4,8 @@ import test from 'node:test';
 import { readDist, textOf, distDir, withoutNavs } from './support/dist.mjs';
 import { attributeTextsOf, shareCardTextsOf, sentencesOf, readBrief } from './support/surfaces.mjs';
 import { pageOg } from '../src/data/og.ts';
+import { labelFor } from '../src/data/readiness.mjs';
+import { v2Meaning } from '../src/data/ouroboros-v2.mjs';
 
 // Every published sentence stays, except the changes the copy decks and the root's
 // rulings allow (2026-10-11).
@@ -16,12 +18,17 @@ import { pageOg } from '../src/data/og.ts';
 // src/data/og.ts ("share card <route>"), and brief.md split into sentences.
 // published-sentence-changes.json lists each one that is allowed to go, why, and
 // the text that replaced it (null when the deck or a ruling removed it outright).
+// {harness} and {v2Meaning} there stand for the state v2 is in and what it means, so
+// changing the state needs no edit to the list.
 
 const fixture = (name) => JSON.parse(fs.readFileSync(new URL(`./fixtures/${name}`, import.meta.url), 'utf8'));
 // The site's Oxford commas (AGENTS.md, Writing voice) are punctuation, not a changed sentence.
 const plain = (text) => text.replace(/ ?,(?= (?:and|or)\b)/g, '');
 const snapshot = { ...fixture('published-sentences.json'), ...fixture('published-attributes.json') };
-const changes = fixture('published-sentence-changes.json');
+const changes = fixture('published-sentence-changes.json').map((change) => ({
+  ...change,
+  now: change.now?.replace('{harness}', () => labelFor('harness').label).replace('{v2Meaning}', () => v2Meaning) ?? null,
+}));
 
 const fileFor = (page) => (page === 'index' ? 'index.html' : page === '404' ? '404.html' : `${page}/index.html`);
 const shareCards = shareCardTextsOf(pageOg);
