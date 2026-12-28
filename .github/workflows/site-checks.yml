@@ -269,13 +269,12 @@ jobs:
     env:
       SHARDS: 8
     steps:
-      - name: Check out repository
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.client_payload.sha || '' }}
         id: checkout_4
         timeout-minutes: 1
         continue-on-error: true
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.client_payload.sha || '' }}
       - name: Check out repository (retry)
         if: ${{ !cancelled() && steps.checkout_4.outcome == 'failure' }}
         timeout-minutes: 1
