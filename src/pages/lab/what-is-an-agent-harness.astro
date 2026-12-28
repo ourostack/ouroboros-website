@@ -105,7 +105,7 @@ const tests = [
 
       <h2>How big is the loop?</h2>
 
-      <p>Small. In the engine behind Ouroboros v2, <a href={`${source}/engine/crates/ouro-core/src/turn.rs#L5654`}>the function that calls the model and feeds back the results</a> is 379 lines of code. The engine around it is about 133,000, leaving out tests, comments, and blank lines.</p>
+      <p>Small. In the engine behind Ouroboros v2-alpha.74, <a href={`${source}/engine/crates/ouro-core/src/turn.rs#L5654`}>the function that calls the model and feeds back the results</a> is 379 lines of code. The engine around it is about 133,000, leaving out tests, comments, and blank lines.</p>
 
       <p>More than 4,000 of those sit in the same file as the loop and do one job: once you’ve said yes to an action, keep it from being lost or done twice if the process dies halfway through.</p>
 
@@ -162,7 +162,7 @@ const tests = [
   <section class="px-6 md:px-12 lg:px-16 pb-24 md:pb-36 reveal">
     <div class="max-w-6xl mx-auto">
       <p class="text-sm text-mist leading-relaxed">
-        For what changed when I rebuilt mine, read <a href="/blog/ouroboros-v2/" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">the v2 post</a>. If you want to start using it, <a href="/lab/docs/getting-started/" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">the serpent guide takes three minutes</a>. That installs v1. V2, which the numbers here come from, is in alpha. Then there’s the computer it runs on: <a href="/blog/mac-mini-ai-agent/" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">how I keep an agent up all day on a Mac mini</a>.
+        For what changed when I rebuilt mine, read <a href="/blog/ouroboros-v2/" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">the v2 post</a>. If you want to start using it, <a href="/lab/docs/getting-started/" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">the serpent guide takes three minutes</a>. Then there’s the computer it runs on: <a href="/blog/mac-mini-ai-agent/" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">how I keep an agent up all day on a Mac mini</a>.
       </p>
     </div>
   </section>
