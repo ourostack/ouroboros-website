@@ -884,8 +884,7 @@ test('the harness setup guide says what setup asks for before the command runs',
   assert.ok(provider, 'Missing the provider prerequisite');
   const providerText = textOf(provider[0]);
   assert.match(providerText, /Model provider/);
-  assert.match(providerText, /GitHub Copilot/);
-  assert.match(providerText, /API key/);
+  for (const fact of [/Anthropic/, /MiniMax/, /Copilot/, /API key/]) assert.match(providerText, fact);
   assert.ok(provider.index < html.indexOf('data-prompt="npx ouro.bot"'), 'Provider access must appear before the command');
 
   const facts = html.match(/<dl\b[^>]*data-setup-facts[\s\S]*?<\/dl>/);

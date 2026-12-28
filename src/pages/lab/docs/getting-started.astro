@@ -21,7 +21,7 @@ const harness = labelFor('harness')
   <section class="space-y-4" aria-label="Install Ouroboros">
     <p class="text-sm text-mist leading-relaxed">You'll need <a href="https://nodejs.org/en/download/" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">Node.js 22.12 or newer</a>. If you're new here, <a href={v2Install} class="text-scale underline underline-offset-2 hover:text-glow transition-colors">install Ouroboros v2</a> first, on a Mac, on Linux, or inside WSL2 on Windows. On Linux and in WSL2 you also need an unlocked keyring, or your agent won't start. The install steps name the packages for Ubuntu.</p>
     <dl class="setup-facts" data-provider-prerequisite>
-      <div><dt>Model provider</dt><dd>Choose a supported provider and set up access before your first chat. You sign in or paste a key, and it's kept in your agent's own vault. GitHub Copilot uses GitHub sign-in; other providers may require an API key or other credentials.</dd></div>
+      <div><dt>Model provider</dt><dd>Have one of these ready: an Anthropic API key, a MiniMax API key, or a GitHub account with Copilot. Setup asks for it before your first chat, and it's kept in your agent's own vault.</dd></div>
     </dl>
     <PromptCard label="Open Terminal" prompt="npx ouro.bot" />
   </section>

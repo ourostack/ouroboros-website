@@ -106,13 +106,11 @@ test('setup guide puts provider access before the command and shows the real fir
   // Only the copyable command wears a frame; its label sits above it in the page type.
   assert.match(installSection, /<pre class="prompt-frame[^"]*"[^>]*>npx ouro\.bot<\/pre>/);
 
-  const providerFact = 'Choose a supported provider and set up access before your first chat.';
-  assert.equal((installSection.match(/Choose a supported provider and set up access before your first chat\./g) || []).length, 1);
+  const providerFact = 'Have one of these ready: an Anthropic API key, a MiniMax API key, or a GitHub account with Copilot.';
   assert.ok(installSection.indexOf('Node.js 22.12 or newer') < installSection.indexOf('data-provider-prerequisite'));
-  assert.ok(installSection.indexOf(providerFact) < installSection.indexOf('data-prompt="npx ouro.bot"'));
-  assert.match(installText, /GitHub Copilot uses GitHub sign-in/);
-  assert.match(installText, /You sign in or paste a key, and it's kept in your agent's own vault/);
-  assert.match(installText, /other providers may require an API key or other credentials/);
+  assert.ok(installSection.indexOf('data-provider-prerequisite') < installSection.indexOf('data-prompt="npx ouro.bot"'));
+  assert.ok(installText.includes(providerFact));
+  assert.match(installText, /kept in your agent's own vault/);
 
   const otherSetupFacts = html.match(/<dl\b[^>]*data-setup-facts[^>]*>[\s\S]*?<\/dl>/)?.[0];
   assert.ok(otherSetupFacts, 'Missing the other setup facts');
@@ -127,7 +125,7 @@ test('setup guide puts provider access before the command and shows the real fir
     const commandAt = demo.indexOf('npx ouro.bot');
     const menuAt = demo.indexOf('No agents are set up on this machine yet.');
     const selectionAt = demo.indexOf('Choose [1-4] or type a name: 1');
-    const providerAt = demo.indexOf('provider (anthropic/azure/minimax/openai-codex/github-copilot):');
+    const providerAt = demo.indexOf('provider (anthropic/minimax/github-copilot): anthropic');
     const keyAt = demo.indexOf('Anthropic API key: [input hidden]');
     const nameAt = demo.indexOf("What's your name?");
     assert.ok(commandAt < menuAt && menuAt < selectionAt, `Menu must follow the command and show the create selection on ${filePath}`);
