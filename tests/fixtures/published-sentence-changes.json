@@ -5912,8 +5912,8 @@
  {
   "page": "lab/docs/getting-started",
   "was": "Open Terminal Copy npx ouro.bot Status Experimental Expect breaking changes.",
-  "now": "Open Terminal Copy npx ouro.bot Status {harness} {v2Meaning}",
-  "why": "ourostack/ouroboros#4069 (2026-12-27): v2 is in beta, and a new person installs v2"
+  "now": "Run the command above when you're ready for a real one. Status {harness} {v2Meaning}",
+  "why": "ourostack/ouroboros#4069 (2026-12-27): v2 is in beta, and a new person installs v2; then ourostack/ouroboros#4343 (2026-12-28): the page says how to try it with no key, between the command and the facts"
  },
  {
   "page": "lab/docs/getting-started",
@@ -6016,5 +6016,11 @@
   "was": "We'll publish a full notice before it opens to anyone else.",
   "now": "We'll publish a full notice before Hosted Desk opens to anyone else.",
   "why": "Slugger, 2026-12-28 (ourostack/ouroboros-website#1065): the text is checked against the code and the live services, and a dated line replaces the draft badge"
+ },
+ {
+  "page": "lab/docs/getting-started",
+  "was": "You sign in or paste a key, and it's kept in your agent's own vault.",
+  "now": "GitHub Copilot signs you in. The others take an API key, which a ChatGPT or Claude plan doesn't include. Either is kept in your agent's own vault.",
+  "why": "ourostack/ouroboros#4341 (2026-12-28): the page says which providers need an API key, as setup does"
  }
 ]
