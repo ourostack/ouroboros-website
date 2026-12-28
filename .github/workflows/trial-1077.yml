@@ -1,0 +1,44 @@
+name: trial 1077
+on:
+  push:
+    branches: [arimendelow/ouroboros-website-1077]
+permissions:
+  contents: read
+jobs:
+  site-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo checks passed
+  stalled-early:
+    uses: ./.github/workflows/trial-1077-deploy.yml
+    with:
+      hang: true
+      deploys_again: true
+  stalled-deploy:
+    needs: [site-checks, stalled-early]
+    if: always() && needs.site-checks.result == 'success' && (needs.stalled-early.result != 'success' || needs.stalled-early.outputs.no_code == 'true')
+    uses: ./.github/workflows/trial-1077-deploy.yml
+    with:
+      hang: false
+  healthy-early:
+    uses: ./.github/workflows/trial-1077-deploy.yml
+    with:
+      hang: false
+      deploys_again: true
+  healthy-deploy:
+    needs: [site-checks, healthy-early]
+    if: always() && needs.site-checks.result == 'success' && (needs.healthy-early.result != 'success' || needs.healthy-early.outputs.no_code == 'true')
+    uses: ./.github/workflows/trial-1077-deploy.yml
+    with:
+      hang: false
+  laststalls-early:
+    uses: ./.github/workflows/trial-1077-deploy.yml
+    with:
+      hang: true
+      deploys_again: true
+  laststalls-deploy:
+    needs: [site-checks, laststalls-early]
+    if: always() && needs.site-checks.result == 'success' && (needs.laststalls-early.result != 'success' || needs.laststalls-early.outputs.no_code == 'true')
+    uses: ./.github/workflows/trial-1077-deploy.yml
+    with:
+      hang: true
