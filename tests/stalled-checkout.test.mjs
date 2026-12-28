@@ -42,7 +42,7 @@ function checkCheckoutRetries(name, text) {
     assert.match(first, /^        continue-on-error: true$/m, `${label} must allow a retry`);
     const retry = steps[++i] ?? '';
     assert.match(retry, /^        timeout-minutes: 1$/m, `${label} retry needs a one-minute limit`);
-    assert.ok(retry.includes(`if: \${{ !cancelled() && steps.${id}.outcome == 'failure' }}`), `${label} must retry only on failure, not cancellation`);
+    assert.equal(retry.match(/^        if: (.*)$/m)?.[1], `\${{ !cancelled() && steps.${id}.outcome == 'failure' }}`, `${label} must retry only on failure, not cancellation`);
     assert.doesNotMatch(retry, /^\s*continue-on-error:/m, `${label} retry must fail the job`);
     assert.equal(retry.match(/^\s*uses: (actions\/checkout@\S+)\s*$/m)?.[1], first.match(/^\s*uses: (actions\/checkout@\S+)\s*$/m)?.[1], `${label} retry must use the same action`);
     assert.equal(retry.match(/^        with:\n((?:          .*\n)*)/m)?.[1], first.match(/^        with:\n((?:          .*\n)*)/m)?.[1], `${label} retry must use the same inputs`);
@@ -61,6 +61,9 @@ test('checkout guard rejects missing limits and retries', () => {
   assert.throws(() => checkCheckoutRetries('fixture', first.replace('        timeout-minutes: 1\n', '') + retry));
   assert.throws(() => checkCheckoutRetries('fixture', first + retry.replace('        timeout-minutes: 1\n', '')));
   assert.throws(() => checkCheckoutRetries('fixture', first + retry + '        continue-on-error: true\n'));
+  assert.throws(() => checkCheckoutRetries('fixture', first + retry.replace("outcome == 'failure'", "outcome == 'success'")));
+  assert.throws(() => checkCheckoutRetries('fixture', first + retry.replace('actions/checkout@v4', 'actions/checkout@v3')));
+  assert.throws(() => checkCheckoutRetries('fixture', first + retry + '        with:\n          ref: main\n'));
 });
 
 test('git gives up on a server that takes the request and never answers', async () => {
