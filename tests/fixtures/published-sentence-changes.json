@@ -3158,8 +3158,14 @@
  {
   "page": "lab",
   "was": "Read the docs The origin story terminal $ npx ouro.bot 🐍 welcome to ouroboros! let's hatch your first agent. kaa Well, hello.",
-  "now": "Read the docs The origin story → terminal $ npx ouro.bot 🐍 welcome to ouroboros! let's hatch your first agent. kaa Well, hello.",
+  "now": "Read the docs The origin story → terminal $ npx ouro.bot No agents are set up on this machine yet. 1. Create a new agent [recommended] 2. Clone an existing bundle 3. Show help 4. Exit Choose [1-4] or type a name: 1",
   "why": "root misses ruling 4.14 (2026-10-11)"
+ },
+ {
+  "page": "lab/docs/getting-started",
+  "was": "How it's built Architecture and source on GitHub . terminal $ npx ouro.bot 🐍 welcome to ouroboros! let's hatch your first agent. kaa Well, hello.",
+  "now": "npx ouro.bot No agents are set up on this machine yet. 1. Create a new agent [recommended] 2. Clone an existing bundle 3. Show help 4. Exit Choose [1-4] or type a name: 1",
+  "why": "issue #1063: show the actual first-run menu before the conversation"
  },
  {
   "page": "lab",
@@ -5930,8 +5936,8 @@
  {
   "page": "lab/docs/getting-started",
   "was": "Model provider Pick one: Anthropic, Azure OpenAI, MiniMax, OpenAI Codex or GitHub Copilot.",
-  "now": "Model provider Pick one: Anthropic, MiniMax, OpenAI Codex or GitHub Copilot.",
-  "why": "ourostack/ouroboros#4069 (2026-12-27): v2 is in beta, and a new person installs v2, which has no Azure OpenAI provider"
+  "now": "Model provider Choose a supported provider and set up access before your first chat. You sign in or paste a key, and it's kept in your agent's own vault. GitHub Copilot uses GitHub sign-in; other providers may require an API key or other credentials.",
+  "why": "issue #1063: show provider access requirements before the first-run command"
  },
  {
   "page": "lab/docs",

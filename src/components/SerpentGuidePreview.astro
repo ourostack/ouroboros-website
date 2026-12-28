@@ -1,7 +1,7 @@
 ---
 /**
  * Mock conversation showing the actual hatching flow.
- * npx ouro.bot → random serpent guide → conversation → hatch → seamless handoff.
+ * npx ouro.bot → setup menu → provider access → conversation → hatch.
  *
  * `compact` keeps only the opening exchange and the hatch, for small spaces
  * such as the homepage's Ouroboros card. The lines themselves never change.
@@ -24,7 +24,18 @@ const { compact = false } = Astro.props
     <div>
       <span class="text-shadow">$</span> <span class="text-bone">npx ouro.bot</span>
     </div>
+    <div class="text-mist">No agents are set up on this machine yet.</div>
+    <div class="text-mist">
+      1. Create a new agent [recommended]<br />
+      2. Clone an existing bundle<br />
+      3. Show help<br />
+      4. Exit
+    </div>
+    <div class="text-mist">Choose [1-4] or type a name: <span class="text-bone">1</span></div>
     <div class="text-mist">&#x1F40D; welcome to ouroboros! let's hatch your first agent.</div>
+    <div class="text-mist">i need an API key to power our conversation.</div>
+    <div class="text-mist">provider (anthropic/azure/minimax/openai-codex/github-copilot):</div>
+    <div class="text-mist">Anthropic API key: <span class="text-shadow">[input hidden]</span></div>
 
     <div class="border-l border-scale/20 pl-4">
       <span class="text-scale text-xs uppercase tracking-wider">kaa</span>

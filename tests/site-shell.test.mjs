@@ -880,11 +880,20 @@ test('every Lab page shows its status from the Lab map and links back to the Lab
 
 test('the harness setup guide says what setup asks for before the command runs', () => {
   const html = readDist('lab/docs/getting-started/index.html');
+  const provider = html.match(/<dl\b[^>]*data-provider-prerequisite[\s\S]*?<\/dl>/);
+  assert.ok(provider, 'Missing the provider prerequisite');
+  const providerText = textOf(provider[0]);
+  assert.match(providerText, /Model provider/);
+  assert.match(providerText, /GitHub Copilot/);
+  assert.match(providerText, /API key/);
+  assert.ok(provider.index < html.indexOf('data-prompt="npx ouro.bot"'), 'Provider access must appear before the command');
+
   const facts = html.match(/<dl\b[^>]*data-setup-facts[\s\S]*?<\/dl>/);
   assert.ok(facts, 'Missing the setup facts strip');
   const text = textOf(facts[0]);
   assert.ok(text.includes(labelFor('harness').label), 'The facts do not say what state the harness is in');
-  for (const fact of [/Anthropic/, /GitHub Copilot/, /0\.1\.0 alpha/, /Release notes/, /Architecture/]) assert.match(text, fact);
+  for (const fact of [/0\.1\.0 alpha/, /Release notes/, /Architecture/]) assert.match(text, fact);
+  assert.doesNotMatch(text, /Model provider|GitHub Copilot/);
   assert.ok(hrefsOf(facts[0]).includes('/lab/docs/architecture/'));
 });
 
