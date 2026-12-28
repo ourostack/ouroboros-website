@@ -40,25 +40,27 @@ if [ -z "${OURO_MD_INSTALL_DIR:-}" ] && ! { [ -d "$INSTALL_DIR" ] && [ -w "$INST
   INSTALL_DIR="$HOME/Applications"
 fi
 
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp" "${new_dest:-}"' EXIT
+
 say "Finding the latest Ouro MD release…"
 # GitHub's "latest release" page redirects to the newest release's tag. If it
 # doesn't answer, the site's own record names a release at most a few hours old.
-tag="$(curl -fsSLI -o /dev/null -w '%{url_effective}' "$RELEASES/latest" 2>/dev/null | sed -n 's#.*/releases/tag/\(v[0-9][0-9.]*\)$#\1#p' || true)"
+tag="$(curl -fsSLI --connect-timeout 10 --max-time 20 -o /dev/null -w '%{url_effective}' "$RELEASES/latest" 2>"$tmp/why" | sed -n 's#.*/releases/tag/\(v[0-9][0-9.]*\)$#\1#p' || true)"
 if [ -z "$tag" ] && [ "$REPO" = "ourostack/ouro-md" ]; then
-  tag="$(curl -fsSL "$SITE/stable.json" 2>/dev/null | sed -n 's/.*"releaseTag": *"\(v[0-9][0-9.]*\)".*/\1/p' || true)"
+  tag="$(curl -fsSL --connect-timeout 10 --max-time 20 "$SITE/stable.json" 2>/dev/null | sed -n 's/.*"releaseTag": *"\(v[0-9][0-9.]*\)".*/\1/p' || true)"
 fi
-[ -n "$tag" ] || die "couldn't find the latest release on GitHub. Try again in a few minutes, or use the Download button on $SITE/."
+retry="Try again in a few minutes, or use the Download button on $SITE/."
+why="$(head -1 "$tmp/why")"
+[ -n "$tag" ] || die "couldn't find the latest release on GitHub${why:+ ($why)}. $retry"
 
 zip_url="$RELEASES/download/$tag/Ouro-MD-${tag#v}.zip"
 manifest_url="$RELEASES/download/$tag/Ouro-MD-${tag#v}.manifest.json"
-
-tmp="$(mktemp -d)"
-trap 'rm -rf "$tmp" "${new_dest:-}"' EXIT
 zip_path="$tmp/$(basename "$zip_url")"
 
 say "Downloading $(basename "$zip_url")…"
-curl -fsSL "$zip_url" -o "$zip_path" || die "couldn't download $zip_url. Try again in a few minutes, or use the Download button on $SITE/."
-manifest="$(curl -fsSL "$manifest_url")" || die "couldn't fetch the release manifest."
+curl -fsSL --connect-timeout 20 "$zip_url" -o "$zip_path" || die "couldn't download $zip_url. $retry"
+manifest="$(curl -fsSL --connect-timeout 20 "$manifest_url")" || die "couldn't download $manifest_url. $retry"
 
 # Verify the archive against the sha256 recorded in the manifest.
 expected="$(printf '%s' "$manifest" | grep -o '"sha256": *"[0-9a-f]*"' | sed 's/.*"\([0-9a-f]*\)"/\1/' | head -1)"
@@ -158,7 +160,7 @@ if [ "${OURO_MD_NO_ALIAS:-}" != "1" ]; then
     *)      rc="$HOME/.zshrc";  user_shell=/bin/zsh ;;   # macOS default shell is zsh
   esac
   rc_name="~${rc#"$HOME"}"
-  if [ -f "$rc" ] && grep -qF "$alias_line" "$rc"; then
+  if [ -f "$rc" ] && grep -qxF "$alias_line" "$rc"; then
     md_opens_app=1
     say "Shell alias 'md' already set in $rc_name."
   elif [ -f "$rc" ] && grep -qE '^[[:space:]]*alias[[:space:]]+md=' "$rc"; then
@@ -170,10 +172,11 @@ if [ "${OURO_MD_NO_ALIAS:-}" != "1" ]; then
       warn "Couldn't check whether you already have an 'md' command, so didn't add the alias. To add it, put this in $rc_name:  $alias_line"
     elif [ -n "$found" ]; then
       warn "Your shell already has an 'md' command ($found); left it untouched."
-    else
-      printf '\n# Open markdown files in %s:  md <file>\n%s\n' "${app_name%.app}" "$alias_line" >> "$rc"
+    elif printf '\n# Open markdown files in %s:  md <file>\n%s\n' "${app_name%.app}" "$alias_line" 2>/dev/null >> "$rc"; then
       md_opens_app=1
       say "Added 'md' shell alias to $rc_name — run:  source $rc_name   (or open a new terminal)"
+    else
+      warn "Couldn't write to $rc_name, so didn't add the 'md' alias. To add it yourself:  $alias_line"
     fi
   fi
 fi

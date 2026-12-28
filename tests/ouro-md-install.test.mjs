@@ -12,13 +12,15 @@ const installer = fs.readFileSync(new URL('../public/ouro-md-install.sh', import
 const zip = 'the app, zipped'
 const sha256 = createHash('sha256').update(zip).digest('hex')
 
-function install({ githubLatest = 'v1.2.3', stable = 'v1.2.2', bashrc = '', shell = '/bin/bash' } = {}) {
+function install({ githubLatest = 'v1.2.3', stable = 'v1.2.2', bashrc = '' } = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ouro-md-install-'))
   const bin = path.join(root, 'bin')
   const home = path.join(root, 'home')
   fs.mkdirSync(bin)
   fs.mkdirSync(home)
-  fs.writeFileSync(path.join(home, '.bashrc'), bashrc)
+  // A folder in the startup file's place can't be written to, even by root.
+  if (bashrc === null) fs.mkdirSync(path.join(home, '.bashrc'))
+  else fs.writeFileSync(path.join(home, '.bashrc'), bashrc)
   fs.writeFileSync(path.join(home, 'addon.sh'), "alias md='mkdir -p'\n")
   const tool = (name, body) => fs.writeFileSync(path.join(bin, name), `#!/bin/bash\n${body}\n`, { mode: 0o755 })
   tool('uname', 'echo Darwin')
@@ -35,7 +37,7 @@ done
 echo "$url" >> "$OURO_TEST_ROOT/asked"
 version="\${url##*/Ouro-MD-}"; version="\${version%.zip}"; version="\${version%.manifest.json}"
 case "$url" in
-  */releases/latest) [ -n "$OURO_TEST_LATEST" ] || exit 22; printf 'https://github.com/ourostack/ouro-md/releases/tag/%s' "$OURO_TEST_LATEST" ;;
+  */releases/latest) [ -n "$OURO_TEST_LATEST" ] || { echo 'curl: (6) Could not resolve host: github.com' >&2; exit 6; }; printf 'https://github.com/ourostack/ouro-md/releases/tag/%s' "$OURO_TEST_LATEST" ;;
   */stable.json) [ -n "$OURO_TEST_STABLE" ] || exit 22; printf '{\\n  "releaseTag": "%s"\\n}\\n' "$OURO_TEST_STABLE" ;;
   */releases/download/*.zip) printf '%s' "$version" > "$OURO_TEST_ROOT/version"; printf '%s' '${zip}' > "$out" ;;
   */releases/download/*.manifest.json) printf '{"version": "%s", "bundleIdentifier": "bot.ouro.md", "sha256": "${sha256}"}' "$version" ;;
@@ -49,14 +51,14 @@ esac`)
     input: script,
     encoding: 'utf8',
     env: {
-      PATH: `${bin}:${process.env.PATH}`, HOME: home, SHELL: shell, TMPDIR: root, OURO_MD_NO_OPEN: '1',
+      PATH: `${bin}:${process.env.PATH}`, HOME: home, SHELL: '/bin/bash', TMPDIR: root, OURO_MD_NO_OPEN: '1',
       OURO_MD_INSTALL_DIR: path.join(root, 'Applications'),
       OURO_TEST_ROOT: root, OURO_TEST_LATEST: githubLatest, OURO_TEST_STABLE: stable,
     },
   })
   const read = (file) => fs.readFileSync(path.join(root, file), 'utf8')
   const result = {
-    status: run.status, stdout: run.stdout, stderr: run.stderr, asked: read('asked'), bashrc: read('home/.bashrc'),
+    status: run.status, stdout: run.stdout, stderr: run.stderr, asked: read('asked'), bashrc: bashrc === null ? null : read('home/.bashrc'),
     installed: fs.existsSync(path.join(root, 'Applications/Ouro MD.app')),
   }
   fs.rmSync(root, { recursive: true, force: true })
@@ -85,6 +87,7 @@ test('says what to do when no release can be found', () => {
   const run = install({ githubLatest: '', stable: '' })
   assert.equal(run.status, 1)
   assert.ok(!run.installed)
+  assert.match(run.stderr, /Could not resolve host: github\.com/)
   assert.match(run.stderr, /Try again in a few minutes, or use the Download button on https:\/\/ouroboros\.bot\/ouro-md\/\./)
 })
 
@@ -100,6 +103,26 @@ for (const [where, bashrc] of [
     assert.doesNotMatch(run.stdout, /md some-file\.md   \(/)
   })
 }
+
+test('leaves an md alias in the startup file itself alone, and adds its own only once', () => {
+  const theirs = "alias md='glow'\n"
+  assert.equal(install({ bashrc: theirs }).bashrc, theirs)
+  const again = install({ bashrc: `${alias}\n` })
+  assert.equal(again.bashrc, `${alias}\n`)
+  assert.match(again.stdout, /already set/)
+})
+
+test('a commented-out alias does not count as set', () => {
+  const run = install({ bashrc: `# ${alias}\n` })
+  assert.ok(run.bashrc.endsWith(`\n${alias}\n`), run.bashrc)
+})
+
+test('finishes when the startup file cannot be written', () => {
+  const run = install({ bashrc: null })
+  assert.equal(run.status, 0, run.stderr)
+  assert.match(run.stderr, /Couldn't write to ~\/\.bashrc/)
+  assert.match(run.stdout, /Next:/)
+})
 
 test("adds nothing when the shell's startup stops the check", () => {
   const bashrc = 'exit 0\n'
