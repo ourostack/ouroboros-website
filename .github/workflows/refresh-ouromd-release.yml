@@ -60,6 +60,16 @@ jobs:
         with:
           ref: main
           token: ${{ steps.app.outputs.token }}
+        id: checkout_1
+        timeout-minutes: 1
+        continue-on-error: true
+      - name: Check out repository (retry)
+        if: ${{ !cancelled() && steps.checkout_1.outcome == 'failure' }}
+        timeout-minutes: 1
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ steps.app.outputs.token }}
 
       - uses: actions/setup-node@v4
         with:

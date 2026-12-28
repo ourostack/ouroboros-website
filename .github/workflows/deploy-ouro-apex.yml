@@ -48,7 +48,19 @@ jobs:
         with:
           node-version: 24
 
-      - uses: actions/checkout@v4
+      - name: Check out repository
+        id: checkout_1
+        timeout-minutes: 1
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          repository: ourostack/ouro-apps-site
+          path: ouro-apps-site
+          fetch-depth: 0
+      - name: Check out repository (retry)
+        if: ${{ !cancelled() && steps.checkout_1.outcome == 'failure' }}
+        timeout-minutes: 1
+        uses: actions/checkout@v4
         with:
           repository: ourostack/ouro-apps-site
           path: ouro-apps-site

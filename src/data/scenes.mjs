@@ -174,8 +174,7 @@ const pages = {
   '/lab/docs/tasks-and-work': { hero: 'playwright-focus-proof' },
   '/lab/docs/skills-and-prompts': { hero: 'ouroboros-skills' },
   // The legal pages open on their own scene at the content pages' height
-  // (`content`), under which the "Draft for review" badge stays (taste review
-  // r3). A short band cut Ouro in half on a desktop (taste review r8).
+  // (`content`). A short band cut Ouro in half on a desktop (taste review r8).
   '/privacy': { hero: 'apple-distribution-kit', content: true },
   '/terms': { hero: 'ouroboros-website', content: true },
   // At the hilltop lookout, checking the compass beside the signpost.

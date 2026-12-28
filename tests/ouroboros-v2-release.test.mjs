@@ -16,7 +16,7 @@ function sourceFiles(directory) {
 test('the v2 download and installation instructions share one release', () => {
   const page = fs.readFileSync(new URL('../src/pages/lab/docs/getting-started.astro', import.meta.url), 'utf8');
   assert.equal(v2Releases, 'https://github.com/ourostack/ouroboros/releases?q=%22Ouroboros+v2%22&expanded=true');
-  assert.equal(v2Install, '/lab/docs/getting-started/#install-v2');
+  assert.equal(v2Install, 'https://github.com/ourostack/ouroboros/blob/5bc4d44d287a25b68bf02eeaa6f464f89308b73e/README.md#install-v2');
   assert.match(page, /href=\{v2Releases\}/);
   assert.match(page, /id="install-v2"/);
   assert.match(page, /\.\/ouro-v2 update --install-dir ~\/\.local\/bin/);

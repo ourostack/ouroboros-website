@@ -60,7 +60,15 @@ jobs:
     outputs:
       current: ${{ steps.head.outputs.current }}
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out repository
+        id: checkout_1
+        timeout-minutes: 1
+        continue-on-error: true
+        uses: actions/checkout@v4
+      - name: Check out repository (retry)
+        if: ${{ !cancelled() && steps.checkout_1.outcome == 'failure' }}
+        timeout-minutes: 1
+        uses: actions/checkout@v4
 
       # Asked again inside the group: main may have moved while this waited.
       - name: Is this commit still main's head?
@@ -147,7 +155,18 @@ jobs:
       actions: write
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out repository
+        id: checkout_2
+        timeout-minutes: 1
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/deploy-head.mjs
+          sparse-checkout-cone-mode: false
+      - name: Check out repository (retry)
+        if: ${{ !cancelled() && steps.checkout_2.outcome == 'failure' }}
+        timeout-minutes: 1
+        uses: actions/checkout@v4
         with:
           sparse-checkout: scripts/deploy-head.mjs
           sparse-checkout-cone-mode: false
