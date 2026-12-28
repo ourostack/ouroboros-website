@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import { readDist as readDistFile } from './support/dist.mjs';
+import { readDist as readDistFile, textOf } from './support/dist.mjs';
 import { runInNewContext } from 'node:vm';
 import { getModelReviewClaims } from '../src/lib/model-review-claims.mjs';
 import { ownHosts, pageUrl } from '../src/data/hosts.mjs';
@@ -94,16 +94,48 @@ test('start links lead directly to the setup guide', () => {
   }
 });
 
-test('setup guide provides prerequisites and a copyable command before the demo', () => {
+test('setup guide puts provider access before the command and shows the real first-run sequence', () => {
   const html = readDistFile('lab/docs/getting-started/index.html');
-  const text = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
-  assert.match(text, /Node\.js 22\.12 or newer/);
-  assert.match(html, /href="https:\/\/nodejs\.org\/en\/download\/?"/);
-  assert.match(html, /<button\b[^>]*data-prompt="npx ouro\.bot"[^>]*>/);
-  assert.match(text, /Open Terminal/i);
+  const installSection = html.match(/<section\b[^>]*aria-label="Install Ouroboros"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(installSection, 'Missing the install section');
+  const installText = textOf(installSection);
+  assert.match(installSection, /Node\.js 22\.12 or newer/);
+  assert.match(installSection, /href="https:\/\/nodejs\.org\/en\/download\/?"/);
+  assert.match(installSection, /<button\b[^>]*data-prompt="npx ouro\.bot"[^>]*>/);
+  assert.match(installSection, /Open Terminal/i);
   // Only the copyable command wears a frame; its label sits above it in the page type.
-  assert.match(html, /<pre class="prompt-frame[^"]*"[^>]*>npx ouro\.bot<\/pre>/);
-  assert.ok(html.indexOf('data-prompt="npx ouro.bot"') < html.indexOf("welcome to ouroboros"));
+  assert.match(installSection, /<pre class="prompt-frame[^"]*"[^>]*>npx ouro\.bot<\/pre>/);
+
+  const providerFact = 'Have one of these ready: an Anthropic API key, a MiniMax API key, or a GitHub account with Copilot.';
+  assert.ok(installSection.indexOf('Node.js 22.12 or newer') < installSection.indexOf('data-provider-prerequisite'));
+  assert.ok(installSection.indexOf('data-provider-prerequisite') < installSection.indexOf('data-prompt="npx ouro.bot"'));
+  assert.ok(installText.includes(providerFact));
+  assert.match(installText, /kept in your agent's own vault\. Setup also has you choose a secret that unlocks the vault\./);
+
+  const otherSetupFacts = html.match(/<dl\b[^>]*data-setup-facts[^>]*>[\s\S]*?<\/dl>/)?.[0];
+  assert.ok(otherSetupFacts, 'Missing the other setup facts');
+  assert.doesNotMatch(otherSetupFacts, /Model provider/);
+  assert.equal((installText.match(/Model provider/g) || []).length, 1, 'Provider guidance must appear once');
+
+  for (const filePath of ['lab/docs/getting-started/index.html', 'lab/index.html']) {
+    const page = filePath === 'lab/docs/getting-started/index.html' ? html : readDistFile(filePath);
+    const demoHtml = page.match(/<figure\b(?=[^>]*\bserpent-figure\b)[^>]*>[\s\S]*?<\/figure>/)?.[0];
+    assert.ok(demoHtml, `Missing the setup dramatization on ${filePath}`);
+    const demo = textOf(demoHtml);
+    const commandAt = demo.indexOf('npx ouro.bot');
+    const menuAt = demo.indexOf('No agents are set up on this machine yet.');
+    const selectionAt = demo.indexOf('Choose [1-4] or type a name: 1');
+    const providerAt = demo.indexOf('provider (anthropic/minimax/github-copilot): anthropic');
+    const keyAt = demo.indexOf('Anthropic API key: [input hidden]');
+    const nameAt = demo.indexOf("What's your name?");
+    assert.ok(commandAt < menuAt && menuAt < selectionAt, `Menu must follow the command and show the create selection on ${filePath}`);
+    assert.ok(selectionAt < providerAt && providerAt < keyAt && keyAt < nameAt, `Provider setup must come before the guide's name question on ${filePath}`);
+    const vaultAt = demo.indexOf("Choose Atlas's Ouro vault unlock secret (atlas@ouro.bot): [input hidden]");
+    assert.ok(nameAt < vaultAt && vaultAt < demo.indexOf('Atlas is ready.'), `The vault secret must be chosen before the agent is ready on ${filePath}`);
+    assert.ok(demo.includes('2. Clone an existing bundle'));
+    assert.ok(demo.includes('3. Show help'));
+    assert.ok(demo.includes('4. Exit'));
+  }
 });
 
 test('each prompt card registers one copy handler, including pages with multiple cards', () => {

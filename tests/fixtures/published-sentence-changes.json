@@ -3158,8 +3158,14 @@
  {
   "page": "lab",
   "was": "Read the docs The origin story terminal $ npx ouro.bot 🐍 welcome to ouroboros! let's hatch your first agent. kaa Well, hello.",
-  "now": "Read the docs The origin story → terminal $ npx ouro.bot 🐍 welcome to ouroboros! let's hatch your first agent. kaa Well, hello.",
+  "now": "Read the docs The origin story → terminal $ npx ouro.bot No agents are set up on this machine yet. 1. Create a new agent [recommended] 2. Clone an existing bundle 3. Show help 4. Exit Choose [1-4] or type a name: 1",
   "why": "root misses ruling 4.14 (2026-10-11)"
+ },
+ {
+  "page": "lab/docs/getting-started",
+  "was": "How it's built Architecture and source on GitHub . terminal $ npx ouro.bot 🐍 welcome to ouroboros! let's hatch your first agent. kaa Well, hello.",
+  "now": "npx ouro.bot No agents are set up on this machine yet. 1. Create a new agent [recommended] 2. Clone an existing bundle 3. Show help 4. Exit Choose [1-4] or type a name: 1",
+  "why": "issue #1063: show the actual first-run menu before the conversation"
  },
  {
   "page": "lab",
@@ -5930,8 +5936,14 @@
  {
   "page": "lab/docs/getting-started",
   "was": "Model provider Pick one: Anthropic, Azure OpenAI, MiniMax, OpenAI Codex or GitHub Copilot.",
-  "now": "Model provider Pick one: Anthropic, MiniMax, OpenAI Codex or GitHub Copilot.",
-  "why": "ourostack/ouroboros#4069 (2026-12-27): v2 is in beta, and a new person installs v2, which has no Azure OpenAI provider"
+  "now": "Model provider Have one of these ready: an Anthropic API key, a MiniMax API key, or a GitHub account with Copilot. Setup asks for it before your first chat, and it's kept in your agent's own vault.",
+  "why": "issue #1063: say what to have ready before the command, and name only what setup offers once v2 is installed"
+ },
+ {
+  "page": "lab/docs/getting-started",
+  "was": "You sign in or paste a key, and it's kept in your agent's own vault.",
+  "now": "Setup asks for it before your first chat, and it's kept in your agent's own vault.",
+  "why": "issue #1063: say what to have ready before the command, and name only what setup offers once v2 is installed"
  },
  {
   "page": "lab/docs",
@@ -6016,5 +6028,17 @@
   "was": "We'll publish a full notice before it opens to anyone else.",
   "now": "We'll publish a full notice before Hosted Desk opens to anyone else.",
   "why": "Slugger, 2026-12-28 (ourostack/ouroboros-website#1065): the text is checked against the code and the live services, and a dated line replaces the draft badge"
+ },
+ {
+  "page": "lab",
+  "was": "How does \"Atlas\" sound? you perfect kaa ✓ ~/AgentBundles/Atlas.ouro Atlas is ready.",
+  "now": "How does \"Atlas\" sound? you perfect Choose Atlas's Ouro vault unlock secret (atlas@ouro.bot): [input hidden]",
+  "why": "issue #1063: setup asks for a vault unlock secret before the agent is ready"
+ },
+ {
+  "page": "lab/docs/getting-started",
+  "was": "How does \"Atlas\" sound? you perfect kaa ✓ ~/AgentBundles/Atlas.ouro Atlas is ready.",
+  "now": "How does \"Atlas\" sound? you perfect Choose Atlas's Ouro vault unlock secret (atlas@ouro.bot): [input hidden]",
+  "why": "issue #1063: setup asks for a vault unlock secret before the agent is ready"
  }
 ]
