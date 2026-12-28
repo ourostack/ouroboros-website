@@ -21,13 +21,14 @@ const harness = labelFor('harness')
   <section class="space-y-4" aria-label="Install Ouroboros">
     <p class="text-sm text-mist leading-relaxed">You'll need <a href="https://nodejs.org/en/download/" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">Node.js 22.12 or newer</a>. If you're new here, <a href={v2Install} class="text-scale underline underline-offset-2 hover:text-glow transition-colors">install Ouroboros v2</a> first, on a Mac, on Linux, or inside WSL2 on Windows. On Linux and in WSL2 you also need an unlocked keyring, or your agent won't start. The install steps name the packages for Ubuntu. The command below then hatches your agent on it.</p>
     <PromptCard label="Open Terminal" prompt="npx ouro.bot" />
+    <p class="text-sm text-mist leading-relaxed" data-try-with-no-key>No account or API key yet? Once v2 is installed, <code class="model-code">ouro-v2 up --synthetic</code> makes an agent called <code class="model-code">tryout</code> and starts it, and <code class="model-code">ouro-v2 chat --agent tryout</code> talks to it. It has no AI behind it and repeats back what you write, so it shows how Ouroboros runs, not what an agent is like. Run the command above when you're ready for a real one.</p>
   </section>
 
   {/* What setup will ask for, for a builder deciding whether to run it. */}
   {/* Laid out openly, in the storybook type: no box, only the command above wears a frame. */}
   <dl class="setup-facts" data-setup-facts>
     <div><dt>Status</dt><dd><span class={`tag ${harness.tone}`}>{harness.label}</span> {v2Meaning}</dd></div>
-    <div><dt>Model provider</dt><dd>Pick one: Anthropic, MiniMax, OpenAI Codex, or GitHub Copilot. You sign in or paste a key, and it's kept in your agent's own vault.</dd></div>
+    <div><dt>Model provider</dt><dd>Pick one: Anthropic, MiniMax, OpenAI Codex, or GitHub Copilot. GitHub Copilot signs you in. The others take an API key, which a ChatGPT or Claude plan doesn't include. Either is kept in your agent's own vault.</dd></div>
     <div><dt>Where you talk to it</dt><dd>The terminal, Telegram, iMessage (through BlueBubbles), Teams, email, and voice. Reply to an earlier message in Telegram, iMessage, or Teams and the agent sees what you replied to.</dd></div>
     <div><dt>Version</dt><dd>v2 is <a href={v2Releases} class="text-scale underline underline-offset-2 hover:text-glow transition-colors">released on GitHub</a>. The setup command, and v1 for agents already running on it, are the 0.1.0 alpha series of <a href="https://www.npmjs.com/package/@ouro.bot/cli" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">@ouro.bot/cli</a>. <a href="https://github.com/ourostack/ouroboros/blob/main/changelog.json" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">Release notes</a>.</dd></div>
     <div><dt>Ouroboros v2</dt><dd><code class="model-code">ouro-v2</code>, in {v2State}, runs the same bundles as v1 on a Rust engine. <a href="/blog/ouroboros-v2/" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">Read the v2 overview</a>.</dd></div>

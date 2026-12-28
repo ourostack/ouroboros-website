@@ -72,7 +72,7 @@ const rfc = `${repo}/blob/main/docs/rfc/0001-ouroboros-v2-rust-engine.md`
 
 <h2>Try Ouroboros v2</h2>
 
-<p><strong>v2 is in {v2State}.</strong> {v2Meaning} If you're new, <a href={v2Install} class={link}>install v2</a>, and <code class="model-code">npx ouro.bot@latest</code> hatches your first agent on it.</p>
+<p><strong>v2 is in {v2State}.</strong> {v2Meaning} If you're new, <a href={v2Install} class={link}>install v2</a>, and <code class="model-code">npx ouro.bot@latest</code> hatches your first agent on it. With no account or API key yet, <code class="model-code">ouro-v2 up --synthetic</code> makes one to try that repeats back what you write.</p>
 
 <p>v1 is for agents already running on it, and it doesn't switch to the Rust binary on its own.</p>
 
@@ -83,7 +83,7 @@ const rfc = `${repo}/blob/main/docs/rfc/0001-ouroboros-v2-rust-engine.md`
   <div class="mt-3"><Button variant="outline" data-copy-target="v2-migrate-cmds" className="btn-ghost !h-auto !py-2 text-sm"><span data-copy-label>Copy</span></Button></div>
 </div>
 
-<p>Add <code class="model-code">--synthetic</code> to <code class="model-code">up</code> and <code class="model-code">chat</code> to try it with no API key. <code class="model-code">ouro-v2 down</code> stops the daemon. Same snake, smaller footprint, harder walls.</p>
+<p>Add <code class="model-code">--synthetic</code> to <code class="model-code">up</code> and <code class="model-code">chat</code> to run that agent with no API key. <code class="model-code">ouro-v2 down</code> stops the daemon. Same snake, smaller footprint, harder walls.</p>
 
   <Fragment slot="more">Two ideas behind it: <a href="/blog/tell-the-agent/">tell the agent, not the human</a>, and <a href="/blog/dont-call-it-memory/">don't call it memory</a>. Explore the <a href="/lab/docs/architecture/">architecture guide</a>, or <a href="/lab/docs/getting-started/">get started with Ouroboros</a>.</Fragment>
 </BlogPost>
