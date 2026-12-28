@@ -1946,14 +1946,14 @@
  {
   "page": "privacy",
   "was": "If you say yes, Desk publishes measurements of how your sessions ran to the public ourostack/factory repository: durations, how time split between turns, tools and waits, failed or retried tools, models and plugin versions, public pull requests a session touched, the day a job finished, whether you accepted the result, and the rough size of each prompt and reply.",
-  "now": "If you say yes, Desk publishes measurements of how your sessions ran to the public ourostack/factory repository: durations how time split between turns, tools, and waits failed or retried tools models and plugin versions public pull requests a session touched the day a job finished whether you accepted the result the rough size of each prompt and reply Never transcript text, prompts, file contents, names, or time of day.",
-  "why": "rulings: the factory list is bulleted; Oxford commas; root misses ruling 4.4 (2026-10-11)"
+  "now": "If you say yes, Desk publishes measurements of your sessions, with earlier ones your machine still has a record of,",
+  "why": "Slugger, 2026-12-28 (ourostack/ouroboros-website#1065): the text is checked against the code and the live services, and a dated line replaces the draft badge"
  },
  {
   "page": "privacy",
   "was": "Ouro MD Builds from the installer or the download page send anonymous usage telemetry to PostHog, on by default: launches, update steps, and documents opened, saved, renamed or exported, with app and macOS version and a random install id.",
-  "now": "Ouro MD Builds from the installer or the download page can send anonymous usage telemetry to PostHog, off by default: launches, update steps, and documents opened, saved, renamed, or exported, with app and macOS version and a random install id.",
-  "why": "rulings: the factory list is bulleted; Oxford commas; Ouro MD telemetry became opt-in, off by default (ourostack/ouro-md#249, 2026-12-08)"
+  "now": "Ouro MD Builds from the installer or the download page can send usage telemetry to PostHog, off by default. It covers launches and update steps, files and folders you open, files you save, rename, export, or print,",
+  "why": "Slugger, 2026-12-28 (ourostack/ouroboros-website#1065): the text is checked against the code and the live services, and a dated line replaces the draft badge"
  },
  {
   "page": "terms",
@@ -3470,8 +3470,8 @@
  {
   "page": "terms",
   "was": "Terms | Ouroboros Terms Terms Draft for review The tools Ouro MD and the Ouroboros harness are MIT-licensed; Desk declares MIT in its plugin manifest.",
-  "now": "Ouro MD, m365crawl, and the Ouroboros harness are MIT-licensed;",
-  "why": "final review 2026-10-11: m365crawl is MIT too"
+  "now": "Ouro MD, Desk, m365crawl, and the Ouroboros harness are MIT-licensed.",
+  "why": "Slugger, 2026-12-28 (ourostack/ouroboros-website#1065): the text is checked against the code and the live services, and a dated line replaces the draft badge"
  },
  {
   "page": "terms",
@@ -5944,5 +5944,77 @@
   "was": "Run one command. The serpent guide handles the rest.",
   "now": "Install v2 and run one command. The serpent guide handles the rest.",
   "why": "ourostack/ouroboros#4069 (2026-12-27): v2 is in beta, and a new person installs v2"
+ },
+ {
+  "page": "privacy",
+  "was": "When it opens, you sign in with GitHub and only allow-listed accounts get in.",
+  "now": "you sign in with Apple or a code sent to your email, through Microsoft's sign-in service.",
+  "why": "Slugger, 2026-12-28 (ourostack/ouroboros-website#1065): the text is checked against the code and the live services, and a dated line replaces the draft badge"
+ },
+ {
+  "page": "privacy",
+  "was": "Hosted Desk Not open yet.",
+  "now": "Hosted Desk Not open to everyone yet.",
+  "why": "Slugger, 2026-12-28 (ourostack/ouroboros-website#1065): the text is checked against the code and the live services, and a dated line replaces the draft badge"
+ },
+ {
+  "page": "privacy",
+  "was": "It keeps a copy of your desk's Git repository on our server to read and write your tasks and notes, and pushes its changes back.",
+  "now": "Your notes and their history are kept on Cloudflare.",
+  "why": "Slugger, 2026-12-28 (ourostack/ouroboros-website#1065): the text is checked against the code and the live services, and a dated line replaces the draft badge"
+ },
+ {
+  "page": "privacy",
+  "was": "It can't run commands or change code.",
+  "now": "It can't run commands on your computer.",
+  "why": "Slugger, 2026-12-28 (ourostack/ouroboros-website#1065): the text is checked against the code and the live services, and a dated line replaces the draft badge"
+ },
+ {
+  "page": "privacy",
+  "was": "The factory Desk asks once whether you want to contribute to the factory .",
+  "now": "Desk sends nothing to it unless you ask to contribute and then say yes.",
+  "why": "Slugger, 2026-12-28 (ourostack/ouroboros-website#1065): the text is checked against the code and the live services, and a dated line replaces the draft badge"
+ },
+ {
+  "page": "privacy",
+  "was": "It's off unless you say yes.",
+  "now": "Desk sends nothing to it unless you ask to contribute and then say yes.",
+  "why": "Slugger, 2026-12-28 (ourostack/ouroboros-website#1065): the text is checked against the code and the live services, and a dated line replaces the draft badge"
+ },
+ {
+  "page": "privacy",
+  "was": "Desk keeps its session notes on your machine either way.",
+  "now": null,
+  "why": "Slugger, 2026-12-28 (ourostack/ouroboros-website#1065): the text is checked against the code and the live services, and a dated line replaces the draft badge"
+ },
+ {
+  "page": "privacy",
+  "was": "Each contribution is a pull request, so your GitHub account and when you contributed are visible.",
+  "now": "Each contribution is a public pull request from your GitHub account, so your account, its profile name, and its commit email are visible, and the times can show which days and hours you work.",
+  "why": "Slugger, 2026-12-28 (ourostack/ouroboros-website#1065): the text is checked against the code and the live services, and a dated line replaces the draft badge"
+ },
+ {
+  "page": "privacy",
+  "was": "Never transcript text, prompts, file contents, names or time of day.",
+  "now": "Never the text of prompts, replies, or tool output, your machine's name, or the names of private repositories.",
+  "why": "Slugger, 2026-12-28 (ourostack/ouroboros-website#1065): the text is checked against the code and the live services, and a dated line replaces the draft badge"
+ },
+ {
+  "page": "privacy",
+  "was": "The app checks GitHub for updates.",
+  "now": "Builds from the installer or the download page check GitHub for updates.",
+  "why": "Slugger, 2026-12-28 (ourostack/ouroboros-website#1065): the text is checked against the code and the live services, and a dated line replaces the draft badge"
+ },
+ {
+  "page": "terms",
+  "was": "Hosted Desk Not open yet.",
+  "now": "Hosted Desk Not open to everyone yet.",
+  "why": "Slugger, 2026-12-28 (ourostack/ouroboros-website#1065): the text is checked against the code and the live services, and a dated line replaces the draft badge"
+ },
+ {
+  "page": "privacy",
+  "was": "We'll publish a full notice before it opens to anyone else.",
+  "now": "We'll publish a full notice before Hosted Desk opens to anyone else.",
+  "why": "Slugger, 2026-12-28 (ourostack/ouroboros-website#1065): the text is checked against the code and the live services, and a dated line replaces the draft badge"
  }
 ]

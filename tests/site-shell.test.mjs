@@ -791,11 +791,16 @@ test('the harness pages define their own words without touching the prose', () =
 
 // ── Legal pages ──
 
-test('privacy and terms build and say they are drafts, and /ouro-md/ links the privacy page', () => {
-  for (const page of ['privacy', 'terms']) {
+test('privacy and terms build and say when they were last checked, and /ouro-md/ links the privacy page', () => {
+  const dated = {
+    privacy: /This is how things work today\. Last checked [A-Z][a-z]+ \d{1,2}, \d{4}\./,
+    terms: /These terms apply now\. Last updated [A-Z][a-z]+ \d{1,2}, \d{4}\./,
+  };
+  for (const [page, line] of Object.entries(dated)) {
     assert.ok(distExists(`${page}/index.html`), `${page} page is not built`);
-    const html = readDist(`${page}/index.html`);
-    assert.match(textOf(html), /Draft for review/);
+    const text = textOf(readDist(`${page}/index.html`));
+    assert.match(text, line);
+    assert.doesNotMatch(text, /draft/i);
   }
   assert.ok(hrefsOf(readDist('ouro-md/index.html')).includes('/privacy/'));
   const privacy = textOf(readDist('privacy/index.html'));
