@@ -163,7 +163,7 @@ test('the Desk page shows its task list once, links the factory once, its label 
   assert.doesNotMatch(text, /\bAlpha\b/);
   assert.ok(text.includes('macOS: tested daily. Linux and Windows: the full test suite runs on both in CI'));
   assert.ok(text.includes("We haven't yet tested a first install on a brand-new Mac account."));
-  assert.ok(text.includes("Desk's own browser starts signed out, and on macOS it can steal focus."));
+  assert.ok(text.includes("On Windows, Desk's copy of your browser can't take your cookies while Edge or Chrome is open, so some sites show it signed out."));
   assert.doesNotMatch(text, /friction-to-fix|Its browser|fresh user profile/);
 });
 
