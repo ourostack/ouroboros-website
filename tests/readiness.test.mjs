@@ -101,8 +101,9 @@ test('the Ouro MD page leads with the card copy and one clip, with no second dem
   const action = html.match(/<div\b[^>]*data-primary-action[^>]*>([\s\S]*?)<\/div>/)[1];
   assert.ok(hrefsOf(action).includes(dmg), 'The primary action is the disk image');
   assert.ok(html.indexOf(`href="${dmg}"`) > 0 && html.indexOf(`href="${dmg}"`) < html.indexOf('ouro-md-install.sh'), 'The download comes before the terminal install');
-  assert.ok(hrefsOf(html).includes('/ouro-md/download/'), 'The page still leads to the download page');
+  assert.ok(hrefsOf(html).includes('/ouro-md/download/#features'), '"See every feature" lands on the features');
   const text = textOf(html);
+  assert.match(text, /Open the downloaded file, then drag Ouro MD to Applications\./, 'The page says what to do with the download');
   // Ouro MD's telemetry is opt-in from 0.9.155 (ourostack/ouro-md#249): off until you turn it on.
   assert.match(text, /only if you turn it on in Settings/);
   assert.doesNotMatch(text, /turn it off in Settings/);

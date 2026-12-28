@@ -4,7 +4,7 @@ import PageHero from '../components/PageHero.astro'
 import OuroMdMedia from '../components/OuroMdMedia.astro'
 import { ogPathFor } from '../data/og'
 import { ouroMdInstall } from '../data/principles.mjs'
-import { ouroMdDownload } from '../data/ouro-md-release.mjs'
+import { ouroMdDownload, ouroMdDownloadNext } from '../data/ouro-md-release.mjs'
 import { Button } from '../components/ouro/button/button'
 
 const title = 'Ouro MD: Markdown that renders as you type | Ouro'
@@ -20,9 +20,10 @@ const link = 'text-scale underline underline-offset-4 decoration-scale/40 hover:
     <Fragment slot="description">
       <p class="product-lede" data-hero-lede>My agents write their plans and reports in Markdown. Ouro MD is a Mac editor made for reading them: it renders as you type, and marks exactly what changed when an agent edits.</p>
       <div class="mt-6 btn-row" data-primary-action>
-        <a href={ouroMdDownload} class="btn-primary">Download for Mac &rarr;</a>
+        <a href={ouroMdDownload} class="btn-primary">Download for Mac</a>
         <span class="text-sm text-mist">macOS 15 or later. Signed, notarized, updates itself.</span>
       </div>
+      <p class="mt-3 text-sm text-mist">{ouroMdDownloadNext}</p>
     </Fragment>
   </PageHero>
 
@@ -45,10 +46,11 @@ const link = 'text-scale underline underline-offset-4 decoration-scale/40 hover:
       </div>
       <div class="grid gap-6 content-start min-w-0 split-body lg:pt-6">
         <div class="btn-row">
-          <a href={ouroMdDownload} class="btn-primary">Download for Mac &rarr;</a>
-          <a href="/ouro-md/download/" class="btn-ghost">See every feature &rarr;</a>
+          <a href={ouroMdDownload} class="btn-primary">Download for Mac</a>
+          <a href="/ouro-md/download/#features" class="btn-ghost">See every feature &rarr;</a>
         </div>
         <div class="grid gap-2 text-sm text-mist">
+          <p>{ouroMdDownloadNext}</p>
           <p>Builds from the installer or the download page send anonymous usage telemetry only if you turn it on in Settings. The <a href="/privacy/" class={link}>privacy page</a> says what's sent.</p>
           <p>To report a problem, ask your agent to file an issue on <a href="https://github.com/ourostack/ouro-md/issues" class={link}>github.com/ourostack/ouro-md</a>.</p>
         </div>
