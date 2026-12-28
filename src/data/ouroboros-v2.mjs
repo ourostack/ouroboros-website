@@ -21,7 +21,7 @@ export const v2Meaning = 'Our own agents run on it every day and you can go back
 
 export const v2Install = '/lab/docs/getting-started/#install-v2'
 // A bootstrap release; the install command updates it before use.
-export const v2ReleaseTag = 'v2-2.0.17'
+export const v2ReleaseTag = 'v2-2.0.18'
 export const v2Releases = `https://github.com/ourostack/ouroboros/releases/tag/${v2ReleaseTag}`
 
 // Each value keeps its number beside its unit with a no-break space. The pages balance the notes (text-wrap: balance),
