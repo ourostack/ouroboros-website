@@ -7,6 +7,15 @@ name: Deploy to Cloudflare
 
 on:
   workflow_call:
+    inputs:
+      # True only when the caller deploys again on a fresh runner if this one never gets the code.
+      deploys_again:
+        type: boolean
+        default: false
+    outputs:
+      no_code:
+        description: "'true' when both checkouts failed, so nothing was deployed"
+        value: ${{ jobs.deploy.outputs.no_code }}
 
 env:
   # A fetch from GitHub that connects and then goes silent gives up after 30 seconds, so actions/checkout fetches again
@@ -59,20 +68,29 @@ jobs:
       deployments: write
     outputs:
       current: ${{ steps.head.outputs.current }}
+      no_code: ${{ steps.checkout_1_retry.outcome == 'failure' }}
     steps:
       - name: Check out repository
         id: checkout_1
         timeout-minutes: 1
         continue-on-error: true
         uses: actions/checkout@v4
+      # When a runner can't reach GitHub, a second try on it hangs too (#1077). Only a fresh runner helps, so
+      # this fails the job unless another deploy follows.
       - name: Check out repository (retry)
+        id: checkout_1_retry
         if: ${{ !cancelled() && steps.checkout_1.outcome == 'failure' }}
         timeout-minutes: 1
+        continue-on-error: ${{ inputs.deploys_again }}
         uses: actions/checkout@v4
+      - name: Leave it to the next deploy
+        if: steps.checkout_1_retry.outcome == 'failure'
+        run: echo "::warning::This runner could not fetch the code from GitHub, so nothing was deployed here. The deploy after main's checks takes it, on a fresh runner."
 
       # Asked again inside the group: main may have moved while this waited.
       - name: Is this commit still main's head?
         id: head
+        if: steps.checkout_1_retry.outcome != 'failure'
         run: |
           head=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
           [ -n "$head" ]

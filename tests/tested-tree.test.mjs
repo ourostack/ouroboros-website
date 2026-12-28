@@ -130,14 +130,26 @@ test('site-checks deploys early only on a proven tree, and otherwise only after 
   assert.match(job('deploy-early'), /github\.event_name == 'push'/);
   assert.match(job('deploy'), /needs: \[site-checks, deploy-early\]/);
   assert.match(job('deploy'), /needs\.site-checks\.result == 'success'/);
-  assert.match(job('deploy'), /needs\.deploy-early\.result != 'success'/);
+  assert.match(job('deploy'), /&& \(needs\.deploy-early\.result != 'success' \|\| needs\.deploy-early\.outputs\.no_code == 'true'\)\n/);
   assert.match(job('deploy'), /github\.ref == 'refs\/heads\/main'/);
   for (const key of ['deploy-early', 'deploy']) assert.match(job(key), /uses: \.\/\.github\/workflows\/deploy\.yml/);
   assert.match(job('tests'), /if: github\.event_name == 'pull_request'[\s\S]*tested-tree-\$\{\{ steps\.tree\.outputs\.sha \}\}/);
 });
 
+// #1077: one runner could not reach GitHub, so both its checkouts hung and main went red.
+test('a runner that never gets the code leaves the deploy to a fresh one, and the last deploy never hides it', () => {
+  const deploy = readFileSync(new URL('../.github/workflows/deploy.yml', import.meta.url), 'utf8');
+  assert.match(deploy, /      deploys_again:\n        type: boolean\n        default: false\n/);
+  assert.match(deploy, /        value: \$\{\{ jobs\.deploy\.outputs\.no_code \}\}\n/);
+  assert.match(deploy, /      no_code: \$\{\{ steps\.checkout_1_retry\.outcome == 'failure' \}\}\n/);
+  assert.match(deploy, /        id: head\n        if: steps\.checkout_1_retry\.outcome != 'failure'\n        run: \|\n          head=\$\(git ls-remote/);
+  assert.match(job('deploy-early'), /    with:\n      deploys_again: true\n/);
+  assert.doesNotMatch(job('deploy'), /deploys_again/);
+  assert.match(job('proof'), /      - id: proof\n        if: steps\.checkout_8_retry\.outcome != 'failure'\n/);
+});
+
 test('deploy.yml runs only when site-checks calls it', () => {
   const deploy = readFileSync(new URL('../.github/workflows/deploy.yml', import.meta.url), 'utf8');
-  assert.match(deploy, /\non:\n  workflow_call:\n\n/);
+  assert.match(deploy, /\non:\n  workflow_call:\n(    .*\n)+\n/);
   assert.doesNotMatch(deploy, /\n  push:|\n  pull_request|\n  workflow_dispatch/);
 });

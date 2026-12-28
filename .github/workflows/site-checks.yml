@@ -37,7 +37,9 @@ name: site-checks
 # push, deploy-early goes at once when the proof job shows this exact tree
 # already passed site-checks on its own pull request (scripts/tested-tree.mjs;
 # every gap fails closed). Otherwise, or when that deploy fails, deploy goes
-# after main's own checks pass. Main runs every check either way. Only main's
+# after main's own checks pass. When the runner of proof or deploy-early can't
+# fetch the code from GitHub, that job passes with a warning and deploy takes
+# over on a fresh runner (#1077); in deploy itself, that is a failure. Main runs every check either way. Only main's
 # head deploys; a deploy that skips confirms the head deploys, and otherwise
 # dispatches this workflow on main (scripts/deploy-head.mjs).
 
@@ -442,15 +444,23 @@ jobs:
         with:
           sparse-checkout: scripts/tested-tree.mjs
           sparse-checkout-cone-mode: false
+      # Without the script the tree is unproven, so production deploys after main's checks.
       - name: Check out repository (retry)
+        id: checkout_8_retry
         if: ${{ !cancelled() && steps.checkout_8.outcome == 'failure' }}
         timeout-minutes: 1
+        continue-on-error: true
         uses: actions/checkout@v4
         with:
           sparse-checkout: scripts/tested-tree.mjs
           sparse-checkout-cone-mode: false
 
+      - name: Leave it to the deploy after main's checks
+        if: steps.checkout_8_retry.outcome == 'failure'
+        run: echo "::warning::This runner could not fetch the code from GitHub, so production deploys after main's checks."
+
       - id: proof
+        if: steps.checkout_8_retry.outcome != 'failure'
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/tested-tree.mjs
@@ -464,14 +474,16 @@ jobs:
       contents: read
       deployments: write
     uses: ./.github/workflows/deploy.yml
+    with:
+      deploys_again: true
     secrets: inherit
 
   # Main still runs every gate. When the tree wasn't proven, or the early
-  # deploy failed, production deploys only after those gates pass.
+  # deploy failed or never got the code, production deploys only after those gates pass.
   deploy:
     name: production deploy (after main's checks)
     needs: [site-checks, deploy-early]
-    if: always() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.site-checks.result == 'success' && needs.deploy-early.result != 'success'
+    if: always() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.site-checks.result == 'success' && (needs.deploy-early.result != 'success' || needs.deploy-early.outputs.no_code == 'true')
     permissions:
       actions: write
       contents: read
