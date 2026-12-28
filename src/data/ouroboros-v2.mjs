@@ -22,7 +22,7 @@ export const v2Meaning = 'Our own agents run on it every day and you can go back
 // The README gets this section when ourostack/ouroboros#4200 merges. Until then this is that
 // pull request's copy; afterwards, go back to https://github.com/ourostack/ouroboros#install-v2.
 export const v2Install = 'https://github.com/ourostack/ouroboros/blob/5bc4d44d287a25b68bf02eeaa6f464f89308b73e/README.md#install-v2'
-// Browse v2 releases; the install command updates to the newest release before use.
+// Newest first. A link to one release goes stale within a day.
 export const v2Releases = 'https://github.com/ourostack/ouroboros/releases?q=%22Ouroboros+v2%22&expanded=true'
 
 // Each value keeps its number beside its unit with a no-break space. The pages balance the notes (text-wrap: balance),

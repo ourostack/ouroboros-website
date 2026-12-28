@@ -12,15 +12,14 @@ const harness = labelFor('harness')
 
 <DocsPageShell
   title="Get started with Ouroboros in 3 minutes"
-  description="Install Ouroboros v2, or hatch a v1 agent with npx ouro.bot before moving it to v2."
+  description="Install Ouroboros v2, then run one command, npx ouro.bot, to meet your first agent."
   eyebrow="Operator guide"
   ogImage={ogPathFor('/lab/docs/getting-started')}
   canonical="https://ouroboros.bot/lab/docs/getting-started/"
-  intro="For v1, setup is a conversation. The serpent guide walks you through provider setup, naming, and personality — you just answer its questions."
+  intro="Setup is a conversation. The serpent guide walks you through provider setup, naming, and personality — you just answer its questions."
 >
-  <section id="install-v2" class="space-y-4 scroll-mt-24" aria-label="Install Ouroboros">
-    <p class="text-sm text-mist leading-relaxed">You'll need <a href="https://nodejs.org/en/download/" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">Node.js 22.12 or newer</a>. On Linux and in WSL2 you also need an unlocked keyring, or your agent won't start; on Ubuntu, install <code class="model-code">gnome-keyring</code> and <code class="model-code">libsecret-tools</code>.</p>
-    <p class="text-sm text-mist leading-relaxed">Download and unpack a v2 release for your machine from <a href={v2Releases} class="text-scale underline underline-offset-2 hover:text-glow transition-colors">the v2 releases on GitHub</a>. On a Mac, if downloaded in a browser, run <code class="model-code">xattr -dr com.apple.quarantine .</code> in the unpacked folder first. Then run <code class="model-code">./ouro-v2 update --install-dir ~/.local/bin</code> there to install the newest release. The command below installs and runs the TypeScript v1 CLI; it does not run the v2 binary.</p>
+  <section class="space-y-4" aria-label="Install Ouroboros">
+    <p class="text-sm text-mist leading-relaxed">You'll need <a href="https://nodejs.org/en/download/" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">Node.js 22.12 or newer</a>. If you're new here, <a href={v2Install} class="text-scale underline underline-offset-2 hover:text-glow transition-colors">install Ouroboros v2</a> first, on a Mac, on Linux, or inside WSL2 on Windows. On Linux and in WSL2 you also need an unlocked keyring, or your agent won't start. The install steps name the packages for Ubuntu. The command below then hatches your agent on it.</p>
     <PromptCard label="Open Terminal" prompt="npx ouro.bot" />
   </section>
 
