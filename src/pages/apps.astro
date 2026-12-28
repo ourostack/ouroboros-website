@@ -6,7 +6,7 @@ import { ogPathFor } from '../data/og'
 import { labelFor, entry } from '../data/readiness.mjs'
 import { v2State } from '../data/ouroboros-v2.mjs'
 import { ouroMdInstall } from '../data/principles.mjs'
-import { ouroMdDownload } from '../data/ouro-md-release.mjs'
+import { ouroMdDownload, ouroMdDownloadNext } from '../data/ouro-md-release.mjs'
 import StoryScene from '../components/StoryScene.astro'
 import { Button } from '../components/ouro/button/button'
 
@@ -62,9 +62,10 @@ const shelf = [
     <Fragment slot="description">
       <p class="product-lede" data-hero-lede>Small, sharp tools for people who live in text, and for the agents who live there with them. What they're for, and how my agents put them to work, is <a href="/" class={link}>all over this site</a>.</p>
       <div class="mt-6 btn-row" data-primary-action>
-        <a href={ouroMdDownload} class="btn-primary">Download Ouro MD &rarr;</a>
+        <a href={ouroMdDownload} class="btn-primary">Download Ouro MD</a>
         <a href="#more" class="btn-ghost">More from the workshop</a>
       </div>
+      <p class="mt-3 text-sm text-mist">{ouroMdDownloadNext}</p>
     </Fragment>
   </PageHero>
 

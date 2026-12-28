@@ -17,3 +17,5 @@ function read() {
 
 const release = read()
 export const ouroMdDownload = release?.downloads?.dmg?.url || release?.downloads?.zip?.url || release?.releaseURL || ouroMdReleases
+/** What to do once the disk image has downloaded; every page with a Download button says it. */
+export const ouroMdDownloadNext = 'Open the downloaded file, then drag Ouro MD to Applications.'
