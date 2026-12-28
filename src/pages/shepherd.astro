@@ -14,7 +14,8 @@ const link = 'text-scale underline underline-offset-4 decoration-scale/40 hover:
 const status = labelFor('shepherd')
 const statusDetail = entry('shepherd').detail
 const repo = 'https://github.com/ourostack/shepherd'
-const tryIt = 'npx github:ourostack/shepherd#v0.8.1 status'
+const tryIt = `git clone --depth 1 https://github.com/ourostack/shepherd.git ~/.local/share/shepherd && node ~/.local/share/shepherd/bin/shepherd.mjs install --cli
+shepherd status`
 
 const here = [
   ['Which sessions are busy, and why', 'Every local session on one line: busy or idle, and the reason.'],
@@ -24,13 +25,16 @@ const here = [
   ['Compressing old history', 'Compresses an archived session’s history, never a live one. Restoring brings it back.'],
   ['Resuming after a restart or crash', 'After a restart or crash, sends each session that was running one message to carry on.'],
   ['The 500 MB cap', 'A history over 500 MB is held back and never sent, because the app loads all of it on resume.'],
-  ['Size watch and hand-off retirement', 'Archives sessions that were handed off or finished, and flags oversize histories so their sessions can hand off. Off until retire.json enables it.'],
-  ['Stuck resume', 'A session whose loop stopped with no next turn gets one message to carry on, at most three times a day. Off until stuck-resume.json enables it.'],
+  ['Size watch and hand-off retirement', 'Asks sessions with oversize histories to hand off, and moves a stopped one to a fresh session. shepherd retire apply archives sessions that were handed off or finished.'],
+  ['Stuck resume', 'A session that stopped with work waiting gets a message to carry on, each time it stops. Off until stuck-resume.json enables it.'],
   ['The six-hour health watch', 'Follows each session it resumed for six hours, asks a silent or stuck one again, and tells its agent by name only about one that stays broken.'],
   ['Billing account and quota', 'Moves a project off a spent Copilot account, and messages the sessions that stopped mid-work. Off until quota.json enables it.'],
   ['Sidebar tidy', 'Hides projects nobody is working in, and always shows the homes you list. Off until sidebar.json enables it.'],
   ['Desk’s wakes', 'Delivers a wake from Desk to a session, the message sent because something outside the app is due. Off until wakes.json enables it.'],
   ['Waiting-prompt notices', 'Says which sessions wait on a person, for an answer or a plan to approve. The agent that talks to you decides what reaches you.'],
+  ['Where to start work', 'Says whether new work should start in the cloud, on this Mac, or on your laptop, or should wait.'],
+  ['Repository trust', 'Trusts your local repository projects in the app, so new sessions don’t stop to ask every time. Off until trust.json enables it.'],
+  ['Your GitHub inbox', 'Marks done the notifications your agents caused, so what’s left is for you. Off until inbox.json enables it.'],
 ]
 const words = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty']
 const count = (n: number) => words[n] ?? String(n)
@@ -61,7 +65,7 @@ const neighbours = [
   <section class="px-6 md:px-12 lg:px-16 py-12 md:py-16 border-t border-canopy/20" aria-labelledby="here-heading">
     <div class="max-w-6xl mx-auto">
       <h2 id="here-heading" class="heading-section">What it does <span class="text-scale">today</span></h2>
-      <p class="mt-6 text-lg text-mist leading-relaxed">{count(here.length).replace(/^./, (c) => c.toUpperCase())} duties are here now, in v0.8.1. {count(gated).replace(/^./, (c) => c.toUpperCase())} wait for a config file before they act, and each card says which.</p>
+      <p class="mt-6 text-lg text-mist leading-relaxed">{count(here.length).replace(/^./, (c) => c.toUpperCase())} duties are here now. {count(gated).replace(/^./, (c) => c.toUpperCase())} wait for a config file before they act, and each card says which.</p>
       <ul class="does">
         {here.map(([name, body]) => (
           <li><h3 class="does-name">{name}</h3><p>{body}</p></li>
@@ -73,7 +77,7 @@ const neighbours = [
   <section class="px-6 md:px-12 lg:px-16 py-12 md:py-16 border-t border-canopy/20" aria-labelledby="always-heading">
     <div class="max-w-6xl mx-auto">
       <h2 id="always-heading" class="heading-section">Run it <span class="text-scale">always</span></h2>
-      <p class="mt-6 text-lg text-mist leading-relaxed"><code class="model-code">shepherd install</code> writes one launch agent, <code class="model-code">bot.ouro.shepherd</code>, loads it, and keeps it alive. Every 60 seconds it runs <code class="model-code">shepherd watch</code>: one pass of the health watch, the quota balancer, the sidebar tidy, and the retirement, wake, and stuck-resume duties its config enables, with no one at a terminal. <code class="model-code">shepherd install --dry-run</code> prints the launch agent and changes nothing.</p>
+      <p class="mt-6 text-lg text-mist leading-relaxed"><code class="model-code">shepherd install</code> writes one launch agent, <code class="model-code">bot.ouro.shepherd</code>, loads it, and keeps it alive. Every 60 seconds it runs <code class="model-code">shepherd watch</code>: one pass of the health watch, the size watch, and the quota, sidebar, wake, stuck-resume, trust, and inbox duties its config enables, with no one at a terminal. <code class="model-code">shepherd install --dry-run</code> prints the launch agent and changes nothing.</p>
     </div>
   </section>
 
@@ -99,12 +103,12 @@ const neighbours = [
   <section id="try" class="px-6 md:px-12 lg:px-16 py-12 md:py-16 pb-20 border-t border-canopy/20 scroll-mt-16" aria-labelledby="try-heading">
     <div class="max-w-6xl mx-auto">
       <h2 id="try-heading" class="heading-section">Try <span class="text-scale">it</span></h2>
-      <p class="mt-4 text-lg text-mist leading-relaxed">Needs Node 22.18 or newer. It prints one line per local session and changes nothing.</p>
+      <p class="mt-4 text-lg text-mist leading-relaxed">Needs Node 22.18 or newer. The first line installs the <code class="model-code">shepherd</code> command. If it prints an <code class="model-code">export PATH</code> line, run that before the second. The second prints one line per local session and changes nothing.</p>
       <pre id="shepherd-try" class="install"><code>{tryIt}</code></pre>
       {/* Every command block carries the shared Copy button (taste review r16). */}
       <div class="mt-3"><Button variant="outline" data-copy-target="shepherd-try" className="btn-ghost !h-auto !py-2 text-sm"><span data-copy-label>Copy</span></Button></div>
       <h3 class="does-name mt-10">For agents</h3>
-      <p class="mt-4 text-lg text-mist leading-relaxed">Plain ESM, no build step, and no runtime dependencies. Every verb takes flags, or one JSON object on stdin with <code class="model-code">--input -</code>, and <code class="model-code">--json</code> prints one line of JSON. The contract is in the <a href={`${repo}#for-agents-the-cli-contract`} class={link}>README &#8599;</a>, and the library’s guide for agents is its <a href={`${repo}/blob/main/llms.txt`} class={link}>llms.txt</a>.</p>
+      <p class="mt-4 text-lg text-mist leading-relaxed">No build step and no runtime dependencies. Every verb takes flags, or one JSON object on stdin with <code class="model-code">--input -</code>, and <code class="model-code">--json</code> prints one line of JSON. The contract is in the <a href={`${repo}#for-agents-the-cli-contract`} class={link}>README &#8599;</a>, and the library’s guide for agents is its <a href={`${repo}/blob/main/llms.txt`} class={link}>llms.txt</a>.</p>
     </div>
   </section>
 </Layout>
