@@ -5,7 +5,7 @@ import PromptCard from '../../../components/PromptCard.astro'
 import { Button } from '../../../components/ouro/button/button'
 import { ogPathFor } from '../../../data/og'
 import { labelFor } from '../../../data/readiness.mjs'
-import { v2State, v2Meaning, v2Install, v2Releases, v2Commands } from '../../../data/ouroboros-v2.mjs'
+import { v2State, v2Meaning, v2Install, v2ReleaseTag, v2Releases, v2Commands } from '../../../data/ouroboros-v2.mjs'
 
 const harness = labelFor('harness')
 ---
@@ -18,8 +18,9 @@ const harness = labelFor('harness')
   canonical="https://ouroboros.bot/lab/docs/getting-started/"
   intro="Setup is a conversation. The serpent guide walks you through provider setup, naming, and personality — you just answer its questions."
 >
-  <section class="space-y-4" aria-label="Install Ouroboros">
-    <p class="text-sm text-mist leading-relaxed">You'll need <a href="https://nodejs.org/en/download/" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">Node.js 22.12 or newer</a>. If you're new here, <a href={v2Install} class="text-scale underline underline-offset-2 hover:text-glow transition-colors">install Ouroboros v2</a> first, on a Mac, on Linux, or inside WSL2 on Windows. On Linux and in WSL2 you also need an unlocked keyring, or your agent won't start. The install steps name the packages for Ubuntu. The command below then hatches your agent on it.</p>
+  <section id="install-v2" class="space-y-4 scroll-mt-24" aria-label="Install Ouroboros">
+    <p class="text-sm text-mist leading-relaxed">You'll need <a href="https://nodejs.org/en/download/" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">Node.js 22.12 or newer</a>. On Linux and in WSL2 you also need an unlocked keyring, or your agent won't start; on Ubuntu, install <code class="model-code">gnome-keyring</code> and <code class="model-code">libsecret-tools</code>.</p>
+    <p class="text-sm text-mist leading-relaxed">Download and unpack the file for your machine from <a href={v2Releases} class="text-scale underline underline-offset-2 hover:text-glow transition-colors">{v2ReleaseTag}</a>. On a Mac, if downloaded in a browser, run <code class="model-code">xattr -dr com.apple.quarantine .</code> in the unpacked folder first. Then run <code class="model-code">./ouro-v2 update --install-dir ~/.local/bin</code> there to install the newest release. The command below hatches your agent on it.</p>
     <PromptCard label="Open Terminal" prompt="npx ouro.bot" />
   </section>
 
