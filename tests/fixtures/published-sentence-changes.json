@@ -6028,5 +6028,17 @@
   "was": "We'll publish a full notice before it opens to anyone else.",
   "now": "We'll publish a full notice before Hosted Desk opens to anyone else.",
   "why": "Slugger, 2026-12-28 (ourostack/ouroboros-website#1065): the text is checked against the code and the live services, and a dated line replaces the draft badge"
+ },
+ {
+  "page": "lab",
+  "was": "How does \"Atlas\" sound? you perfect kaa ✓ ~/AgentBundles/Atlas.ouro Atlas is ready.",
+  "now": "How does \"Atlas\" sound? you perfect Choose Atlas's Ouro vault unlock secret (atlas@ouro.bot): [input hidden]",
+  "why": "issue #1063: setup asks for a vault unlock secret before the agent is ready"
+ },
+ {
+  "page": "lab/docs/getting-started",
+  "was": "How does \"Atlas\" sound? you perfect kaa ✓ ~/AgentBundles/Atlas.ouro Atlas is ready.",
+  "now": "How does \"Atlas\" sound? you perfect Choose Atlas's Ouro vault unlock secret (atlas@ouro.bot): [input hidden]",
+  "why": "issue #1063: setup asks for a vault unlock secret before the agent is ready"
  }
 ]

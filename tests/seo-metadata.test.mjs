@@ -110,7 +110,7 @@ test('setup guide puts provider access before the command and shows the real fir
   assert.ok(installSection.indexOf('Node.js 22.12 or newer') < installSection.indexOf('data-provider-prerequisite'));
   assert.ok(installSection.indexOf('data-provider-prerequisite') < installSection.indexOf('data-prompt="npx ouro.bot"'));
   assert.ok(installText.includes(providerFact));
-  assert.match(installText, /kept in your agent's own vault/);
+  assert.match(installText, /kept in your agent's own vault\. Setup also has you choose a secret that unlocks the vault\./);
 
   const otherSetupFacts = html.match(/<dl\b[^>]*data-setup-facts[^>]*>[\s\S]*?<\/dl>/)?.[0];
   assert.ok(otherSetupFacts, 'Missing the other setup facts');
@@ -130,6 +130,8 @@ test('setup guide puts provider access before the command and shows the real fir
     const nameAt = demo.indexOf("What's your name?");
     assert.ok(commandAt < menuAt && menuAt < selectionAt, `Menu must follow the command and show the create selection on ${filePath}`);
     assert.ok(selectionAt < providerAt && providerAt < keyAt && keyAt < nameAt, `Provider setup must come before the guide's name question on ${filePath}`);
+    const vaultAt = demo.indexOf("Choose Atlas's Ouro vault unlock secret (atlas@ouro.bot): [input hidden]");
+    assert.ok(nameAt < vaultAt && vaultAt < demo.indexOf('Atlas is ready.'), `The vault secret must be chosen before the agent is ready on ${filePath}`);
     assert.ok(demo.includes('2. Clone an existing bundle'));
     assert.ok(demo.includes('3. Show help'));
     assert.ok(demo.includes('4. Exit'));
