@@ -48,7 +48,18 @@ jobs:
           permission-contents: write
           permission-pull-requests: write
 
-      - uses: actions/checkout@v4
+      - name: Check out repository
+        id: checkout_1
+        timeout-minutes: 1
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ steps.app.outputs.token }}
+      - name: Check out repository (retry)
+        if: ${{ !cancelled() && steps.checkout_1.outcome == 'failure' }}
+        timeout-minutes: 1
+        uses: actions/checkout@v4
         with:
           ref: main
           token: ${{ steps.app.outputs.token }}

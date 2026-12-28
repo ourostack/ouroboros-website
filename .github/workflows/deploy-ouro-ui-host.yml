@@ -70,8 +70,23 @@ jobs:
           fi
           echo "deploy=$deploy" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/checkout@v4
+      - name: Check out repository
+        id: checkout_1
+        timeout-minutes: 1
+        continue-on-error: true
+        uses: actions/checkout@v4
         if: steps.compare.outputs.deploy == 'true'
+        with:
+          repository: ourostack/ouro-ui
+          ref: ${{ steps.compare.outputs.sha }}
+          path: ouro-ui
+          sparse-checkout: |
+            site/host
+            site/scripts/host-worker.test.mjs
+      - name: Check out repository (retry)
+        if: ${{ !cancelled() && steps.checkout_1.outcome == 'failure' }}
+        timeout-minutes: 1
+        uses: actions/checkout@v4
         with:
           repository: ourostack/ouro-ui
           ref: ${{ steps.compare.outputs.sha }}
