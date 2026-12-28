@@ -50,6 +50,7 @@ function checkCheckoutRetries(name, text) {
     assert.match(retry, /^        timeout-minutes: 1$/m, `${label} retry needs a one-minute limit`);
     assert.equal(retry.match(/^        if: (.*)$/m)?.[1], `\${{ !cancelled() && steps.${id}.outcome == 'failure' }}`, `${label} must retry only on failure, not cancellation`);
     assert.equal(retry.match(/^\s*continue-on-error: (.*)$/m)?.[1], HANDED_ON[name]?.[id], `${label} retry must fail the job, unless another job takes over`);
+    if (HANDED_ON[name]?.[id]) assert.equal(retry.match(/^\s*id: ([\w-]+)\s*$/m)?.[1], `${id}_retry`, `${label} retry needs the id its hand-over reads`);
     assert.equal(retry.match(/^\s*uses: (actions\/checkout@\S+)\s*$/m)?.[1], first.match(/^\s*uses: (actions\/checkout@\S+)\s*$/m)?.[1], `${label} retry must use the same action`);
     assert.equal(retry.match(/^        with:\n((?:          .*\n)*)/m)?.[1], first.match(/^        with:\n((?:          .*\n)*)/m)?.[1], `${label} retry must use the same inputs`);
   }
