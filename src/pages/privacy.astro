@@ -3,44 +3,52 @@ import Layout from '../layouts/Layout.astro'
 import PageHero from '../components/PageHero.astro'
 import { ogPathFor } from '../data/og'
 
-// Draft for Ari's review. Facts come from the public Desk, factory and
-// Ouro MD repositories; re-check them before publishing.
+// Facts come from the public Desk, factory and Ouro MD repositories. The factory
+// section follows the question Desk asks before anyone contributes ("Factory
+// consent" in ourostack/desk plugins/desk/skills/session-start/details.md).
+// Check them again whenever one changes, and move the date in "Last checked".
 const title = 'Privacy | Ouro'
 const description = 'What this site, hosted Desk, the factory, and Ouro MD collect, in plain language.'
 ---
 
 <Layout title={title} description={description} ogImage={ogPathFor('/privacy')} canonical="https://ouroboros.bot/privacy/">
   <PageHero title="Privacy">
-    <span slot="eyebrow" class="tag tag-alpha">Draft for review</span>
     <Fragment slot="description"><p class="m-0">{description}</p></Fragment>
   </PageHero>
 
   <section class="px-6 md:px-12 lg:px-16 pt-12 md:pt-0 pb-16 md:pb-24">
     <div class="max-w-6xl mx-auto">
       <article class="prose-ouro">
+      <p>This is how things work today. Last checked December 27, 2026.</p>
+
       <h2>This site</h2>
-      <p>No account, no cookies, no analytics script of our own. Cloudflare serves the pages and, like any host, sees each request.</p>
+      <p>No account, no cookies, no analytics script of our own. If you pick light or dark, your browser remembers it. Cloudflare serves the pages and, like any host, sees each request.</p>
 
       <h2>Hosted Desk</h2>
-      <p>Not open yet. When it opens, you sign in with GitHub and only allow-listed accounts get in. It keeps a copy of your desk's Git repository on our server to read and write your tasks and notes, and pushes its changes back. It can't run commands or change code. We'll publish a full notice before it opens to anyone else.</p>
+      <p>Not open to everyone yet. At <a href="https://my.ouro.bot/">my.ouro.bot</a> you sign in with Apple or a code sent to your email, through Microsoft's sign-in service. You don't need a GitHub account. Your notes and their history are kept on Cloudflare. You can move them to a private GitHub repository of your own, and Cloudflare then keeps a copy for searching. Hosted Desk saves, finds, and shares notes. It can't run commands on your computer. At an older service, desk.ouro.bot, you sign in with GitHub, and it works from a copy of a desk's GitHub repository on our server. A few shared desks there open with a private link instead of a sign-in. We'll publish a full notice before Hosted Desk opens to anyone else.</p>
 
       <h2>The factory</h2>
-      <p>Desk asks once whether you want to contribute to <a href="https://ourostack.github.io/factory/">the factory</a>. It's off unless you say yes. Desk keeps its session notes on your machine either way.</p>
-      <p>If you say yes, Desk publishes measurements of how your sessions ran to the public <a href="https://github.com/ourostack/factory">ourostack/factory</a> repository:</p>
+      <p><a href="https://ourostack.github.io/factory/">The factory</a> is a public report on how agent sessions run. Desk sends nothing to it unless you ask to contribute and then say yes. You can stop at any time by asking your agent, but anything already sent stays public, and a pull request that's already open may still merge unless you close it.</p>
+      <p>If you say yes, Desk publishes measurements of your sessions, with earlier ones your machine still has a record of, to the public <a href="https://github.com/ourostack/factory">ourostack/factory</a> repository:</p>
       <ul>
-        <li>durations</li>
-        <li>how time split between turns, tools, and waits</li>
-        <li>failed or retried tools</li>
-        <li>models and plugin versions</li>
-        <li>public pull requests a session touched</li>
-        <li>the day a job finished</li>
-        <li>whether you accepted the result</li>
+        <li>how long things took, and when each step and prompt happened, counted from the start of the session or task</li>
+        <li>how each session was started and ended</li>
         <li>the rough size of each prompt and reply</li>
+        <li>counts such as tokens, errors, and how many agent sessions your machine has</li>
+        <li>the kinds of tools and helper agents used, and whether the tools worked</li>
+        <li>versions of the agent app, plugins, and models</li>
+        <li>public pull requests and commits involved</li>
+        <li>each task's status, whether you accepted it and roughly how long you took to answer, and why work was sent back</li>
+        <li>the day each task finished, if the repository where Desk keeps your tasks is private or internal</li>
+        <li>the state of Desk's own improvement work on your machine</li>
+        <li>automated judgments of where time was wasted and why the agent stopped</li>
+        <li>ID codes that link your sessions and tasks; someone who already guesses a private repository's address and a task's name could confirm the guess</li>
       </ul>
-      <p>Never transcript text, prompts, file contents, names, or time of day. Each contribution is a pull request, so your GitHub account and when you contributed are visible.</p>
+      <p>Never the text of prompts, replies, or tool output, your machine's name, or the names of private repositories. Written explanations of tasks are published only if you allow them separately.</p>
+      <p>It isn't anonymous. Each contribution is a public pull request from your GitHub account, so your account, its profile name, and its commit email are visible, and the times can show which days and hours you work. Desk may also make a public copy of the factory's repository in your account.</p>
 
       <h2>Ouro MD</h2>
-      <p>Builds from the installer or the download page can send anonymous usage telemetry to PostHog, off by default: launches, update steps, and documents opened, saved, renamed, or exported, with app and macOS version and a random install id. Never document contents, filenames, folder paths, search queries, or clipboard contents. Turn it on, or off again, in Settings &rsaquo; Telemetry. The app checks GitHub for updates. Full list: <a href="https://github.com/ourostack/ouro-md/blob/main/PRIVACY.md">Ouro MD's PRIVACY.md</a>.</p>
+      <p>Builds from the installer or the download page can send usage telemetry to PostHog, off by default. It covers launches and update steps, files and folders you open, files you save, rename, export, or print, changes that other apps and assistants make to an open file, Writing Tools sessions, and editor crashes. Each event carries its time, the app and macOS version, your Mac's processor type, and a random install id. Never document contents, filenames, folder paths, search queries, or clipboard contents. Turn it on, or off again, in Settings &rsaquo; Telemetry. App Store builds never send it. Builds from the installer or the download page check GitHub for updates. Full list: <a href="https://github.com/ourostack/ouro-md/blob/main/PRIVACY.md">Ouro MD's PRIVACY.md</a>.</p>
 
       <h2>Questions</h2>
       <p>Ask your agent to file an issue on the project on <a href="https://github.com/ourostack">GitHub</a>.</p>

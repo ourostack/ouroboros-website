@@ -153,7 +153,7 @@ test('the Desk page shows its task list once, links the factory once, its label 
   assert.ok(text.includes('- spoonjoy/recipe-import'));
   assert.doesNotMatch(html, /class="desk-boot/);
   assert.equal(hrefsOf(html).filter((href) => href === 'https://ourostack.github.io/factory/').length, 1 + (hrefsOf(html.match(/<footer\b[\s\S]*?<\/footer>/)[0]).includes('https://ourostack.github.io/factory/') ? 1 : 0), 'The factory is linked once outside the footer');
-  assert.ok(text.replace(/\s+([.,;])/g, '$1').includes("Desk asks once whether you'd like to send your sessions' timings to the public factory. It never sends transcript text, prompts, file contents, or names; the privacy page lists what it does send."));
+  assert.ok(text.replace(/\s+([.,;])/g, '$1').includes("You can ask Desk to send measurements of your sessions to the public factory. It sends nothing unless you say yes; the privacy page lists what it sends, and what it never does."));
   assert.ok(text.replace(/\s+([.,])/g, '$1').includes("Setup also installs Superpowers, Jesse Vincent's skill set for coding agents."));
   // root misses ruling 3.5: the Desk page points at the principles it encodes.
   assert.ok(text.replace(/\s+([.,])/g, '$1').includes('Every job starts with one conversation and a go, and ends with evidence you accept or send back, the way How I work lays it out.'));
