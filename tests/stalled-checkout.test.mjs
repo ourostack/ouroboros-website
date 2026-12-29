@@ -73,6 +73,24 @@ test('checkout guard rejects missing limits and retries', () => {
   assert.throws(() => checkCheckoutRetries('fixture', first + retry + '        with:\n          ref: main\n'));
 });
 
+// 2026-12-29: every page of an Ouro check shard had passed, then GitHub's artifact service hung for six minutes and the job's limit
+// turned site-checks red (#1110). The checks decide the result; an upload only keeps their logs.
+test('an artifact upload that hangs never fails a job whose checks passed', () => {
+  let found = 0;
+  for (const name of readdirSync(dir).filter((file) => /\.ya?ml$/.test(file))) {
+    const steps = readFileSync(new URL(name, dir), 'utf8').split(/^      - /m).slice(1);
+    for (const step of steps.filter((text) => /^\s*uses: actions\/upload-artifact@/m.test(text))) {
+      found++;
+      const label = `${name}: ${step.match(/^\s*name: (.*)$/m)?.[1]}`;
+      assert.match(step, /^        timeout-minutes: 1$/m, `${label} needs a one-minute limit`);
+      // Ouro Current reads a full run's Ouro check reports and doesn't notice a missing one, so there a lost report must fail its shard.
+      const allowed = /^          name: ouro-check-/m.test(step) ? '${{ !github.event.client_payload.sha }}' : 'true';
+      assert.equal(step.match(/^        continue-on-error: (.*)$/m)?.[1], allowed, `${label} must not fail its job`);
+    }
+  }
+  assert.ok(found >= 4, `found only ${found} uploads`);
+});
+
 test('git gives up on a server that takes the request and never answers', async () => {
   const sockets = [];
   const server = createServer((socket) => sockets.push(socket.on('error', () => {})));

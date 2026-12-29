@@ -101,8 +101,11 @@ jobs:
           echo "$tree" > "$RUNNER_TEMP/tested-tree.txt"
           echo "sha=$tree" >> "$GITHUB_OUTPUT"
 
+      # Without this proof production still deploys, after main's own checks, so an upload that hangs must not fail the tests (#1110).
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'pull_request'
+        timeout-minutes: 1
+        continue-on-error: true
         with:
           name: tested-tree-${{ steps.tree.outputs.sha }}
           path: ${{ runner.temp }}/tested-tree.txt
@@ -172,6 +175,8 @@ jobs:
 
       - name: Upload logs
         if: always()
+        timeout-minutes: 1
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: site-checks-logs-tests
@@ -253,6 +258,8 @@ jobs:
 
       - name: Upload logs
         if: always()
+        timeout-minutes: 1
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: site-checks-logs-${{ matrix.shard }}-of-4
@@ -370,6 +377,9 @@ jobs:
 
       - name: Upload the report and the findings' close-ups
         if: ${{ !cancelled() }}
+        timeout-minutes: 1
+        # Ouro Current reads a full run's reports and doesn't notice a missing one, so there a lost one fails the shard.
+        continue-on-error: ${{ !github.event.client_payload.sha }}
         uses: actions/upload-artifact@v4
         with:
           name: ouro-check-${{ matrix.shard }}-of-8${{ github.event.client_payload.sha && format('-full-{0}', github.event.client_payload.sha) || '' }}
