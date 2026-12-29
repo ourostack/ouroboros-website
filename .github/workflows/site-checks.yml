@@ -374,9 +374,11 @@ jobs:
         if: ${{ !cancelled() }}
         run: '[ -f ouro-check/summary.md ] && cat ouro-check/summary.md >> "$GITHUB_STEP_SUMMARY" || true'
 
+      # Ouro Current writes down a failed shard's findings from this, and looks again when the job was cancelled. So only a
+      # shard that passed goes on without it; one that failed waits for it until the job's own limit.
       - name: Upload the report and the findings' close-ups
         if: ${{ !cancelled() }}
-        timeout-minutes: 1
+        timeout-minutes: ${{ job.status == 'success' && 1 || 9 }}
         continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
