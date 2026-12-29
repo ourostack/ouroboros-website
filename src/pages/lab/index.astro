@@ -8,7 +8,7 @@ import modelReviews from '../../data/model-reviews.json'
 import { ogPathFor, pageOg } from '../../data/og'
 import { labelFor } from '../../data/readiness.mjs'
 import { getModelReviewClaims } from '../../lib/model-review-claims.mjs'
-import { v2State, v2Meaning, v2Install, v2Stats } from '../../data/ouroboros-v2.mjs'
+import { v2Is, v2Source, v2Meaning, v2Install, v2Stats } from '../../data/ouroboros-v2.mjs'
 
 const reviews = modelReviews.reviews
 const { winner, claimSentence, heroLead, allChose } = getModelReviewClaims(modelReviews)
@@ -42,7 +42,7 @@ const pieces = [
 <Layout title={title} description={description} ogImage={ogPathFor('/lab')} canonical="https://ouroboros.bot/lab/">
   <!-- The Lab's own opening: what the harness is to everything else -->
   <PageHero>
-    <span slot="eyebrow" class="flex flex-wrap items-center gap-3"><span class="eyebrow">Lab</span><span class={`tag ${harness.tone}`}>{harness.label}</span></span>
+    <span slot="eyebrow" class="flex flex-wrap items-center gap-3"><span class="eyebrow">Lab</span><span class={`tag ${harness.tone}`} data-ouro-read={harness.source}>{harness.label}</span></span>
     <Fragment slot="title">The harness: where all of this <span class="text-scale">started.</span></Fragment>
     <span slot="description" class="block text-pretty">Slugger was my OpenClaw agent. When he kept losing the thread, I built him a harness from scratch. Ouroboros is that harness, and it's where I test what agents need.</span>
     <p slot="actions" class="btn-row m-0">
@@ -190,7 +190,7 @@ const pieces = [
       </div>
 
       <p class="mt-8 text-sm md:text-base text-mist leading-relaxed">
-        <strong class="text-bone font-medium">v2 is in {v2State}.</strong> {v2Meaning} New here? <a href={v2Install} class={link}>Install v2</a>. v1 is for agents already running on it.
+        <span data-ouro-read={v2Source}><strong class="text-bone font-medium">{v2Is}</strong> {v2Meaning}</span> New here? <a href={v2Install} class={link}>Install v2</a>. v1 is for agents already running on it.
       </p>
 
       <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">

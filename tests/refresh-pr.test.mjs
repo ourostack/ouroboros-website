@@ -5,15 +5,15 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 
-// refresh-ouromd-release.yml proposes each new Ouro MD release to main with scripts/ouromd-refresh-pr.sh.
+// refresh-ouromd-release.yml and refresh-status.yml propose their refreshed file to main with scripts/refresh-pr.sh.
 // These tests run that script for real against a local git remote, with a fake gh
 // (tests/support/fake-gh.mjs) standing in for GitHub. Before this, the workflow opened one pull request
 // per release with its own token: none of them got the checks main requires, and they piled up
 // unmerged (#532, #728).
 
 const root = new URL('..', import.meta.url).pathname;
-const script = path.join(root, 'scripts/ouromd-refresh-pr.sh');
-const workflow = () => fs.readFileSync(path.join(root, '.github/workflows/refresh-ouromd-release.yml'), 'utf8');
+const script = path.join(root, 'scripts/refresh-pr.sh');
+const workflow = (name) => fs.readFileSync(path.join(root, '.github/workflows', name), 'utf8');
 const BRANCH = 'ouromd-refresh/latest';
 const FILE = 'public/ouro-md/stable.json';
 
@@ -53,17 +53,17 @@ function landOnMain(repo, rel, content) {
 }
 
 // One hourly run: a fresh checkout of main whose stable.json scripts/refresh-ouromd-release.mjs just rewrote for `version`.
-function hourly(repo, version, ghState = {}) {
+function hourly(repo, version, ghState = {}, { target = 'ouromd', file = FILE, content = stable(version) } = {}) {
   const work = fs.mkdtempSync(path.join(repo.dir, 'run-'));
   git(repo.dir, 'clone', '-q', '--depth', '1', '--branch', 'main', `file://${repo.origin}`, work);
-  fs.writeFileSync(path.join(work, FILE), stable(version));
+  fs.writeFileSync(path.join(work, file), content);
   const saved = JSON.parse(fs.readFileSync(repo.state, 'utf8'));
   fs.writeFileSync(repo.state, JSON.stringify({ ...saved, ...ghState, calls: [] }));
   const bin = path.join(repo.dir, 'bin');
   fs.mkdirSync(bin, { recursive: true });
   fs.writeFileSync(path.join(bin, 'gh'), `#!/bin/sh\nexec node ${JSON.stringify(path.join(root, 'tests/support/fake-gh.mjs'))} "$@"\n`, { mode: 0o755 });
   const summary = path.join(work, '..', `summary-${path.basename(work)}.md`);
-  const result = spawnSync('bash', [script], {
+  const result = spawnSync('bash', [script, target], {
     cwd: work,
     encoding: 'utf8',
     env: {
@@ -238,15 +238,40 @@ test('the script makes every gh call through gh_retry and parses as bash', () =>
   execFileSync('bash', ['-n', script]);
 });
 
-test('refresh-ouromd-release.yml proposes as the app, reads the release with its own token, and dispatches nothing', () => {
-  const wf = workflow();
-  // A pull request the workflow's own token opens gets no checks main's ruleset counts.
-  assert.match(wf, /- uses: actions\/checkout@v4\n\s+with:\n\s+ref: main\n\s+token: \$\{\{ steps\.app\.outputs\.token \}\}/);
-  assert.match(wf, /run: bash scripts\/ouromd-refresh-pr\.sh\n\s+env:\n\s+GH_TOKEN: \$\{\{ steps\.app\.outputs\.token \}\}\n\s+GH_RETRY_RESET_WAIT: 3600\n/);
-  // The app's token is limited to this repository; Ouro MD's release is read with the run's own token.
-  assert.match(wf, /- run: node scripts\/refresh-ouromd-release\.mjs\n\s+env:\n\s+GH_TOKEN: \$\{\{ github\.token \}\}/);
-  assert.match(wf, /permissions:\n\s+contents: read\n/);
-  // The pull request's own site-checks run is the one main requires, and the merge's push run deploys.
-  assert.doesNotMatch(wf, /gh workflow run|site-checks\.yml/);
-  assert.doesNotMatch(wf, /git push/);
+test('a README that says something new goes to its own branch, beside a waiting Ouro MD release', () => {
+  const repo = remote();
+  const file = 'src/data/status.json';
+  const status = (label, maintenance) => `${JSON.stringify({ harness: { label }, m365crawl: { maintenance } }, null, 2)}\n`;
+  fs.mkdirSync(path.join(repo.seed, 'src/data'), { recursive: true });
+  fs.writeFileSync(path.join(repo.seed, file), status('Beta', true));
+  git(repo.seed, 'add', '-A');
+  landOnMain(repo, file, status('Beta', true));
+  ok(hourly(repo, '1.0.1'));
+
+  const run = hourly(repo, null, {}, { target: 'status', file, content: status('Use today', false) });
+  ok(run);
+  const pr = open(run).find(({ head: branch }) => branch === 'status-refresh/latest');
+  assert.equal(open(run).length, 2);
+  assert.match(pr.body, /harness Use today, m365crawl not in maintenance\./);
+  assert.equal(pr.autoMergeRequest.expectedHeadOid, head(repo, 'status-refresh/latest'));
+  assert.equal(git(repo.dir, `--git-dir=${repo.origin}`, 'show', `status-refresh/latest:${file}`), status('Use today', false).trim());
+
+  const back = hourly(repo, null, {}, { target: 'status', file, content: status('Beta', true) });
+  ok(back);
+  assert.deepEqual(open(back).map(({ head: branch }) => branch), [BRANCH], 'the status change is no longer needed, and the release still is');
 });
+
+for (const [name, target, source] of [['refresh-ouromd-release.yml', 'ouromd', 'refresh-ouromd-release'], ['refresh-status.yml', 'status', 'refresh-status']]) {
+  test(`${name} proposes as the app, reads its source with its own token, and dispatches nothing`, () => {
+    const wf = workflow(name);
+    // A pull request the workflow's own token opens gets no checks main's ruleset counts.
+    assert.match(wf, /- uses: actions\/checkout@v4\n\s+with:\n\s+ref: main\n\s+token: \$\{\{ steps\.app\.outputs\.token \}\}/);
+    assert.match(wf, new RegExp(`run: bash scripts/refresh-pr\\.sh ${target}\\n\\s+env:\\n\\s+GH_TOKEN: \\$\\{\\{ steps\\.app\\.outputs\\.token \\}\\}\\n\\s+GH_RETRY_RESET_WAIT: 3600\\n`));
+    // The app's token is limited to this repository; the source is read with the run's own token.
+    assert.match(wf, new RegExp(`- run: node scripts/${source}\\.mjs\\n\\s+env:\\n\\s+GH_TOKEN: \\$\\{\\{ github\\.token \\}\\}`));
+    assert.match(wf, /permissions:\n\s+contents: read\n/);
+    // The pull request's own site-checks run is the one main requires, and the merge's push run deploys.
+    assert.doesNotMatch(wf, /gh workflow run|site-checks\.yml/);
+    assert.doesNotMatch(wf, /git push/);
+  });
+}

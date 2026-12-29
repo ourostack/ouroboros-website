@@ -4,6 +4,11 @@
 // "supported" or "production-ready", because nothing we ship has earned
 // those words yet. tests/readiness.test.mjs enforces both rules against this
 // module and against every built page. Re-check each detail before publishing.
+//
+// The harness, the Butler and the factory take their label from their own README, by
+// way of status.json, which scripts/refresh-status.mjs rewrites every hour. Change the
+// README, never a label here.
+import status from './status.json' with { type: 'json' }
 
 export const allowedLabels = {
   'Alpha': 'tag-alpha',
@@ -30,10 +35,10 @@ export const readiness = [
   { id: 'shepherd', name: 'Ouro Shepherd', label: 'Experimental', detail: 'Watches, messages, and archives the Copilot app’s sessions; terminals through Ouroboros' },
   { id: 'flow-review', name: 'flow-review', label: 'Experimental', detail: 'New versions are released automatically once checks pass' },
   { id: 'friends', name: 'Friends', label: 'Experimental', detail: 'On npm, and used by Ouroboros every day' },
-  { id: 'butler', name: 'Butler', label: 'Alpha', detail: 'Installs on Unraid 7.2 or newer with one script' },
+  { id: 'butler', name: 'Butler', label: status.butler.label, detail: 'Installs on Unraid 7.2 or newer with one script' },
   { id: 'housesitter', name: 'housesitter', label: 'Experimental', detail: 'Unlocked FileVault on a real Mac mini, hands-off' },
-  { id: 'harness', name: 'The Ouroboros harness', label: 'Beta', detail: 'Our Agent Experience lab' },
-  { id: 'factory', name: 'The factory', label: 'Under construction', detail: 'Dashboard and method in development' },
+  { id: 'harness', name: 'The Ouroboros harness', label: status.harness.label, detail: 'Our Agent Experience lab' },
+  { id: 'factory', name: 'The factory', label: status.factory.label, detail: 'Dashboard and method in development' },
 ]
 
 export function entry(id) {
@@ -42,9 +47,16 @@ export function entry(id) {
   return found
 }
 
+/** `source` is the README a label is read from. A tag prints it as data-ouro-read, which tells Ouro check's for-now rule that the label changes by itself. */
 export function labelFor(id) {
   const { label } = entry(id)
-  return { label, tone: allowedLabels[label] }
+  return { label, tone: allowedLabels[label], source: status[id]?.source }
+}
+
+/** The state to name in a sentence, "beta" or "alpha", or null once a project is out and needs no such words. */
+export function stateOf(id) {
+  const { label } = entry(id)
+  return label === 'Use today' ? null : label.toLowerCase()
 }
 
 export const deskHosts = readiness.filter((item) => item.id.startsWith('desk-'))

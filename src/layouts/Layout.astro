@@ -247,7 +247,7 @@ const familyBarAlign = 'ps-[max(env(safe-area-inset-left,0px),calc(max(0px,(100%
             <span class="lab-item"><a href="/lab/" class="text-scale underline underline-offset-4 decoration-scale/40 hover:text-glow">&larr; Lab</a></span>
             {labParent && <span class="lab-item"><a href={labParent.href} class="text-scale underline underline-offset-4 decoration-scale/40 hover:text-glow">{labParent.label}</a></span>}
             {crumbs.map((crumb) => <span class="lab-item lab-crumb">{crumb}</span>)}
-            {lab.status !== 'Origin' && <span class="lab-item"><span class={`tag ${lab.tone}`}>{lab.status}</span></span>}
+            {lab.status !== 'Origin' && <span class="lab-item"><span class={`tag ${lab.tone}`} data-ouro-read={lab.source}>{lab.status}</span></span>}
           </p></div>
         </div>
       )}

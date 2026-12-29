@@ -1,0 +1,20 @@
+{
+  "harness": {
+    "source": "https://github.com/ourostack/ouroboros#readme",
+    "label": "Beta",
+    "meaning": "Our own agents run on it every day and you can go back a release if one breaks something, but commands and settings may still change, and a message to or from a busy agent can arrive late or get lost."
+  },
+  "butler": {
+    "source": "https://github.com/ourostack/butler#readme",
+    "label": "Alpha",
+    "meaning": "He runs our own server every day; the installer is new. Expect rough edges, and keep your own backups."
+  },
+  "factory": {
+    "source": "https://github.com/ourostack/factory#readme",
+    "label": "Under construction"
+  },
+  "m365crawl": {
+    "source": "https://github.com/ourostack/m365crawl#readme",
+    "maintenance": true
+  }
+}

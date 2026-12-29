@@ -2,7 +2,7 @@ name: Refresh Ouro MD release metadata
 
 # Keeps public/ouro-md/stable.json, which the download page reads, on Ouro MD's latest GitHub release.
 # Every hour scripts/refresh-ouromd-release.mjs rewrites it from the release. When main is behind,
-# scripts/ouromd-refresh-pr.sh pushes the change to one branch, ouromd-refresh/latest, opens or
+# scripts/refresh-pr.sh pushes the change to one branch, ouromd-refresh/latest, opens or
 # updates its pull request and turns auto-merge on. It merges when its own site-checks run passes,
 # and the merge's push run of site-checks deploys production. A newer release updates the same
 # branch and pull request, so releases never pile up as separate pull requests. When main already
@@ -81,7 +81,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
 
       - name: Open or update the pull request, and turn auto-merge on
-        run: bash scripts/ouromd-refresh-pr.sh
+        run: bash scripts/refresh-pr.sh ouromd
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
           GH_RETRY_RESET_WAIT: 3600

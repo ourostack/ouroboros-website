@@ -7,7 +7,7 @@ import { allowedLabels, labelFor } from './readiness.mjs'
 
 // "Experimental", the readiness word (src/data/readiness.mjs), so one word means one
 // thing on every page (taste review r5: "Experiment" here, "Experimental" there).
-const harness = labelFor('harness').label
+const harness = labelFor('harness')
 export const labStatusTones = { ...allowedLabels, Origin: 'tag-today' }
 
 export const labPieces = [
@@ -16,14 +16,14 @@ export const labPieces = [
   { route: '/lab/why', status: 'Origin' },
   { route: '/lab/what-is-an-agent-harness', status: 'Origin' },
   { route: '/lab/model-reviews', status: 'Experimental' },
-  { route: '/lab/docs', status: harness },
+  { route: '/lab/docs', status: harness.label, source: harness.source },
 ]
 
 /** The Lab status for a path, or null when the path is not a Lab piece. */
 export function labStatusFor(pathname) {
   const path = pathname.replace(/\/+$/, '')
   const piece = labPieces.find(({ route }) => path === route || path.startsWith(`${route}/`))
-  return piece ? { status: piece.status, tone: labStatusTones[piece.status] } : null
+  return piece ? { status: piece.status, tone: labStatusTones[piece.status], source: piece.source } : null
 }
 
 /** The harness docs under /lab/docs/, in the order the docs index shows them. */

@@ -1,0 +1,74 @@
+name: Refresh project statuses
+
+# Keeps src/data/status.json on what each project's own README says about how ready it is: Ouroboros v2's
+# beta, the Butler's alpha, the factory's state, and m365crawl's maintenance notice. Pages read their labels
+# and sentences from it, so changing a README changes the site, and nobody edits a page (#1106).
+#
+# Every hour scripts/refresh-status.mjs rewrites the file. When main is behind, scripts/refresh-pr.sh merges
+# the change through one pull request, as the Ouro Merge Keeper app (refresh-ouromd-release.yml says why the
+# app). The build reads the committed file, never GitHub, because production deploys only a tree that was tested.
+
+on:
+  schedule:
+    - cron: "47 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: refresh-status
+  cancel-in-progress: false
+
+env:
+  # A fetch from GitHub that connects and then goes silent gives up after 30 seconds, so actions/checkout fetches again
+  # instead of hanging until the job's time limit. One stuck while still connecting isn't covered (git has no limit for it).
+  # tests/stalled-checkout.test.mjs checks this.
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 30
+
+jobs:
+  propose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    steps:
+      - id: app
+        name: Sign in as the Ouro Merge Keeper app
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: Iv23lieT9cDMxqkJuA11 # Ouro Merge Keeper
+          private-key: ${{ secrets.MERGE_KEEPER_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ steps.app.outputs.token }}
+        id: checkout_1
+        timeout-minutes: 1
+        continue-on-error: true
+      - name: Check out repository (retry)
+        if: ${{ !cancelled() && steps.checkout_1.outcome == 'failure' }}
+        timeout-minutes: 1
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ steps.app.outputs.token }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # The READMEs are read with this run's own token: the app's token is limited to this repository.
+      # One it can't read fails the run, after the pull request for the others.
+      - run: node scripts/refresh-status.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Open or update the pull request, and turn auto-merge on
+        if: ${{ !cancelled() }}
+        run: bash scripts/refresh-pr.sh status
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          GH_RETRY_RESET_WAIT: 3600

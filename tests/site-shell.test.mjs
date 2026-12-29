@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
+import status from '../src/data/status.json' with { type: 'json' };
 import { posts } from '../src/data/blog.mjs';
 import { labelFor } from '../src/data/readiness.mjs';
 import { readDist, textOf, hrefsOf, distExists, listHtmlFiles, distDir, loadDenyList } from './support/dist.mjs';
@@ -85,7 +86,7 @@ test('homepage introduces Ouroboros, then shows that every frontier model picked
     // Ari, 2026-10-20: accurate statuses, and every entry has a link that looks like one.
     'Friends Experimental On npm, and used by Ouroboros every day Who an agent knows, and how far it trusts them. A personal agent needs that more than a coding agent does, so Friends began in Ouroboros. Now any harness can use it. Friends on GitHub ↗',
     'Ouro Shepherd Experimental Watches, messages, and archives the Copilot app’s sessions; terminals through Ouroboros Keeps the flock: the Copilot app’s sessions, as work. It knows which are busy and why, sends them a word, and tucks a finished one’s history away small. Next door, housesitter keeps the house. Ouro Shepherd →',
-    'Butler Alpha Installs on Unraid 7.2 or newer with one script An Ouroboros agent that looks after a home server. When something your household counts on breaks, it fixes what it is allowed to and tells you the rest. Butler →',
+    `Butler ${labelFor('butler').label} Installs on Unraid 7.2 or newer with one script An Ouroboros agent that looks after a home server. When something your household counts on breaks, it fixes what it is allowed to and tells you the rest. Butler →`,
   ]);
   // Each model's own verdict, from the published data, linked to its transcript.
   for (const review of reviews.reviews) {
@@ -100,7 +101,7 @@ test('homepage introduces Ouroboros, then shows that every frontier model picked
   for (const href of ['/lab/', 'https://github.com/ourostack/friends', '/shepherd/', '/butler/']) assert.ok(hrefsOf(section).includes(href), `Missing ${href}`);
   // The Butler became an installable alpha on 2026-10-29; the other entries keep their corrected labels.
   const butlerItem = section.match(/<li id="butler"[\s\S]*?<\/li>/)[0];
-  assert.match(textOf(butlerItem), /Alpha Installs on Unraid 7\.2 or newer with one script/);
+  assert.ok(textOf(butlerItem).includes(`${labelFor('butler').label} Installs on Unraid 7.2 or newer with one script`));
   assert.doesNotMatch(textOf(section.replace(butlerItem, '')), /Coming soon|Alpha\b/, 'Statuses come from the corrected readiness data');
   const shepherd = section.match(/<li id="shepherd"[\s\S]*?<\/li>/)[0];
   assert.doesNotMatch(textOf(shepherd), /install|download|available now|\b20\d\d\b/i, 'Shepherd ships inside Ouroboros, so the card never offers its own install (Ari, 2026-10-27: Shepherd goes both ways and is out of preview)');
@@ -123,7 +124,7 @@ test('homepage tools pair media and prose, each with one strong visual and its l
     'My agents write their plans and reports in Markdown. Ouro MD is a Mac editor made for reading them: it renders as you type, and marks exactly what changed when an agent edits.',
     'The doctor, giving an archive its checkup.',
     'm365crawl gives my agent one searchable archive of my Teams chats, Outlook mail, and meetings, so it can find the conversation and walk into the meeting prepared, without me pasting a thing.',
-    "m365crawl is in maintenance mode now, because something new is on its way. I can't say what yet. Until it lands, m365crawl keeps working.",
+    ...(status.m365crawl.maintenance ? ["m365crawl is in maintenance mode now, because something new is on its way. I can't say what yet. Until it lands, m365crawl keeps working."] : []),
     'My mushroom risotto in Spoonjoy, one tap from cook mode.',
     "Spoonjoy is my recipe app, and where I work out what an app's interface is for once an agent is in the loop. The easy things stay in the app. Writing up a recipe or importing one from a messy webpage goes to an agent that uses the same operations the app does. Eventually, the app will draw its own interface for everything in between.",
     'Meet Desk ↗', 'Ouro MD →', 'm365crawl on GitHub ↗', 'Spoonjoy, from the start ↗', 'spoonjoy.app ↗',
@@ -891,7 +892,7 @@ test('the harness setup guide says what setup asks for before the command runs',
   assert.ok(facts, 'Missing the setup facts strip');
   const text = textOf(facts[0]);
   assert.ok(text.includes(labelFor('harness').label), 'The facts do not say what state the harness is in');
-  for (const fact of [/0\.1\.0 alpha/, /Release notes/, /Architecture/]) assert.match(text, fact);
+  for (const fact of [/on npm as @ouro\.bot\/cli/, /Release notes/, /Architecture/]) assert.match(text, fact);
   assert.doesNotMatch(text, /Model provider|GitHub Copilot/);
   assert.ok(hrefsOf(facts[0]).includes('/lab/docs/architecture/'));
 });
