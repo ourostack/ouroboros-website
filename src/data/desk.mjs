@@ -202,6 +202,7 @@ export const ladder = [
   {
     status: 'desk-hosted',
     title: 'Reach it from a web chat',
-    body: 'Hosted Desk lets claude.ai work in your desk over MCP, from your own repository, so you can leave whenever you like. It runs on Cloudflare and sleeps while no one is using it.',
+    body: 'Hosted Desk gives claude.ai a private desk for your notes over MCP, with no GitHub account and nothing to install. You can download it, or move it to your own repository, whenever you like.',
+    link: { href: 'https://my.ouro.bot/', text: 'Make a desk' },
   },
 ]
