@@ -379,9 +379,13 @@ jobs:
             ouro-check/findings
           if-no-files-found: warn
 
+  lockfiles:
+    if: github.event_name != 'repository_dispatch'
+    uses: ourostack/.github/.github/workflows/lockfiles-reusable.yml@main
+
   site-checks:
     name: site-checks
-    needs: [tests, pages, ouro-check]
+    needs: [tests, pages, ouro-check, lockfiles]
     if: always() && github.event_name != 'repository_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 3
@@ -390,12 +394,13 @@ jobs:
       contents: read
       issues: write
     steps:
-      - name: The tests and every page and Ouro check shard pass
+      - name: The tests, the lockfile check and every page and Ouro check shard pass
         run: |
           echo "tests:       ${{ needs.tests.result }}"
           echo "page checks: ${{ needs.pages.result }}"
           echo "ouro check:  ${{ needs.ouro-check.result }}"
-          [ "${{ needs.tests.result }}" = success ] && [ "${{ needs.pages.result }}" = success ] && [ "${{ needs.ouro-check.result }}" = success ]
+          echo "lockfiles:   ${{ needs.lockfiles.result }}"
+          [ "${{ needs.tests.result }}" = success ] && [ "${{ needs.pages.result }}" = success ] && [ "${{ needs.ouro-check.result }}" = success ] && [ "${{ needs.lockfiles.result }}" = success ]
 
       - name: Check out repository
         id: checkout_7
