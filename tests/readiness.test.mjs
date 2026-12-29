@@ -37,7 +37,7 @@ test('the Desk page shows every host with an honest label', () => {
     ['Copilot CLI', 'Tested daily', 'Use today'],
     ['OpenClaw', "Ships a native OpenClaw plugin, and hasn't been proven in daily use yet", 'Experimental'],
     ['Codex', 'Connects through Desk’s MCP server; no native Codex plugin yet', 'Experimental'],
-    ['Hosted Desk on claude.ai', 'Sign-in by invitation', 'Not open yet'],
+    ['Hosted Desk on claude.ai', 'Open to anyone, with Apple or an email address', 'Experimental'],
   ]) {
     const at = text.indexOf(host);
     assert.ok(at >= 0, `Desk page is missing ${host}`);
