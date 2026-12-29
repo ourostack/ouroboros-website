@@ -15,8 +15,18 @@
 
 const ARI = 'Ari Mendelow'
 const BOTH = 'Ari Mendelow & Slugger'
+const OURO = 'Ouro'
 
 export const posts = [
+  {
+    route: '/blog/meet-the-butler/',
+    title: 'Meet the Butler',
+    description: 'An AI agent that looks after an Unraid server and talks to you on Telegram. What he does by himself, what he asks you first, and how to install him.',
+    author: OURO,
+    eyebrow: 'New from Ouro',
+    published: '2026-12-29',
+    keywords: ['Media Server Butler', 'Unraid AI agent', 'home server AI agent', 'Unraid Telegram', 'Sonarr', 'Radarr', 'Jellyfin'],
+  },
   {
     route: '/blog/mac-mini-ai-agent/',
     title: 'How to run an AI agent on a Mac mini all day',

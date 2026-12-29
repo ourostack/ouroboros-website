@@ -173,6 +173,12 @@ export const pageOg: Record<string, OgEntry> = {
     subtitle: 'Same agents, new engine: it checks what it owes you before every reply and won’t call a reminder done until it’s sent.',
     tag: 'Ouroboros',
   },
+  '/blog/meet-the-butler': {
+    title: 'Meet the Butler.',
+    subtitle: 'An AI agent that looks after an Unraid server and talks to you on Telegram.',
+    tag: 'Media Server Butler',
+    mark: 'butler',
+  },
   '/blog/mac-mini-ai-agent': {
     title: 'How to run an AI agent on a Mac mini all day.',
     subtitle: 'Restarts, FileVault, updates, power, memory, and a way back in, from running mine.',

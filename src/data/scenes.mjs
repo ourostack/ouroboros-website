@@ -120,6 +120,8 @@ const pages = {
   '/shepherd': { hero: 'shepherd', content: true, product: true },
   '/flow-review': { hero: 'flow-review', content: true, product: true },
   '/blog': { hero: 'gatefold' },
+  // The Butler keeps his tray level while his person naps: nobody has to be the IT department.
+  '/blog/meet-the-butler': { hero: 'butler-steady' },
   // The cellar agent at a cask that never closes: an agent on tap all day.
   '/blog/mac-mini-ai-agent': { hero: 'homebrew-tap' },
   // Slugger aloft with everything he owns in one basket: the tour of his bundle.
@@ -139,8 +141,8 @@ const pages = {
   // A person and an agent over one map: where are we?
   '/blog/the-orientation-problem': { hero: 'chart-room' },
   '/blog/friends-not-users': { hero: 'friends-relay' },
-  // The Butler minding the house on his own time.
-  '/blog/habits-not-cron': { hero: 'butler-steady' },
+  // An agent with a stopwatch: the timetable the post argues against.
+  '/blog/habits-not-cron': { hero: 'factory' },
   // An agent at the door of a home it could move into.
   '/blog/no-one-told-them-what-to-look-for': { hero: 'airship-moored' },
   // The shell that grew into a home: the post about giving an agent one.

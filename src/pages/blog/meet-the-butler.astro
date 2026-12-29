@@ -1,0 +1,50 @@
+---
+import BlogPost from '../../layouts/BlogPost.astro'
+// Every claim here is from ourostack/butler: its README, SECURITY.md and deploy/unraid/INSTALL.md.
+---
+
+<BlogPost>
+  <Fragment slot="lede">A home server makes you a very small IT department. It’s a good hobby until movie night, when the library won’t load and everyone turns to look at you.</Fragment>
+
+<p>We thought somebody else should be the IT department.</p>
+
+<p>So we built the Butler. He’s an AI agent who lives on an Unraid server and talks to you on Telegram. He’s been looking after ours, and now he can look after yours. He’s free and <a href="https://github.com/ourostack/butler">open source</a>.</p>
+
+<h2>What does he do all day?</h2>
+
+<p>He watches the apps your household counts on, the disks, and any web address you give him. When something stops that shouldn’t have, he reads the logs before he writes to you, so you hear what he thinks went wrong along with the bad news.</p>
+
+<p>He leaves alone what you switched off yourself. A butler who keeps turning the lights back on is just a poltergeist.</p>
+
+<p>Connect Sonarr, Radarr or Jellyfin and you can ask him what’s on the shelf, request something new, or find out why a download is stuck.</p>
+
+<h2>What does he do without asking?</h2>
+
+<p>If you connect Sonarr or Radarr, he looks after downloads by himself:</p>
+
+<ul>
+  <li>He clears stuck downloads and asks for another copy.</li>
+  <li>Once a day, he downloads films and episodes you monitor but don’t have.</li>
+  <li>He deletes files that are plainly fake: far too short, or a film that turned up before it was out digitally.</li>
+</ul>
+
+<p>That’s a real delete, on your server, with no question first. You can tag a title <code>runtime-ok</code> to keep him from judging it, and if you’d rather he did none of this, leave those two apps unconnected.</p>
+
+<h2>Would you let an AI agent run commands on your server?</h2>
+
+<p>Commands on the server itself always wait for you. A small service outside his container shows you the exact command in Telegram, waits for your yes, and then runs it. He can’t run one himself.</p>
+
+<p>Restarting an app is different. He asks first, unless you’ve told him he may restart that one, but that’s his own rule and nothing outside him enforces it. If you want it enforced, delete his <code>Butler RW</code> key in Unraid. He’ll keep watching, but he can’t restart an app by himself any more.</p>
+
+<p><a href="https://github.com/ourostack/butler/blob/main/SECURITY.md">The security page</a> lists what’s enforced and what rests on his own rules. Read it before you hand him the house keys.</p>
+
+<h2>How do you install him?</h2>
+
+<p>You’ll need Unraid 7.2 or newer, a Telegram bot from <a href="https://t.me/BotFather">@BotFather</a>, and an <a href="https://console.anthropic.com/settings/keys">Anthropic API key</a> with credit on it, because he thinks with Claude. You pay Anthropic for what he uses, and what he reads to answer you, logs included, goes to them. With those ready, it takes about ten minutes: one script asks a few questions and does the rest. The same script updates him, and shows him out if it doesn’t work out between you.</p>
+
+<p>He’s an alpha. Our server is the only home he’s known for long, and yours will surprise him. Keep your own backups, and <a href="https://github.com/ourostack/butler/issues">tell us</a> when he gets something wrong.</p>
+
+<p><a href="/butler/">Meet him</a>, then say hello.</p>
+
+  <Fragment slot="more">He works to <a href="/blog/habits-not-cron/">habits instead of a timetable</a>, and when one of his requests breaks, <a href="/blog/tell-the-agent/">he hears about it before you do</a>.</Fragment>
+</BlogPost>

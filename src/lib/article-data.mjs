@@ -2,7 +2,7 @@
 import { authorsOf } from '../data/blog.mjs'
 
 const profiles = { 'Ari Mendelow': 'https://linkedin.com/in/arimendelow', Slugger: 'https://ouroboros.bot' }
-const people = (entry) => authorsOf(entry).map((name) => ({ '@type': 'Person', name, url: profiles[name] }))
+const people = (entry) => authorsOf(entry).map((name) => name === 'Ouro' ? { '@type': 'Organization', name, url: 'https://ouroboros.bot' } : { '@type': 'Person', name, url: profiles[name] })
 
 // Which Ouroboros a post means: other projects share the name.
 const ouroboros = {
