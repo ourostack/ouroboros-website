@@ -106,11 +106,11 @@ test('setup guide puts provider access before the command and shows the real fir
   // Only the copyable command wears a frame; its label sits above it in the page type.
   assert.match(installSection, /<pre class="prompt-frame[^"]*"[^>]*>npx ouro\.bot<\/pre>/);
 
-  const providerFact = 'Have one of these ready: an Anthropic API key, a MiniMax API key, or a GitHub account with Copilot.';
+  const providerFact = "Have one of these ready: an API key from Anthropic, OpenAI, or MiniMax, or a GitHub account with Copilot.";
   assert.ok(installSection.indexOf('Node.js 22.12 or newer') < installSection.indexOf('data-provider-prerequisite'));
   assert.ok(installSection.indexOf('data-provider-prerequisite') < installSection.indexOf('data-prompt="npx ouro.bot"'));
   assert.ok(installText.includes(providerFact));
-  assert.match(installText, /kept in your agent's own vault\. Setup also has you choose a secret that unlocks the vault\./);
+  assert.match(installText, /kept in your agent's own vault\. Setup also has you choose a secret that unlocks the vault\. A Claude or ChatGPT plan doesn't include an API key\./);
 
   const otherSetupFacts = html.match(/<dl\b[^>]*data-setup-facts[^>]*>[\s\S]*?<\/dl>/)?.[0];
   assert.ok(otherSetupFacts, 'Missing the other setup facts');
@@ -125,7 +125,7 @@ test('setup guide puts provider access before the command and shows the real fir
     const commandAt = demo.indexOf('npx ouro.bot');
     const menuAt = demo.indexOf('No agents are set up on this machine yet.');
     const selectionAt = demo.indexOf('Choose [1-4] or type a name: 1');
-    const providerAt = demo.indexOf('provider (anthropic/minimax/github-copilot): anthropic');
+    const providerAt = demo.indexOf('Which provider should it use? 1. Anthropic 2. OpenAI Codex 3. GitHub Copilot 4. MiniMax Provider (1-4, or q to leave): 1');
     const keyAt = demo.indexOf('Anthropic API key: [input hidden]');
     const nameAt = demo.indexOf("What's your name?");
     assert.ok(commandAt < menuAt && menuAt < selectionAt, `Menu must follow the command and show the create selection on ${filePath}`);

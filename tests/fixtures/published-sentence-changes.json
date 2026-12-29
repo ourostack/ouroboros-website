@@ -5936,8 +5936,8 @@
  {
   "page": "lab/docs/getting-started",
   "was": "Model provider Pick one: Anthropic, Azure OpenAI, MiniMax, OpenAI Codex or GitHub Copilot.",
-  "now": "Model provider Have one of these ready: an Anthropic API key, a MiniMax API key, or a GitHub account with Copilot. Setup asks for it before your first chat, and it's kept in your agent's own vault.",
-  "why": "issue #1063: say what to have ready before the command, and name only what setup offers once v2 is installed"
+  "now": "Model provider Have one of these ready: an API key from Anthropic, OpenAI, or MiniMax, or a GitHub account with Copilot. Setup asks for it before your first chat, and it's kept in your agent's own vault.",
+  "why": "issue #1063: say what to have ready before the command, and name only what setup offers once v2 is installed; then ourostack/ouroboros#4341: setup takes an OpenAI API key"
  },
  {
   "page": "lab/docs/getting-started",

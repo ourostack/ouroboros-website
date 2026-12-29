@@ -34,7 +34,14 @@ const { compact = false } = Astro.props
     <div class="text-mist">Choose [1-4] or type a name: <span class="text-bone">1</span></div>
     <div class="text-mist">&#x1F40D; welcome to ouroboros! let's hatch your first agent.</div>
     <div class="text-mist">i need an API key to power our conversation.</div>
-    <div class="text-mist">provider (anthropic/minimax/github-copilot): <span class="text-bone">anthropic</span></div>
+    <div class="text-mist">
+      Which provider should it use?<br />
+      1. Anthropic<br />
+      2. OpenAI Codex<br />
+      3. GitHub Copilot<br />
+      4. MiniMax
+    </div>
+    <div class="text-mist">Provider (1-4, or q to leave): <span class="text-bone">1</span></div>
     <div class="text-mist">Anthropic API key: <span class="text-shadow">[input hidden]</span></div>
 
     <div class="border-l border-scale/20 pl-4">
