@@ -9,7 +9,7 @@ const root = new URL('../', import.meta.url);
 const scripts = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).scripts;
 
 test('site-checks runs these command tests on Windows', () => {
-  const workflow = readFileSync(new URL('../.github/workflows/site-checks.yml', import.meta.url), 'utf8');
+  const workflow = readFileSync(new URL('../.github/workflows/site-checks.yml', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
   const job = workflow.split(/\n  (?=[a-z-]+:\n)/).find((block) => block.startsWith('windows-commands:'));
   assert.match(job, /runs-on: windows-latest/);
   assert.match(job, /node --test tests\/portable-commands\.test\.mjs/);
