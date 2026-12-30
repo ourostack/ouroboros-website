@@ -200,27 +200,23 @@ test('a timed-out check and its child process are killed', async (t) => {
   cpSync(new URL('scripts/check-all.mjs', root), join(dir, 'scripts/check-all.mjs'));
   writeFileSync(join(dir, 'scripts/check-shards.mjs'), "export const CHECKS = ['probe'], SECONDS = { probe: 1 }; export const parseShard = () => {}, shard = () => {};");
   writeFileSync(join(dir, 'scripts/serve-dist.mjs'), 'export const serveDist = () => { throw new Error("unexpected server"); };');
-  // Hold spawn's return, not the timeout itself, until both processes are
-  // ready. npm startup can then take any amount of the job's time limit.
+  // Defer this fixture's timeout callback until both processes are ready, so
+  // the real cleanup path is exercised even when npm starts slowly.
   writeFileSync(preload, `
     if (require('node:path').basename(process.argv[1] || '') === 'check-all.mjs') {
-      const cp = require('node:child_process');
-      const spawn = cp.spawn;
       const fs = require('node:fs');
-      cp.spawn = (...args) => {
-        const child = spawn(...args);
-        if (child.pid) {
-          while (true) {
-            try {
-              const ids = fs.readFileSync(${JSON.stringify(pids)}, 'utf8').trim().split(String.fromCharCode(10)).map(Number);
-              if (ids.length === 2 && ids.every((id) => Number.isSafeInteger(id) && id > 0)) break;
-            } catch {}
-            Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 25);
-          }
-        }
-        return child;
+      const setTimer = global.setTimeout;
+      global.setTimeout = (callback, ms, ...args) => {
+        if (ms !== 1000) return setTimer(callback, ms, ...args);
+        const expire = () => {
+          try {
+            const ids = fs.readFileSync(${JSON.stringify(pids)}, 'utf8').trim().split(String.fromCharCode(10)).map(Number);
+            if (ids.length === 2 && ids.every((id) => Number.isSafeInteger(id) && id > 0)) return callback(...args);
+          } catch {}
+          setTimer(expire, 25).unref();
+        };
+        return setTimer(expire, ms);
       };
-      require('node:module').syncBuiltinESMExports();
     }
   `);
   writeFileSync(join(dir, 'scripts/probe.cjs'), `
