@@ -94,6 +94,44 @@ function fixture(t) {
   return dir;
 }
 
+test('a running server recovers when dist is built after its first request', async (t) => {
+  const dir = fixture(t);
+  mkdirSync(join(dir, 'src', 'worker'), { recursive: true });
+  mkdirSync(join(dir, 'src', 'data'), { recursive: true });
+  for (const file of ['scripts/serve-dist.mjs', 'src/worker/redirects.mjs', 'src/data/hosts.mjs']) {
+    cpSync(new URL(file, root), join(dir, file));
+  }
+  const port = await freePort();
+  const child = spawn(process.execPath, ['scripts/serve-dist.mjs', '--port', String(port)], { cwd: dir });
+  let output = '';
+  child.stdout.on('data', (chunk) => { output += chunk; });
+  child.stderr.on('data', (chunk) => { output += chunk; });
+  t.after(async () => {
+    if (child.exitCode !== null) return;
+    child.kill();
+    await once(child, 'close');
+  });
+  const base = `http://127.0.0.1:${port}`;
+  let response;
+  for (let attempt = 0; attempt < 50; attempt++) {
+    try {
+      response = await fetch(`${base}/`, { redirect: 'manual' });
+      break;
+    } catch {
+      if (child.exitCode !== null) assert.fail(`server exited with ${child.exitCode}: ${output}`);
+      await delay(100);
+    }
+  }
+  assert.ok(response, 'server did not start');
+  assert.equal(response.status, 404);
+  mkdirSync(join(dir, 'dist'));
+  writeFileSync(join(dir, 'dist', 'index.html'), '<html>built</html>');
+  writeFileSync(join(dir, 'dist', '404.html'), 'not found');
+  response = await fetch(`${base}/`, { redirect: 'manual' });
+  assert.equal(response.status, 200);
+  assert.equal(await response.text(), '<html>built</html>');
+});
+
 function npm(dir, args, env = {}) {
   const childEnv = { ...process.env, ...env };
   delete childEnv.NODE_TEST_CONTEXT;

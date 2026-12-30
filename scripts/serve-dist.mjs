@@ -35,7 +35,8 @@ const types = {
 
 async function isFile(path) {
   try {
-    const [root, target] = await Promise.all([resolvedDist ??= realpath(DIST), realpath(path)]);
+    const [root, target] = await Promise.all([resolvedDist ?? realpath(DIST), realpath(path)]);
+    resolvedDist = root;
     const rel = relative(root, target);
     return rel !== '..' && !rel.startsWith(`..${sep}`) && !isAbsolute(rel) && (await stat(target)).isFile();
   } catch { return false; }
