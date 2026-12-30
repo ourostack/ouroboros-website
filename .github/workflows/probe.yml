@@ -1,0 +1,46 @@
+name: Probe changed statuses
+on:
+  push:
+    branches: ['probe/status-1106']
+permissions:
+  contents: read
+jobs:
+  statuses:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [now, moved, mixed]
+    env:
+      BRAND_DOTGITHUB: ${{ github.workspace }}/.brand-dotgithub
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - id: pin
+        run: echo "commit=$(node scripts/brand-pin.mjs commit)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: ourostack/.github
+          ref: ${{ steps.pin.outputs.commit }}
+          path: .brand-dotgithub
+      - run: npm ci
+      - uses: ./.github/actions/chromium
+      - run: node probe/set.mjs ${{ matrix.case }} && cat src/data/status.json
+      - run: npm test 2>&1 | tee test.log | grep -E "^not ok|^# (pass|fail)|^    not ok|AssertionError|^  error" ; test "${PIPESTATUS[0]}" = 0
+      - if: always()
+        run: |
+          nohup node scripts/serve-dist.mjs --port 4321 > serve.log 2>&1 &
+          sleep 4
+          node probe/shoot.mjs ${{ matrix.case }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: probe-${{ matrix.case }}
+          path: |
+            shots
+            test.log
+          retention-days: 3
