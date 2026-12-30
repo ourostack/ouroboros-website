@@ -28,7 +28,6 @@ const { winner: reviewWinner, allChose, winnerCount, totalReviews } = getModelRe
 const reviewHeading = allChose ? 'Every frontier model we asked picked' : `${winnerCount} of ${totalReviews} frontier models we asked picked`
 const deskLabel = labelFor('desk-claude-code-macos')
 const mdLabel = labelFor('ouro-md')
-const shepherdLabel = labelFor('shepherd')
 const friendsLabel = labelFor('friends')
 const friendsDetail = entry('friends').detail
 const shepherdDetail = entry('shepherd').detail
@@ -269,7 +268,7 @@ const wastes = [
         <li id="friends">
           <div class="grown-body">
             <h4 class="grown-name">Friends</h4>
-            <p class="grown-status"><span class={`tag ${friendsLabel.tone}`}>{friendsLabel.label}</span> {friendsDetail}</p>
+            <p class="grown-status"><span class={`tag ${friendsLabel.tone}`} data-ouro-read={friendsLabel.source}>{friendsLabel.label}</span> {friendsDetail}</p>
             <p>Who an agent knows, and how far it trusts them. A personal agent needs that more than a coding agent does, so Friends began in Ouroboros. Now any harness can use it.</p>
             <p><a href="https://github.com/ourostack/friends" class={`hit ${link}`}>Friends on GitHub &#8599;</a></p>
           </div>
@@ -277,7 +276,7 @@ const wastes = [
         <li id="shepherd">
           <div class="grown-body">
             <h4 class="grown-name">Ouro Shepherd</h4>
-            <p class="grown-status"><span class={`tag ${shepherdLabel.tone}`}>{shepherdLabel.label}</span> {shepherdDetail}</p>
+            <p class="grown-status">{shepherdDetail}</p>
             <p>Keeps the flock: the Copilot app’s sessions, as work. It knows which are busy and why, sends them a word, and tucks a finished one’s history away small. Next door, housesitter keeps the house.</p>
             <p><a href="/shepherd/" class={`hit ${link}`}>Ouro Shepherd &#8594;</a></p>
           </div>

@@ -54,6 +54,33 @@ export const sources = {
     },
   },
   factory: { repo: 'ourostack/factory', read: (readme) => ({ label: statusLine(readme).label }) },
+  'desk-codex': {
+    repo: 'ourostack/desk',
+    read(readme) {
+      const state = readme.match(/\bwith Codex ([a-z ]+) via stdio MCP\b/)?.[1];
+      if (!state || !labels[state]) throw new Error('it has no recognized Codex integration status');
+      return { label: labels[state] };
+    },
+  },
+  'desk-hosted': {
+    repo: 'ourostack/desk',
+    read(readme) {
+      const line = readme.match(/^\*\*Status:\*\* (.+)$/m)?.[1];
+      const state = line?.match(/The hosted connector for Claude(?: \(\[[^\]\n]+\]\([^\n)]+\)\))? is (?:in )?([a-z]+)\b/)?.[1];
+      if (!state || !labels[state]) throw new Error('it has no recognized hosted connector status');
+      return { label: labels[state] };
+    },
+  },
+  friends: {
+    repo: 'ourostack/friends',
+    read(readme) {
+      const section = readme.match(/^## Design notes & status[^\S\n]*\n([\s\S]*?)(?=^## |(?![\s\S]))/m)?.[1];
+      const state = section?.match(/^- \*\*(alpha|beta|experimental|under construction|out)\.\*\*/im)?.[1]?.toLowerCase();
+      if (!state || !labels[state]) throw new Error('it has no recognized status in its design notes');
+      return { label: labels[state] };
+    },
+  },
+  housesitter: { repo: 'ourostack/housesitter', read: (readme) => ({ label: statusLine(readme).label }) },
   // The homepage says m365crawl is in maintenance mode for as long as its README does.
   m365crawl: {
     repo: 'ourostack/m365crawl',
@@ -70,9 +97,11 @@ export const sources = {
 export async function refresh(before, fetchReadme) {
   const status = {};
   const problems = [];
+  const readmes = new Map();
   for (const [id, { repo, read }] of Object.entries(sources)) {
     try {
-      const readme = await fetchReadme(repo);
+      if (!readmes.has(repo)) readmes.set(repo, Promise.resolve().then(() => fetchReadme(repo)));
+      const readme = await readmes.get(repo);
       if (!readme.trim()) throw new Error('it is empty');
       status[id] = { source: `https://github.com/${repo}#readme`, ...read(readme) };
     } catch (error) {

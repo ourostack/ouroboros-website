@@ -2,26 +2,26 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import { readiness, allowedLabels } from '../src/data/readiness.mjs';
+import { readiness, allowedLabels, labelFor } from '../src/data/readiness.mjs';
 import { readDist, textOf, hrefsOf, listHtmlFiles, distDir, distExists, withoutNavs } from './support/dist.mjs';
 
 const allowed = ['Alpha', 'Beta', 'Use today', 'Experimental', 'Not open yet', 'Under construction', 'Coming soon'];
 
-test('Desk readiness: Copilot CLI tested daily, OpenClaw and Codex experimental', async () => {
+test('Desk readiness: only sourced integration labels are shown', async () => {
   const { entry } = await import('../src/data/readiness.mjs');
   assert.deepEqual([entry('desk-copilot-cli').name, entry('desk-copilot-cli').label, entry('desk-copilot-cli').detail], ['GitHub Copilot CLI', 'Use today', 'Tested daily']); // root misses ruling 2.17; Desk + Crew handoff 2026-10-15: not branded alpha
-  assert.deepEqual([entry('desk-openclaw').name, entry('desk-openclaw').label], ['OpenClaw', 'Experimental']);
-  // Desk 3.2.976's setup guide: Codex connects through the stdio MCP server, experimental, with no native plugin yet.
-  assert.deepEqual([entry('desk-codex').name, entry('desk-codex').label], ['Codex', 'Experimental']);
-  assert.match(entry('desk-codex').detail, /no native Codex plugin yet/);
+  assert.equal(entry('desk-openclaw').label, undefined);
+  assert.equal(entry('desk-ouroboros').label, undefined);
+  assert.deepEqual([entry('desk-codex').name, entry('desk-codex').label], ['Codex', labelFor('desk-codex').label]);
+  assert.equal(entry('desk-codex').detail, 'Connects through Desk’s MCP server');
   assert.ok(!readiness.some((item) => item.name === 'Copilot CLI and Codex'));
 });
 
 test('readiness labels come only from the approved vocabulary', () => {
   assert.deepEqual(Object.keys(allowedLabels).sort(), [...allowed].sort());
   for (const item of readiness) {
-    assert.ok(allowed.includes(item.label), `${item.id} has label "${item.label}"`);
-    for (const key of ['id', 'name', 'label', 'detail']) assert.equal(typeof item[key], 'string');
+    if (item.label) assert.ok(allowed.includes(item.label), `${item.id} has label "${item.label}"`);
+    for (const key of ['id', 'name', 'detail']) assert.equal(typeof item[key], 'string');
   }
 });
 
@@ -35,9 +35,9 @@ test('the Desk page shows every host with an honest label', () => {
     ['Claude Code', 'macOS: tested daily. Linux and Windows: the full test suite runs on both in CI', 'Use today'],
     // Ari uses Copilot CLI every day as his primary harness, with Desk underneath (2026-10-11).
     ['Copilot CLI', 'Tested daily', 'Use today'],
-    ['OpenClaw', "Ships a native OpenClaw plugin, and hasn't been proven in daily use yet", 'Experimental'],
-    ['Codex', 'Connects through Desk’s MCP server; no native Codex plugin yet', 'Experimental'],
-    ['Hosted Desk on claude.ai', 'Open to anyone, with Apple or an email address', 'Experimental'],
+    ['OpenClaw', 'Ships a native OpenClaw plugin', null],
+    ['Codex', 'Connects through Desk’s MCP server', labelFor('desk-codex').label],
+    ['Hosted Desk on claude.ai', 'Sign in with Apple or an email address', labelFor('desk-hosted').label],
   ]) {
     const at = text.indexOf(host);
     assert.ok(at >= 0, `Desk page is missing ${host}`);
@@ -135,7 +135,7 @@ test('the Desk page leads with its claim, the install line for every host, and t
   for (const line of ['SETUP.md set this up', 'copilot plugin install desk@ourostack', 'copilot --agent desk:worker', 'git clone --branch release https://github.com/ourostack/desk.git ~/.local/share/desk-plugin', 'plugins/desk/mcp/bootstrap.cjs --root ~/desk']) {
     assert.ok(text.replace(/\/ /g, '/').includes(line), `the install tabs carry ${line}`);
   }
-  assert.match(text, /Experimental Ships a native OpenClaw plugin, and hasn't been proven in daily use yet\. Then add/, 'the OpenClaw tab carries its readiness');
+  assert.match(text, /Ships a native OpenClaw plugin\. Then add/, 'the OpenClaw tab carries its setup detail');
   assert.doesNotMatch(text, /openclaw plugins install/, 'no OpenClaw install line Desk\'s guide does not give');
   assert.doesNotMatch(html, /aka\.ms|agency (?:plugin|copilot)/i, 'no Microsoft-internal install path on a public page');
   assert.match(html, /data-desk-playback/);

@@ -1,13 +1,11 @@
 ---
 import BlogPost from '../../layouts/BlogPost.astro'
 import { Button } from '../../components/ouro/button/button'
-import { labelFor } from '../../data/readiness.mjs'
 // Every claim about my Mac minis is from a record made at the time: housesitter's README, docs/hardware.md,
 // docs/proof/ and pull request 1352 for what's linked, and my own private logs for the rest. The post links only to
 // pages with no machine names, addresses or account details in them; check that before adding another link.
 const housesitter = 'https://github.com/ourostack/housesitter'
 const hardware = `${housesitter}/blob/main/docs/hardware.md`
-const status = labelFor('housesitter').label.toLowerCase()
 
 const restarts = [
   ['You type the password', 'Safest for your files. Every restart waits for you, wherever you are.'],
@@ -95,7 +93,7 @@ sudo pmset -a autorestart 1</pre>
   <li><strong>Watch it too.</strong> One of mine ran out of memory and shut off its own VPN. It was unreachable for 33 minutes.</li>
 </ul>
 
-<p>A KVM still needs someone to notice and type. <a href="/housesitter/">housesitter</a> is the {status} tool that does that part for me. It has handled FileVault restarts by itself, and it missed the one in December.</p>
+<p>A KVM still needs someone to notice and type. <a href="/housesitter/">housesitter</a> is the tool that does that part for me. It has handled FileVault restarts by itself, and it missed the one in December.</p>
 
 <p>For a Mac that’s frozen solid you need to cut the power, and a smart plug can do that, as long as the Mac is set to start when power returns. I had one on 21 December. The mini wasn’t plugged into it.</p>
 

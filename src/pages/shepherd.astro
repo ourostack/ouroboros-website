@@ -2,16 +2,15 @@
 import Layout from '../layouts/Layout.astro'
 import PageHero from '../components/PageHero.astro'
 import { ogPathFor } from '../data/og'
-import { labelFor, entry } from '../data/readiness.mjs'
+import { entry } from '../data/readiness.mjs'
 import { Button } from '../components/ouro/button/button'
 
 // Ouro Shepherd: keeps the GitHub Copilot app's sessions as work. Every claim here is sourced from
 // ourostack/shepherd (its README, llms.txt and the library's documented behaviour), and the terminal
 // paragraph from ourostack/ouroboros docs/shepherd-sense.md. Only what its README marks "here now" is listed as today.
 const title = 'Ouro Shepherd: your Copilot sessions, kept as work | Ouro'
-const description = 'Keeps the GitHub Copilot app’s sessions as work: shows which are busy and why, sizes their histories, and resumes them after a restart. Experimental, on a Mac.'
+const description = 'Keeps the GitHub Copilot app’s sessions as work: shows which are busy and why, sizes their histories, and resumes them after a restart on a Mac.'
 const link = 'text-scale underline underline-offset-4 decoration-scale/40 hover:text-glow hover:decoration-current hover:decoration-2 transition-colors'
-const status = labelFor('shepherd')
 const statusDetail = entry('shepherd').detail
 const repo = 'https://github.com/ourostack/shepherd'
 const tryIt = `git clone --depth 1 https://github.com/ourostack/shepherd.git ~/.local/share/shepherd && node ~/.local/share/shepherd/bin/shepherd.mjs install --cli
@@ -52,7 +51,7 @@ const neighbours = [
   {/* The words sit above Shepherd's scene, never over it (Ouro HX Hero); the readiness tag and its detail are the eyebrow.
       The primary action follows the lede inside the description, so on a phone it is the lede's next sibling. */}
   <PageHero>
-    <span slot="eyebrow" class="flex flex-wrap items-center gap-x-3 gap-y-1"><span class={`tag ${status.tone}`}>{status.label}</span><span>{statusDetail}.</span></span>
+    <span slot="eyebrow">{statusDetail}.</span>
     <span slot="title" class="hero-mark-title"><img src="/brand/shepherd-render.webp" srcset="/brand/shepherd-render-128.webp 128w, /brand/shepherd-render-256.webp 256w" sizes="(min-width: 768px) 64px, 56px" width="64" height="64" alt="" class="mark-render" />Ouro Shepherd</span>
     <Fragment slot="description">
       <p class="product-lede" data-hero-lede>Shepherd keeps the flock: your GitHub Copilot app’s sessions, as work. It knows which ones are busy and why, sizes their histories, messages and archives them, and runs on the Mac all the time.</p>

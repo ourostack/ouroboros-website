@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro'
 import PageHero from '../components/PageHero.astro'
 import { ogPathFor } from '../data/og'
-import { labelFor, entry } from '../data/readiness.mjs'
+import { entry } from '../data/readiness.mjs'
 import { Button } from '../components/ouro/button/button'
 
 // flow-review: every claim is sourced from ourostack/flow-review (its README and the bakery demo in examples/).
@@ -11,7 +11,6 @@ import { Button } from '../components/ouro/button/button'
 const title = 'flow-review: see what your users see before you merge | Ouro'
 const description = 'Plays your flows in the browsers, sizes, and themes you list, measures each screen with fixed checks, and gives you a cropped picture of each failure.'
 const link = 'text-scale underline underline-offset-4 decoration-scale/40 hover:text-glow hover:decoration-current hover:decoration-2 transition-colors'
-const status = labelFor('flow-review')
 const statusDetail = entry('flow-review').detail
 const repo = 'https://github.com/ourostack/flow-review'
 const tryIt = 'npm install --save-dev --allow-git=root github:ourostack/flow-review#semver:0.x && npx playwright install --only-shell chromium\nnpx flow-review run'
@@ -29,7 +28,7 @@ const here = [
 
 <Layout title={title} description={description} ogImage={ogPathFor('/flow-review')} canonical="https://ouroboros.bot/flow-review/">
   <PageHero>
-    <span slot="eyebrow" class="flex flex-wrap items-center gap-x-3 gap-y-1"><span class={`tag ${status.tone}`}>{status.label}</span><span>{statusDetail}.</span></span>
+    <span slot="eyebrow">{statusDetail}.</span>
     <span slot="title">flow-review</span>
     <Fragment slot="description">
       <p class="product-lede" data-hero-lede>flow-review sees what your users would see, before you merge. It plays your flows in real browsers, at every size, theme, and motion setting you list, measures each screen, and hands back findings with a picture of each failure.</p>
