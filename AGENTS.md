@@ -92,6 +92,8 @@ The shared helper is used by `lab/model-reviews.astro`, `lab/why.astro`, `lab/wh
 
 **Readiness labels** come only from `src/data/readiness.mjs` (`labelFor()`), using its approved vocabulary (Ouro HX is “Use today”). The harness, the Butler, and the factory take theirs from their own README: `.github/workflows/refresh-status.yml` rewrites `src/data/status.json` from those hourly (`scripts/refresh-status.mjs`) and merges the change as Ouro MD's release does, so change the README, never the page. It reads `**v2 is in beta.**` (alpha, beta, or `**v2 is out.**`) between ourostack/ouroboros's v2-state markers, a `**Status:** alpha.` line in ourostack/butler and ourostack/factory, and m365crawl's maintenance notice; words it doesn't know fail its run and leave the site as it is (`tests/status.test.mjs`). A sentence that names one of these states reads right without it and marks it `data-ouro-read`, so Ouro check's `for-now` rule knows it changes by itself. Never call a product stable, supported or production-ready. **Lab status** (Origin, Experiment) comes only from `src/data/lab.mjs`; `Layout.astro` shows it, with a link back to `/lab/`, on every `/lab/*` page.
 
+The same refresh reads Codex and Hosted Desk's states from Desk's README, Friends' state from its design notes, and housesitter's `**Status:**` line. It ignores the hosted sign-up wording. OpenClaw and Ouroboros integrations, Shepherd, and flow-review have no README readiness state, so their site entries have no label.
+
 The brand name in nav links, page titles, and section eyebrows is fine — those are brand identifiers, not claims about the data.
 
 ### 6. OG CARDS — SINGLE SOURCE OF TRUTH, DYNAMIC AT BUILD TIME
