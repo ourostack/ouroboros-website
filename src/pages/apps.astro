@@ -4,7 +4,7 @@ import PageHero from '../components/PageHero.astro'
 import OuroMdMedia from '../components/OuroMdMedia.astro'
 import { ogPathFor } from '../data/og'
 import { labelFor, entry } from '../data/readiness.mjs'
-import { v2State } from '../data/ouroboros-v2.mjs'
+import { v2State, v2Source } from '../data/ouroboros-v2.mjs'
 import { ouroMdInstall } from '../data/principles.mjs'
 import { ouroMdDownload, ouroMdDownloadNext } from '../data/ouro-md-release.mjs'
 import StoryScene from '../components/StoryScene.astro'
@@ -29,7 +29,8 @@ const why = [
 
 const shelf = [
   { id: 'ouroboros', scene: 'ouroboros', name: 'Ouroboros', readiness: 'harness',
-    body: `Ouroboros is the agent harness I built from scratch, and it’s where I test what agents need. Version 2, in ${v2State}, rebuilds it in Rust for the same agents: it checks what it owes you before every reply, and its doctor command names anything stuck. New here? Install v2 first, then run npx ouro.bot for a guided setup. Without v2, you get v1.`,
+    // The state v2 is in goes between the two halves.
+    body: ['Ouroboros is the agent harness I built from scratch, and it’s where I test what agents need. Version 2', ' rebuilds it in Rust for the same agents: it checks what it owes you before every reply, and its doctor command names anything stuck. New here? Install v2 first, then run npx ouro.bot for a guided setup. Without v2, you get v1.'],
     links: [['/lab/docs/getting-started/', 'Get started →'], ['/lab/', 'The harness →'], ['/blog/ouroboros-v2/', 'Ouroboros v2 →']] },
   { id: 'shepherd', scene: 'shepherd', name: 'Ouro Shepherd', readiness: 'shepherd',
     body: 'Keeps the flock: the Copilot app’s sessions, as work. It knows which are busy and why, sends them a word, and tucks a finished one’s history away small. Next door, housesitter keeps the house.',
@@ -113,8 +114,8 @@ const shelf = [
             <StoryScene scene={item.scene} sizes="(min-width: 2000px) 41rem, (min-width: 900px) 35rem, 100vw" />
             <div class="shelf-body">
               <h3 class="shelf-name">{item.name}</h3>
-              <p class="shelf-status"><span class={`tag ${item.status.tone}`}>{item.status.label}</span> <span class="shelf-detail">{item.detail}</span></p>
-              <p>{item.body}</p>
+              <p class="shelf-status"><span class={`tag ${item.status.tone}`} data-ouro-read={item.status.source}>{item.status.label}</span> <span class="shelf-detail">{item.detail}</span></p>
+              <p>{Array.isArray(item.body) ? <>{item.body[0]}{v2State && <span data-ouro-read={v2Source}>, in {v2State},</span>}{item.body[1]}</> : item.body}</p>
               <p class="product-links">{item.links.map(([href, label]) => <a href={href} class={link}>{label}</a>)}</p>
             </div>
           </li>

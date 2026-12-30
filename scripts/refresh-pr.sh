@@ -1,31 +1,51 @@
 #!/usr/bin/env bash
-# Proposes the refreshed public/ouro-md/stable.json to main through one pull request, from one branch,
-# ouromd-refresh/latest, with auto-merge on, so it merges when its site-checks pass.
-# .github/workflows/refresh-ouromd-release.yml runs it in a checkout of main right after
-# scripts/refresh-ouromd-release.mjs rewrote the file. The checkout's git credentials and GH_TOKEN are
-# both the Ouro Merge Keeper app's; the workflow says why it isn't the workflow's own token.
+# Proposes one refreshed file to main through one pull request, from one branch, with auto-merge on, so it
+# merges when its site-checks pass. The workflow that rewrote the file runs this right after, in its checkout
+# of main. The checkout's git credentials and GH_TOKEN are both the Ouro Merge Keeper app's;
+# .github/workflows/refresh-ouromd-release.yml says why it isn't the workflow's own token.
 #
-#   - main already names the newest release: an open refresh pull request is closed and its branch deleted.
+#   bash scripts/refresh-pr.sh ouromd   # public/ouro-md/stable.json, from scripts/refresh-ouromd-release.mjs
+#   bash scripts/refresh-pr.sh status   # src/data/status.json, from scripts/refresh-status.mjs
+#
+#   - main already has what the file says: an open refresh pull request is closed and its branch deleted.
 #   - Otherwise the change is committed on top of main and force-pushed to the branch, unless the branch
 #     already holds that exact tree: pushing it again would only restart the pull request's checks.
-#     The pull request is opened, or retitled when it names another release (a newer one came, or an
-#     earlier run stopped after its push), so releases never pile up as
+#     The pull request is opened, or retitled when it names something else (a newer change came, or an
+#     earlier run stopped after its push), so changes never pile up as
 #     separate pull requests. Auto-merge goes on with the title as the squash subject, and after a
 #     push it goes off and on again, so it names the new head and title.
 #
-# Every gh call goes through gh_retry (scripts/gh-retry.sh). tests/ouromd-refresh.test.mjs runs this
+# Every gh call goes through gh_retry (scripts/gh-retry.sh). tests/refresh-pr.test.mjs runs this
 # script against a local git remote and a fake gh.
-#   bash scripts/ouromd-refresh-pr.sh
 
 set -euo pipefail
 # shellcheck source=scripts/gh-retry.sh
 source "$(dirname "${BASH_SOURCE[0]}")/gh-retry.sh"
 
-branch=ouromd-refresh/latest
-file=public/ouro-md/stable.json
 summary=${GITHUB_STEP_SUMMARY:-/dev/null}
-version=$(node -p "require('./$file').version")
-release=$(node -p "require('./$file').releaseURL")
+run="${GITHUB_WORKFLOW:-A local run} (run ${GITHUB_RUN_ID:-local})"
+merges="Auto-merge is on: this merges when site-checks passes, and the merge deploys it."
+
+case "${1:-}" in
+  ouromd)
+    branch=ouromd-refresh/latest
+    file=public/ouro-md/stable.json
+    version=$(node -p "require('./$file').version")
+    what="v$version"
+    current="main already points the Ouro MD download at $what"
+    title="Point the Ouro MD download at $what"
+    body="Ouro MD $what is its latest release: $(node -p "require('./$file').releaseURL"). $run rewrote $file from it, so the download page offers it. $merges A newer release updates this pull request instead of opening another."
+    ;;
+  status)
+    branch=status-refresh/latest
+    file=src/data/status.json
+    what=$(node -p "Object.entries(require('./$file')).map(([id, s]) => id + ' ' + (s.label ?? (s.maintenance ? 'in maintenance' : 'not in maintenance'))).join(', ')")
+    current="main already has each project's status ($what)"
+    title="Say what each project's README says about its status"
+    body="The projects' READMEs now say: $what. $run rewrote $file from them, so every page that names a status follows. $merges A newer change updates this pull request instead of opening another."
+    ;;
+  *) echo "usage: refresh-pr.sh ouromd|status" >&2; exit 2 ;;
+esac
 
 say() { echo "$1" | tee -a "$summary"; }
 open_pr() { gh_retry gh pr list --head "$branch" --base main --state open --json number --jq '.[0].number // empty'; }
@@ -33,16 +53,13 @@ open_pr() { gh_retry gh pr list --head "$branch" --base main --state open --json
 if git diff --quiet HEAD -- "$file"; then
   number=$(open_pr)
   if [ -n "$number" ]; then
-    gh_retry gh pr close "$number" --delete-branch --comment "main already points the Ouro MD download at v$version, so this pull request isn't needed." > /dev/null
-    say "main already points the Ouro MD download at v$version, so #$number is closed."
+    gh_retry gh pr close "$number" --delete-branch --comment "$current, so this pull request isn't needed." > /dev/null
+    say "$current, so #$number is closed."
   else
-    say "main already points the Ouro MD download at v$version."
+    say "$current."
   fi
   exit 0
 fi
-
-title="Point the Ouro MD download at v$version"
-body="Ouro MD v$version is its latest release: $release. ${GITHUB_WORKFLOW:-Refresh Ouro MD release metadata} (run ${GITHUB_RUN_ID:-local}) rewrote $file from it, so the download page offers it. Auto-merge is on: this merges when site-checks passes, and the merge deploys it. A newer release updates this pull request instead of opening another."
 
 git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -82,7 +99,7 @@ if [ "$pushed" = true ] || [ "$armed" != "$subject" ]; then
 fi
 
 if [ "$pushed" = true ]; then
-  say "Pushed v$version to $branch ($sha). #$number merges when site-checks passes."
+  say "Pushed $what to $branch ($sha). #$number merges when site-checks passes."
 else
-  say "$branch already holds v$version on main ($sha). #$number merges when site-checks passes."
+  say "$branch already holds $what on main ($sha). #$number merges when site-checks passes."
 fi

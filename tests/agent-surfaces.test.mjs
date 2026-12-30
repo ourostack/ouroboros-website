@@ -25,7 +25,7 @@ test('brief.md is plain text an agent can read, under 6,000 characters', () => {
   assert.doesNotMatch(brief, /give your agent/i, 'brief.md speaks to the agent, not about it');
   assert.match(brief, /GitHub issue/i);
   assert.match(brief, /file/i);
-  assert.ok(brief.includes("It's an alpha for Claude Code and GitHub Copilot CLI."), 'brief.md names both tested harnesses');
+  assert.ok(brief.includes("It works with Claude Code and GitHub Copilot CLI."), 'brief.md names both tested harnesses');
   assert.doesNotMatch(brief, /not plausible progress|judgement/);
 });
 

@@ -8,7 +8,8 @@ import { getModelReviewClaims } from '../lib/model-review-claims.mjs'
 import { ogPathFor } from '../data/og'
 import { principles, smells, factoryUrl, deskSetupUrl } from '../data/principles.mjs'
 import { labelFor, entry } from '../data/readiness.mjs'
-import { v2State } from '../data/ouroboros-v2.mjs'
+import { v2State, v2Source } from '../data/ouroboros-v2.mjs'
+import status from '../data/status.json'
 import { acts } from '../data/acts.mjs'
 import ActBody from '../components/ActBody.astro'
 import StoryScene from '../components/StoryScene.astro'
@@ -170,7 +171,8 @@ const wastes = [
           <div class="tool-copy">
             <h3 class="tool-name">m365crawl</h3>
             <p>m365crawl gives my agent one searchable archive of my Teams chats, Outlook mail, and meetings, so it can find the conversation and walk into the meeting prepared, without me pasting a thing.</p>
-            <p>m365crawl is in maintenance mode now, because something new is on its way. I can't say what yet. Until it lands, m365crawl keeps working.</p>
+            {/* Shown for as long as m365crawl's README says so (scripts/refresh-status.mjs). */}
+            {status.m365crawl.maintenance && <p data-ouro-read={status.m365crawl.source}>m365crawl is in maintenance mode now, because something new is on its way. I can't say what yet. Until it lands, m365crawl keeps working.</p>}
             <p class="product-links"><a href="https://github.com/ourostack/m365crawl" class={link}>m365crawl on GitHub &#8599;</a></p>
           </div>
         </article>
@@ -215,7 +217,7 @@ const wastes = [
         <img src="/brand/factory-render.webp" srcset="/brand/factory-render-128.webp 128w, /brand/factory-render-256.webp 256w, /brand/factory-render.webp 1024w" sizes="(min-width: 768px) 80px, 64px" width="80" height="80" alt="" loading="lazy" decoding="async" class="mark-render w-16 h-16 md:w-20 md:h-20" />
         <div>
           <p class="text-lg text-mist leading-relaxed">The numbers are public, alarms and all.</p>
-          <p class="grown-status mt-2"><span class={`tag ${factoryLabel.tone}`}>{factoryLabel.label}</span> {factoryDetail}</p>
+          <p class="grown-status mt-2"><span class={`tag ${factoryLabel.tone}`} data-ouro-read={factoryLabel.source}>{factoryLabel.label}</span> {factoryDetail}</p>
         </div>
         <a href={factoryUrl} class="btn-ghost">See my agents' numbers &#8599;</a>
       </div>
@@ -254,7 +256,7 @@ const wastes = [
       <h2 id="ouroboros-heading" class="heading-section heading-mark"><img src="/brand/ouro-render.webp" srcset="/brand/ouro-render-128.webp 128w, /brand/ouro-render-256.webp 256w" sizes="64px" width="64" height="64" alt="" loading="lazy" decoding="async" class="mark-render" />Ouroboros</h2>
       <div class="lead ouroboros-intro">
         <p>Ouroboros is the <a href="/lab/what-is-an-agent-harness/" class={link}>agent harness</a> I built from scratch, and it's where I test what agents need. Most harnesses are built for a coding session. Ouroboros is built for a personal agent that lives with you for months, across iMessage, Teams, mail, and the terminal. It keeps its identity, memory, and people in one folder it can read and change, so it stays oriented from one conversation to the next.</p>
-        <p class="text-base md:text-lg text-mist">Version 2, in {v2State}, rebuilds it in Rust for the same agents. It checks what it owes you before every reply, won't call a reminder done until it's actually sent, and rehearses a week of its life before every release.</p>
+        <p class="text-base md:text-lg text-mist">Version 2{v2State && <span data-ouro-read={v2Source}>, in {v2State},</span>} rebuilds it in Rust for the same agents. It checks what it owes you before every reply, won't call a reminder done until it's actually sent, and rehearses a week of its life before every release.</p>
         <p class="product-links"><a href="/lab/" class={`hit whitespace-nowrap ${link}`}>The harness&nbsp;&rarr;</a> <a href="/blog/ouroboros-v2/" class={`hit whitespace-nowrap ${link}`}>Ouroboros v2&nbsp;&rarr;</a></p>
       </div>
 
@@ -283,7 +285,7 @@ const wastes = [
         <li id="butler">
           <div class="grown-body">
             <h4 class="grown-name">Butler</h4>
-            <p class="grown-status"><span class={`tag ${butlerLabel.tone}`}>{butlerLabel.label}</span> {butlerDetail}</p>
+            <p class="grown-status"><span class={`tag ${butlerLabel.tone}`} data-ouro-read={butlerLabel.source}>{butlerLabel.label}</span> {butlerDetail}</p>
             <p>An Ouroboros agent that looks after a home server. When something your household counts on breaks, it fixes what it is allowed to and tells you the rest.</p>
             <p><a href="/butler/" class={`hit ${link}`}>Butler &rarr;</a></p>
           </div>

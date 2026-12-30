@@ -158,9 +158,11 @@ test('the Desk page shows its task list once, links the factory once, its label 
   // root misses ruling 3.5: the Desk page points at the principles it encodes.
   assert.ok(text.replace(/\s+([.,])/g, '$1').includes('Every job starts with one conversation and a go, and ends with evidence you accept or send back, the way How I work lays it out.'));
   assert.ok(html.indexOf('Where it runs') < html.indexOf('Known limits today') && html.indexOf('Known limits today') < html.indexOf('Support goes through your agent'), 'Known limits follows Where it runs');
-  // Once for the page, once on the Claude Code row and once on the Copilot CLI row; Desk itself is never branded alpha.
-  assert.equal((text.match(/\bUse today\b/g) || []).length, 3, 'The Use today label shows for the page, Claude Code and Copilot CLI');
-  assert.doesNotMatch(text, /\bAlpha\b/);
+  // Once for the page, once on the Claude Code row and once on the Copilot CLI row; Desk itself is never branded alpha. The factory's
+  // label is its own README's, so it's left out here.
+  const own = textOf(html.replace(/<span class="tag [^>]*data-ouro-read=[^>]*>[^<]*<\/span>/g, ''));
+  assert.equal((own.match(/\bUse today\b/g) || []).length, 3, 'The Use today label shows for the page, Claude Code and Copilot CLI');
+  assert.doesNotMatch(own, /\bAlpha\b/);
   assert.ok(text.includes('macOS: tested daily. Linux and Windows: the full test suite runs on both in CI'));
   assert.ok(text.includes("We haven't yet tested a first install on a brand-new Mac account."));
   assert.ok(text.includes("On Windows, Desk's copy of your browser can't take your cookies while Edge or Chrome is open, so some sites show it signed out."));
@@ -192,10 +194,11 @@ test('the Take the agent\'s seat essay no longer cites a checklist TTFA never ha
   assert.doesNotMatch(text, /fourteen-step/);
 });
 
-// Ari, 2026-10-24: the factory is still being built, so every page that sends readers to it says so.
-test('the factory is marked under construction where the homepage and Desk link to it', { skip: !distExists }, () => {
+// Ari, 2026-10-24: the factory is still being built, so every page that sends readers to it says so. The word is its README's.
+test('the factory carries its state where the homepage and Desk link to it', { skip: !distExists }, () => {
   const home = textOf(readDist('index.html'));
-  assert.match(home, /The numbers are public, alarms and all\.\s*Under construction Dashboard and method in development/);
+  const { label, detail } = readiness.find((item) => item.id === 'factory');
+  assert.match(home, new RegExp(`The numbers are public, alarms and all\\.\\s*${label} ${detail}`));
   const desk = textOf(readDist('desk/index.html'));
-  assert.match(desk, /Under construction The factory: Dashboard and method in development/);
+  assert.ok(desk.includes(`${label} The factory: ${detail}`));
 });

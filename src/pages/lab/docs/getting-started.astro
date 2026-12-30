@@ -5,7 +5,7 @@ import PromptCard from '../../../components/PromptCard.astro'
 import { Button } from '../../../components/ouro/button/button'
 import { ogPathFor } from '../../../data/og'
 import { labelFor } from '../../../data/readiness.mjs'
-import { v2State, v2Meaning, v2Install, v2Releases, v2Commands } from '../../../data/ouroboros-v2.mjs'
+import { v2State, v2Source, v2Meaning, v2Install, v2Releases, v2Commands } from '../../../data/ouroboros-v2.mjs'
 
 const harness = labelFor('harness')
 ---
@@ -29,10 +29,10 @@ const harness = labelFor('harness')
   {/* Other setup facts for a builder deciding whether to run it. */}
   {/* Laid out openly, in the storybook type: no box, only the command above wears a frame. */}
   <dl class="setup-facts" data-setup-facts>
-    <div><dt>Status</dt><dd><span class={`tag ${harness.tone}`}>{harness.label}</span> {v2Meaning}</dd></div>
+    <div><dt>Status</dt><dd><span class={`tag ${harness.tone}`} data-ouro-read={harness.source}>{harness.label}</span> {v2Meaning}</dd></div>
     <div><dt>Where you talk to it</dt><dd>The terminal, Telegram, iMessage (through BlueBubbles), Teams, email, and voice. Reply to an earlier message in Telegram, iMessage, or Teams and the agent sees what you replied to.</dd></div>
-    <div><dt>Version</dt><dd>v2 is <a href={v2Releases} class="text-scale underline underline-offset-2 hover:text-glow transition-colors">released on GitHub</a>. The setup command, and v1 for agents already running on it, are the 0.1.0 alpha series of <a href="https://www.npmjs.com/package/@ouro.bot/cli" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">@ouro.bot/cli</a>. <a href="https://github.com/ourostack/ouroboros/blob/main/changelog.json" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">Release notes</a>.</dd></div>
-    <div><dt>Ouroboros v2</dt><dd><code class="model-code">ouro-v2</code>, in {v2State}, runs the same bundles as v1 on a Rust engine. <a href="/blog/ouroboros-v2/" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">Read the v2 overview</a>.</dd></div>
+    <div><dt>Version</dt><dd>v2 is <a href={v2Releases} class="text-scale underline underline-offset-2 hover:text-glow transition-colors">released on GitHub</a>. The setup command, and v1 for agents already running on it, are on npm as <a href="https://www.npmjs.com/package/@ouro.bot/cli" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">@ouro.bot/cli</a>. <a href="https://github.com/ourostack/ouroboros/blob/main/changelog.json" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">Release notes</a>.</dd></div>
+    <div><dt>Ouroboros v2</dt><dd><code class="model-code">ouro-v2</code>{v2State && <span data-ouro-read={v2Source}>, in {v2State},</span>} runs the same bundles as v1 on a Rust engine. <a href="/blog/ouroboros-v2/" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">Read the v2 overview</a>.</dd></div>
     <div><dt>How it's built</dt><dd><a href="/lab/docs/architecture/" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">Architecture</a> and <a href="https://github.com/ourostack/ouroboros" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">source on GitHub</a>.</dd></div>
   </dl>
 

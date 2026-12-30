@@ -1,7 +1,7 @@
 ---
 import BlogPost from '../../layouts/BlogPost.astro'
 import { Button } from '../../components/ouro/button/button'
-import { v2State, v2Meaning, v2Install, v2Stats, v2Commands } from '../../data/ouroboros-v2.mjs'
+import { v2State, v2Is, v2Source, v2Meaning, v2Install, v2Stats, v2Commands } from '../../data/ouroboros-v2.mjs'
 // Field note on the Ouroboros v2 Rust engine (ourostack/ouroboros main: engine/,
 // docs/architecture/rust-v2-architecture.md, docs/rfc/0001-ouroboros-v2-rust-engine.md,
 // docs/migrations/v1-to-v2-cutover.md and engine/tools/lived-in/). The release and
@@ -16,7 +16,7 @@ const rfc = `${repo}/blob/main/docs/rfc/0001-ouroboros-v2-rust-engine.md`
 
 <BlogPost>
   <Fragment slot="title"><span class="t-clause"><span class="t-ph">Ouroboros v2:</span></span> <span class="t-clause"><span class="t-ph">the Rust engine</span></span></Fragment>
-  <Fragment slot="lede">Ouroboros, rebuilt in Rust for the same agents, now in {v2State}. It starts in {v2Stats[0].value}, idles in {v2Stats[1].value}, and has to live through a rehearsed week before any release ships.</Fragment>
+  <Fragment slot="lede">Ouroboros, rebuilt in Rust for the same agents{v2State && <span data-ouro-read={v2Source}>, now in {v2State}</span>}. It starts in {v2Stats[0].value}, idles in {v2Stats[1].value}, and has to live through a rehearsed week before any release ships.</Fragment>
 
 <p>The TypeScript runtime proved the idea: an agent in a portable <code class="model-code">.ouro</code> bundle that reaches you on many channels, asks before consequential actions, and trades signed messages with other agents. It also grew to 281.4k lines of Node, and memory overhead, sprawling single files, unpinned plugins, and context trimmed before anything in it was saved began to fight daily reliability.</p>
 
@@ -72,7 +72,7 @@ const rfc = `${repo}/blob/main/docs/rfc/0001-ouroboros-v2-rust-engine.md`
 
 <h2>Try Ouroboros v2</h2>
 
-<p><strong>v2 is in {v2State}.</strong> {v2Meaning} If you're new, <a href={v2Install} class={link}>install v2</a>, and <code class="model-code">npx ouro.bot@latest</code> hatches your first agent on it.</p>
+<p><span data-ouro-read={v2Source}><strong>{v2Is}</strong> {v2Meaning}</span> If you're new, <a href={v2Install} class={link}>install v2</a>, and <code class="model-code">npx ouro.bot@latest</code> hatches your first agent on it.</p>
 
 <p>v1 is for agents already running on it, and it doesn't switch to the Rust binary on its own.</p>
 

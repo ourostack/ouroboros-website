@@ -1,9 +1,10 @@
 // The Ouroboros v2 Rust engine: the state it is in, where its releases are, the numbers
 // pages cite and the commands that move an agent to it, all in one place.
 //
-// The state's word is the harness's label in readiness.mjs, and what it means is the
-// block between the v2-state markers in ourostack/ouroboros's README.md, which every v2
-// release page also opens with. When v2 leaves beta, change those two, and v2Meaning here; the tests read both from here.
+// The state and what it means come from the block between the v2-state markers in
+// ourostack/ouroboros's README.md, which every v2 release page also opens with
+// (status.json, rewritten hourly by scripts/refresh-status.mjs). v2State is null once
+// v2 is out, and every sentence that uses it reads right without it.
 //
 // Sources for the numbers, all in ourostack/ouroboros at v2-2.0.7 (commit c1fcb4cab):
 // - its release run (52141508979) passed the strict lived-in gate (engine/tools/lived-in),
@@ -14,10 +15,13 @@
 // - ouro-v2 help --json: every command's --bundle defaults to the current folder, so
 //   the commands run from inside the bundle. chat stays last: it reads the terminal,
 //   so any line pasted after it would become a message.
-import { labelFor } from './readiness.mjs'
+import { stateOf } from './readiness.mjs'
+import status from './status.json' with { type: 'json' }
 
-export const v2State = labelFor('harness').label.toLowerCase()
-export const v2Meaning = 'Our own agents run on it every day and you can go back a release if one breaks something, but commands and settings may still change, and a message to or from a busy agent can arrive late or get lost.'
+export const v2Source = status.harness.source
+export const v2State = stateOf('harness')
+export const v2Is = v2State ? `v2 is in ${v2State}.` : 'v2 is out.'
+export const v2Meaning = status.harness.meaning
 
 export const v2Install = 'https://github.com/ourostack/ouroboros#install-v2'
 // Newest first. A link to one release goes stale within a day.
