@@ -72,7 +72,7 @@ jobs:
     name: Windows command compatibility
     if: github.event_name != 'repository_dispatch'
     runs-on: windows-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - name: Check out repository
         id: checkout_windows
@@ -86,6 +86,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check:all -- --only server
+        env:
+          SITE_BASE: ''
       - run: node --test tests/portable-commands.test.mjs
 
   tests:

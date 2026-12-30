@@ -1,18 +1,85 @@
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
-import { cpSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { spawn, spawnSync } from 'node:child_process';
+import { cpSync, existsSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { setTimeout as delay } from 'node:timers/promises';
+import { once } from 'node:events';
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 
 const root = new URL('../', import.meta.url);
+const rootPath = fileURLToPath(root);
 const scripts = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).scripts;
 
 test('site-checks runs these command tests on Windows', () => {
   const workflow = readFileSync(new URL('../.github/workflows/site-checks.yml', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
   const job = workflow.split(/\n  (?=[a-z-]+:\n)/).find((block) => block.startsWith('windows-commands:'));
   assert.match(job, /runs-on: windows-latest/);
+  assert.match(job, /npm ci/);
+  assert.match(job, /npm run build/);
+  assert.match(job, /npm run check:all -- --only server/);
   assert.match(job, /node --test tests\/portable-commands\.test\.mjs/);
+});
+
+async function freePort() {
+  const server = createServer();
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const { port } = server.address();
+  await new Promise((resolve) => server.close(resolve));
+  return port;
+}
+
+test('the real built-asset server serves paths consistently and keeps traversal inside dist', async (t) => {
+  const port = await freePort();
+  const child = spawn(process.execPath, ['scripts/serve-dist.mjs', '--port', String(port)], { cwd: rootPath });
+  let output = '';
+  child.stdout.on('data', (chunk) => { output += chunk; });
+  child.stderr.on('data', (chunk) => { output += chunk; });
+  t.after(async () => {
+    if (child.exitCode !== null) return;
+    child.kill();
+    await once(child, 'close');
+  });
+  const base = `http://127.0.0.1:${port}`;
+  let ready;
+  for (let attempt = 0; attempt < 50; attempt++) {
+    try {
+      ready = await fetch(`${base}/`, { redirect: 'manual' });
+      break;
+    } catch {
+      if (child.exitCode !== null) assert.fail(`server exited with ${child.exitCode}: ${output}`);
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    }
+  }
+  assert.ok(ready, 'server did not start');
+  assert.equal(ready.status, 200);
+  assert.equal(ready.headers.get('location'), null);
+  assert.match(await ready.text(), /<html[\s>]/i);
+
+  const approach = await fetch(`${base}/approach/`, { redirect: 'manual' });
+  assert.equal(approach.status, 200);
+  assert.equal(await approach.text(), readFileSync(new URL('../dist/approach/index.html', import.meta.url), 'utf8'));
+  const slashless = await fetch(`${base}/approach`, { redirect: 'manual' });
+  assert.deepEqual([slashless.status, slashless.headers.get('location'), await slashless.text()], [307, '/approach/', '']);
+
+  const stylesheet = readdirSync(new URL('../dist/_astro/', import.meta.url)).find((name) => name.endsWith('.css'));
+  assert.ok(stylesheet, 'build has no stylesheet');
+  const file = await fetch(`${base}/_astro/${stylesheet}`);
+  assert.equal(file.status, 200);
+  assert.match(file.headers.get('content-type'), /text\/css/);
+  assert.equal(await file.text(), readFileSync(new URL(`../dist/_astro/${stylesheet}`, import.meta.url), 'utf8'));
+
+  const notFoundBody = readFileSync(new URL('../dist/404.html', import.meta.url), 'utf8');
+  for (const path of ['/missing-portability-test/', '/%2e%2e/package.json', '/..%2fpackage.json', '/foo%5cbar']) {
+    const response = await fetch(`${base}${path}`, { redirect: 'manual' });
+    assert.equal(response.status, 404, path);
+    assert.equal(await response.text(), notFoundBody, path);
+  }
+  const backslashTraversal = await fetch(`${base}/%5c..%5cpackage.json`, { redirect: 'manual' });
+  assert.equal(backslashTraversal.status, 200);
+  assert.equal(await backslashTraversal.text(), readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8'));
 });
 
 function fixture(t) {
@@ -66,4 +133,47 @@ test('npm run check:all starts the page check and passes its base without shell 
   assert.equal(result.status, 0, result.stdout + result.stderr);
   assert.match(result.stdout, /pass\s+check:probe/);
   assert.deepEqual(JSON.parse(readFileSync(join(dir, 'probe.json'), 'utf8')), ['--base', base]);
+});
+
+test('npm run check:all without SITE_BASE serves a built page to a real page check', async (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'site-check-logs-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const port = await freePort();
+  const result = npm(rootPath, ['run', 'check:all', '--', '--only', 'server'], {
+    SITE_BASE: '',
+    PORT: String(port),
+    CHECK_LOGS: dir,
+  });
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+  assert.match(result.stdout, /checking http:\/\/127\.0\.0\.1:\d+ with 1 checks/);
+  assert.match(result.stdout, /pass\s+check:server/);
+  assert.match(result.stdout, /1\/1 checks passed/);
+});
+
+test('a timed-out check and its child process are killed', async (t) => {
+  const dir = fixture(t);
+  const marker = join(dir, 'orphan-ran');
+  const pids = join(dir, 'pids');
+  cpSync(new URL('scripts/check-all.mjs', root), join(dir, 'scripts/check-all.mjs'));
+  writeFileSync(join(dir, 'scripts/check-shards.mjs'), "export const CHECKS = ['probe'], SECONDS = { probe: 1 }; export const parseShard = () => {}, shard = () => {};");
+  writeFileSync(join(dir, 'scripts/serve-dist.mjs'), 'export const serveDist = () => { throw new Error("unexpected server"); };');
+  writeFileSync(join(dir, 'scripts/probe.cjs'), `
+    const { spawn } = require('node:child_process');
+    const child = spawn(process.execPath, ['-e', ${JSON.stringify(`setTimeout(() => require('node:fs').writeFileSync(${JSON.stringify(marker)}, 'ran'), 3000)`)}], { stdio: 'ignore' });
+    require('node:fs').writeFileSync(${JSON.stringify(pids)}, [process.pid, child.pid].join('\\n'));
+    setTimeout(() => {}, 10000);
+  `);
+  writeFileSync(join(dir, 'package.json'), JSON.stringify({ scripts: { 'check:all': scripts['check:all'], 'check:probe': 'node scripts/probe.cjs' } }));
+  const result = npm(dir, ['run', 'check:all'], {
+    SITE_BASE: 'http://127.0.0.1:1234',
+    CHECK_TIMEOUT: '1',
+    CHECK_LOGS: join(dir, 'logs'),
+  });
+  assert.notEqual(result.status, 0, result.stdout + result.stderr);
+  assert.match(result.stdout, /check:probe timed out after 1s/);
+  await delay(3500);
+  assert.equal(existsSync(marker), false, 'timed-out descendant was left running');
+  for (const pid of readFileSync(pids, 'utf8').split('\n').map(Number)) {
+    assert.throws(() => process.kill(pid, 0), { code: 'ESRCH' }, `timed-out process ${pid} was left running`);
+  }
 });
