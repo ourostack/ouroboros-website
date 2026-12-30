@@ -89,7 +89,7 @@ const verified = [
   {/* The words sit above housesitter's scene, never over it (Ouro HX Hero); the readiness tag is the eyebrow.
       The demo command follows the lede inside the description, so on a phone it is the lede's next sibling. */}
   <PageHero>
-    <span slot="eyebrow"><span class={`tag ${status.tone}`}>{status.label}</span></span>
+    <span slot="eyebrow"><span class={`tag ${status.tone}`} data-ouro-read={status.source}>{status.label}</span></span>
     <span slot="title">housesitter</span>
     <Fragment slot="description">
       <p class="product-lede" data-hero-lede>A $100 KVM beside your agents’ Mac. When the Mac restarts, it unlocks FileVault. When it can’t, it tells you. And the Mac and its KVM watch each other.</p>

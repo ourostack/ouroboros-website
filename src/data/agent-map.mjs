@@ -30,8 +30,8 @@ export const pageSections = [
 export const tools = [
   { name: 'Desk', route: '/desk/' },
   { name: 'Ouro MD', route: '/ouro-md/', readiness: 'ouro-md' },
-  { name: 'Ouro Shepherd', route: '/shepherd/', readiness: 'shepherd' },
-  { name: 'flow-review', route: '/flow-review/', readiness: 'flow-review' },
+  { name: 'Ouro Shepherd', route: '/shepherd/' },
+  { name: 'flow-review', route: '/flow-review/' },
   { name: 'Media Server Butler', route: '/butler/', readiness: 'butler' },
   { name: 'Media Server Butler guide', route: '/butler/guide/' },
   { name: 'housesitter', route: '/housesitter/', readiness: 'housesitter' },

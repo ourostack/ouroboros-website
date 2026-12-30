@@ -101,7 +101,7 @@ const standards = ['AGENTS.md', 'SKILL.md', 'Agent Plugins', 'MCP']
         <p class="caption-mono desk-map-label" data-side="read">Read by</p>
         <ul class="desk-map-side" data-side="kept">
             {keptIn.map((place) => (
-            <li class="desk-map-node"><span class="desk-map-name">{place.name}{place.status && <span class={`tag ${place.status.tone}`}>{place.status.label}</span>}</span><span class="desk-map-note">{place.note}</span></li>
+            <li class="desk-map-node"><span class="desk-map-name">{place.name}{place.status && <span class={`tag ${place.status.tone}`} data-ouro-read={place.status.source}>{place.status.label}</span>}</span><span class="desk-map-note">{place.note}</span></li>
           ))}
         </ul>
         <svg class="desk-map-lines" data-side="kept" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -138,7 +138,7 @@ const standards = ['AGENTS.md', 'SKILL.md', 'Agent Plugins', 'MCP']
             <li class="desk-rung" style={`--rung: ${i}`}>
               <span class="desk-rung-n" aria-hidden="true">{i + 1}</span>
               <h3 class="heading-sub">{rung.title}</h3>
-              {rungStatus && <p><span class={`tag ${rungStatus.tone}`}>{rungStatus.label}</span></p>}
+              {rungStatus && <p><span class={`tag ${rungStatus.tone}`} data-ouro-read={rungStatus.source}>{rungStatus.label}</span></p>}
               <p class="text-mist">{rung.body}{rung.link && <> <a href={rung.link.href} class={link}>{rung.link.text}</a> has the steps.</>}</p>
             </li>
           )
@@ -181,7 +181,7 @@ const standards = ['AGENTS.md', 'SKILL.md', 'Agent Plugins', 'MCP']
             </li>
             {otherHosts.map((host) => (
               <li>
-                <span class="flex flex-wrap items-center gap-3"><span class="text-lg text-bone">{host.name}</span><span class={`tag ${allowedLabels[host.label]}`}>{host.label}</span></span>
+                <span class="flex flex-wrap items-center gap-3"><span class="text-lg text-bone">{host.name}</span>{host.label && <span class={`tag ${allowedLabels[host.label]}`} data-ouro-read={labelFor(host.id).source}>{host.label}</span>}</span>
                 <span class="block text-mist">{host.detail}{/[.!?]$/.test(host.detail) ? '' : '.'}</span>
               </li>
             ))}

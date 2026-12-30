@@ -19,6 +19,6 @@ const note = [install.status && `${entry(install.status).detail}.`, install.note
     <pre id={id} class="agent-text">{install.code.split('/').map((part, i, all) => <>{part}{i < all.length - 1 && <>/<wbr /></>}</>)}</pre>
     <Button variant="outline" data-copy-target={id} className="btn-ghost !h-auto !py-2 text-sm justify-self-start"><span data-copy-label>Copy</span></Button>
   </div>
-  <p class="desk-install-note">{status && <span class={`tag ${status.tone}`}>{status.label}</span>} {note}</p>
+  <p class="desk-install-note">{status?.label && <span class={`tag ${status.tone}`} data-ouro-read={status.source}>{status.label}</span>} {note}</p>
   {install.value === 'claude' && <span class="sr-only">In words: give your agent {deskSetupUrl} and say "set this up".</span>}
 </div>
