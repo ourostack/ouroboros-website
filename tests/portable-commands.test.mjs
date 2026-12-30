@@ -95,7 +95,8 @@ function fixture(t) {
 }
 
 test('a running server recovers when dist is built after its first request', async (t) => {
-  const dir = fixture(t);
+  const dir = mkdtempSync(join(tmpdir(), 'site-commands-'));
+  mkdirSync(join(dir, 'scripts'));
   mkdirSync(join(dir, 'src', 'worker'), { recursive: true });
   mkdirSync(join(dir, 'src', 'data'), { recursive: true });
   for (const file of ['scripts/serve-dist.mjs', 'src/worker/redirects.mjs', 'src/data/hosts.mjs']) {
@@ -107,9 +108,11 @@ test('a running server recovers when dist is built after its first request', asy
   child.stdout.on('data', (chunk) => { output += chunk; });
   child.stderr.on('data', (chunk) => { output += chunk; });
   t.after(async () => {
-    if (child.exitCode !== null) return;
-    child.kill();
-    await once(child, 'close');
+    if (child.exitCode === null) {
+      child.kill();
+      await once(child, 'close');
+    }
+    rmSync(dir, { recursive: true, force: true });
   });
   const base = `http://127.0.0.1:${port}`;
   let response;
@@ -237,10 +240,10 @@ test('a timed-out check and its child process are killed', async (t) => {
     SITE_BASE: 'http://127.0.0.1:1234',
     CHECK_TIMEOUT: '1',
     CHECK_LOGS: join(dir, 'logs'),
-    NODE_OPTIONS: `${process.env.NODE_OPTIONS || ''} --require="${preload}"`,
+    NODE_OPTIONS: `${process.env.NODE_OPTIONS || ''} --require="${preload.replaceAll('\\', '/')}"`,
   });
   assert.notEqual(result.status, 0, result.stdout + result.stderr);
-  assert.match(result.stdout, /check:probe timed out after 1s/);
+  assert.match(result.stdout, /check:probe timed out after 1s/, result.stdout + result.stderr);
   assert.ok(existsSync(ready), 'probe child did not run');
   for (const pid of readFileSync(pids, 'utf8').split('\n').map(Number)) {
     for (let attempt = 0; attempt < 50; attempt++) {
