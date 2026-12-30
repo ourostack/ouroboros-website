@@ -194,28 +194,66 @@ test('npm run check:all without SITE_BASE serves a built page to a real page che
 
 test('a timed-out check and its child process are killed', async (t) => {
   const dir = fixture(t);
-  const marker = join(dir, 'orphan-ran');
   const pids = join(dir, 'pids');
+  const ready = join(dir, 'child-ready');
+  const preload = join(dir, 'wait-for-probe.cjs');
   cpSync(new URL('scripts/check-all.mjs', root), join(dir, 'scripts/check-all.mjs'));
   writeFileSync(join(dir, 'scripts/check-shards.mjs'), "export const CHECKS = ['probe'], SECONDS = { probe: 1 }; export const parseShard = () => {}, shard = () => {};");
   writeFileSync(join(dir, 'scripts/serve-dist.mjs'), 'export const serveDist = () => { throw new Error("unexpected server"); };');
+  // Hold spawn's return, not the timeout itself, until both processes are
+  // ready. npm startup can then take any amount of the job's time limit.
+  writeFileSync(preload, `
+    if (require('node:path').basename(process.argv[1] || '') === 'check-all.mjs') {
+      const cp = require('node:child_process');
+      const spawn = cp.spawn;
+      const fs = require('node:fs');
+      cp.spawn = (...args) => {
+        const child = spawn(...args);
+        if (child.pid) {
+          while (true) {
+            try {
+              const ids = fs.readFileSync(${JSON.stringify(pids)}, 'utf8').trim().split(String.fromCharCode(10)).map(Number);
+              if (ids.length === 2 && ids.every((id) => Number.isSafeInteger(id) && id > 0)) break;
+            } catch {}
+            Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 25);
+          }
+        }
+        return child;
+      };
+      require('node:module').syncBuiltinESMExports();
+    }
+  `);
   writeFileSync(join(dir, 'scripts/probe.cjs'), `
     const { spawn } = require('node:child_process');
-    const child = spawn(process.execPath, ['-e', ${JSON.stringify(`setTimeout(() => require('node:fs').writeFileSync(${JSON.stringify(marker)}, 'ran'), 3000)`)}], { stdio: 'ignore' });
-    require('node:fs').writeFileSync(${JSON.stringify(pids)}, [process.pid, child.pid].join('\\n'));
-    setTimeout(() => {}, 10000);
+    const fs = require('node:fs');
+    setTimeout(() => {
+      const child = spawn(process.execPath, ['-e', ${JSON.stringify(`require('node:fs').writeFileSync(${JSON.stringify(ready)}, 'ready'); setInterval(() => {}, 10000);`)}], { stdio: 'ignore' });
+      const wait = setInterval(() => {
+        if (!fs.existsSync(${JSON.stringify(ready)})) return;
+        fs.writeFileSync(${JSON.stringify(pids)}, [process.pid, child.pid].join('\\n'));
+        clearInterval(wait);
+      }, 25);
+      setInterval(() => {}, 10000);
+    }, 1500);
   `);
   writeFileSync(join(dir, 'package.json'), JSON.stringify({ scripts: { 'check:all': scripts['check:all'], 'check:probe': 'node scripts/probe.cjs' } }));
   const result = npm(dir, ['run', 'check:all'], {
     SITE_BASE: 'http://127.0.0.1:1234',
     CHECK_TIMEOUT: '1',
     CHECK_LOGS: join(dir, 'logs'),
+    NODE_OPTIONS: `${process.env.NODE_OPTIONS || ''} --require="${preload}"`,
   });
   assert.notEqual(result.status, 0, result.stdout + result.stderr);
   assert.match(result.stdout, /check:probe timed out after 1s/);
-  await delay(3500);
-  assert.equal(existsSync(marker), false, 'timed-out descendant was left running');
+  assert.ok(existsSync(ready), 'probe child did not run');
   for (const pid of readFileSync(pids, 'utf8').split('\n').map(Number)) {
+    for (let attempt = 0; attempt < 50; attempt++) {
+      try { process.kill(pid, 0); } catch (error) {
+        if (error.code === 'ESRCH') break;
+        throw error;
+      }
+      await delay(100);
+    }
     assert.throws(() => process.kill(pid, 0), { code: 'ESRCH' }, `timed-out process ${pid} was left running`);
   }
 });
