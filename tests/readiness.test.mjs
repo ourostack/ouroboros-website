@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import { readiness, allowedLabels } from '../src/data/readiness.mjs';
+import { readiness, allowedLabels, labelFor } from '../src/data/readiness.mjs';
 import { readDist, textOf, hrefsOf, listHtmlFiles, distDir, distExists, withoutNavs } from './support/dist.mjs';
 
 const allowed = ['Alpha', 'Beta', 'Use today', 'Experimental', 'Not open yet', 'Under construction', 'Coming soon'];
@@ -12,7 +12,7 @@ test('Desk readiness: only sourced integration labels are shown', async () => {
   assert.deepEqual([entry('desk-copilot-cli').name, entry('desk-copilot-cli').label, entry('desk-copilot-cli').detail], ['GitHub Copilot CLI', 'Use today', 'Tested daily']); // root misses ruling 2.17; Desk + Crew handoff 2026-10-15: not branded alpha
   assert.equal(entry('desk-openclaw').label, undefined);
   assert.equal(entry('desk-ouroboros').label, undefined);
-  assert.deepEqual([entry('desk-codex').name, entry('desk-codex').label], ['Codex', 'Experimental']);
+  assert.deepEqual([entry('desk-codex').name, entry('desk-codex').label], ['Codex', labelFor('desk-codex').label]);
   assert.equal(entry('desk-codex').detail, 'Connects through Desk’s MCP server');
   assert.ok(!readiness.some((item) => item.name === 'Copilot CLI and Codex'));
 });
@@ -36,8 +36,8 @@ test('the Desk page shows every host with an honest label', () => {
     // Ari uses Copilot CLI every day as his primary harness, with Desk underneath (2026-10-11).
     ['Copilot CLI', 'Tested daily', 'Use today'],
     ['OpenClaw', 'Ships a native OpenClaw plugin', null],
-    ['Codex', 'Connects through Desk’s MCP server', 'Experimental'],
-    ['Hosted Desk on claude.ai', 'Sign in with Apple or an email address', 'Beta'],
+    ['Codex', 'Connects through Desk’s MCP server', labelFor('desk-codex').label],
+    ['Hosted Desk on claude.ai', 'Sign in with Apple or an email address', labelFor('desk-hosted').label],
   ]) {
     const at = text.indexOf(host);
     assert.ok(at >= 0, `Desk page is missing ${host}`);

@@ -84,8 +84,8 @@ test('homepage introduces Ouroboros, then shows that every frontier model picked
     `We asked each which of ${reviews.harnesses.length} harnesses it would most want to wake up in. In their words:`,
     'Grown inside it',
     // Ari, 2026-10-20: accurate statuses, and every entry has a link that looks like one.
-    'Friends Experimental On npm, and used by Ouroboros every day Who an agent knows, and how far it trusts them. A personal agent needs that more than a coding agent does, so Friends began in Ouroboros. Now any harness can use it. Friends on GitHub ↗',
-    'Ouro Shepherd Experimental Watches, messages, and archives the Copilot app’s sessions; terminals through Ouroboros Keeps the flock: the Copilot app’s sessions, as work. It knows which are busy and why, sends them a word, and tucks a finished one’s history away small. Next door, housesitter keeps the house. Ouro Shepherd →',
+    `Friends ${labelFor('friends').label} On npm, and used by Ouroboros every day Who an agent knows, and how far it trusts them. A personal agent needs that more than a coding agent does, so Friends began in Ouroboros. Now any harness can use it. Friends on GitHub ↗`,
+    'Ouro Shepherd Watches, messages, and archives the Copilot app’s sessions; terminals through Ouroboros Keeps the flock: the Copilot app’s sessions, as work. It knows which are busy and why, sends them a word, and tucks a finished one’s history away small. Next door, housesitter keeps the house. Ouro Shepherd →',
     `Butler ${labelFor('butler').label} Installs on Unraid 7.2 or newer with one script An Ouroboros agent that looks after a home server. When something your household counts on breaks, it fixes what it is allowed to and tells you the rest. Butler →`,
   ]);
   // Each model's own verdict, from the published data, linked to its transcript.
@@ -99,11 +99,11 @@ test('homepage introduces Ouroboros, then shows that every frontier model picked
   // Shepherd, Friends and the butler grew inside Ouroboros; here they are its offspring, not product cards.
   for (const id of ['friends', 'shepherd', 'butler']) assert.match(section, new RegExp(`<li id="${id}"`));
   for (const href of ['/lab/', 'https://github.com/ourostack/friends', '/shepherd/', '/butler/']) assert.ok(hrefsOf(section).includes(href), `Missing ${href}`);
-  // The Butler became an installable alpha on 2026-10-29; the other entries keep their corrected labels.
+  // The Butler and Friends take their labels from their READMEs; Shepherd has no status line.
   const butlerItem = section.match(/<li id="butler"[\s\S]*?<\/li>/)[0];
   assert.ok(textOf(butlerItem).includes(`${labelFor('butler').label} Installs on Unraid 7.2 or newer with one script`));
-  assert.doesNotMatch(textOf(section.replace(butlerItem, '')), /Coming soon|Alpha\b/, 'Statuses come from the corrected readiness data');
   const shepherd = section.match(/<li id="shepherd"[\s\S]*?<\/li>/)[0];
+  assert.doesNotMatch(shepherd, /class="tag /, 'Shepherd has no unsourced label');
   assert.doesNotMatch(textOf(shepherd), /install|download|available now|\b20\d\d\b/i, 'Shepherd ships inside Ouroboros, so the card never offers its own install (Ari, 2026-10-27: Shepherd goes both ways and is out of preview)');
   assert.ok(text.indexOf('Ouroboros is the agent harness I built from scratch') < text.indexOf('Every frontier model we asked picked Ouroboros.'), 'What Ouroboros is comes before the proof');
   // No product cards: the file-tree visual is gone.
