@@ -36,7 +36,7 @@ const pieces = [
   ['/lab/model-reviews', 'Experimental'],
   ['/lab/docs', harness.label],
   ['/blog/ouroboros-v2', 'Field note'],
-].map(([route, kind]) => ({ href: `${route}/`, kind, title: pageOg[route].title, summary: pageOg[route].subtitle }))
+].map(([route, kind]) => ({ href: `${route}/`, kind, source: kind === harness.label ? harness.source : undefined, title: pageOg[route].title, summary: pageOg[route].subtitle }))
 ---
 
 <Layout title={title} description={description} ogImage={ogPathFor('/lab')} canonical="https://ouroboros.bot/lab/">
@@ -256,7 +256,7 @@ const pieces = [
       <ul class="post-list">
         {pieces.map((piece) => (
           <li data-kind={piece.kind}>
-            <span class="caption-mono block mb-2">{piece.kind}</span>
+            <span class="caption-mono block mb-2" data-ouro-read={piece.source}>{piece.kind}</span>
             <h3 class="post-title"><a href={piece.href} class="hit text-bone underline underline-offset-[6px] decoration-scale/40 decoration-1 hover:text-scale hover:decoration-current hover:decoration-2 transition-colors">{piece.title}</a></h3>
             <p class="post-dek">{piece.summary}</p>
           </li>

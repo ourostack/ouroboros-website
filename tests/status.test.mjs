@@ -46,12 +46,18 @@ test('a README it cannot read keeps the status the site has, says so, and stops 
   const unnamed = await read({ 'ourostack/factory': '**Status:** stable.\n' });
   assert.deepEqual(unnamed.status.factory, status.factory);
   assert.match(unnamed.problems[0], /"stable", is not one of/);
+  // "The Butler is in experimental." would read wrong on his page.
+  assert.match((await read({ 'ourostack/butler': '**Status:** experimental. New.\n' })).problems[0], /not one of: alpha, beta, out/);
+  // A reworded notice is still a notice.
+  assert.equal((await read({ 'ourostack/m365crawl': '> `m365crawl` is now in\n> maintenance mode.\n' })).status.m365crawl.maintenance, true);
+  assert.match((await read({ 'ourostack/m365crawl': 'We put it in maintenance mode.\n' })).problems[0], /mentions maintenance mode/);
 });
 
 test('pages take their status from status.json, and Ouro check can tell', () => {
   for (const id of ['harness', 'butler', 'factory']) assert.ok(labelFor(id).label in allowedLabels && labelFor(id).label === status[id].label);
   const home = readDist('index.html');
   assert.equal(textOf(home).includes('m365crawl is in maintenance mode'), status.m365crawl.maintenance);
+  assert.equal(/m365crawl.*maintenance mode/i.test(readDist('llms.txt')), status.m365crawl.maintenance);
   assert.ok(textOf(readDist('butler/index.html')).includes(status.butler.meaning));
   for (const [page, id] of [['index.html', 'butler'], ['index.html', 'factory'], ['desk/index.html', 'factory'], ['lab/index.html', 'harness'], ['lab/docs/index.html', 'harness'], ['apps/index.html', 'harness'], ['butler/index.html', 'butler']]) {
     assert.match(readDist(page), new RegExp(`class="tag [^>]*data-ouro-read="${status[id].source}"[^>]*>${labelFor(id).label}<`), `${page} should tie ${id}'s label to its README`);

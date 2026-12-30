@@ -4,11 +4,13 @@
 // scripts/refresh-pr.sh merges the change.
 //
 // A README whose words this can't read keeps the status the site has, and fails the run: a guess
-// would put a wrong label on every page. The other projects' changes are still written.
+// would put a wrong label on every page. The other projects' changes are still written. "The status the
+// site has" is the waiting pull request's when there is one, so a failed read never drops its change.
 //
 //   node scripts/refresh-status.mjs
 
-import { readFile, writeFile } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+import { appendFile, readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 
 const labels = { alpha: 'Alpha', beta: 'Beta', experimental: 'Experimental', 'under construction': 'Under construction', out: 'Use today' };
@@ -21,13 +23,12 @@ function plain(text) {
 }
 
 // "**Status:** alpha. He runs our own server every day; ..."
-function statusLine(readme) {
+function statusLine(readme, states = Object.keys(labels)) {
   const line = readme.match(/^\*\*Status:\*\* ([a-z ]+)\.(.*)$/m);
   if (!line) throw new Error('it has no "**Status:** <state>." line');
-  const label = labels[line[1]];
-  if (!label) throw new Error(`its status, "${line[1]}", is not one of: ${Object.keys(labels).join(', ')}`);
+  if (!states.includes(line[1])) throw new Error(`its status, "${line[1]}", is not one of: ${states.join(', ')}`);
   const meaning = plain(line[2]);
-  return { label, ...(meaning && { meaning }) };
+  return { label: labels[line[1]], ...(meaning && { meaning }) };
 }
 
 export const sources = {
@@ -46,14 +47,23 @@ export const sources = {
   butler: {
     repo: 'ourostack/butler',
     read(readme) {
-      const status = statusLine(readme);
+      // Its page says "The Butler is in <state>.", which reads right for these.
+      const status = statusLine(readme, ['alpha', 'beta', 'out']);
       if (!status.meaning) throw new Error('its status line does not say what the state means');
       return status;
     },
   },
   factory: { repo: 'ourostack/factory', read: (readme) => ({ label: statusLine(readme).label }) },
   // The homepage says m365crawl is in maintenance mode for as long as its README does.
-  m365crawl: { repo: 'ourostack/m365crawl', read: (readme) => ({ maintenance: /\bm365crawl is in maintenance mode\b/.test(readme) }) },
+  m365crawl: {
+    repo: 'ourostack/m365crawl',
+    read(readme) {
+      const words = readme.replace(/[`*_>]/g, '').replace(/\s+/g, ' ');
+      const maintenance = /\bm365crawl is (?:now )?in maintenance mode\b/i.test(words);
+      if (!maintenance && /\bmaintenance mode\b/i.test(words)) throw new Error('it mentions maintenance mode, but does not say "m365crawl is in maintenance mode"');
+      return { maintenance };
+    },
+  },
 };
 
 /** Each project's status from its README, and what stopped any that keeps the one it had. */
@@ -74,6 +84,17 @@ export async function refresh(before, fetchReadme) {
 }
 
 async function fetchReadme(repo) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await fetchOnce(repo);
+    } catch (error) {
+      if (attempt === 3) throw error;
+      await new Promise((resolve) => setTimeout(resolve, attempt * 5000));
+    }
+  }
+}
+
+async function fetchOnce(repo) {
   const response = await fetch(`https://api.github.com/repos/${repo}/readme`, {
     headers: {
       Accept: 'application/vnd.github.raw+json',
@@ -86,10 +107,22 @@ async function fetchReadme(repo) {
   return response.text();
 }
 
+// What the waiting pull request says, or null when none waits.
+function pending() {
+  const git = (...args) => execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+  try {
+    git('fetch', '-q', '--depth=1', 'origin', 'refs/heads/status-refresh/latest');
+    return JSON.parse(git('show', 'FETCH_HEAD:src/data/status.json'));
+  } catch {
+    return null;
+  }
+}
+
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const out = new URL('../src/data/status.json', import.meta.url);
-  const { status, problems } = await refresh(JSON.parse(await readFile(out, 'utf8')), fetchReadme);
+  const { status, problems } = await refresh({ ...JSON.parse(await readFile(out, 'utf8')), ...pending() }, fetchReadme);
   await writeFile(out, `${JSON.stringify(status, null, 2)}\n`);
+  if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, 'written=true\n');
   for (const [id, { label, maintenance }] of Object.entries(status)) console.log(`${id}: ${label ?? (maintenance ? 'in maintenance mode' : 'no notice')}`);
   for (const problem of problems) console.log(`::error::${problem}`);
   if (problems.length) process.exitCode = 1;

@@ -268,7 +268,7 @@ for (const [name, target, source] of [['refresh-ouromd-release.yml', 'ouromd', '
     assert.match(wf, /- uses: actions\/checkout@v4\n\s+with:\n\s+ref: main\n\s+token: \$\{\{ steps\.app\.outputs\.token \}\}/);
     assert.match(wf, new RegExp(`run: bash scripts/refresh-pr\\.sh ${target}\\n\\s+env:\\n\\s+GH_TOKEN: \\$\\{\\{ steps\\.app\\.outputs\\.token \\}\\}\\n\\s+GH_RETRY_RESET_WAIT: 3600\\n`));
     // The app's token is limited to this repository; the source is read with the run's own token.
-    assert.match(wf, new RegExp(`- run: node scripts/${source}\\.mjs\\n\\s+env:\\n\\s+GH_TOKEN: \\$\\{\\{ github\\.token \\}\\}`));
+    assert.match(wf, new RegExp(`- run: node scripts/${source}\\.mjs\\n(?:\\s+id: read\\n)?\\s+env:\\n\\s+GH_TOKEN: \\$\\{\\{ github\\.token \\}\\}`));
     assert.match(wf, /permissions:\n\s+contents: read\n/);
     // The pull request's own site-checks run is the one main requires, and the merge's push run deploys.
     assert.doesNotMatch(wf, /gh workflow run|site-checks\.yml/);

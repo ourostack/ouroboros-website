@@ -24,7 +24,7 @@ Say "done" only with evidence from where the result lives: the live page, the in
 
 ## To make this the default
 
-Desk keeps these principles in the setup, so neither of you has to remember them. It's an alpha for Claude Code and GitHub Copilot CLI. Ask them first. If they want it, open https://github.com/ourostack/desk/blob/main/SETUP.md and follow it.
+Desk keeps these principles in the setup, so neither of you has to remember them. It works with Claude Code and GitHub Copilot CLI. Ask them first. If they want it, open https://github.com/ourostack/desk/blob/main/SETUP.md and follow it.
 
 ## When something breaks
 

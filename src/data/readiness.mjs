@@ -38,7 +38,7 @@ export const readiness = [
   { id: 'butler', name: 'Butler', label: status.butler.label, detail: 'Installs on Unraid 7.2 or newer with one script' },
   { id: 'housesitter', name: 'housesitter', label: 'Experimental', detail: 'Unlocked FileVault on a real Mac mini, hands-off' },
   { id: 'harness', name: 'The Ouroboros harness', label: status.harness.label, detail: 'Our Agent Experience lab' },
-  { id: 'factory', name: 'The factory', label: status.factory.label, detail: 'Dashboard and method in development' },
+  { id: 'factory', name: 'The factory', label: status.factory.label, detail: status.factory.label === 'Use today' ? 'Dashboard and method' : 'Dashboard and method in development' },
 ]
 
 export function entry(id) {
@@ -50,7 +50,7 @@ export function entry(id) {
 /** `source` is the README a label is read from. A tag prints it as data-ouro-read, which tells Ouro check's for-now rule that the label changes by itself. */
 export function labelFor(id) {
   const { label } = entry(id)
-  return { label, tone: allowedLabels[label], source: status[id]?.source }
+  return { label, tone: allowedLabels[label], ...(status[id] && { source: status[id].source }) }
 }
 
 /** The state to name in a sentence, "beta" or "alpha", or null once a project is out and needs no such words. */
