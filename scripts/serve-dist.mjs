@@ -70,6 +70,10 @@ export async function serveDist({ port = 4321, host = '127.0.0.1' } = {}) {
     if (!(await isFile(file))) {
       status = 404;
       file = join(DIST, '404.html');
+      if (!(await isFile(file))) {
+        res.writeHead(status, { 'content-type': 'text/plain' });
+        return res.end();
+      }
     }
     let body = await readFile(file);
     if (path === '/sitemap-0.xml') {
