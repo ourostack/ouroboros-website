@@ -63,16 +63,27 @@ function check(name) {
     const log = createWriteStream(join(logs, `${name}.log`));
     // detached: the check's node process and its Chromium share one process
     // group, so a timeout kills all of them, not just npm.
-    const child = spawn('npm', ['run', '--silent', `check:${name}`, '--', '--base', base], { cwd: ROOT, env: { ...process.env, SITE_BASE: base }, detached: true });
+    const npm = process.platform === 'win32' ? process.env.npm_execpath : undefined;
+    if (process.platform === 'win32' && !npm) {
+      log.end();
+      console.error('On Windows, start page checks with npm run check:all');
+      return resolve({ name, ok: false, timedOut: false, seconds: 0, tail: 'npm executable not found' });
+    }
+    const child = spawn(npm ? process.execPath : 'npm', [...(npm ? [npm] : []), 'run', '--silent', `check:${name}`, '--', '--base', base], { cwd: ROOT, env: { ...process.env, SITE_BASE: base }, detached: true });
     let timedOut = false;
     const timer = setTimeout(() => {
       timedOut = true;
-      try { process.kill(-child.pid, 'SIGKILL'); } catch {}
+      if (child.pid && process.platform === 'win32') {
+        spawn('taskkill', ['/pid', String(child.pid), '/t', '/f'], { stdio: 'ignore' }).on('error', () => child.kill());
+      } else if (child.pid) {
+        try { process.kill(-child.pid, 'SIGKILL'); } catch {}
+      }
     }, limit * 1000);
     let tail = '';
     const keep = (chunk) => { log.write(chunk); tail = (tail + chunk).slice(-1500); };
     child.stdout.on('data', keep);
     child.stderr.on('data', keep);
+    child.on('error', (error) => keep(`${error}\n`));
     child.on('close', (code) => {
       clearTimeout(timer);
       if (timedOut) {
