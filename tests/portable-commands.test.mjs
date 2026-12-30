@@ -56,10 +56,11 @@ test('the real built-asset server serves paths consistently and keeps traversal 
   assert.ok(ready, 'server did not start');
   assert.equal(ready.status, 200);
   assert.equal(ready.headers.get('location'), null);
-  assert.match(await ready.text(), /<html[\s>]/i);
+  assert.equal(await ready.text(), readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8'));
 
   const approach = await fetch(`${base}/approach/`, { redirect: 'manual' });
   assert.equal(approach.status, 200);
+  assert.equal(approach.headers.get('location'), null);
   assert.equal(await approach.text(), readFileSync(new URL('../dist/approach/index.html', import.meta.url), 'utf8'));
   const slashless = await fetch(`${base}/approach`, { redirect: 'manual' });
   assert.deepEqual([slashless.status, slashless.headers.get('location'), await slashless.text()], [307, '/approach/', '']);
@@ -68,17 +69,20 @@ test('the real built-asset server serves paths consistently and keeps traversal 
   assert.ok(stylesheet, 'build has no stylesheet');
   const file = await fetch(`${base}/_astro/${stylesheet}`);
   assert.equal(file.status, 200);
+  assert.equal(file.headers.get('location'), null);
   assert.match(file.headers.get('content-type'), /text\/css/);
   assert.equal(await file.text(), readFileSync(new URL(`../dist/_astro/${stylesheet}`, import.meta.url), 'utf8'));
 
   const notFoundBody = readFileSync(new URL('../dist/404.html', import.meta.url), 'utf8');
-  for (const path of ['/missing-portability-test/', '/%2e%2e/package.json', '/..%2fpackage.json', '/foo%5cbar']) {
+  for (const path of ['/missing-portability-test/', '/%2e%2e/package.json', '/..%2fpackage.json', '/foo/..%2fpackage.json', '/foo%5cbar']) {
     const response = await fetch(`${base}${path}`, { redirect: 'manual' });
     assert.equal(response.status, 404, path);
+    assert.equal(response.headers.get('location'), null, path);
     assert.equal(await response.text(), notFoundBody, path);
   }
   const backslashTraversal = await fetch(`${base}/%5c..%5cpackage.json`, { redirect: 'manual' });
   assert.equal(backslashTraversal.status, 200);
+  assert.equal(backslashTraversal.headers.get('location'), null);
   assert.equal(await backslashTraversal.text(), readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8'));
 });
 
