@@ -46,6 +46,12 @@ test('new status readers follow changes and reject unknown or missing states', a
     assert.equal(result.status['desk-codex'].label, 'Beta');
     assert.equal(result.status['desk-hosted'].meaning, undefined);
   }
+  for (const link of ['([my.ouro.bot](https://my.ouro.bot/))', '']) {
+    const changed = desk.replace('([hosted/open](hosted/open/README.md))', link).replace('Claude  is', 'Claude is');
+    const result = await read({ 'ourostack/desk': changed });
+    assert.deepEqual(result.problems, []);
+    assert.equal(result.status['desk-hosted'].label, 'Beta');
+  }
   const later = await read({
     'ourostack/friends': readmes['ourostack/friends'].replace('**Alpha.**', '**Beta.**'),
     'ourostack/housesitter': '**Status:** beta. New.\n',

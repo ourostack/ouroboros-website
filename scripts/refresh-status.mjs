@@ -66,7 +66,7 @@ export const sources = {
     repo: 'ourostack/desk',
     read(readme) {
       const line = readme.match(/^\*\*Status:\*\* (.+)$/m)?.[1];
-      const state = line?.match(/The hosted connector for Claude \(\[hosted\/open\]\(hosted\/open\/README\.md\)\) is (?:in )?([a-z]+)\b/)?.[1];
+      const state = line?.match(/The hosted connector for Claude(?: \(\[[^\]\n]+\]\([^\n)]+\)\))? is (?:in )?([a-z]+)\b/)?.[1];
       if (!state || !labels[state]) throw new Error('it has no recognized hosted connector status');
       return { label: labels[state] };
     },
