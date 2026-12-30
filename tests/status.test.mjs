@@ -52,6 +52,12 @@ test('new status readers follow changes and reject unknown or missing states', a
     assert.deepEqual(result.problems, []);
     assert.equal(result.status['desk-hosted'].label, 'Beta');
   }
+  for (const [words, label] of [['in alpha', 'Alpha'], ['out', 'Use today']]) {
+    const changed = desk.replace('is in beta', `is ${words}`);
+    const result = await read({ 'ourostack/desk': changed });
+    assert.deepEqual(result.problems, []);
+    assert.equal(result.status['desk-hosted'].label, label);
+  }
   const later = await read({
     'ourostack/friends': readmes['ourostack/friends'].replace('**Alpha.**', '**Beta.**'),
     'ourostack/housesitter': '**Status:** beta. New.\n',
