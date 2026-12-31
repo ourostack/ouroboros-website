@@ -132,6 +132,14 @@ test('settle: a head whose run is still checking it ends green on the first look
   assert.deepEqual(calls.dispatches, []);
 });
 
+test('settle: a late deploy that failed on main\'s own head points at itself at once, and dispatches nothing', async () => {
+  const { fetchImpl, calls } = api({ heads: [B], runs: { [B]: [run(7, 'in_progress', [job(GATE_JOB, 'completed', 'success')])] } });
+  const v = await settle({ ...base, own: B, fetchImpl, sleep: async () => assert.fail('it waited for its own run') });
+  assert.equal(v.action, 'done');
+  assert.match(lineFor(v), /own deploy failed, so re-run it/);
+  assert.deepEqual(calls.dispatches, []);
+});
+
 // Settle judges only the commit that was main's head when it started. A newer
 // commit's own run checks and deploys it, so settle ends green instead of
 // chasing a moving head.
@@ -223,8 +231,10 @@ test('a deploy after the checks asks whether its commit is main\'s head before t
   assert.doesNotMatch(jobOf(deployYml, 'deploy'), /\n    needs:/);
   assert.match(jobOf(deployYml, 'deploy'), /group: production-deploy/);
   assert.match(jobOf(deployYml, 'deploy'), /current: \$\{\{ steps\.head\.outputs\.current \}\}/);
+  assert.match(jobOf(deployYml, 'deploy'), /id: head\n        if: [^\n]+\n        timeout-minutes: 1 /);
   assert.match(jobOf(deployYml, 'settle'), /needs: deploy\n/);
-  assert.match(jobOf(deployYml, 'settle'), /always\(\) && \(inputs\.current == 'false' \|\| needs\.deploy\.outputs\.current == 'false'\)/);
+  assert.match(jobOf(deployYml, 'settle'), /always\(\) && \(inputs\.current == 'false' \|\| needs\.deploy\.outputs\.current == 'false' \|\| \(!inputs\.early && needs\.deploy\.result == 'failure' && needs\.deploy\.outputs\.current == ''\)\)/,
+    'a late deploy that fails before it asks may have cancelled the head\'s');
   assert.match(jobOf(deployYml, 'settle'), /actions: write/);
   assert.doesNotMatch(jobOf(deployYml, 'settle'), /concurrency/);
   assert.match(jobOf(deployYml, 'settle'), /run: node scripts\/deploy-head\.mjs/);

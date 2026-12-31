@@ -9,7 +9,8 @@
 // commit already stale rarely does. One that goes stale in between can still
 // join, cancel the head's pending deploy and then
 // skip. So every deploy that skips runs this, and a skip never leaves
-// production on an old commit.
+// production on an old commit. A deploy after the checks that fails before it
+// could ask, when its runner can't reach GitHub, runs this too.
 //
 // Main's head is handled when one of its push or dispatch runs on main:
 //   - deployed it (the "Deploy to Cloudflare Workers" step succeeded);
@@ -71,9 +72,10 @@ async function mainHead(repo, token, fetchImpl) {
   return head;
 }
 
-export async function settle({ repo, token, fetchImpl = fetch, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), tries = 12, waitMs = 15_000, log = () => {} }) {
+export async function settle({ repo, token, own, fetchImpl = fetch, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), tries = 12, waitMs = 15_000, log = () => {} }) {
   if (!repo || !token) throw new Error('missing repository or token');
   const head = await mainHead(repo, token, fetchImpl);
+  if (head === own) return { action: 'done', head, reason: "this run's own deploy failed, so re-run it" };
   for (let i = 0; i < tries; i++) {
     if (i) await sleep(waitMs);
     const runs = (await api(`/repos/${repo}/actions/workflows/${WORKFLOW_FILE}/runs?head_sha=${head}&branch=main&per_page=100`, token, fetchImpl))?.workflow_runs;
@@ -103,7 +105,7 @@ export function lineFor(v) {
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   try {
-    const v = await settle({ repo: process.env.GITHUB_REPOSITORY, token: process.env.GH_TOKEN, log: (m) => console.log(m) });
+    const v = await settle({ repo: process.env.GITHUB_REPOSITORY, token: process.env.GH_TOKEN, own: process.env.GITHUB_SHA, log: (m) => console.log(m) });
     console.log(lineFor(v));
   } catch (err) {
     console.log(`::error::could not confirm main's head deploys: ${err?.message ?? err}`);

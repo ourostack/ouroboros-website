@@ -131,7 +131,7 @@ test('site-checks deploys early only on a proven tree, and otherwise only after 
   assert.doesNotMatch(job('deploy'), /early: true/);
   // An early deploy asks about the tree, and only a proven one gets as far as the head check every later step needs.
   assert.match(deploy, /        id: proof\n        if: inputs\.early && steps\.checkout_1_retry\.outcome != 'failure'\n[\s\S]{0,80}        run: node scripts\/tested-tree\.mjs\n/);
-  assert.match(deploy, /        id: head\n        if: steps\.checkout_1_retry\.outcome != 'failure' && \(!inputs\.early \|\| steps\.proof\.outputs\.tested == 'true'\)\n        run: \|\n          head=\$\(git ls-remote/);
+  assert.match(deploy, /        id: head\n        if: steps\.checkout_1_retry\.outcome != 'failure' && \(!inputs\.early \|\| steps\.proof\.outputs\.tested == 'true'\)\n        timeout-minutes: 1 [^\n]*\n        run: \|\n          head=\$\(git ls-remote/);
   const after = deploy.slice(deploy.indexOf('        id: head\n'), deploy.indexOf('\n  settle:\n')).split(/^      - /m).slice(1);
   assert.ok(after.length >= 7, `found only ${after.length} steps after the head check`);
   for (const step of after) assert.match(step, /^        if: steps\.head\.outputs\.current == 'true'$/m, step.split('\n')[0]);
