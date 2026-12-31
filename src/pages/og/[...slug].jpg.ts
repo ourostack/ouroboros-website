@@ -78,7 +78,8 @@ const TITLE_ZONE: Record<string, [number, number, number, number]> = {
   'apple-distribution-kit': [16, 30, 1194, 172],
   // On its title plate (180px tall, gold rule at its foot): the words centred in it.
   'butler': [16, 30, 1194, 172],
-  'desk': [280, 6, 1194, 172],
+  // On its title plate, so the robot, plant, and lamp stay clear of the words.
+  'desk': [16, 30, 1194, 172],
   // The plate cards below set their words as the butler's does.
   'factory': [16, 30, 1194, 172],
   'flow-review': [16, 6, 760, 268],
@@ -178,6 +179,7 @@ const FRAME: Record<string, { file: string; left: number; height?: number } | Pl
   // no open sky for a title (originally set on a title plate by Ari's r14
   // ruling, kept for the redrawn scene in ourostack/.github#606).
   butler: { file: 'headers/butler.webp', plate: true },
+  desk: { file: 'headers/desk.webp', plate: true },
   // The sitter's antenna reaches near the top of the study frame
   // (ourostack/.github#606): the same plate.
   housesitter: { file: 'headers/housesitter.webp', plate: true },
