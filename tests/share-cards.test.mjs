@@ -97,14 +97,14 @@ test('every share card sets its title at the one title size', () => {
 // across the top, a thin gold rule along its lower edge, and the canonical
 // scene below it at full strength, with no gradient, wash or made-up sky.
 // The look is checked by eye next to three other cards.
-test('the Butler card stands its title on a solid cream plate over the whole scene', async () => {
+for (const sceneName of ['butler', 'desk']) test(`the ${sceneName} card stands its title on a solid cream plate over the whole scene`, async () => {
   const { default: sharp } = await import('sharp');
   const { PLATE, plateFrame, W, H } = await import('../src/og/frames.mjs');
-  const file = path.join(distDir, 'og/og-butler.jpg');
-  assert.ok(fs.existsSync(file), 'og-butler.jpg was not built');
+  const file = path.join(distDir, `og/og-${sceneName}.jpg`);
+  assert.ok(fs.existsSync(file), `og-${sceneName}.jpg was not built`);
   const { data, info } = await sharp(file).removeAlpha().raw().toBuffer({ resolveWithObject: true });
   assert.deepEqual([info.width, info.height], [W, H]);
-  const header = 'public/brand/storybook/headers/butler.webp';
+  const header = `public/brand/storybook/headers/${sceneName}.webp`;
   const { plateH } = await plateFrame(header);
   // The whole header at card width fills the card under the plate.
   assert.equal(plateH, H - Math.round((576 * W) / 1536));
@@ -218,7 +218,7 @@ test('titles on plate cards read at AA', async () => {
   const { default: sharp } = await import('sharp');
   const lin = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
   const ink = 0.2126 * lin(0x1a) + 0.7152 * lin(0x21) + 0.0722 * lin(0x18);
-  const plateCards = ['lab-docs-tasks-and-work', 'blog-trust-the-agent', 'lab-model-reviews-minimax', 'lab-what-is-an-agent-harness', 'lab-docs-architecture', 'apps', 'approach', 'blog', 'brief', 'lab-why', 'housesitter', 'blog-designing-with-your-agent', 'lab-how-desk-started', 'lab-docs-bundles-and-psyche', 'privacy', 'blog-give-your-agent-a-home', 'lab-story', 'lab-docs', 'lab-model-reviews-gemini'];
+  const plateCards = ['desk', 'lab-docs-tasks-and-work', 'blog-trust-the-agent', 'lab-model-reviews-minimax', 'lab-what-is-an-agent-harness', 'lab-docs-architecture', 'apps', 'approach', 'blog', 'brief', 'lab-why', 'housesitter', 'blog-designing-with-your-agent', 'lab-how-desk-started', 'lab-docs-bundles-and-psyche', 'privacy', 'blog-give-your-agent-a-home', 'lab-story', 'lab-docs', 'lab-model-reviews-gemini'];
   for (const slug of plateCards) {
     const { data, info } = await sharp(path.join(distDir, `og/og-${slug}.jpg`)).removeAlpha().raw().toBuffer({ resolveWithObject: true });
     for (let x0 = 16; x0 < 1100; x0 += 100) {
