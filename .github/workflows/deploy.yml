@@ -114,7 +114,7 @@ jobs:
       # no separate generate-og.ts step anymore — the manual script was
       # removed because it was the antipattern that caused stale OG cards.
       # See AGENTS.md "OG cards" rule and src/pages/og/[...slug].png.ts.
-      - run: npx astro build
+      - run: npx astro build && echo "$GITHUB_SHA" > dist/version.txt
         if: steps.head.outputs.current == 'true'
 
       # Plain-HTTP and www requests: a 301 to https://ouroboros.bot (src/worker/https.mjs).
@@ -143,6 +143,21 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           command: deploy --config wrangler-desk.jsonc
+
+      # Recorded here and not with `environment:`, because a job that skips a stale commit succeeds too. The PR clock
+      # reads it to say how long a change takes to go live (ourostack/.github, tools/pr-clock/go-live.mjs).
+      - name: See this commit live, and record when
+        if: steps.head.outputs.current == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for try in {1..60}; do
+            [ "$(curl -fsS --max-time 10 "https://ouroboros.bot/version.txt?$GITHUB_RUN_ID-$try" || true)" = "$GITHUB_SHA" ] && break
+            [ "$try" != 60 ] || { echo "::error::ouroboros.bot doesn't answer with $GITHUB_SHA"; exit 1; }
+            sleep 2
+          done
+          id=$(gh api "repos/$GITHUB_REPOSITORY/deployments" -f ref="$GITHUB_SHA" -f environment=production -F auto_merge=false -F 'required_contexts[]' --jq .id)
+          gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses" -f state=success -f environment_url=https://ouroboros.bot --silent
 
       - name: Notify search engines (IndexNow)
         if: steps.head.outputs.current == 'true'
