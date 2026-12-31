@@ -154,16 +154,16 @@ Timeout is 5s, should be 15s for mobile.</div>
       <h2 class="heading-sub mb-4">Self-repair</h2>
       <div class="text-sm text-mist leading-relaxed space-y-4">
         <p>Both the agent and the operator can inspect and act on task-system problems. The agent can initiate checks during its own work, and the operator can request them via <code class="text-bone/80 bg-undergrowth/30 px-1.5 py-0.5 rounded-site-sm text-xs">ouro task fix</code>. Every issue the scanner finds has a typed code, a proposed fix, and a confidence level. Safe fixes can always be previewed before applying.</p>
-        <div class="font-mono text-xs text-mist bg-undergrowth/20 rounded-site-lg px-4 py-3 border border-canopy/30 space-y-1">
+        <div class="font-mono text-xs text-mist bg-undergrowth/20 rounded-site-lg px-4 py-3 border border-canopy/30">
           <span class="text-scale">$</span> ouro task fix<br/>
           fix plan: 2 safe, 1 review<br/>
           <br/>
           safe:<br/>
-          &nbsp;&nbsp;schema-missing-kind: one-shots/old-task.md &mdash; add kind: task<br/>
-          &nbsp;&nbsp;schema-missing-kind: ongoing/maintenance.md &mdash; add kind: task<br/>
+          <span class="block pl-[2ch]">schema-missing-kind: one-shots/old-task.md &mdash; add kind: task</span>
+          <span class="block pl-[2ch]">schema-missing-kind: ongoing/maintenance.md &mdash; add kind: task</span>
           <br/>
           review:<br/>
-          &nbsp;&nbsp;org-collection-root-clutter: one-shots &mdash; 12 support docs at root
+          <span class="block pl-[2ch]">org-collection-root-clutter: one-shots &mdash; 12 support docs at root</span>
         </div>
         <p><code class="text-bone/80 bg-undergrowth/30 px-1.5 py-0.5 rounded-site-sm text-xs">ouro task fix --safe</code> applies all deterministic, reversible fixes. Ambiguous issues are inspected one at a time &mdash; the agent sees the problem, the options, and decides.</p>
         <p>Not every irregularity is urgent, and not every issue should be auto-fixed. If a problem is surfaced as a fixable issue, the agent can inspect the proposed repair before applying it. The tooling supports triage, and it never rewrites anything unattended.</p>

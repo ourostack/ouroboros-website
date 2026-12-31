@@ -211,11 +211,13 @@ const HYPHENATED = /[\p{L}\p{N}][-\u2010\u2013\u2014][\p{L}\p{N}]/u;
 // taste review r19, for quoted model prose and blockquotes as much as the
 // site's own prose).
 export const HYPHEN_WHOLE_MAX = 16;
-// Compound terms and product names never break across lines in a heading
-// (Ari's ruling on taste review r18: "Ouro / MD" on /apps/ at 1024). Each is
+// A product's name never breaks across lines in a heading (Ari's ruling on
+// taste review r18: "Ouro / MD" on /apps/ at 1024). Ordinary words do, however
+// often they go together ("agent harness": Ari, 2026-12-27, "let the text
+// reflow naturally"), and Ouro check's early-break fails on them. Each name is
 // held in a .nobr span. scripts/heading-lines.mjs checks this list, and the
 // share cards keep it (card-lines.mjs). A longer name comes before one it starts with.
-export const TERMS = ['agent harness', 'agent experience', 'Ouro MD', 'Ouro HX', 'Ouro UI', 'Ouro AX', 'Ouro Feel', 'Media Server Butler', 'Ouro Shepherd', 'Claude Code', 'GitHub Copilot CLI', 'GitHub Copilot', 'Copilot CLI', 'Mac mini', 'App Store', 'Hosted Desk', 'model reviews'];
+export const TERMS = ['Ouro MD', 'Ouro HX', 'Ouro UI', 'Ouro AX', 'Ouro Feel', 'Media Server Butler', 'Ouro Shepherd', 'Claude Code', 'GitHub Copilot CLI', 'GitHub Copilot', 'Copilot CLI', 'Mac mini', 'App Store', 'Hosted Desk'];
 const TERM_RE = new RegExp(`\\b(${TERMS.map((t) => t.replace(/ /g, '(?: |&nbsp;)')).join('|')})\\b`, 'gi');
 // A word that opens with a quote, backtick or bracket, then a flag's dashes or
 // another opening mark ('"-Command"]', '"(PowerShell'): Chromium breaks between

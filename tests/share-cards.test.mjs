@@ -87,7 +87,7 @@ test('every share card sets its title at the one title size', () => {
   const src = fs.readFileSync('src/pages/og/[...slug].jpg.ts', 'utf8');
   assert.match(src, /export const TITLE_SIZE = \d+/);
   assert.match(src, /const titleSize = TITLE_SIZE\n/);
-  assert.match(src, /if \(!lines\) throw new Error/);
+  assert.match(src, /throw new Error\(`og: "\$\{title\}" does not fit the \$\{scene\} title zone/);
 });
 
 // The Butler card (flagged in taste reviews r7, r12 and r13): its cottage roof

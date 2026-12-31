@@ -3,7 +3,7 @@
 // line ends is the width's to decide (Ari, 2026-12-27: "let the text reflow
 // naturally"), so a last word may stand alone; Ouro check's one-word-line finds
 // a word left alone by a forced break. This fails when
-//   - a compound term or a product name splits across two lines (TERMS in
+//   - a product's name splits across two lines (TERMS in
 //     src/lib/code-wrap.mjs), or a word breaks inside itself (round 19:
 //     "X- / ray");
 //   - a heading runs past its own box or into the screen's 16px edge.

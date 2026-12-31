@@ -126,6 +126,10 @@ test("a product's name never breaks in a heading", () => {
   assert.equal(wrapCode('<h3>Use GitHub Copilot CLI</h3>'), '<h3>Use <span class="nobr">GitHub Copilot CLI</span></h3>');
 });
 
+test('ordinary words wrap in a heading, however often they go together', () => {
+  assert.equal(wrapCode('<h1>What is an agent harness?</h1>'), '<h1>What is an agent harness?</h1>');
+});
+
 test('a character reference is never split, and code shows the characters, not the reference', () => {
   // Taste review r14: the awk command on /blog/trust-the-agent/ and nine spots
   // on /lab/model-reviews/openai/ read "&#123;", "&#125;" and "&#39;".

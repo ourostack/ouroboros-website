@@ -3,9 +3,9 @@
 // second clause). Headings flow across the full width (Ari, 2026-11-13), and
 // where a line ends is the width's to decide (Ari, 2026-12-27: "let the text
 // reflow naturally"), so a last word may stand alone. This prints for a person
-// to read. It fails when an h1 runs past its column, or when a compound term
-// ("agent harness", "Ouro MD", a product's name) from TERMS splits across two
-// lines (Ari's ruling on taste review r17).
+// to read. It fails when an h1 runs past its column, or when a product's name
+// ("Ouro MD") from TERMS in src/lib/code-wrap.mjs splits across two lines
+// (Ari's ruling on taste review r17).
 //
 //   npm run build && node scripts/h1-lines.mjs
 //   node scripts/h1-lines.mjs --base https://ouroboros.bot   (a live site)
@@ -18,6 +18,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, normalize, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { TERMS } from '../src/lib/code-wrap.mjs';
 
 const args = process.argv.slice(2);
 const opt = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined);
@@ -59,9 +60,6 @@ if (base) {
   base = `http://localhost:${PORT}`;
   pages = distPages();
 }
-
-// Compound terms that never break across lines in an h1.
-const TERMS = ['agent harness', 'agent experience', 'Ouro MD', 'Ouro HX', 'Ouro UI', 'Ouro AX', 'Claude Code', 'GitHub Copilot', 'Copilot CLI', 'model reviews'];
 
 // Runs in the page: the h1's words grouped into the lines they land on.
 function lines(TERMS) {
