@@ -682,7 +682,9 @@ html, body { overflow-x: clip; }
    entries, an underlined title that thickens on hover. Used by /blog/ and /lab/. */
 .post-list { list-style: none; padding: 0; margin: 0; }
 .post-list > li { padding: 1.75rem 0; border-top: 1px solid color-mix(in srgb, var(--color-canopy) 35%, transparent); }
-.post-title { font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; line-height: 1.25; color: var(--color-bone); text-wrap: pretty; }
+.post-title { font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; line-height: 1.25; color: var(--color-bone); }
+/* The title's link is the title's whole box, so a tap past a short last line, or between two lines, still opens it. */
+.post-title > a { display: block; }
 @media (min-width: 768px) { .post-title { font-size: 1.5rem; } }
 .post-dek { margin-top: 0.6rem; font-size: 1.125rem; line-height: 1.65; color: var(--color-mist); }
 .post-byline { display: block; margin-top: 0.5rem; color: var(--color-mist); }
@@ -850,34 +852,15 @@ a.product-media:hover, a.product-media:focus-visible { outline: none; box-shadow
 }
 
 /* ── Typography ── */
-/* Headings fill the line before they wrap (pretty, not balance, which halves short headings), and still never leave one word alone. */
-.font-display { text-wrap: pretty; }
-/* Headings balance their lines, so a phone never leaves one word hanging
-   ("Skills / for agents.", "uses / a model.": taste review r15). */
-:is(h1, h2, h3, h4, h5, h6), :is(h1, h2, h3, h4, h5, h6):is(.font-display, .post-title) { text-wrap: balance; }
-/* Running text wraps pretty; in the base layer, so a text-balance or text-wrap utility on one block still wins. */
-@layer base { p, li, dd, figcaption, blockquote { text-wrap: pretty; } }
-/* A paragraph in the Hero's lede keeps the Hero's wrap (balanced in the column), not the pretty above, so a lede never ends on a short line. */
-@layer base { [data-ouro="hero"] [data-slot="hero-description"] p { text-wrap: inherit; } }
-/* Headings flow across the full width; nothing forces a clause or sentence
-   onto its own line (Ari's ruling, 2026-11-13: "text should always use full
-   width, where reasonable", replacing the clause-per-line phone rule of taste
-   review r16). A line breaks only between phrases (.t-ph never breaks
-   inside). A .t-ph-soft phrase is held whole too, except on the narrowest
-   phones, where even a phrase can't fit and it may break between the .t-ph
-   parts inside it. scripts/h1-lines.mjs prints every h1's lines at 320, 390
-   and 430. */
+/* Text flows: a line ends where the next word doesn't fit, in headings and in
+   prose, with no text-wrap, no joined last words and no held phrases (Ari,
+   2026-12-27: "let the text reflow naturally"). Only a product's
+   name is held whole (.t-ph: "Ouro MD"; TERMS in src/lib/code-wrap.mjs).
+   scripts/h1-lines.mjs prints every h1's lines at 320, 390 and 430. */
 .t-ph { white-space: nowrap; }
-@media (min-width: 360px) { .t-ph-soft { white-space: nowrap; } }
 /* On the narrowest phones (under 360px) every h1 scales with the screen, so a
-   compound term ("Which agent harness", "Agent Experience?") fits whole on a
-   line and no line is left holding one word (Ari's ruling on taste review
-   r17, 2026-11-07: no phone h1 line holds a single word unless it is a whole
-   clause). It meets the usual sizes again at 360px. */
+   product's name or a long word fits whole on a line. It meets the usual sizes again at 360px. */
 @media (max-width: 359.98px) { h1 { font-size: min(2.5rem, 10.5vw); } }
-/* A display h2 set as large as an h1 (/lab/'s "Every frontier model we asked
-   picked Ouroboros.") steps down a little further, so its last phrase fits whole. */
-@media (max-width: 359.98px) { h2.heading-hero { font-size: min(2.5rem, 9.5vw); } }
 
 /* On a phone the body starts one even step below the hero: 48px (3rem) where
    it carries on, 96px (6rem) where it opens a titled section (taste review
@@ -963,9 +946,7 @@ a.underline:hover { text-decoration-color: currentColor; text-decoration-thickne
   line-height: 1.2;
 }
 /* On a phone a post's h2 steps down with the screen, so a short heading
-   ("What Just Happened", "Frequently Asked Questions") fits one line instead
-   of leaving one word alone on the next (Ari's ruling on taste review r18:
-   no heading line holds a single word unless it is a whole clause). */
+   ("What Just Happened", "Frequently Asked Questions") fits one line. */
 @media (max-width: 639.98px) { .prose-ouro h2:not(.heading-section) { font-size: min(2.25rem, (100vw - 3rem) / 11.2); } }
 @media (max-width: 359.98px) { .prose-ouro h3 { font-size: 1.25rem; } }
 .prose-ouro h3 {
@@ -1371,7 +1352,7 @@ main:has(> [class~="bg-deep/40"]:last-child) + .site-footer { margin-top: 0; }
 
 /* Column hero pages (data-hero-column, see StoryScene.astro), from 1600px. The
    header, the picture and the body share --hero-width; the lede takes the full
-   column and balances so no word is stranded. Sizing lives in the custom
+   column. Sizing lives in the custom
    properties on main. The 4px corner and the missing hairline (::after) are
    on purpose: the picture is framed in the column, not bled into the page.
    --hero-width's 72rem is also the picture's sizes in scenes.mjs (columnHeroes):
@@ -1390,7 +1371,7 @@ main:has(> [class~="bg-deep/40"]:last-child) + .site-footer { margin-top: 0; }
   main:has(> .story-hero[data-hero-column]) > article > header { order: 1; width: var(--hero-width); max-width: none; margin: 0 auto; padding-top: var(--hero-top); display: block; }
   main:has(> .story-hero[data-hero-column]) > article > header .split-head { max-width: var(--hero-measure); margin: 0; }
   main:has(> .story-hero[data-hero-column]) > article > header .split-body { max-width: none; margin: 0; }
-  main:has(> .story-hero[data-hero-column]) > article > header .split-body > p:first-child { font-size: 1.125rem; margin-top: 1rem; text-wrap: balance; }
+  main:has(> .story-hero[data-hero-column]) > article > header .split-body > p:first-child { font-size: 1.125rem; margin-top: 1rem; }
   main:has(> .story-hero[data-hero-column]) > article > header h1 { font-size: clamp(2.25rem, 1.25rem + 1vw, 3rem); line-height: 1.1; letter-spacing: -0.01em; margin-top: 0.75rem; }
   main:has(> .story-hero[data-hero-column]) > article > div { order: 3; width: var(--hero-width); margin: 0 auto; padding-bottom: 5rem; }
   main:has(> .story-hero[data-hero-column]) > :not(article, .story-hero) { order: 4; }
@@ -1504,8 +1485,7 @@ main > section.border-t::before, .divider-top::before {
 .post-scene .story-vignette { aspect-ratio: 16 / 9; overflow: hidden; background-size: cover; background-position: var(--thumb-pos, 50% 50%); }
 .post-scene .story-vignette picture { display: block; height: 100%; }
 .post-scene .story-vignette img { display: block; width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: var(--thumb-pos, 50% 50%); }
-/* Under 360px the vignette steps down so a title's held phrase fits beside it
-   ("Agent Experience (AX)?" needs 188px; 5.5rem and a 1.25rem gap left 164px). */
+/* Under 360px the vignette steps down so a title has more room beside it. */
 @media (max-width: 359.98px) { .post-with-scene { grid-template-columns: 4rem minmax(0, 1fr); gap: 0 0.75rem; } }
 @media (min-width: 768px) { .post-with-scene { grid-template-columns: 8rem minmax(0, 1fr); gap: 0 2rem; } }
 
@@ -1561,4 +1541,4 @@ main > section.border-t::before, .divider-top::before {
 .hg-arrowhead { fill: none; stroke: var(--color-scale); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .glue-diagram--narrow .hg-name { font-size: 19px; }
 .glue-diagram--narrow .hg-verb { font-size: 13px; }
-.glue-caption { margin-top: 1.25rem; text-align: center; text-wrap: balance; font-family: var(--font-display); font-size: 1.375rem; color: var(--color-bone); }
+.glue-caption { margin-top: 1.25rem; text-align: center; font-family: var(--font-display); font-size: 1.375rem; color: var(--color-bone); }

@@ -8,10 +8,6 @@ interface Props {
   canonical?: string
   intro?: string
   ogImage?: string
-  /** The h1 as clauses of phrases, for a two-clause title. Clauses flow inline
-      across the full width; .t-clause only marks them for the line checks. "~" inside a phrase marks a break for the narrowest phones
-      only. Joined with spaces, it must read exactly as the title. */
-  lines?: string[][]
 }
 
 const {
@@ -22,9 +18,7 @@ const {
   canonical,
   intro,
   ogImage,
-  lines,
 } = Astro.props
-if (lines && lines.map((clause) => clause.join(' ')).join(' ').replaceAll('~', ' ') !== title) throw new Error(`DocsPageShell lines must read as the title: ${title}`)
 
 import Layout from '../layouts/Layout.astro'
 import PageHero from './PageHero.astro'
@@ -51,14 +45,7 @@ import PageHero from './PageHero.astro'
     })} />
   </Fragment>
 
-  <PageHero>
-    <Fragment slot="title">{lines ? lines.map((clause, i) => (
-      <>{i > 0 && ' '}<span class="t-clause">{clause.map((phrase, j) => (
-        <>{j > 0 && ' '}{phrase.includes('~')
-          ? <span class="t-ph-soft">{phrase.split('~').map((part, k) => <>{k > 0 && ' '}<span class="t-ph">{part}</span></>)}</span>
-          : <span class="t-ph">{phrase}</span>}</>
-      ))}</span></>
-    )) : title}</Fragment>
+  <PageHero title={title}>
     <Fragment slot="description"><p class="m-0">{description}</p></Fragment>
   </PageHero>
 

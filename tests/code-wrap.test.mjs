@@ -64,7 +64,7 @@ test('the built pages carry it, with no break-all anywhere', () => {
   assert.match(review, /class="fetch-url[^"]*code-long"[^>]*><span class="tok[^"]*">https:\/\/(?:<wbr><span class="tok-host">)?[a-z0-9.-]+\/(?:<\/span>)?<\/span><wbr>/);
   assert.match(review, /<span class="tok tok-long tok-url">https:\/\/<wbr><span class="tok-host tok-host-long"><span class="tok">hermes-agent\.<\/span><wbr><span class="tok">nousresearch\.<\/span><wbr><span class="tok">com\/<\/span><\/span><\/span>/);
   assert.match(readDist('blog/trust-the-agent/index.html'), /<span class="tok tok-long tok-url">https:\/\/<wbr><span class="tok-host">github\.com\/<\/span><\/span><wbr><span class="tok">ourostack\/<\/span>/);
-  // The h1 is held in phrases (.t-ph) since taste review r16; the hyphenated word still never breaks.
+  // The hyphenated word never breaks.
   const deskH1 = readDist('lab/how-desk-started/index.html').match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1];
   assert.match(deskH1, /<span class="nobr">to-do<\/span>/);
   assert.match(textOf(deskH1), /^Slugger wrote himself a to-do list\. /);
@@ -119,6 +119,15 @@ test('a heading never breaks at a hyphen', () => {
   // Taste review r11: the /lab/how-desk-started/ h1 broke as "to-" / "do" at 320.
   assert.equal(wrapCode("<h1 class=\"heading-lead\">Slugger's to-do list</h1>"), "<h1 class=\"heading-lead\">Slugger's <span class=\"nobr\">to-do</span> list</h1>");
   assert.equal(wrapCode('<h2>A <em>follow-up</em> note</h2><p>a to-do list</p>'), '<h2>A <em><span class="nobr">follow-up</span></em> note</h2><p>a <span class="nobr">to-do</span> list</p>');
+});
+
+test("a product's name never breaks in a heading", () => {
+  assert.equal(wrapCode('<h2>Which settings keep a Mac mini on all day?</h2>'), '<h2>Which settings keep a <span class="nobr">Mac mini</span> on all day?</h2>');
+  assert.equal(wrapCode('<h3>Use GitHub Copilot CLI</h3>'), '<h3>Use <span class="nobr">GitHub Copilot CLI</span></h3>');
+});
+
+test('ordinary words wrap in a heading, however often they go together', () => {
+  assert.equal(wrapCode('<h1>What is an agent harness?</h1>'), '<h1>What is an agent harness?</h1>');
 });
 
 test('a character reference is never split, and code shows the characters, not the reference', () => {

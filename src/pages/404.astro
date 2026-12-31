@@ -54,9 +54,9 @@ const pointed = {
   .sign-left { padding-left: 2rem; }
   .sign-left::before { clip-path: polygon(0.9rem 0, 100% 0, 100% 100%, 0.9rem 100%, 0 50%); }
   /* Each sign stays on one line with its arrow (taste review r7: at 320 the
-     longest wrapped and orphaned it). Below 360px the signs letter smaller. */
+     longest wrapped and orphaned it). Below 390px the signs letter smaller, or the longest runs off a 360px screen. */
   .sign { white-space: nowrap; max-width: 100%; }
-  @media (max-width: 359.98px) {
+  @media (max-width: 389.98px) {
     .sign { font-size: 1.125rem; padding: 0.5rem 1rem; }
     .sign-right { padding-right: 1.6rem; }
     .sign-left { padding-left: 1.6rem; }

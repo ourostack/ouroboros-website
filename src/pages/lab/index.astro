@@ -44,7 +44,7 @@ const pieces = [
   <PageHero>
     <span slot="eyebrow" class="flex flex-wrap items-center gap-3"><span class="eyebrow">Lab</span><span class={`tag ${harness.tone}`} data-ouro-read={harness.source}>{harness.label}</span></span>
     <Fragment slot="title">The harness: where all of this <span class="text-scale">started.</span></Fragment>
-    <span slot="description" class="block text-pretty">Slugger was my OpenClaw agent. When he kept losing the thread, I built him a harness from scratch. Ouroboros is that harness, and it's where I test what agents need.</span>
+    <span slot="description" class="block">Slugger was my OpenClaw agent. When he kept losing the thread, I built him a harness from scratch. Ouroboros is that harness, and it's where I test what agents need.</span>
     <p slot="actions" class="btn-row m-0">
       <a href="/lab/story/" class="btn-primary">Read the story &rarr;</a>
       <a href="https://github.com/ourostack/ouroboros" class="btn-ghost">The harness on GitHub &#8599;</a>
@@ -68,7 +68,7 @@ const pieces = [
 
       <!-- ONE claim -->
       <h2 class="heading-section animate-fade-up stagger-1">
-        {reviewsHeading ? <>Every frontier model we asked <span class="t-ph">picked <span class="text-scale">{winner}.</span></span></> : <>{heroLead} <span class="text-scale">{winner}.</span></>}
+        {reviewsHeading ? <>Every frontier model we asked picked <span class="text-scale">{winner}.</span></> : <>{heroLead} <span class="text-scale">{winner}.</span></>}
       </h2>
 
       <!-- ONE subhead — derived from the script output. Never hardcode the claim. -->
@@ -83,7 +83,7 @@ const pieces = [
           <a href={`/lab/model-reviews/${review.provider}/`} class="group block border-t border-canopy/50 pt-5 hover:border-scale/70 transition-colors">
             <div class="font-mono text-xs text-fang uppercase tracking-[0.22em] mb-2">{review.vendor}</div>
             <div class="font-display text-bone text-lg md:text-xl leading-tight mb-4 group-hover:text-scale transition-colors">{review.displayName}</div>
-            <p class="text-bone text-sm md:text-base leading-[1.6] text-balance">
+            <p class="text-bone text-sm md:text-base leading-[1.6]">
               &#8220;{review.pullQuote}&#8221;
             </p>
             <div class="mt-5 inline-flex items-center gap-2 font-mono text-xs text-scale uppercase tracking-[0.18em] group-hover:text-glow transition-colors">
@@ -173,7 +173,7 @@ const pieces = [
     <div class="relative max-w-6xl mx-auto">
       <span class="font-mono text-xs text-scale uppercase tracking-[0.25em] block mb-6">Engine v2</span>
       <h2 id="v2-heading" class="heading-section">
-        Now rebuilt <span class="t-ph text-scale">in Rust.</span>
+        Now rebuilt <span class="text-scale">in Rust.</span>
       </h2>
       <p class="mt-6 text-lg md:text-xl text-mist leading-relaxed">
         <code class="model-code">ouro-v2</code> runs the same <code class="model-code">.ouro</code> bundles on a Rust engine, with memory in SQLite, a sandbox around shell commands for anyone but you and your family, and seven senses, from iMessage to the GitHub Copilot app. The agent checks what it owes you before every reply, counts a reminder done only once it's sent, and says through <code class="model-code">ouro-v2 doctor</code> when something is stuck.
@@ -184,7 +184,7 @@ const pieces = [
           <div class="grid content-start gap-1 pt-4 border-t border-border">
             <div class="font-display text-3xl md:text-4xl leading-none text-scale">{item.value}</div>
             <div class="font-mono text-xs tracking-[0.14em] uppercase text-bone">{item.label}</div>
-            <p class="mt-1 text-sm leading-relaxed text-mist text-balance">{item.note}</p>
+            <p class="mt-1 text-sm leading-relaxed text-mist">{item.note}</p>
           </div>
         ))}
       </div>
@@ -210,7 +210,7 @@ const pieces = [
     <div class="head-col relative max-w-6xl mx-auto mb-8 lg:mb-12">
       <span class="font-mono text-xs text-scale uppercase tracking-[0.25em] block mb-6">Begin</span>
       <h2 class="heading-section">
-        <span class="t-ph">One command.</span> <span class="t-ph">A conversation.</span> <span class="t-ph text-scale">Hatched.</span>
+        One command. A conversation. <span class="text-scale">Hatched.</span>
       </h2>
     </div>
     <div class="relative lg:grid lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:items-start max-w-6xl mx-auto">

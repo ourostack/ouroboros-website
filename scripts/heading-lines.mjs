@@ -1,17 +1,12 @@
 // Real-browser check of how every heading (h1 to h4) wraps, at every width
-// from a small phone to a wide desktop (taste review r18, 2026-11-07: the
-// half-width display headings broke one word per line on desktop, "One /
-// command. / A / conversation. / Hatched." on /lab/ at 1024, "A few /
-// commands, / then / a dialog." on /ouro-hx/, "Ouro / MD" on /apps/). Ari's
-// ruling extends round 18's h1 rule to every heading at every width:
-//   - no line holds a single word unless that word is a whole clause or
-//     sentence ("Hatched." may stand alone after "A conversation."; "A" may
-//     not), and
-//   - compound terms and product names never break ("Ouro MD", "agent
-//     harness", "Ouro HX"), nor does any word break inside itself (round 19:
-//     "X- / ray").
-// It also fails when a heading runs past its own box or into the screen's
-// 16px edge. h1-lines.mjs adds the h1-only checks on phones.
+// from a small phone to a wide desktop (taste review r18, 2026-11-07). Where a
+// line ends is the width's to decide (Ari, 2026-12-27: "let the text reflow
+// naturally"), so a last word may stand alone; Ouro check's one-word-line finds
+// a word left alone by a forced break. This fails when
+//   - a product's name splits across two lines (TERMS in
+//     src/lib/code-wrap.mjs), or a word breaks inside itself (round 19:
+//     "X- / ray");
+//   - a heading runs past its own box or into the screen's 16px edge.
 //
 //   npm run build && node scripts/heading-lines.mjs
 //   node scripts/heading-lines.mjs --base https://ouroboros.bot   (a live site)
@@ -20,14 +15,12 @@
 // Uses Playwright's chromium; override with CHROME_PATH.
 
 import { chromium } from 'playwright';
+import { TERMS } from '../src/lib/code-wrap.mjs';
 import { args, launchOptions, openSite, opt } from './lib/site-pages.mjs';
 
 const WIDTHS = opt('--widths')?.split(',').map(Number) ?? [320, 390, 430, 768, 1024, 1440, 1920];
 const print = args.includes('--print');
 const site = await openSite({ port: 6207, missing: '/no-such-page-heading-lines/' });
-
-// Compound terms that never break across lines in a heading.
-export const TERMS = ['agent harness', 'agent experience', 'Ouro MD', 'Ouro HX', 'Ouro UI', 'Ouro AX', 'Claude Code', 'GitHub Copilot', 'Copilot CLI', 'model reviews', 'Ouro Feel'];
 
 // Runs in the page: each visible heading's words grouped into the lines they land on.
 function headings(TERMS) {
@@ -55,31 +48,13 @@ function headings(TERMS) {
         if (tops.size > 1) broken.push(m[0]);
         const r = rects[0];
         for (const x of rects) if (x.right > Math.min(box.right, innerWidth - 16) + 0.5) overflow = true;
-        const clause = node.parentElement.closest('.t-clause, h1 > .block, h2 > .block, h3 > .block, h4 > .block');
         let row = rows.find((x) => Math.abs(x.top - r.top) < r.height / 2);
-        if (!row) rows.push((row = { top: r.top, words: [], clauses: new Set() }));
+        if (!row) rows.push((row = { top: r.top, words: [] }));
         row.words.push(m[0]);
-        if (clause) row.clauses.add(clause);
       }
     }
     if (!rows.length) continue;
     rows.sort((a, b) => a.top - b.top);
-    const lone = [];
-    rows.forEach((r, i) => {
-      if (r.words.filter((w) => /[\p{L}\p{N}]/u.test(w)).length !== 1) return;
-      const word = norm(r.words.join(' '));
-      // The heading's own visible words (textContent would also hold a picture's fallback text).
-      const all = norm(rows.flatMap((x) => x.words).join(' '));
-      const wholes = [...r.clauses].map((c) => norm(c.textContent)).concat(all);
-      if (wholes.includes(word)) return;
-      // A whole sentence: the word ends a sentence and the line before it did
-      // too. A lead label that opens the heading and ends at its colon or dash
-      // ("Friction:", "Self-repair —") is a whole clause as well.
-      const prevEnds = i === 0 || /[.!?:;—]$/.test(rows[i - 1].words.at(-1));
-      if (prevEnds && /[.!?]$/.test(word)) return;
-      if (i === 0 && /[:—]$/.test(word)) return;
-      lone.push(word);
-    });
     const split = [];
     for (let i = 1; i < rows.length; i++) {
       for (const term of TERMS) {
@@ -91,7 +66,7 @@ function headings(TERMS) {
         }
       }
     }
-    out.push({ tag: h.tagName.toLowerCase(), text: rows.map((r) => r.words.join(' ')).join(' / '), overflow, lone, split, broken });
+    out.push({ tag: h.tagName.toLowerCase(), text: rows.map((r) => r.words.join(' ')).join(' / '), overflow, split, broken });
   }
   return out;
 }
@@ -111,7 +86,6 @@ for (const width of WIDTHS) {
       if (print) console.log(`${String(width).padStart(4)} ${page.padEnd(40)} ${h.tag} ${h.text}`);
       const where = `${width} ${page} ${h.tag} "${h.text}"`;
       if (h.overflow) failures.push(`${where}: runs past its column`);
-      for (const word of h.lone) failures.push(`${where}: "${word}" is alone on a line and is not a whole clause`);
       for (const term of h.split) failures.push(`${where}: "${term}" breaks across two lines`);
       for (const word of h.broken) failures.push(`${where}: "${word}" breaks inside itself`);
     }

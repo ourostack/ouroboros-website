@@ -27,9 +27,7 @@ export const v2Install = 'https://github.com/ourostack/ouroboros#install-v2'
 // Newest first. A link to one release goes stale within a day.
 export const v2Releases = 'https://github.com/ourostack/ouroboros/releases?q=%22Ouroboros+v2%22&expanded=true'
 
-// Each value keeps its number beside its unit with a no-break space. The pages balance the notes (text-wrap: balance),
-// so none ends on one word alone at 390px (Ouro check's lone-word rule). A no-break space between a note's last two
-// words did that too, but broke the word in a post's 320px column, which is narrower than the pair.
+// Each value keeps its number beside its unit with a no-break space.
 export const v2Stats = [
   { value: '19\u00a0ms', label: 'Cold start', note: '95th percentile on v2-2.0.7, measured in CI on Linux.' },
   { value: '18.6\u00a0MB', label: 'Idle memory', note: 'The daemon at rest with three senses connected, in the same CI run.' },
