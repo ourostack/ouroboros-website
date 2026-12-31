@@ -23,9 +23,10 @@ const goodRun = () => ({
   pull_requests: [],
   status: 'completed',
   conclusion: 'success',
+  created_at: '2026-11-14T02:50:00Z',
   updated_at: '2026-11-14T02:59:00Z',
 });
-const goodPull = () => ({ number: 138, merge_commit_sha: sha, merged_at: '2026-11-14T02:59:05Z', base: { ref: 'main' }, head: { sha: head, ref: 'feature', repo: { full_name: repo } } });
+const goodPull = () => ({ number: 138, merge_commit_sha: sha, merged_at: '2026-11-14T02:59:05Z', updated_at: '2026-11-14T02:59:05Z', base: { ref: 'main' }, head: { sha: head, ref: 'feature', repo: { full_name: repo } } });
 
 // A fake GitHub API. `runs` is a list of run states returned in turn, so a
 // test can model a run that finishes while proof polls.
@@ -36,7 +37,7 @@ function fakeApi({ commit = { tree: { sha: tree } }, pulls = [goodPull()], branc
     if (fail && path.includes(fail)) return { ok: false, status: 500, json: async () => ({}) };
     const body = path.startsWith(`/repos/${repo}/git/commits/`) ? commit
       : path.endsWith('/pulls') ? pulls
-      : path.startsWith(`/repos/${repo}/pulls?state=all&head=ourostack%3Afeature&`) ? branchPulls
+      : path.startsWith(`/repos/${repo}/pulls?state=all&head=ourostack%3Afeature&sort=updated&direction=desc&per_page=100`) ? branchPulls
       : path.includes('/actions/artifacts') ? { artifacts }
       : path.includes('/actions/runs/') ? runs[Math.min(call++, runs.length - 1)]
       : undefined;
@@ -66,6 +67,13 @@ test('waits for a run that is still finishing, then trusts its success', async (
   assert.equal(r.tested, true, r.reason);
 });
 
+// Ouro Current had opened over 500 from one branch, so every Ouro UI update waited for main's checks (#1135).
+const older = (count, updated_at) => Array.from({ length: count }, (_, i) => ({ ...goodPull(), number: i, updated_at }));
+test('a branch with hundreds of older pull requests still proves its newest', async () => {
+  const r = await run({ branchPulls: [goodPull(), ...older(99, '2026-11-12T02:59:00Z')] });
+  assert.equal(r.tested, true, r.reason);
+});
+
 const failsClosed = {
   'a run from a fork': { runs: [{ ...goodRun(), head_repository: { full_name: 'someone/fork' } }] },
   'a pull request from a fork': { pulls: [{ ...goodPull(), head: { sha: head, ref: 'feature', repo: { full_name: 'someone/fork' } } }] },
@@ -76,7 +84,8 @@ const failsClosed = {
   'a run without a branch': { runs: [{ ...goodRun(), head_branch: null }] },
   'a pull request without a branch': { pulls: [{ ...goodPull(), head: { sha: head, repo: { full_name: repo } } }] },
   'a branch whose pull requests omit the merged one': { branchPulls: [{ ...goodPull(), number: 139 }] },
-  'a branch with a full page of pull requests': { branchPulls: Array.from({ length: 100 }, () => goodPull()) },
+  'a branch with more recent pull requests than one page holds': { branchPulls: [goodPull(), ...older(99, '2026-11-12T03:01:00Z')] },
+  'a full page that does not say when its last one changed': { branchPulls: [goodPull(), ...older(99, undefined)] },
   'a run on another head than the merged one': { runs: [{ ...goodRun(), head_sha: 'd'.repeat(40) }] },
   'a failed run': { runs: [{ ...goodRun(), conclusion: 'failure' }] },
   'a cancelled run': { runs: [{ ...goodRun(), conclusion: 'cancelled' }] },
@@ -84,7 +93,9 @@ const failsClosed = {
   'a push run': { runs: [{ ...goodRun(), event: 'push' }] },
   'a dispatched run': { runs: [{ ...goodRun(), event: 'workflow_dispatch' }] },
   'another workflow': { runs: [{ ...goodRun(), path: '.github/workflows/preview.yml' }] },
-  'a run older than a day': { runs: [{ ...goodRun(), updated_at: '2026-11-13T02:00:00Z' }] },
+  'a run older than a day': { runs: [{ ...goodRun(), created_at: '2026-11-13T02:00:00Z', updated_at: '2026-11-13T02:10:00Z' }] },
+  'an old run, run again today': { runs: [{ ...goodRun(), created_at: '2026-11-13T02:00:00Z' }] },
+  'a run that does not say when it began': { runs: [{ ...goodRun(), created_at: undefined }] },
   'a run dated in the future': { runs: [{ ...goodRun(), updated_at: '2026-11-14T04:00:00Z' }] },
   'no artifact for the tree': { artifacts: [] },
   'an expired artifact': { artifacts: [{ name: artifactName(tree), expired: true, workflow_run: { id: 7 } }] },
