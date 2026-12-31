@@ -380,11 +380,11 @@
       ".serpent-cursor[data-astro-cid-nsayn6xq] sets background: var(--color-bone), a fixed colour",
       ".shot-link[data-astro-cid-5mrgn6na] sets border-radius: 0.75rem, a fixed radius",
       ".shot[data-astro-cid-5mrgn6na] img[data-astro-cid-5mrgn6na] sets border-radius: 0.75rem, a fixed radius",
-      ".sign[data-astro-cid-ibpinaeu] sets background: color-mix(in srgb, var(--color-amber) 16%, var(--color-deep)), a fixed colour",
-      ".sign[data-astro-cid-ibpinaeu] sets border-color: 1px solid color-mix(in srgb, var(--color-amber) 40%, transparent), a fixed colour",
       ".sign[data-astro-cid-ibpinaeu] sets color: var(--color-bone), a fixed colour",
       ".sign[data-astro-cid-ibpinaeu] sets font-family: var(--font-display), a fixed font",
-      ".sign[data-astro-cid-ibpinaeu]:hover, .sign[data-astro-cid-ibpinaeu]:focus-visible sets border-color: var(--color-scale), a fixed colour",
+      ".sign[data-astro-cid-ibpinaeu]::before sets background: color-mix(in srgb, var(--color-amber) 16%, var(--color-deep)), a fixed colour",
+      ".sign[data-astro-cid-ibpinaeu]::before sets border-color: 1px solid color-mix(in srgb, var(--color-amber) 40%, transparent), a fixed colour",
+      ".sign[data-astro-cid-ibpinaeu]:hover::before, .sign[data-astro-cid-ibpinaeu]:focus-visible::before sets border-color: var(--color-scale), a fixed colour",
       ".sign[data-astro-cid-ibpinaeu]:hover, .sign[data-astro-cid-ibpinaeu]:focus-visible sets color: var(--color-scale), a fixed colour",
       ".sm\\:border-canopy\\/30 sets border-color: rgba(30, 61, 40, 0.3), a fixed colour",
       ".story-content[data-astro-cid-5lzjvhp2] a:hover sets color: var(--color-glow), a fixed colour",
@@ -440,7 +440,11 @@
     ],
     "narrow-text": [
       "This paragraph wraps at 1512px in a 3696px column, leaving the rest empty. Let it use the width it has: remove `.max-w-6xl { max-width: var(--container-6xl) }`. If the design sets a measure on purpose, declare it at 40ch or wider: read the max-width from a --measure-* token, add data-ouro-measure to the text, or set \"measure\" in ouro-check.json.",
-      "This paragraph wraps at 1680px in a 3680px column, leaving the rest empty. Let it use the width it has: remove `.max-w-6xl { max-width: var(--container-6xl) }`. If the design sets a measure on purpose, declare it at 40ch or wider: read the max-width from a --measure-* token, add data-ouro-measure to the text, or set \"measure\" in ouro-check.json."
+      "This paragraph wraps at 1680px in a 3680px column, leaving the rest empty. Let it use the width it has: remove `.max-w-6xl { max-width: var(--container-6xl) }`. If the design sets a measure on purpose, declare it at 40ch or wider: read the max-width from a --measure-* token, add data-ouro-measure to the text, or set \"measure\" in ouro-check.json.",
+      "astro-island (the page's column)",
+      "div (the page's column)",
+      "figure.product-figure.serpent-figure.max-w-2xl (the page's column)",
+      "p.split-head.text-bone.text-base \"This started with a plugin that couldn't…\""
     ],
     "near-miss": [
       "1px apart: more than 0 and under the 10px minimum gap, so neither touching nor clearly apart",
@@ -657,6 +661,12 @@
     ],
     "unused-width": [
       "section.px-6.md:px-12.lg:px-16 \"This page has been consumed by the conte…\""
+    ],
+    "early-break": [
+      "a no-break space between ordinary words",
+      "a phrase held on one line inside running text",
+      "text-wrap: balance",
+      "text-wrap: pretty"
     ]
   }
 }
