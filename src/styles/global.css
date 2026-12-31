@@ -863,9 +863,6 @@ a.product-media:hover, a.product-media:focus-visible { outline: none; box-shadow
    compound term ("agent harness", "Agent Experience?") fits whole on a
    line. It meets the usual sizes again at 360px. */
 @media (max-width: 359.98px) { h1 { font-size: min(2.5rem, 10.5vw); } }
-/* A display h2 set as large as an h1 (/lab/'s "Every frontier model we asked
-   picked Ouroboros.") steps down a little further, since it runs longer than an h1. */
-@media (max-width: 359.98px) { h2.heading-hero { font-size: min(2.5rem, 9.5vw); } }
 
 /* On a phone the body starts one even step below the hero: 48px (3rem) where
    it carries on, 96px (6rem) where it opens a titled section (taste review
