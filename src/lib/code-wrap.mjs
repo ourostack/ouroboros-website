@@ -212,9 +212,9 @@ const HYPHENATED = /[\p{L}\p{N}][-\u2010\u2013\u2014][\p{L}\p{N}]/u;
 // site's own prose).
 export const HYPHEN_WHOLE_MAX = 16;
 // A product's name never breaks across lines in a heading (Ari's ruling on
-// taste review r18: "Ouro / MD" on /apps/ at 1024). Ordinary words do, however
-// often they go together ("agent harness": Ari, 2026-12-27, "let the text
-// reflow naturally"), and Ouro check's early-break fails on them. Each name is
+// taste review r18: "Ouro / MD" on /apps/ at 1024). Ordinary words that
+// often go together, such as "agent harness", do wrap: Ouro check's early-break
+// fails on a phrase held on one line. Each name is
 // held in a .nobr span. scripts/heading-lines.mjs checks this list, and the
 // share cards keep it (card-lines.mjs). A longer name comes before one it starts with.
 export const TERMS = ['Ouro MD', 'Ouro HX', 'Ouro UI', 'Ouro AX', 'Ouro Feel', 'Media Server Butler', 'Ouro Shepherd', 'Claude Code', 'GitHub Copilot CLI', 'GitHub Copilot', 'Copilot CLI', 'Mac mini', 'App Store', 'Hosted Desk'];

@@ -854,14 +854,12 @@ a.product-media:hover, a.product-media:focus-visible { outline: none; box-shadow
 /* ── Typography ── */
 /* Text flows: a line ends where the next word doesn't fit, in headings and in
    prose, with no text-wrap, no joined last words and no held phrases (Ari,
-   2026-12-27: "let the text reflow naturally"). Only a product's name or a
-   compound term is held whole (.t-ph: "Ouro MD", "agent harness"), his ruling on
-   taste review r17. scripts/h1-lines.mjs prints every h1's lines at 320, 390
-   and 430. */
+   2026-12-27: "let the text reflow naturally"). Only a product's
+   name is held whole (.t-ph: "Ouro MD"; TERMS in src/lib/code-wrap.mjs).
+   scripts/h1-lines.mjs prints every h1's lines at 320, 390 and 430. */
 .t-ph { white-space: nowrap; }
 /* On the narrowest phones (under 360px) every h1 scales with the screen, so a
-   compound term ("agent harness", "Agent Experience?") fits whole on a
-   line. It meets the usual sizes again at 360px. */
+   product's name or a long word fits whole on a line. It meets the usual sizes again at 360px. */
 @media (max-width: 359.98px) { h1 { font-size: min(2.5rem, 10.5vw); } }
 
 /* On a phone the body starts one even step below the hero: 48px (3rem) where

@@ -3,9 +3,8 @@
 // second clause). Headings flow across the full width (Ari, 2026-11-13), and
 // where a line ends is the width's to decide (Ari, 2026-12-27: "let the text
 // reflow naturally"), so a last word may stand alone. This prints for a person
-// to read. It fails when an h1 runs past its column, or when a product's name
-// ("Ouro MD") from TERMS in src/lib/code-wrap.mjs splits across two lines
-// (Ari's ruling on taste review r17).
+// to read. It fails when an h1 runs past its column.
+// scripts/heading-lines.mjs fails when a product's name splits.
 //
 //   npm run build && node scripts/h1-lines.mjs
 //   node scripts/h1-lines.mjs --base https://ouroboros.bot   (a live site)
@@ -18,7 +17,6 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, normalize, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { TERMS } from '../src/lib/code-wrap.mjs';
 
 const args = process.argv.slice(2);
 const opt = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined);
@@ -62,7 +60,7 @@ if (base) {
 }
 
 // Runs in the page: the h1's words grouped into the lines they land on.
-function lines(TERMS) {
+function lines() {
   const h1 = document.querySelector('h1');
   if (!h1) return null;
   const col = h1.getBoundingClientRect();
@@ -82,14 +80,7 @@ function lines(TERMS) {
     }
   }
   rows.sort((a, b) => a.top - b.top);
-  const norm = (t) => t.replace(/\s+/g, ' ').trim();
-  const bare = (w) => w.toLowerCase().replace(/[^\p{L}\p{N}-]/gu, '');
-  const split = [];
-  for (let i = 1; i < rows.length; i++) {
-    const pair = `${bare(rows[i - 1].words.at(-1))} ${bare(rows[i].words[0])}`;
-    for (const term of TERMS) if (pair === term.toLowerCase()) split.push(term);
-  }
-  return { text: rows.map((r) => r.words.join(' ')).join(' / '), overflow, split };
+  return { text: rows.map((r) => r.words.join(' ')).join(' / '), overflow };
 }
 
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
@@ -101,11 +92,10 @@ for (const width of [320, 390, 430]) {
   for (const page of pages) {
     await p.goto(base + page, { waitUntil: 'load' });
     await p.evaluate(() => document.fonts.ready);
-    const r = await p.evaluate(lines, TERMS);
+    const r = await p.evaluate(lines);
     if (!r) continue;
     console.log(`${width} ${page.padEnd(40)} ${r.text}`);
     if (r.overflow) failures.push(`${width} ${page}: the h1 runs past its column`);
-    for (const term of r.split) failures.push(`${width} ${page}: "${term}" breaks across two lines`);
   }
   await ctx.close();
 }
