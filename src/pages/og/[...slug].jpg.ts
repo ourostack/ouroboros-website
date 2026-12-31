@@ -25,6 +25,7 @@
   - Satori draws the words on a transparent layer; sharp lays it over the scene
     and writes one JPEG. The scene itself is never re-drawn by hand.
 */
+import { cardLines } from '../../lib/card-lines.mjs'
 import type { APIRoute, GetStaticPaths } from 'astro'
 import satori from 'satori'
 import { Resvg } from '@resvg/resvg-js'
@@ -255,34 +256,13 @@ export const GET: APIRoute = async ({ params }) => {
   const headH = HEAD + (tagBelow ? 30 : 0)
   const titleRoom = zone[3] - zone[1] - INSET * 2 - headH - HEAD_GAP
 
-  // Balanced lines broken only between words (so "to-do" stays whole), each
-  // drawn on its own so none can wrap again. Take the fewest lines, up to five,
-  // that fit the zone's width at TITLE_SIZE, and check they fit its height.
-  const words = title.split(' ')
-  const balance = (n: number): string[] => {
-    if (n === 1) return [title]
-    let best: string[] = [title]
-    let bestCost = Infinity
-    const go = (from: number, left: number, acc: string[]) => {
-      if (left === 1) {
-        const lines = [...acc, words.slice(from).join(' ')]
-        const cost = Math.max(...lines.map((l) => l.length))
-        if (cost < bestCost) { bestCost = cost; best = lines }
-        return
-      }
-      for (let i = from + 1; i <= words.length - left + 1; i++) go(i, left - 1, [...acc, words.slice(from, i).join(' ')])
-    }
-    go(0, n, [])
-    return best
-  }
+  // Each line is drawn on its own, so none can wrap again.
   const titleSize = TITLE_SIZE
-  let lines: string[] | null = null
-  for (let n = 1; n <= Math.min(5, words.length) && !lines; n++) {
-    const candidate = balance(n)
-    const longest = Math.max(...candidate.map((l) => l.length))
-    if (longest * CHAR_EM * titleSize <= colWidth && n * titleSize * 1.04 <= titleRoom) lines = candidate
+  const maxChars = colWidth / (CHAR_EM * titleSize)
+  const lines = cardLines(title, maxChars)
+  if (lines.length > 5 || lines.length * titleSize * 1.04 > titleRoom || lines.some((line) => line.length > maxChars)) {
+    throw new Error(`og: "${title}" does not fit the ${scene} title zone at ${TITLE_SIZE}px`)
   }
-  if (!lines) throw new Error(`og: "${title}" does not fit the ${scene} title zone at ${TITLE_SIZE}px`)
 
   const glow = `0 0 ${Math.round(titleSize * 0.28)}px rgba(${COLOR.paper}, 0.95)`
 
@@ -350,30 +330,16 @@ export const GET: APIRoute = async ({ params }) => {
 }
 
 // The feature card: the running head, the tag as an eyebrow, the title in up to
-// three balanced lines at FEATURE_TITLE_SIZE and the deck, all on the plate.
+// three lines at FEATURE_TITLE_SIZE and the deck, all on the plate.
 async function featureCard({ title, tag, mark, scene, deck }: { title: string; tag?: string; mark: string; scene: string; deck: string }): Promise<Response> {
   const frame = FEATURE[scene]
   if (!frame) throw new Error(`og: no feature frame for scene ${scene}`)
   const PAD = 52
   const colWidth = frame.plateW - PAD * 2
   const size = FEATURE_TITLE_SIZE
-  const words = title.split(' ')
-  let lines: string[] | null = null
-  for (let n = 1; n <= Math.min(3, words.length) && !lines; n++) {
-    // The fewest lines that fit, balanced, broken only between words.
-    let best: string[] | null = null
-    const go = (from: number, left: number, acc: string[]) => {
-      if (left === 1) {
-        const cand = [...acc, words.slice(from).join(' ')]
-        if (!best || Math.max(...cand.map((l) => l.length)) < Math.max(...best.map((l) => l.length))) best = cand
-        return
-      }
-      for (let i = from + 1; i <= words.length - left + 1; i++) go(i, left - 1, [...acc, words.slice(from, i).join(' ')])
-    }
-    go(0, n, [])
-    if (best && Math.max(...(best as string[]).map((l) => l.length)) * CHAR_EM * size <= colWidth) lines = best
-  }
-  if (!lines) throw new Error(`og: "${title}" does not fit the feature plate at ${size}px`)
+  const maxChars = colWidth / (CHAR_EM * size)
+  const lines = cardLines(title, maxChars)
+  if (lines.length > 3 || lines.some((line) => line.length > maxChars)) throw new Error(`og: "${title}" does not fit the feature plate at ${size}px`)
   if (deck.length > 90) throw new Error(`og: the feature deck "${deck}" runs past 90 characters`)
 
   const svg = await satori(
@@ -404,7 +370,7 @@ async function featureCard({ title, tag, mark, scene, deck }: { title: string; t
             color: COLOR.ink,
           }, lines.map((line) => div({ display: 'flex', whiteSpace: 'nowrap' }, line))),
         ]),
-        div({ display: 'flex', fontSize: '25px', lineHeight: 1.36, color: COLOR.ink, textWrap: 'balance' }, deck),
+        div({ display: 'flex', fontSize: '25px', lineHeight: 1.36, color: COLOR.ink }, deck),
       ]),
     ]),
     satoriOptions

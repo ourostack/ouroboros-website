@@ -864,7 +864,7 @@ a.product-media:hover, a.product-media:focus-visible { outline: none; box-shadow
    line. It meets the usual sizes again at 360px. */
 @media (max-width: 359.98px) { h1 { font-size: min(2.5rem, 10.5vw); } }
 /* A display h2 set as large as an h1 (/lab/'s "Every frontier model we asked
-   picked Ouroboros.") steps down a little further, so its last phrase fits whole. */
+   picked Ouroboros.") steps down a little further, since it runs longer than an h1. */
 @media (max-width: 359.98px) { h2.heading-hero { font-size: min(2.5rem, 9.5vw); } }
 
 /* On a phone the body starts one even step below the hero: 48px (3rem) where
@@ -1357,7 +1357,7 @@ main:has(> [class~="bg-deep/40"]:last-child) + .site-footer { margin-top: 0; }
 
 /* Column hero pages (data-hero-column, see StoryScene.astro), from 1600px. The
    header, the picture and the body share --hero-width; the lede takes the full
-   column and balances so no word is stranded. Sizing lives in the custom
+   column. Sizing lives in the custom
    properties on main. The 4px corner and the missing hairline (::after) are
    on purpose: the picture is framed in the column, not bled into the page.
    --hero-width's 72rem is also the picture's sizes in scenes.mjs (columnHeroes):
@@ -1490,8 +1490,7 @@ main > section.border-t::before, .divider-top::before {
 .post-scene .story-vignette { aspect-ratio: 16 / 9; overflow: hidden; background-size: cover; background-position: var(--thumb-pos, 50% 50%); }
 .post-scene .story-vignette picture { display: block; height: 100%; }
 .post-scene .story-vignette img { display: block; width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: var(--thumb-pos, 50% 50%); }
-/* Under 360px the vignette steps down so a title's held phrase fits beside it
-   ("Agent Experience (AX)?" needs 188px; 5.5rem and a 1.25rem gap left 164px). */
+/* Under 360px the vignette steps down so a title has more room beside it. */
 @media (max-width: 359.98px) { .post-with-scene { grid-template-columns: 4rem minmax(0, 1fr); gap: 0 0.75rem; } }
 @media (min-width: 768px) { .post-with-scene { grid-template-columns: 8rem minmax(0, 1fr); gap: 0 2rem; } }
 

@@ -121,6 +121,11 @@ test('a heading never breaks at a hyphen', () => {
   assert.equal(wrapCode('<h2>A <em>follow-up</em> note</h2><p>a to-do list</p>'), '<h2>A <em><span class="nobr">follow-up</span></em> note</h2><p>a <span class="nobr">to-do</span> list</p>');
 });
 
+test("a product's name never breaks in a heading", () => {
+  assert.equal(wrapCode('<h2>Which settings keep a Mac mini on all day?</h2>'), '<h2>Which settings keep a <span class="nobr">Mac mini</span> on all day?</h2>');
+  assert.equal(wrapCode('<h3>Use GitHub Copilot CLI</h3>'), '<h3>Use <span class="nobr">GitHub Copilot CLI</span></h3>');
+});
+
 test('a character reference is never split, and code shows the characters, not the reference', () => {
   // Taste review r14: the awk command on /blog/trust-the-agent/ and nine spots
   // on /lab/model-reviews/openai/ read "&#123;", "&#125;" and "&#39;".

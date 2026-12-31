@@ -3,11 +3,10 @@
 // line ends is the width's to decide (Ari, 2026-12-27: "let the text reflow
 // naturally"), so a last word may stand alone; Ouro check's one-word-line finds
 // a word left alone by a forced break. This fails when
-//   - compound terms and product names never break ("Ouro MD", "agent
-//     harness", "Ouro HX"), nor does any word break inside itself (round 19:
-//     "X- / ray").
-// It also fails when a heading runs past its own box or into the screen's
-// 16px edge. h1-lines.mjs adds the h1-only checks on phones.
+//   - a compound term or a product name splits across two lines (TERMS in
+//     src/lib/code-wrap.mjs), or a word breaks inside itself (round 19:
+//     "X- / ray");
+//   - a heading runs past its own box or into the screen's 16px edge.
 //
 //   npm run build && node scripts/heading-lines.mjs
 //   node scripts/heading-lines.mjs --base https://ouroboros.bot   (a live site)
@@ -16,14 +15,12 @@
 // Uses Playwright's chromium; override with CHROME_PATH.
 
 import { chromium } from 'playwright';
+import { TERMS } from '../src/lib/code-wrap.mjs';
 import { args, launchOptions, openSite, opt } from './lib/site-pages.mjs';
 
 const WIDTHS = opt('--widths')?.split(',').map(Number) ?? [320, 390, 430, 768, 1024, 1440, 1920];
 const print = args.includes('--print');
 const site = await openSite({ port: 6207, missing: '/no-such-page-heading-lines/' });
-
-// Compound terms that never break across lines in a heading.
-export const TERMS = ['agent harness', 'agent experience', 'Ouro MD', 'Ouro HX', 'Ouro UI', 'Ouro AX', 'Claude Code', 'GitHub Copilot', 'Copilot CLI', 'model reviews', 'Ouro Feel'];
 
 // Runs in the page: each visible heading's words grouped into the lines they land on.
 function headings(TERMS) {
