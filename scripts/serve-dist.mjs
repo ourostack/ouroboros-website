@@ -15,14 +15,15 @@
 //
 // Exported as serveDist() for scripts/check-all.mjs.
 
-import { readFile, stat } from 'node:fs/promises';
+import { readFile, realpath, stat } from 'node:fs/promises';
 import { createServer } from 'node:http';
-import { extname, join, normalize } from 'node:path';
+import { extname, isAbsolute, join, posix, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { redirectFor } from '../src/worker/redirects.mjs';
 import { SITE, ownHosts } from '../src/data/hosts.mjs';
 
 const DIST = fileURLToPath(new URL('../dist', import.meta.url));
+let resolvedDist;
 const types = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript',
   '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.xml': 'application/xml',
@@ -33,7 +34,12 @@ const types = {
 };
 
 async function isFile(path) {
-  try { return (await stat(path)).isFile(); } catch { return false; }
+  try {
+    const [root, target] = await Promise.all([resolvedDist ?? realpath(DIST), realpath(path)]);
+    resolvedDist = root;
+    const rel = relative(root, target);
+    return rel !== '..' && !rel.startsWith(`..${sep}`) && !isAbsolute(rel) && (await stat(target)).isFile();
+  } catch { return false; }
 }
 
 /** Starts the server; resolves to { base, close }. */
@@ -51,10 +57,13 @@ export async function serveDist({ port = 4321, host = '127.0.0.1' } = {}) {
       res.writeHead(301, { location: moved + url.search });
       return res.end();
     }
-    let path = normalize(decodeURIComponent(url.pathname));
+    const decoded = decodeURIComponent(url.pathname);
+    let path = posix.normalize(decoded);
     if (path.includes('..')) path = '/';
-    let file = join(DIST, path.endsWith('/') ? path + 'index.html' : path);
-    if (!path.endsWith('/') && !(await isFile(file)) && (await isFile(join(DIST, path, 'index.html')))) {
+    else if (decoded.includes('\\')) path = '/__invalid_path__';
+    const page = resolve(DIST, `.${path}`);
+    let file = join(page, path.endsWith('/') ? 'index.html' : '');
+    if (!path.endsWith('/') && !(await isFile(file)) && (await isFile(join(page, 'index.html')))) {
       res.writeHead(307, { location: path + '/' + url.search });
       return res.end();
     }
@@ -62,6 +71,10 @@ export async function serveDist({ port = 4321, host = '127.0.0.1' } = {}) {
     if (!(await isFile(file))) {
       status = 404;
       file = join(DIST, '404.html');
+      if (!(await isFile(file))) {
+        res.writeHead(status, { 'content-type': 'text/plain' });
+        return res.end();
+      }
     }
     let body = await readFile(file);
     if (path === '/sitemap-0.xml') {

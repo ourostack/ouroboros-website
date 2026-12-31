@@ -11,7 +11,7 @@
     "reviews:headless": "node scripts/model-reviews.cjs --headless",
     "test:model-reviews": "node --test tests/model-reviews.test.cjs tests/model-reviews-workflow.test.cjs tests/model-review-claims.test.mjs tests/md.test.mjs",
     "test:seo-metadata": "npm run build && node --test tests/seo-metadata.test.mjs",
-    "test": "npm run build && node --test --test-timeout=60000 'tests/*.test.*'",
+    "test": "npm run build && node scripts/run-tests.mjs",
     "smoke": "node scripts/smoke-preview.mjs",
     "check:text": "node scripts/text-breaks.mjs",
     "check:hero": "node scripts/hero-joins.mjs",
@@ -32,6 +32,7 @@
     "check:grid": "node scripts/grid-rows.mjs",
     "check:captions": "node scripts/caption-proximity.mjs",
     "check:all": "node scripts/check-all.mjs",
+    "check:server": "node scripts/server-smoke.mjs",
     "serve:dist": "node scripts/serve-dist.mjs",
     "check:cta": "node scripts/primary-action.mjs",
     "check:agent": "node scripts/agent-view.mjs"

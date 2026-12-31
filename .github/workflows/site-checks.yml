@@ -68,6 +68,32 @@ env:
   GIT_HTTP_LOW_SPEED_TIME: 30
 
 jobs:
+  windows-commands:
+    name: Windows command compatibility
+    if: github.event_name != 'repository_dispatch'
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        id: checkout_windows
+        timeout-minutes: 1
+        continue-on-error: true
+        uses: actions/checkout@v4
+      - name: Check out repository (retry)
+        if: ${{ !cancelled() && steps.checkout_windows.outcome == 'failure' }}
+        timeout-minutes: 1
+        uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check:all -- --only server
+        env:
+          SITE_BASE: ''
+      - run: node --test tests/portable-commands.test.mjs
+
   tests:
     name: tests and brand audit
     if: github.event_name != 'repository_dispatch'
@@ -395,7 +421,7 @@ jobs:
 
   site-checks:
     name: site-checks
-    needs: [tests, pages, ouro-check, lockfiles]
+    needs: [tests, pages, ouro-check, lockfiles, windows-commands]
     if: always() && github.event_name != 'repository_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 3
@@ -410,7 +436,8 @@ jobs:
           echo "page checks: ${{ needs.pages.result }}"
           echo "ouro check:  ${{ needs.ouro-check.result }}"
           echo "lockfiles:   ${{ needs.lockfiles.result }}"
-          [ "${{ needs.tests.result }}" = success ] && [ "${{ needs.pages.result }}" = success ] && [ "${{ needs.ouro-check.result }}" = success ] && [ "${{ needs.lockfiles.result }}" = success ]
+          echo "Windows:     ${{ needs.windows-commands.result }}"
+          [ "${{ needs.tests.result }}" = success ] && [ "${{ needs.pages.result }}" = success ] && [ "${{ needs.ouro-check.result }}" = success ] && [ "${{ needs.lockfiles.result }}" = success ] && [ "${{ needs.windows-commands.result }}" = success ]
 
       - name: Check out repository
         id: checkout_7
