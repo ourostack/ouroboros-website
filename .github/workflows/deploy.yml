@@ -82,6 +82,7 @@ jobs:
       - name: Is this commit still main's head?
         id: head
         if: steps.checkout_1_retry.outcome != 'failure' && (!inputs.early || steps.proof.outputs.tested == 'true')
+        timeout-minutes: 1 # A hung step fails, so settle runs; a job that runs out of time counts as cancelled.
         run: |
           head=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
           [ -n "$head" ]
@@ -169,10 +170,11 @@ jobs:
   # A deploy that skipped may have cancelled main's head's pending deploy on
   # its way through the group. Confirm the head deployed or has a deploy
   # coming; otherwise dispatch site-checks on main, which checks and deploys
-  # it (scripts/deploy-head.mjs). Any error fails this job visibly.
+  # it (scripts/deploy-head.mjs). Any error fails this job visibly. A deploy
+  # after main's checks that failed before it could ask may be a skip too.
   settle:
     needs: deploy
-    if: always() && (inputs.current == 'false' || needs.deploy.outputs.current == 'false')
+    if: always() && (inputs.current == 'false' || needs.deploy.outputs.current == 'false' || (!inputs.early && needs.deploy.result == 'failure' && needs.deploy.outputs.current == ''))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
