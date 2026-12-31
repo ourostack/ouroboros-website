@@ -125,12 +125,19 @@ const workflow = readFileSync(new URL('../.github/workflows/site-checks.yml', im
 const job = (key) => workflow.split(/\n  (?=[a-z-]+:\n)/).find((s) => s.startsWith(`${key}:\n`)) ?? '';
 
 test('site-checks deploys early only on a proven tree, and otherwise only after its own checks pass', () => {
-  assert.match(job('deploy-early'), /needs: proof\n/);
-  assert.match(job('deploy-early'), /needs\.proof\.outputs\.tested == 'true'/);
+  const deploy = readFileSync(new URL('../.github/workflows/deploy.yml', import.meta.url), 'utf8');
+  assert.match(job('deploy-early'), /    with:\n      early: true\n/);
   assert.match(job('deploy-early'), /github\.event_name == 'push'/);
+  assert.doesNotMatch(job('deploy'), /early: true/);
+  // An early deploy asks about the tree, and only a proven one gets as far as the head check every later step needs.
+  assert.match(deploy, /        id: proof\n        if: inputs\.early && steps\.checkout_1_retry\.outcome != 'failure'\n[\s\S]{0,80}        run: node scripts\/tested-tree\.mjs\n/);
+  assert.match(deploy, /        id: head\n        if: steps\.checkout_1_retry\.outcome != 'failure' && \(!inputs\.early \|\| steps\.proof\.outputs\.tested == 'true'\)\n        run: \|\n          head=\$\(git ls-remote/);
+  const after = deploy.slice(deploy.indexOf('        id: head\n'), deploy.indexOf('\n  settle:\n')).split(/^      - /m).slice(1);
+  assert.ok(after.length >= 7, `found only ${after.length} steps after the head check`);
+  for (const step of after) assert.match(step, /^        if: steps\.head\.outputs\.current == 'true'$/m, step.split('\n')[0]);
   assert.match(job('deploy'), /needs: \[site-checks, deploy-early\]/);
   assert.match(job('deploy'), /needs\.site-checks\.result == 'success'/);
-  assert.match(job('deploy'), /&& \(needs\.deploy-early\.result != 'success' \|\| needs\.deploy-early\.outputs\.no_code == 'true'\)\n/);
+  assert.match(job('deploy'), /&& \(needs\.deploy-early\.result != 'success' \|\| needs\.deploy-early\.outputs\.left == 'true'\)\n/);
   assert.match(job('deploy'), /github\.ref == 'refs\/heads\/main'/);
   for (const key of ['deploy-early', 'deploy']) assert.match(job(key), /uses: \.\/\.github\/workflows\/deploy\.yml/);
   assert.match(job('tests'), /if: github\.event_name == 'pull_request'[\s\S]*tested-tree-\$\{\{ steps\.tree\.outputs\.sha \}\}/);
@@ -139,13 +146,9 @@ test('site-checks deploys early only on a proven tree, and otherwise only after 
 // #1077: one runner could not reach GitHub, so both its checkouts hung and main went red.
 test('a runner that never gets the code leaves the deploy to a fresh one, and the last deploy never hides it', () => {
   const deploy = readFileSync(new URL('../.github/workflows/deploy.yml', import.meta.url), 'utf8');
-  assert.match(deploy, /      deploys_again:\n        type: boolean\n        default: false\n/);
-  assert.match(deploy, /        value: \$\{\{ jobs\.deploy\.outputs\.no_code \}\}\n/);
-  assert.match(deploy, /      no_code: \$\{\{ steps\.checkout_1_retry\.outcome == 'failure' \}\}\n/);
-  assert.match(deploy, /        id: head\n        if: steps\.checkout_1_retry\.outcome != 'failure'\n        run: \|\n          head=\$\(git ls-remote/);
-  assert.match(job('deploy-early'), /    with:\n      deploys_again: true\n/);
-  assert.doesNotMatch(job('deploy'), /deploys_again/);
-  assert.match(job('proof'), /      - id: proof\n        if: steps\.checkout_8_retry\.outcome != 'failure'\n/);
+  assert.match(deploy, /      early:\n        type: boolean\n        default: false\n/);
+  assert.match(deploy, /        value: \$\{\{ jobs\.deploy\.outputs\.left \}\}\n/);
+  assert.match(deploy, /      left: \$\{\{ steps\.checkout_1_retry\.outcome == 'failure' \|\| \(inputs\.early && steps\.proof\.outputs\.tested != 'true'\) \}\}\n/);
 });
 
 test('deploy.yml runs only when site-checks calls it', () => {

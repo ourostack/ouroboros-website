@@ -4,9 +4,10 @@
 //
 // Why: GitHub keeps one pending job per concurrency group and cancels the
 // older pending job when another queues, even with cancel-in-progress false.
-// deploy.yml asks "is this main's head?" before the production-deploy group,
-// so a commit already stale never joins it. One that goes stale while its
-// deploy queues can still join, cancel the head's pending deploy and then
+// The early deploy joins the production-deploy group as its commit is pushed,
+// and site-checks asks "is this main's head?" before the later one joins, so a
+// commit already stale rarely does. One that goes stale in between can still
+// join, cancel the head's pending deploy and then
 // skip. So every deploy that skips runs this, and a skip never leaves
 // production on an old commit.
 //
@@ -14,8 +15,7 @@
 //   - deployed it (the "Deploy to Cloudflare Workers" step succeeded);
 //   - is still running its checks (GitHub creates a job only once the jobs it
 //     needs have finished, so such a run lists no site-checks gate yet), or
-//     has its gate or a deploy.yml head or deploy job unfinished: it deploys
-//     itself;
+//     has its gate or a deploy.yml deploy job unfinished: it deploys itself;
 //   - failed its gate (nothing deploys until a fix lands; that red run is the
 //     visible failure).
 // While a run is unfinished but none of those jobs is, its next job may not
@@ -37,9 +37,8 @@ export const GATE_JOB = 'site-checks';
 export const DEPLOY_STEP = 'Deploy to Cloudflare Workers';
 const SHA = /^[0-9a-f]{40}$/;
 
-// Reusable-workflow jobs are named "<caller> / <job>"; deploy.yml's head job
-// leads to its deploy job.
-const isDeployJob = (job) => / \/ (head|deploy)$/.test(job.name ?? '');
+// Reusable-workflow jobs are named "<caller> / <job>".
+const isDeployJob = (job) => / \/ deploy$/.test(job.name ?? '');
 
 // What to do about main's head, given its runs, each with its latest jobs.
 export function decide(runs) {

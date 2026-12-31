@@ -32,8 +32,7 @@ test('every workflow that checks out code gives up on a stalled fetch in time to
 
 // The retries that may fail without failing their job, because another job deploys on a fresh runner; tests/tested-tree.test.mjs checks that it does.
 const HANDED_ON = {
-  'deploy.yml': { checkout_1: '${{ inputs.deploys_again }}' },
-  'site-checks.yml': { checkout_8: 'true' },
+  'deploy.yml': { checkout_1: '${{ inputs.early }}' },
 };
 
 function checkCheckoutRetries(name, text) {

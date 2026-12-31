@@ -17,8 +17,7 @@ const run = (id, status, jobs, extra = {}) => ({ id, head_branch: 'main', event:
 // (a62fe6a7) first listed its gate seven minutes after its push; a settle
 // judging it had given up after three.
 const checking = () => run(8, 'in_progress', [
-  job('tree already tested on its pull request', 'completed', 'success'),
-  job('production deploy (tree tested on its pull request)', 'completed', 'skipped'),
+  job('production deploy (tree tested on its pull request) / deploy', 'completed', 'success'),
   job('tests and brand audit', 'in_progress'),
   job('page checks 1/4', 'queued'),
   job('ouro check 1/8', 'queued'),
@@ -31,7 +30,6 @@ test('decide: main\'s head that deployed is done', () => {
 test('decide: a head whose gate or deploy is unfinished has a deploy coming', () => {
   assert.equal(decide([run(1, 'in_progress', [job(GATE_JOB, 'in_progress')])]).action, 'done');
   assert.equal(decide([run(1, 'in_progress', [job(GATE_JOB, 'completed', 'success'), job('production deploy (after main\'s checks) / deploy', 'queued')])]).action, 'done');
-  assert.equal(decide([run(1, 'in_progress', [job(GATE_JOB, 'completed', 'success'), job('production deploy (after main\'s checks) / head', 'in_progress')])]).action, 'done');
   assert.equal(decide([run(1, 'queued', [])]).action, 'done');
 });
 
@@ -45,7 +43,6 @@ test('decide: a head whose run is still checking it, so it has no gate job yet, 
 test('decide: a head that passed its checks but whose deploy was cancelled is dispatched', () => {
   const runs = [run(1, 'completed', [
     job(GATE_JOB, 'completed', 'success'),
-    job('production deploy (tree tested on its pull request) / head', 'completed', 'success'),
     job('production deploy (tree tested on its pull request) / deploy', 'completed', 'cancelled'),
     job('production deploy (after main\'s checks) / deploy', 'completed', 'cancelled'),
   ])];
@@ -204,26 +201,35 @@ test('settle: every API error, malformed answer or missing input fails', async (
   await assert.rejects(settle({ ...base, fetchImpl: short }), /incomplete job list/);
 });
 
-// The wiring: the head check runs outside the production-deploy group, only a
-// head that is current joins it, and every skip runs settle with the rights to
-// dispatch.
-const deployYml = readFileSync(new URL('../.github/workflows/deploy.yml', import.meta.url), 'utf8');
-const jobOf = (key) => deployYml.split(/\n  (?=[a-z-]+:\n)/).find((s) => s.startsWith(`${key}:\n`)) ?? '';
+// The wiring: a commit whose checks finish late is asked for outside the
+// production-deploy group, by the gate, so only main's head joins it then. The
+// early deploy needs no other job, so it joins as its commit is pushed. Every
+// skip runs settle with the rights to dispatch.
+const read = (name) => readFileSync(new URL(`../.github/workflows/${name}`, import.meta.url), 'utf8');
+const jobsOf = (text) => text.split(/\n  (?=[a-z-]+:\n)/);
+const jobOf = (text, key) => jobsOf(text).find((s) => s.startsWith(`${key}:\n`)) ?? '';
 
-test('deploy.yml asks whether the commit is main\'s head before the deploy group, and settles every skip', () => {
-  assert.doesNotMatch(jobOf('head'), /concurrency/);
-  assert.match(jobOf('head'), /git\/ref\/heads\/main/);
-  assert.match(jobOf('deploy'), /needs: head\n/);
-  assert.match(jobOf('deploy'), /if: needs\.head\.outputs\.current == 'true'\n/);
-  assert.match(jobOf('deploy'), /group: production-deploy/);
-  assert.match(jobOf('deploy'), /current: \$\{\{ steps\.head\.outputs\.current \}\}/);
-  assert.match(jobOf('settle'), /needs: \[head, deploy\]/);
-  assert.match(jobOf('settle'), /always\(\) && \(needs\.head\.outputs\.current == 'false' \|\| needs\.deploy\.outputs\.current == 'false'\)/);
-  assert.match(jobOf('settle'), /actions: write/);
-  assert.doesNotMatch(jobOf('settle'), /concurrency/);
-  assert.match(jobOf('settle'), /run: node scripts\/deploy-head\.mjs/);
-  const callers = readFileSync(new URL('../.github/workflows/site-checks.yml', import.meta.url), 'utf8')
-    .split(/\n  (?=[a-z-]+:\n)/).filter((s) => /uses: \.\/\.github\/workflows\/deploy\.yml/.test(s));
+test('a deploy after the checks asks whether its commit is main\'s head before the deploy group, and every skip settles', () => {
+  const deployYml = read('deploy.yml');
+  const siteChecks = read('site-checks.yml');
+  const gate = jobOf(siteChecks, 'site-checks');
+  assert.doesNotMatch(gate, /concurrency/);
+  assert.match(gate, /current: \$\{\{ steps\.head\.outputs\.current \}\}/);
+  assert.match(gate, /id: head\n        if: github\.ref == 'refs\/heads\/main' && github\.event_name != 'pull_request'\n        continue-on-error: true\n[\s\S]*git\/ref\/heads\/main/);
+  assert.match(jobOf(siteChecks, 'deploy'), /current: \$\{\{ needs\.site-checks\.outputs\.current \}\}/);
+  assert.doesNotMatch(jobOf(siteChecks, 'deploy-early'), /\n    needs:/);
+  assert.match(jobOf(siteChecks, 'deploy-early'), /\n    if: [^\n]* && github\.run_attempt == 1\n/, 'a re-run of an old commit would join late and cancel the head');
+  assert.match(jobOf(deployYml, 'deploy'), /\n    if: inputs\.current != 'false'\n/);
+  assert.doesNotMatch(jobOf(deployYml, 'deploy'), /\n    needs:/);
+  assert.match(jobOf(deployYml, 'deploy'), /group: production-deploy/);
+  assert.match(jobOf(deployYml, 'deploy'), /current: \$\{\{ steps\.head\.outputs\.current \}\}/);
+  assert.match(jobOf(deployYml, 'settle'), /needs: deploy\n/);
+  assert.match(jobOf(deployYml, 'settle'), /always\(\) && \(inputs\.current == 'false' \|\| needs\.deploy\.outputs\.current == 'false'\)/);
+  assert.match(jobOf(deployYml, 'settle'), /actions: write/);
+  assert.doesNotMatch(jobOf(deployYml, 'settle'), /concurrency/);
+  assert.match(jobOf(deployYml, 'settle'), /run: node scripts\/deploy-head\.mjs/);
+  // A caller caps what the jobs it calls may do, and GitHub refuses the whole run when one asks for more.
+  const callers = jobsOf(siteChecks).filter((s) => /uses: \.\/\.github\/workflows\/deploy\.yml/.test(s));
   assert.equal(callers.length, 2);
-  for (const c of callers) assert.match(c, /actions: write/);
+  for (const c of callers) for (const right of ['actions: write', 'deployments: write', 'pull-requests: read']) assert.match(c, new RegExp(right));
 });

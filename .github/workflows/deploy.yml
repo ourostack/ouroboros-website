@@ -1,21 +1,25 @@
 name: Deploy to Cloudflare
 
-# Production deploys only from site-checks.yml, on main, after a gate passed:
-# at once when scripts/tested-tree.mjs proves the pull request's run already
-# passed on this exact tree, otherwise after main's own checks pass. Only main's
-# head deploys; a deploy that skips makes sure the head still does (settle).
+# Production deploys only from site-checks.yml, on main. A push first asks, on the machine that would deploy it, whether
+# its pull request already passed on this exact tree (scripts/tested-tree.mjs), and deploys at once if so; otherwise it
+# deploys after main's own checks pass. Only main's head deploys; a deploy that skips makes sure the head still does (settle).
 
 on:
   workflow_call:
     inputs:
-      # True only when the caller deploys again on a fresh runner if this one never gets the code.
-      deploys_again:
+      # True before main's checks have run: deploys only a tree its pull request already passed on, and leaves the rest
+      # to the deploy after main's checks, as it does when this runner never gets the code.
+      early:
         type: boolean
         default: false
+      # 'false' when the caller has already seen that main moved on.
+      current:
+        type: string
+        default: ''
     outputs:
-      no_code:
-        description: "'true' when both checkouts failed, so nothing was deployed"
-        value: ${{ jobs.deploy.outputs.no_code }}
+      left:
+        description: "'true' when this deployed nothing and leaves it to the deploy after main's checks"
+        value: ${{ jobs.deploy.outputs.left }}
 
 env:
   # A fetch from GitHub that connects and then goes silent gives up after 30 seconds, so actions/checkout fetches again
@@ -25,50 +29,28 @@ env:
   GIT_HTTP_LOW_SPEED_TIME: 30
 
 jobs:
-  # Is this commit still main's head? Asked outside the production-deploy
-  # group, because GitHub keeps one pending job per group and cancels the older
-  # pending one when another queues: a stale commit joining the group could
-  # cancel the head's waiting deploy. A newer head deploys itself, so a stale
-  # commit skips, and a late deploy never rolls production back. A failed
-  # lookup fails the job, never skips the deploy.
-  head:
-    runs-on: ubuntu-latest
-    timeout-minutes: 2
-    permissions:
-      contents: read
-    outputs:
-      current: ${{ steps.head.outputs.current }}
-    steps:
-      - name: Is this commit main's head?
-        id: head
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          head=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
-          [[ "$head" =~ ^[0-9a-f]{40}$ ]]
-          if [ "$head" = "$GITHUB_SHA" ]; then
-            echo "current=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "current=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::main is now at $head, which deploys itself; skipping $GITHUB_SHA."
-          fi
-
+  # One job, so a deploy waits for one machine. GitHub keeps one pending job per concurrency group and cancels the older
+  # pending one when another queues, so a stale commit that joins could cancel the head's waiting deploy. The early deploy
+  # joins the moment its commit is pushed, never on a re-run, so the newest commit joins last. The deploy after main's
+  # checks can come late, so its caller asks first and a stale one never joins.
   deploy:
-    needs: head
-    if: needs.head.outputs.current == 'true'
+    if: inputs.current != 'false'
     runs-on: ubuntu-latest
-    # About twice the usual two minutes and a bit; a hung wrangler fails in minutes.
-    timeout-minutes: 5
+    # About twice the usual two minutes and a bit; a hung wrangler fails in minutes. The early one may first wait up to
+    # two minutes for its pull request's run to finish.
+    timeout-minutes: ${{ inputs.early && 7 || 5 }}
     # One production deploy at a time, in the order they queue.
     concurrency:
       group: production-deploy
       cancel-in-progress: false
     permissions:
+      actions: read
       contents: read
       deployments: write
+      pull-requests: read
     outputs:
       current: ${{ steps.head.outputs.current }}
-      no_code: ${{ steps.checkout_1_retry.outcome == 'failure' }}
+      left: ${{ steps.checkout_1_retry.outcome == 'failure' || (inputs.early && steps.proof.outputs.tested != 'true') }}
     steps:
       - name: Check out repository
         id: checkout_1
@@ -81,16 +63,25 @@ jobs:
         id: checkout_1_retry
         if: ${{ !cancelled() && steps.checkout_1.outcome == 'failure' }}
         timeout-minutes: 1
-        continue-on-error: ${{ inputs.deploys_again }}
+        continue-on-error: ${{ inputs.early }}
         uses: actions/checkout@v4
       - name: Leave it to the next deploy
         if: steps.checkout_1_retry.outcome == 'failure'
         run: echo "::warning::This runner could not fetch the code from GitHub, so nothing was deployed here. The deploy after main's checks takes it, on a fresh runner."
 
-      # Asked again inside the group: main may have moved while this waited.
+      # Did this exact tree, workflows included, already pass site-checks on its own pull request? tested=true only when
+      # every condition holds, and false on any gap.
+      - name: Did this tree already pass on its pull request?
+        id: proof
+        if: inputs.early && steps.checkout_1_retry.outcome != 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/tested-tree.mjs
+
+      # Asked inside the group, last: main may have moved while this waited. A late deploy never rolls production back.
       - name: Is this commit still main's head?
         id: head
-        if: steps.checkout_1_retry.outcome != 'failure'
+        if: steps.checkout_1_retry.outcome != 'failure' && (!inputs.early || steps.proof.outputs.tested == 'true')
         run: |
           head=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
           [ -n "$head" ]
@@ -180,8 +171,8 @@ jobs:
   # coming; otherwise dispatch site-checks on main, which checks and deploys
   # it (scripts/deploy-head.mjs). Any error fails this job visibly.
   settle:
-    needs: [head, deploy]
-    if: always() && (needs.head.outputs.current == 'false' || needs.deploy.outputs.current == 'false')
+    needs: deploy
+    if: always() && (inputs.current == 'false' || needs.deploy.outputs.current == 'false')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

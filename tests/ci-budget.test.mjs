@@ -1,8 +1,8 @@
 // site-checks times itself (scripts/ci-budget.mjs): its last job reports each
 // job's minutes and, on a pull request, fails when the critical path is over
 // budget. These hold the guard honest: it waits on every check job, those jobs
-// all start at once so the longest one is the critical path, and a wait for a
-// runner never counts against the budget.
+// all start at once so the longest one is the critical path (on main, once the
+// early deploy is over), and a wait for a runner never counts against the budget.
 
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -17,8 +17,8 @@ const needs = (block) => {
   const m = block.match(/^    needs: (?:\[([^\]]*)\]|(\S+))$/m);
   return m ? (m[1] ?? m[2]).split(',').map((s) => s.trim()) : [];
 };
-// Deploying and proving the tree for a deploy aren't checks; the guard doesn't wait on them.
-const DEPLOY = ['proof', 'deploy-early', 'deploy'];
+// Deploying isn't a check; the guard doesn't wait on it.
+const DEPLOY = ['deploy-early', 'deploy'];
 
 test('the guard waits on every check job', () => {
   const checks = Object.keys(jobs).filter((name) => name !== 'site-checks' && !DEPLOY.includes(name));
@@ -29,7 +29,18 @@ test('the guard waits on every check job', () => {
 
 test('check jobs start at once, so the longest job is the critical path', () => {
   for (const name of Object.keys(jobs).filter((n) => n !== 'site-checks' && !DEPLOY.includes(n))) {
-    assert.deepEqual(needs(jobs[name]), [], `${name} waits on another job, so the guard's critical path would miss that wait`);
+    assert.deepEqual(needs(jobs[name]), ['deploy-early'], `${name} waits on another job, so the guard's critical path would miss that wait`);
+  }
+});
+
+// Only a push to main has an early deploy. Queued beside it, main's checks took the machines first, and a deploy whose
+// tree had already passed waited up to four minutes for one. Without !cancelled(), a skipped or failed early deploy
+// would skip the checks too.
+test('the early deploy is first in line for a machine on main, and never stops the checks', () => {
+  assert.deepEqual(needs(jobs['deploy-early']), []);
+  assert.match(jobs['deploy-early'], /^    if: github\.event_name == 'push' && github\.ref == 'refs\/heads\/main' && github\.run_attempt == 1$/m);
+  for (const name of Object.keys(jobs).filter((n) => n !== 'site-checks' && !DEPLOY.includes(n))) {
+    assert.match(jobs[name], /^    if: \$\{\{ !cancelled\(\)( && github\.event_name != 'repository_dispatch')? \}\}$/m, name);
   }
 });
 

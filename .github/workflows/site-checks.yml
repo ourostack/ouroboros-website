@@ -34,12 +34,13 @@ name: site-checks
 # (the run itself is on main). No other job runs, so main's checks are untouched.
 #
 # It is also the only way production deploys (deploy.yml), on main only. On a
-# push, deploy-early goes at once when the proof job shows this exact tree
-# already passed site-checks on its own pull request (scripts/tested-tree.mjs;
-# every gap fails closed). Otherwise, or when that deploy fails, deploy goes
-# after main's own checks pass. When the runner of proof or deploy-early can't
-# fetch the code from GitHub, that job passes with a warning and deploy takes
-# over on a fresh runner (#1077); in deploy itself, that is a failure. Main runs every check either way. Only main's
+# push, deploy-early gets the first machine: it deploys at once when this exact
+# tree already passed site-checks on its own pull request (scripts/tested-tree.mjs;
+# every gap fails closed), and that run's checks queue behind it, so a deploy
+# never waits for a machine behind its own commit's checks. Otherwise, or when
+# that deploy fails or its runner can't fetch the code from GitHub (#1077),
+# deploy goes after main's own checks pass, on a fresh runner; in deploy itself,
+# failing to fetch is a failure. Main runs every check either way. Only main's
 # head deploys; a deploy that skips confirms the head deploys, and otherwise
 # dispatches this workflow on main (scripts/deploy-head.mjs).
 
@@ -68,9 +69,11 @@ env:
   GIT_HTTP_LOW_SPEED_TIME: 30
 
 jobs:
+  # Every check needs deploy-early, which only a push to main runs. Anywhere else it is skipped and they start at once.
   windows-commands:
     name: Windows command compatibility
-    if: github.event_name != 'repository_dispatch'
+    needs: deploy-early
+    if: ${{ !cancelled() && github.event_name != 'repository_dispatch' }}
     runs-on: windows-latest
     timeout-minutes: 10
     steps:
@@ -96,7 +99,8 @@ jobs:
 
   tests:
     name: tests and brand audit
-    if: github.event_name != 'repository_dispatch'
+    needs: deploy-early
+    if: ${{ !cancelled() && github.event_name != 'repository_dispatch' }}
     runs-on: ubuntu-latest
     # About twice the usual 1.5 minutes. Chromium's Ubuntu packages come from a cache (.github/actions/chromium).
     timeout-minutes: 5
@@ -117,7 +121,7 @@ jobs:
         uses: actions/checkout@v4
 
       # The tree this pull request run checks out (its merge with main). When
-      # the pull request lands as a commit with this exact tree, the proof job
+      # the pull request lands as a commit with this exact tree, deploy-early
       # finds this artifact and main deploys without waiting for its own run.
       - name: Record the tree this run tests
         id: tree
@@ -226,7 +230,8 @@ jobs:
 
   pages:
     name: page checks ${{ matrix.shard }}/4
-    if: github.event_name != 'repository_dispatch'
+    needs: deploy-early
+    if: ${{ !cancelled() && github.event_name != 'repository_dispatch' }}
     runs-on: ubuntu-latest
     # About twice the usual 2.5 minutes. A hung check is killed after
     # CHECK_TIMEOUT (240 seconds) and named before this.
@@ -293,6 +298,8 @@ jobs:
 
   ouro-check:
     name: ouro check ${{ matrix.shard }}/8
+    needs: deploy-early
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     # Leaves headroom past ci-budget.mjs's 7:00 critical-path gate so Actions does not kill a green shard during post-job cleanup.
     timeout-minutes: 9
@@ -416,7 +423,8 @@ jobs:
           if-no-files-found: warn
 
   lockfiles:
-    if: github.event_name != 'repository_dispatch'
+    needs: deploy-early
+    if: ${{ !cancelled() && github.event_name != 'repository_dispatch' }}
     uses: ourostack/.github/.github/workflows/lockfiles-reusable.yml@main
 
   site-checks:
@@ -429,6 +437,8 @@ jobs:
       actions: read
       contents: read
       issues: write
+    outputs:
+      current: ${{ steps.head.outputs.current }}
     steps:
       - name: The tests, the lockfile check and every page and Ouro check shard pass
         run: |
@@ -463,61 +473,37 @@ jobs:
           BUDGET_OWNER: arimendelow
         run: node scripts/ci-budget.mjs
 
-  # On a push to main: did this exact tree, workflows included, already pass
-  # site-checks on its own pull request? scripts/tested-tree.mjs answers
-  # tested=true only when every condition holds and false on any gap.
-  proof:
-    name: tree already tested on its pull request
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    timeout-minutes: 4
-    permissions:
-      actions: read
-      contents: read
-      pull-requests: read
-    outputs:
-      tested: ${{ steps.proof.outputs.tested }}
-    steps:
-      - name: Check out repository
-        id: checkout_8
-        timeout-minutes: 1
+      # Asked here, outside the production-deploy group, so a commit that has gone stale never joins it and cancels the
+      # head's waiting deploy. A lookup that fails leaves the question to the deploy, which asks again.
+      - name: Is this commit still main's head?
+        id: head
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         continue-on-error: true
-        uses: actions/checkout@v4
-        with:
-          sparse-checkout: scripts/tested-tree.mjs
-          sparse-checkout-cone-mode: false
-      # Without the script the tree is unproven, so production deploys after main's checks.
-      - name: Check out repository (retry)
-        id: checkout_8_retry
-        if: ${{ !cancelled() && steps.checkout_8.outcome == 'failure' }}
-        timeout-minutes: 1
-        continue-on-error: true
-        uses: actions/checkout@v4
-        with:
-          sparse-checkout: scripts/tested-tree.mjs
-          sparse-checkout-cone-mode: false
-
-      - name: Leave it to the deploy after main's checks
-        if: steps.checkout_8_retry.outcome == 'failure'
-        run: echo "::warning::This runner could not fetch the code from GitHub, so production deploys after main's checks."
-
-      - id: proof
-        if: steps.checkout_8_retry.outcome != 'failure'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: node scripts/tested-tree.mjs
+        run: |
+          head=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          [[ "$head" =~ ^[0-9a-f]{40}$ ]]
+          if [ "$head" = "$GITHUB_SHA" ]; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "current=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::main is now at $head, which deploys itself; skipping $GITHUB_SHA."
+          fi
 
+  # Needs nothing, so it is ahead of its own run's checks for a machine and joins the production-deploy group in the order
+  # main was pushed. A re-run would join late, when its commit may be stale, so it goes after the checks instead.
   deploy-early:
     name: production deploy (tree tested on its pull request)
-    needs: proof
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.proof.outputs.tested == 'true'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.run_attempt == 1
     permissions:
       actions: write
       contents: read
       deployments: write
+      pull-requests: read
     uses: ./.github/workflows/deploy.yml
     with:
-      deploys_again: true
+      early: true
     secrets: inherit
 
   # Main still runs every gate. When the tree wasn't proven, or the early
@@ -525,10 +511,13 @@ jobs:
   deploy:
     name: production deploy (after main's checks)
     needs: [site-checks, deploy-early]
-    if: always() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.site-checks.result == 'success' && (needs.deploy-early.result != 'success' || needs.deploy-early.outputs.no_code == 'true')
+    if: always() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.site-checks.result == 'success' && (needs.deploy-early.result != 'success' || needs.deploy-early.outputs.left == 'true')
     permissions:
       actions: write
       contents: read
       deployments: write
+      pull-requests: read
     uses: ./.github/workflows/deploy.yml
+    with:
+      current: ${{ needs.site-checks.outputs.current }}
     secrets: inherit
