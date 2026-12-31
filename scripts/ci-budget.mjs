@@ -4,8 +4,9 @@
 // writes each job's wait for a runner and its work to the step summary, then
 // two numbers:
 //   - the critical path: the longest job, timed from its own start, so a wait
-//     for a runner doesn't count. Every check job starts at once (no `needs`;
-//     tests/ci-budget.test.mjs holds that), so the longest job is the path.
+//     for a runner doesn't count. Every check job starts at once (on main,
+//     once the early deploy is over; tests/ci-budget.test.mjs holds that), so
+//     the longest job is the path.
 //   - the wall clock: from the run's start to the last job's finish, queueing
 //     included. Reported, never a reason to fail.
 // On a pull request it exits 1 when the critical path is over BUDGET_MS. On
