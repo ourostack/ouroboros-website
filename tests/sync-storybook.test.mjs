@@ -9,7 +9,7 @@ import test, { after } from 'node:test';
 import { promisify } from 'node:util';
 
 // scripts/sync-storybook.mjs --from-github is what sync-brand.yml runs when
-// ourostack/.github's brand art changes. Here a local server stands in for
+// ourostack/brand's brand art changes. Here a local server stands in for
 // raw.githubusercontent.com and serves this site's own copy as "brand/".
 
 const run = promisify(execFile);
@@ -46,7 +46,7 @@ async function sync(overrides = {}, extra = []) {
 test('syncing a brand folder identical to this site\'s copy changes nothing', async () => {
   const { out, stdout } = await sync();
   assert.deepEqual(tree(out), tree(copy));
-  assert.match(stdout, new RegExp(`from ourostack/.github@${COMMIT}`));
+  assert.match(stdout, new RegExp(`from ourostack/brand@${COMMIT}`));
   assert.deepEqual(fs.readdirSync(tmp).filter((d) => d.startsWith('brand-')), [], 'the sync removes what it downloaded');
 });
 
@@ -83,7 +83,7 @@ test('sync-brand.yml moves the pin with the art: its pull request names the pinn
 test('--from-github with --pin records the commit the copies came from in the pin', async () => {
   const pin = path.join(fs.mkdtempSync(path.join(tmp, 'pin-')), 'brand-pin.json');
   const { out } = await sync({}, ['--pin', pin]);
-  assert.deepEqual(JSON.parse(fs.readFileSync(pin, 'utf8')), { repository: 'ourostack/.github', commit: COMMIT });
+  assert.deepEqual(JSON.parse(fs.readFileSync(pin, 'utf8')), { repository: 'ourostack/brand', commit: COMMIT });
   assert.ok(fs.existsSync(path.join(out, 'provenance.json')));
 });
 
@@ -92,12 +92,12 @@ test('a local brand folder needs --commit, and without it the sync stops before 
   const out = fs.mkdtempSync(path.join(tmp, 'sync-out-'));
   await assert.rejects(
     run('node', ['scripts/sync-storybook.mjs', copy, '--out', out, '--pin', pin], { cwd: root }),
-    (err) => /needs --commit <40-character ourostack\/.github sha>/.test(err.stderr) && /Fix: rerun with --commit/.test(err.stderr),
+    (err) => /needs --commit <40-character ourostack\/brand sha>/.test(err.stderr) && /Fix: rerun with --commit/.test(err.stderr),
   );
   assert.equal(fs.existsSync(pin), false);
 });
 
-test('sync-brand.yml reads ourostack/.github with the run\'s own token, and proposes and merges as the app', () => {
+test('sync-brand.yml reads ourostack/brand with the run\'s own token, and proposes and merges as the app', () => {
   const wf = fs.readFileSync(path.join(root, '.github/workflows/sync-brand.yml'), 'utf8');
   assert.match(wf, /- run: node scripts\/sync-storybook\.mjs --from-github main\n\s+env:\n\s+GH_TOKEN: \$\{\{ github\.token \}\}/);
   // The app can't read or start runs, so only the wait for site-checks uses the run's own token.

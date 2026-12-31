@@ -1,4 +1,4 @@
-// Copies the storybook art this site uses, byte for byte, from ourostack/.github's
+// Copies the storybook art this site uses, byte for byte, from ourostack/brand's
 // brand/ folder into public/brand/storybook/, and checks every file against that
 // folder's provenance.json. Never re-encode these files: the brand audit compares
 // the served bytes with provenance.json.
@@ -8,12 +8,12 @@
 //   ... --out <dir>                                       # write there instead of public/brand/storybook
 //   ... --pin <file>                                      # where the pin goes (default brand-pin.json)
 //
-// Every sync records the ourostack/.github commit the copies came from in brand-pin.json (scripts/brand-pin.mjs),
+// Every sync records the ourostack/brand commit the copies came from in brand-pin.json (scripts/brand-pin.mjs),
 // which the brand audit reads. A local folder needs --commit, the commit it is. With --out the copies go elsewhere,
 // so the pin is written only when --pin is given too.
 //
 // --from-github is what .github/workflows/sync-brand.yml runs. BRAND_RAW_BASE
-// replaces https://raw.githubusercontent.com/ourostack/.github (tests/sync-storybook.test.mjs).
+// replaces https://raw.githubusercontent.com/ourostack/brand (tests/sync-storybook.test.mjs).
 // The scenes to copy come from src/data/scenes.mjs (every scene a page uses).
 import { createHash } from 'node:crypto'
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs'
@@ -31,7 +31,7 @@ const github = argv.includes('--from-github')
 const ref = github && argv[argv.indexOf('--from-github') + 1] && !argv[argv.indexOf('--from-github') + 1].startsWith('--') ? argv[argv.indexOf('--from-github') + 1] : 'main'
 const valueFlags = ['--out', '--pin', '--commit', '--from-github']
 const positional = argv.filter((a, i) => !a.startsWith('--') && !valueFlags.includes(argv[i - 1]))[0]
-const rawBase = process.env.BRAND_RAW_BASE ?? 'https://raw.githubusercontent.com/ourostack/.github'
+const rawBase = process.env.BRAND_RAW_BASE ?? 'https://raw.githubusercontent.com/ourostack/brand'
 
 async function download(sha, rel, to) {
   for (let attempt = 0; ; attempt++) {
@@ -51,7 +51,7 @@ async function download(sha, rel, to) {
 // Resolves the ref to one commit first, so every file comes from the same one.
 async function commitOf(r) {
   if (/^[0-9a-f]{40}$/.test(r)) return r
-  const res = await fetch(`https://api.github.com/repos/ourostack/.github/commits/${r}`, { headers: { accept: 'application/vnd.github.sha', ...(process.env.GH_TOKEN ? { authorization: `Bearer ${process.env.GH_TOKEN}` } : {}) } })
+  const res = await fetch(`https://api.github.com/repos/ourostack/brand/commits/${r}`, { headers: { accept: 'application/vnd.github.sha', ...(process.env.GH_TOKEN ? { authorization: `Bearer ${process.env.GH_TOKEN}` } : {}) } })
   if (!res.ok) throw new Error(`${r} did not resolve (${res.status}): ${(await res.text()).slice(0, 300)}`)
   return (await res.text()).trim()
 }
@@ -66,12 +66,12 @@ if (github) {
   await download(commit, 'provenance.json', join(brand, 'provenance.json'))
 }
 if (!brand || !existsSync(join(brand, 'provenance.json'))) {
-  console.error('usage: node scripts/sync-storybook.mjs <ourostack/.github brand folder> --commit <sha> | --from-github [ref]  [--out <dir>] [--pin <file>]')
+  console.error('usage: node scripts/sync-storybook.mjs <ourostack/brand brand folder> --commit <sha> | --from-github [ref]  [--out <dir>] [--pin <file>]')
   process.exit(1)
 }
 if (!github) {
   if (!commitFlag || !/^[0-9a-f]{40}$/.test(commitFlag)) {
-    console.error(`node scripts/sync-storybook.mjs: a local brand folder needs --commit <40-character ourostack/.github sha>, the commit it was copied from, so brand-pin.json can record it. Fix: rerun with --commit, or use --from-github main.`)
+    console.error(`node scripts/sync-storybook.mjs: a local brand folder needs --commit <40-character ourostack/brand sha>, the commit it was copied from, so brand-pin.json can record it. Fix: rerun with --commit, or use --from-github main.`)
     process.exit(1)
   }
   commit = commitFlag
@@ -117,4 +117,4 @@ writeFileSync(join(out, 'provenance.json'), JSON.stringify(shipped, null, 2) + '
 const pinFile = pinFlag ?? (outFlag === undefined ? PIN_FILE : undefined)
 if (pinFile) writeBrandPin(pinFile, commit)
 const pinNote = pinFile ? `, pinned in ${pinFile}` : ' (brand-pin.json not written: --out copies nothing served)'
-console.log(`copied ${files.length} files into ${out} from ourostack/.github@${commit}${pinNote}`)
+console.log(`copied ${files.length} files into ${out} from ourostack/brand@${commit}${pinNote}`)

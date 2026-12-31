@@ -1,6 +1,6 @@
 // The brand world (Ari, 2026-11-06): frosted glass, brass and oak scenes with
 // Ouro and each product's characters. The art lives in
-// ourostack/.github brand/ and is copied here byte for byte by
+// ourostack/brand brand/ and is copied here byte for byte by
 // scripts/sync-storybook.mjs into public/brand/storybook/. Never re-encode it.
 //
 // This file is the one map of which scene each page opens on (`hero`) and
@@ -207,7 +207,7 @@ export const darkScenes = { 'agent-workbench': 'agent-workbench-dark', 'airship-
 // instead of full bleed (global.css, [data-hero-column]; Ari chose option A,
 // 2026-11-12). Its art is the master upscaled and cropped to 2:1 for the column,
 // in the widths below (public/images/guide-hero/<scene>-col-<width>, with its own
-// provenance.json; not brand/, which mirrors ourostack/.github byte for byte), so
+// provenance.json; not brand/, which mirrors ourostack/brand byte for byte), so
 // the 72rem column is drawn from real pixels at 1x and 2x.
 export const columnHeroWidths = [1152, 1728, 2304, 3072]
 // sizes is --hero-width's 72rem in global.css: change both together.
@@ -215,7 +215,7 @@ export const columnHeroes = { 'agent-workbench': { sizes: '72rem' } }
 export const columnHeroSrcset = (scene, ext) => columnHeroWidths.map((w) => `/images/guide-hero/${scene}-col-${w}.${ext} ${w}w`).join(', ')
 export const COLUMN_HERO_MEDIA = '(min-width: 1600px)'
 
-// The wide art past 1536px: ourostack/.github brand/ cuts it from each scene's
+// The wide art past 1536px: ourostack/brand brand/ cuts it from each scene's
 // 4x Real-ESRGAN master (brand/upscaled/), so a full-width scene on a 2x laptop
 // or a 4K screen at 2x (7680 device pixels) is drawn from as many pixels as the
 // screen has. WebP, for the few browsers without AVIF, stops at 3072: its 7680
@@ -244,7 +244,7 @@ export function usedScenes() {
   return [...used].sort()
 }
 
-// The phone crop's size (ourostack/.github brand/tools/crops.json phoneAspect):
+// The phone crop's size (ourostack/brand brand/tools/crops.json phoneAspect):
 // 4:3 by default; 16:9, 2:1, 7:5 or 12:5 where the characters stand too far apart for 4:3.
 // The phone hero box takes the file's own aspect, so nothing is cropped again.
 const phoneSizes = { 'airship-moored': [768, 320], 'airship-moored-dark': [768, 320], 'airship-line': [768, 320], 'airship-line-dark': [768, 320], 'butler-steady': [768, 320], 'butler-steady-dark': [768, 320], 'garden-line': [768, 320], 'garden-line-dark': [768, 320], 'chart-room': [768, 320], 'chart-room-dark': [768, 320], ourostack: [768, 384], 'ourostack-dark': [768, 384], 'ouro-hx': [768, 384], 'playwright-focus-proof': [768, 384], 'playwright-focus-proof-dark': [768, 384], shepherd: [768, 320], 'shepherd-dark': [768, 320], 'flow-review': [768, 384], 'flow-review-dark': [768, 384], factory: [768, 384], 'factory-dark': [768, 384], housesitter: [768, 432], 'housesitter-dark': [768, 432], 'ouro-work': [768, 432], 'ouro-work-dark': [768, 432], workshop: [768, 461], 'workshop-dark': [768, 461], 'ax-trail-map': [768, 461], 'ax-trail-map-dark': [768, 461] }

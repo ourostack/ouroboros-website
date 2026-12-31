@@ -1,4 +1,4 @@
-// The ourostack/.github commit that public/brand/storybook/ was synced from, recorded in brand-pin.json.
+// The ourostack/brand commit that public/brand/storybook/ was synced from, recorded in brand-pin.json.
 // The brand audit checks the site's copies against the brand at this commit, not at main, so an upstream
 // brand change does not turn this repository red. scripts/sync-storybook.mjs writes the pin with the copies,
 // and sync-brand.yml commits both in one pull request.
@@ -7,7 +7,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-export const REPOSITORY = 'ourostack/.github';
+export const REPOSITORY = 'ourostack/brand';
 export const PIN_FILE = fileURLToPath(new URL('../brand-pin.json', import.meta.url));
 const SYNC_FIX = 'Fix: run node scripts/sync-storybook.mjs --from-github main, and commit brand-pin.json with public/brand/storybook/.';
 

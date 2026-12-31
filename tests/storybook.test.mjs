@@ -7,7 +7,7 @@ import vm from 'node:vm';
 import { distDir, distExists, readDist, listHtmlFiles } from './support/dist.mjs';
 import { sceneFor, ogSceneFor, scenes, productScenes, darkScenes, columnHeroes, columnHeroWidths, phoneSize } from '../src/data/scenes.mjs';
 
-// The storybook world (Ari, 2026-11-06). The art is ourostack/.github brand/,
+// The storybook world (Ari, 2026-11-06). The art is ourostack/brand brand/,
 // copied byte for byte by scripts/sync-storybook.mjs; the brand audit fetches
 // /brand/storybook/<path> and compares it with brand/provenance.json.
 

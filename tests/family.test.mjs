@@ -4,9 +4,9 @@ import test from 'node:test';
 
 // The family bar and footer list the public Ouro family in one order on every
 // site. src/data/family.json is a byte-for-byte copy of the canonical list in
-// ourostack/.github (brand/family.json). When the network is reachable this
+// ourostack/brand (brand/family.json). When the network is reachable this
 // compares the bytes; offline it checks the ids and their order.
-const CANONICAL = 'https://raw.githubusercontent.com/ourostack/.github/main/brand/family.json';
+const CANONICAL = 'https://raw.githubusercontent.com/ourostack/brand/main/brand/family.json';
 const ORDER = ['ouro', 'ouro-ui', 'spoonjoy', 'ari', 'github'];
 const local = fs.readFileSync(new URL('../src/data/family.json', import.meta.url));
 
@@ -20,7 +20,7 @@ test('the family list is the canonical one, byte for byte', async (t) => {
     t.skip(`canonical list unreachable (${error.message}); the ids and order are checked below`);
     return;
   }
-  assert.ok(local.equals(canonical), 'src/data/family.json differs from ourostack/.github brand/family.json: copy it again, byte for byte');
+  assert.ok(local.equals(canonical), 'src/data/family.json differs from ourostack/brand brand/family.json: copy it again, byte for byte');
 });
 
 test('the family list names every site in the family order', () => {

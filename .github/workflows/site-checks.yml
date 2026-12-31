@@ -4,7 +4,7 @@ name: site-checks
 # parallel jobs so the run is only as long as its longest share:
 #   - tests: npm test (the build and the node tests), then serves the build on
 #     127.0.0.1 the way the Worker does (scripts/serve-dist.mjs) and runs the
-#     brand audit (ourostack/.github brand/tools/audit.mjs --origin --dist) from a
+#     brand audit (ourostack/brand brand/tools/audit.mjs --origin --dist) from a
 #     checkout of the commit brand-pin.json records, so main's brand moving never
 #     turns this run red; the sync-brand workflow moves the pin with the art.
 #   - pages: every page check (npm run check:all) against the same build,
@@ -146,29 +146,29 @@ jobs:
           node-version: 22
           cache: npm
 
-      # The brand audit judges the site's copies against the ourostack/.github commit brand-pin.json
+      # The brand audit judges the site's copies against the ourostack/brand commit brand-pin.json
       # records, not against main, so a brand merge on main cannot turn this job red. A missing or
       # malformed pin fails here with the fix (scripts/brand-pin.mjs).
       - name: Read the brand pin
         id: pin
         run: echo "commit=$(node scripts/brand-pin.mjs commit)" >> "$GITHUB_OUTPUT"
 
-      - name: Check out ourostack/.github at the brand pin
+      - name: Check out ourostack/brand at the brand pin
         id: checkout_2
         timeout-minutes: 1
         continue-on-error: true
         uses: actions/checkout@v4
         with:
-          repository: ourostack/.github
+          repository: ourostack/brand
           ref: ${{ steps.pin.outputs.commit }}
           path: .brand-dotgithub
           persist-credentials: false
-      - name: Check out ourostack/.github at the brand pin (retry)
+      - name: Check out ourostack/brand at the brand pin (retry)
         if: ${{ !cancelled() && steps.checkout_2.outcome == 'failure' }}
         timeout-minutes: 1
         uses: actions/checkout@v4
         with:
-          repository: ourostack/.github
+          repository: ourostack/brand
           ref: ${{ steps.pin.outputs.commit }}
           path: .brand-dotgithub
           persist-credentials: false

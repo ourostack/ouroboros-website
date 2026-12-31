@@ -3,7 +3,7 @@
 import family from './family.json' with { type: 'json' }
 
 // The public Ouro family (src/data/family.json, a byte-for-byte copy of
-// ourostack/.github brand/family.json): the family bar above the nav and the
+// ourostack/brand brand/family.json): the family bar above the nav and the
 // family row in the footer list these, in this order, on every family site.
 // Ouro UI, Ouro MD, Desk, Apps, Ari Mendelow and GitHub live there, so the
 // site's own nav never repeats them (Ari, 2026-11-08: "we have ouro md but not

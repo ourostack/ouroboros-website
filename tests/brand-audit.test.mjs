@@ -10,14 +10,14 @@ import { promisify } from 'node:util';
 import { readBrandPin } from '../scripts/brand-pin.mjs';
 import { distDir, distExists } from './support/dist.mjs';
 
-// The brand audit (ourostack/.github brand/tools/audit.mjs) runs from a checkout of the commit
+// The brand audit (ourostack/brand brand/tools/audit.mjs) runs from a checkout of the commit
 // brand-pin.json records. site-checks.yml checks it out as .brand-dotgithub and sets BRAND_DOTGITHUB;
 // a local run points BRAND_DOTGITHUB at a checkout of that commit. GitHub is stubbed in the audit's
 // process (tests/support/github-stub.mjs), so nothing here reaches the network.
 const root = new URL('..', import.meta.url).pathname;
 const checkout = process.env.BRAND_DOTGITHUB ? path.resolve(process.env.BRAND_DOTGITHUB) : null;
-if (!checkout && process.env.CI) throw new Error('BRAND_DOTGITHUB must point at the checkout of ourostack/.github that site-checks.yml makes.');
-const skip = checkout ? false : "set BRAND_DOTGITHUB to a checkout of ourostack/.github at brand-pin.json's commit";
+if (!checkout && process.env.CI) throw new Error('BRAND_DOTGITHUB must point at the checkout of ourostack/brand that site-checks.yml makes.');
+const skip = checkout ? false : "set BRAND_DOTGITHUB to a checkout of ourostack/brand at brand-pin.json's commit";
 const scratch = path.join(root, 'node_modules', '.cache', 'brand-audit-test');
 const execFileP = promisify(execFile);
 const MIME = { '.html': 'text/html; charset=utf-8', '.xml': 'application/xml', '.json': 'application/json', '.svg': 'image/svg+xml', '.css': 'text/css', '.js': 'text/javascript', '.txt': 'text/plain; charset=utf-8', '.webp': 'image/webp', '.avif': 'image/avif', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };

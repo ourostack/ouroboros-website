@@ -1,6 +1,6 @@
 name: Sync brand art
 
-# Keeps public/brand/storybook/ the same bytes as ourostack/.github's brand/ art
+# Keeps public/brand/storybook/ the same bytes as ourostack/brand's brand/ art
 # (scripts/sync-storybook.mjs --from-github), and brand-pin.json the commit they came from.
 # The brand audit checks the copies against that pinned commit, not against main, so a brand
 # merge on main does not turn site-checks red. When a brand merge changes a file this site
@@ -68,8 +68,8 @@ jobs:
         with:
           node-version: 22
 
-      # Reading ourostack/.github uses this run's own token: the app's token is limited to this
-      # repository. With another token limited that way, GitHub answered 403 for ourostack/.github's
+      # Reading ourostack/brand uses this run's own token: the app's token is limited to this
+      # repository. With another token limited that way, GitHub answered 403 for ourostack/brand's
       # main from 21:22Z on 2026-11-17, so every sync failed before it read any art.
       - run: node scripts/sync-storybook.mjs --from-github main
         env:
@@ -105,13 +105,13 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
           git add public/brand/storybook src/data/scene-paint.json brand-pin.json
-          git commit -m "Sync the storybook art with ourostack/.github@$brand"
+          git commit -m "Sync the storybook art with ourostack/brand@$brand"
           git push --force origin "$branch"
           if [ -z "$(gh_retry gh pr list --head "$branch" --state open --json number --jq '.[0].number')" ]; then
-            gh_retry gh pr create --base main --head "$branch" --title "Sync the storybook art with ourostack/.github@$brand" \
+            gh_retry gh pr create --base main --head "$branch" --title "Sync the storybook art with ourostack/brand@$brand" \
               --body "A brand merge changed art this site serves. $GITHUB_WORKFLOW (run $GITHUB_RUN_ID) copied it byte for byte with scripts/sync-storybook.mjs, moved brand-pin.json to that commit, runs site-checks on this pull request (which audits the copies against the new pin), and merges and deploys it when site-checks passes."
           else
-            gh_retry gh pr edit "$branch" --title "Sync the storybook art with ourostack/.github@$brand"
+            gh_retry gh pr edit "$branch" --title "Sync the storybook art with ourostack/brand@$brand"
           fi
           echo "branch=$branch" >> "$GITHUB_OUTPUT"
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
