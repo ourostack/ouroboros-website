@@ -35,7 +35,9 @@ jobs:
   # checks can come late, so its caller asks first and a stale one never joins.
   deploy:
     if: inputs.current != 'false'
-    runs-on: ubuntu-latest
+    # ubuntu-latest's own image, by its numbered name. Jobs seem to line up for machines by repository and label, so a label
+    # no other job here uses should keep a deploy from waiting behind checks. Move it when GitHub moves ubuntu-latest.
+    runs-on: ubuntu-26.04
     # About twice the usual two minutes and a bit; a hung wrangler fails in minutes. The early one may first wait up to
     # two minutes for its pull request's run to finish.
     timeout-minutes: ${{ inputs.early && 7 || 5 }}

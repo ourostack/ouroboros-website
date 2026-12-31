@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { decide, settle, lineFor, DEPLOY_STEP, GATE_JOB } from '../scripts/deploy-head.mjs';
 
 const A = 'a'.repeat(40);
@@ -242,4 +242,12 @@ test('a deploy after the checks asks whether its commit is main\'s head before t
   const callers = jobsOf(siteChecks).filter((s) => /uses: \.\/\.github\/workflows\/deploy\.yml/.test(s));
   assert.equal(callers.length, 2);
   for (const c of callers) for (const right of ['actions: write', 'deployments: write', 'pull-requests: read']) assert.match(c, new RegExp(right));
+});
+
+test('the production deploy asks for machines by a label no other job here uses', () => {
+  const labels = (text) => [...text.matchAll(/^ *runs-on: (.+)$/gm)].map((m) => m[1]);
+  assert.deepEqual(labels(jobOf(read('deploy.yml'), 'deploy')), ['ubuntu-26.04']);
+  const elsewhere = [jobOf(read('deploy.yml'), 'settle')];
+  for (const f of readdirSync(new URL('../.github/workflows/', import.meta.url))) if (f !== 'deploy.yml') elsewhere.push(read(f));
+  assert.ok(!elsewhere.flatMap(labels).some((l) => l.includes('ubuntu-26.04')));
 });
