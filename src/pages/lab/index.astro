@@ -44,7 +44,7 @@ const pieces = [
   <PageHero>
     <span slot="eyebrow" class="flex flex-wrap items-center gap-3"><span class="eyebrow">Lab</span><span class={`tag ${harness.tone}`} data-ouro-read={harness.source}>{harness.label}</span></span>
     <Fragment slot="title">The harness: where all of this <span class="text-scale">started.</span></Fragment>
-    <span slot="description" class="block text-pretty">Slugger was my OpenClaw agent. When he kept losing the thread, I built him a harness from scratch. Ouroboros is that harness, and it's where I test what agents need.</span>
+    <span slot="description" class="block">Slugger was my OpenClaw agent. When he kept losing the thread, I built him a harness from scratch. Ouroboros is that harness, and it's where I test what agents need.</span>
     <p slot="actions" class="btn-row m-0">
       <a href="/lab/story/" class="btn-primary">Read the story &rarr;</a>
       <a href="https://github.com/ourostack/ouroboros" class="btn-ghost">The harness on GitHub &#8599;</a>
@@ -83,7 +83,7 @@ const pieces = [
           <a href={`/lab/model-reviews/${review.provider}/`} class="group block border-t border-canopy/50 pt-5 hover:border-scale/70 transition-colors">
             <div class="font-mono text-xs text-fang uppercase tracking-[0.22em] mb-2">{review.vendor}</div>
             <div class="font-display text-bone text-lg md:text-xl leading-tight mb-4 group-hover:text-scale transition-colors">{review.displayName}</div>
-            <p class="text-bone text-sm md:text-base leading-[1.6] text-balance">
+            <p class="text-bone text-sm md:text-base leading-[1.6]">
               &#8220;{review.pullQuote}&#8221;
             </p>
             <div class="mt-5 inline-flex items-center gap-2 font-mono text-xs text-scale uppercase tracking-[0.18em] group-hover:text-glow transition-colors">
@@ -184,7 +184,7 @@ const pieces = [
           <div class="grid content-start gap-1 pt-4 border-t border-border">
             <div class="font-display text-3xl md:text-4xl leading-none text-scale">{item.value}</div>
             <div class="font-mono text-xs tracking-[0.14em] uppercase text-bone">{item.label}</div>
-            <p class="mt-1 text-sm leading-relaxed text-mist text-balance">{item.note}</p>
+            <p class="mt-1 text-sm leading-relaxed text-mist">{item.note}</p>
           </div>
         ))}
       </div>

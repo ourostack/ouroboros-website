@@ -682,7 +682,7 @@ html, body { overflow-x: clip; }
    entries, an underlined title that thickens on hover. Used by /blog/ and /lab/. */
 .post-list { list-style: none; padding: 0; margin: 0; }
 .post-list > li { padding: 1.75rem 0; border-top: 1px solid color-mix(in srgb, var(--color-canopy) 35%, transparent); }
-.post-title { font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; line-height: 1.25; color: var(--color-bone); text-wrap: pretty; }
+.post-title { font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; line-height: 1.25; color: var(--color-bone); }
 @media (min-width: 768px) { .post-title { font-size: 1.5rem; } }
 .post-dek { margin-top: 0.6rem; font-size: 1.125rem; line-height: 1.65; color: var(--color-mist); }
 .post-byline { display: block; margin-top: 0.5rem; color: var(--color-mist); }
@@ -850,16 +850,9 @@ a.product-media:hover, a.product-media:focus-visible { outline: none; box-shadow
 }
 
 /* ── Typography ── */
-/* Headings fill the line before they wrap (pretty, not balance, which halves short headings), and still never leave one word alone. */
-.font-display { text-wrap: pretty; }
-/* Headings balance their lines, so a phone never leaves one word hanging
-   ("Skills / for agents.", "uses / a model.": taste review r15). */
-:is(h1, h2, h3, h4, h5, h6), :is(h1, h2, h3, h4, h5, h6):is(.font-display, .post-title) { text-wrap: balance; }
-/* Running text wraps pretty; in the base layer, so a text-balance or text-wrap utility on one block still wins. */
-@layer base { p, li, dd, figcaption, blockquote { text-wrap: pretty; } }
-/* A paragraph in the Hero's lede keeps the Hero's wrap (balanced in the column), not the pretty above, so a lede never ends on a short line. */
-@layer base { [data-ouro="hero"] [data-slot="hero-description"] p { text-wrap: inherit; } }
-/* Headings flow across the full width; nothing forces a clause or sentence
+/* Text flows: a line ends where the next word doesn't fit, in headings and in
+   prose, with no text-wrap, no joined last words and no forced breaks (Ari,
+   2026-12-27: "let the text reflow naturally"). Nothing forces a clause or sentence
    onto its own line (Ari's ruling, 2026-11-13: "text should always use full
    width, where reasonable", replacing the clause-per-line phone rule of taste
    review r16). A line breaks only between phrases (.t-ph never breaks
@@ -1390,7 +1383,7 @@ main:has(> [class~="bg-deep/40"]:last-child) + .site-footer { margin-top: 0; }
   main:has(> .story-hero[data-hero-column]) > article > header { order: 1; width: var(--hero-width); max-width: none; margin: 0 auto; padding-top: var(--hero-top); display: block; }
   main:has(> .story-hero[data-hero-column]) > article > header .split-head { max-width: var(--hero-measure); margin: 0; }
   main:has(> .story-hero[data-hero-column]) > article > header .split-body { max-width: none; margin: 0; }
-  main:has(> .story-hero[data-hero-column]) > article > header .split-body > p:first-child { font-size: 1.125rem; margin-top: 1rem; text-wrap: balance; }
+  main:has(> .story-hero[data-hero-column]) > article > header .split-body > p:first-child { font-size: 1.125rem; margin-top: 1rem; }
   main:has(> .story-hero[data-hero-column]) > article > header h1 { font-size: clamp(2.25rem, 1.25rem + 1vw, 3rem); line-height: 1.1; letter-spacing: -0.01em; margin-top: 0.75rem; }
   main:has(> .story-hero[data-hero-column]) > article > div { order: 3; width: var(--hero-width); margin: 0 auto; padding-bottom: 5rem; }
   main:has(> .story-hero[data-hero-column]) > :not(article, .story-hero) { order: 4; }
@@ -1561,4 +1554,4 @@ main > section.border-t::before, .divider-top::before {
 .hg-arrowhead { fill: none; stroke: var(--color-scale); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .glue-diagram--narrow .hg-name { font-size: 19px; }
 .glue-diagram--narrow .hg-verb { font-size: 13px; }
-.glue-caption { margin-top: 1.25rem; text-align: center; text-wrap: balance; font-family: var(--font-display); font-size: 1.375rem; color: var(--color-bone); }
+.glue-caption { margin-top: 1.25rem; text-align: center; font-family: var(--font-display); font-size: 1.375rem; color: var(--color-bone); }

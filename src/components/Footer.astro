@@ -7,8 +7,6 @@ import { FamilyFooter } from './ouro/family-bar/family-footer'
 // server with no client script) with this site's own extras after them. It
 // sits in the footer's column, so its own side padding goes and its words line
 // up with the line above.
-// Each sentence of the line is its own span, so a phone breaks the line between them, as on mendelow.me (root misses ruling 8.4).
-const lineParts = footerLine.split(/(?<=\.)\s+/)
 const family = familyLinks.map((link) => ({ ...link, href: localHref(link.href) }))
 const current = familyCurrent(Astro.url.pathname)
 const linkClass = 'underline decoration-canopy underline-offset-4 hover:text-bone transition-colors'
@@ -16,7 +14,7 @@ const linkClass = 'underline decoration-canopy underline-offset-4 hover:text-bon
 
 <footer class="site-footer divider-top relative">
   <div class="px-6 md:px-12 lg:px-16 pt-14 sm:pt-20 pb-6"><div class="footer-inner max-w-6xl mx-auto">
-    <p class="font-display text-2xl md:text-3xl text-bone leading-snug footer-line">{lineParts.map((part, i) => (<>{i > 0 && ' '}<span>{part}</span></>))}</p>
+    <p class="font-display text-2xl md:text-3xl text-bone leading-snug">{footerLine}</p>
     <FamilyFooter links={family} current={current} className="mt-8 ps-0 pe-0">
       {footerExtras.map((link) => <a href={link.href} class={linkClass}>{link.label}</a>)}
       <span>© 2026</span>
@@ -25,8 +23,6 @@ const linkClass = 'underline decoration-canopy underline-offset-4 hover:text-bon
 </footer>
 
 <style>
-  .footer-line { text-wrap: balance; }
-  .footer-line span { display: inline-block; }
   /* The footer's extras stand a finger tall on a phone, as the family links do (taste review r15). */
   @media (pointer: coarse) {
     .site-footer :global([data-ouro-family-extras] a) { display: inline-flex; align-items: center; min-height: 2.75rem; min-width: 2.75rem; }
