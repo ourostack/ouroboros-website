@@ -109,7 +109,7 @@ const wastes = [
       <p class="block-label">What's been working</p>
       <ol class="principles">
         {principles.map((p) => (
-          <li><a href={`/approach/#${p.id}`} class="principle group"><span class="principle-n">{p.n}</span>{p.title}<span class="principle-arrow" aria-hidden="true">&rarr;</span></a></li>
+          <li><a href={`/approach/#${p.id}`} class="principle group"><span class="principle-n">{p.n}</span>{p.title.split(' ').slice(0, -1).join(' ')} <span class="whitespace-nowrap">{p.title.split(' ').at(-1)}<span class="principle-arrow" aria-hidden="true">&rarr;</span></span></a></li>
         ))}
       </ol>
       <p class="method-close">And when I fix something, I fix it for the whole system, so the next agent starts out ahead. <a href="/approach/#fix-the-system" class={link}>Fix it for the next agent &rarr;</a></p>

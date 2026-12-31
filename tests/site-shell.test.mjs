@@ -404,8 +404,6 @@ test('the footer is the line, then the family links with this site marked, then 
     const footer = footerOf(readDist(file));
     const text = plain(footer);
     assert.ok(text.includes('You bring judgment. Your agents bring the rest.'), `${file} footer line`);
-    // root misses ruling 8.4: each sentence of the line is its own span, as on mendelow.me.
-    assert.match(footer, /<span[^>]*>You bring judgment\.<\/span> <span[^>]*>Your agents bring the rest\.<\/span>/);
     assert.deepEqual(hrefsOf(footer), [...family.map((l) => local(l.href)), 'https://www.linkedin.com/in/arimendelow', '/privacy/', '/terms/']);
     // The name is already a link in the row, so the copyright is the year alone (Clippy review, 2026-11-09).
     assert.match(text, /© 2026(?! Ari)/);

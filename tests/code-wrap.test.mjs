@@ -64,7 +64,7 @@ test('the built pages carry it, with no break-all anywhere', () => {
   assert.match(review, /class="fetch-url[^"]*code-long"[^>]*><span class="tok[^"]*">https:\/\/(?:<wbr><span class="tok-host">)?[a-z0-9.-]+\/(?:<\/span>)?<\/span><wbr>/);
   assert.match(review, /<span class="tok tok-long tok-url">https:\/\/<wbr><span class="tok-host tok-host-long"><span class="tok">hermes-agent\.<\/span><wbr><span class="tok">nousresearch\.<\/span><wbr><span class="tok">com\/<\/span><\/span><\/span>/);
   assert.match(readDist('blog/trust-the-agent/index.html'), /<span class="tok tok-long tok-url">https:\/\/<wbr><span class="tok-host">github\.com\/<\/span><\/span><wbr><span class="tok">ourostack\/<\/span>/);
-  // The h1 is held in phrases (.t-ph) since taste review r16; the hyphenated word still never breaks.
+  // The hyphenated word never breaks.
   const deskH1 = readDist('lab/how-desk-started/index.html').match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1];
   assert.match(deskH1, /<span class="nobr">to-do<\/span>/);
   assert.match(textOf(deskH1), /^Slugger wrote himself a to-do list\. /);
