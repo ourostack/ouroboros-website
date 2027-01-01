@@ -12,9 +12,9 @@
 // - rust-v2-sim (run 52141509017, Linux x86_64 release build): ouro-eval bench cold start
 //   p95 19.23 ms, idle daemon RSS 18.57 MB with three senses connected; ouro-eval 11
 //   benchmarks, 103 assertions; ouro-sim at 400 seeds.
-// - ouro-v2 help --json: every command's --bundle defaults to the current folder, so
-//   the commands run from inside the bundle. chat stays last: it reads the terminal,
-//   so any line pasted after it would become a message.
+// - the commands: docs/migrations/v1-to-v2-cutover.md there. The first line goes
+//   through npx, because an older ouro has no update and can't move an agent. chat stays last: it reads the terminal, so any
+//   line pasted after it would become a message.
 import { stateOf } from './readiness.mjs'
 import status from './status.json' with { type: 'json' }
 
@@ -35,8 +35,9 @@ export const v2Stats = [
   { value: '25 / 25', label: 'Scenarios passed', note: 'A synthetic week on the real binaries, run on macOS and Linux before this release was packaged.' },
 ]
 
-export const v2Commands = `cd ~/AgentBundles/your-agent.ouro
-ouro-v2 doctor
-ouro-v2 migrate-arc
-ouro-v2 up
-ouro-v2 chat`
+export const v2Commands = `npx --yes ouro.bot@latest update
+ouro stop --v1
+ouro migrate-arc --agent your-agent
+ouro doctor --agent your-agent
+ouro up
+ouro chat your-agent`

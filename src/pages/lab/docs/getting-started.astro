@@ -32,7 +32,7 @@ const harness = labelFor('harness')
     <div><dt>Status</dt><dd><span class={`tag ${harness.tone}`} data-ouro-read={harness.source}>{harness.label}</span> {v2Meaning}</dd></div>
     <div><dt>Where you talk to it</dt><dd>The terminal, Telegram, iMessage (through BlueBubbles), Teams, email, and voice. Reply to an earlier message in Telegram, iMessage, or Teams and the agent sees what you replied to.</dd></div>
     <div><dt>Version</dt><dd>v2 is <a href={v2Releases} class="text-scale underline underline-offset-2 hover:text-glow transition-colors">released on GitHub</a>. The setup command, and v1 for agents already running on it, are on npm as <a href="https://www.npmjs.com/package/@ouro.bot/cli" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">@ouro.bot/cli</a>. <a href="https://github.com/ourostack/ouroboros/blob/main/changelog.json" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">Release notes</a>.</dd></div>
-    <div><dt>Ouroboros v2</dt><dd><code class="model-code">ouro-v2</code>{v2State && <span data-ouro-read={v2Source}>, in {v2State},</span>} runs the same bundles as v1 on a Rust engine. <a href="/blog/ouroboros-v2/" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">Read the v2 overview</a>.</dd></div>
+    <div><dt>Ouroboros v2</dt><dd>v2{v2State && <span data-ouro-read={v2Source}>, in {v2State},</span>} runs the same bundles as v1 on a Rust engine. <a href="/blog/ouroboros-v2/" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">Read the v2 overview</a>.</dd></div>
     <div><dt>How it's built</dt><dd><a href="/lab/docs/architecture/" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">Architecture</a> and <a href="https://github.com/ourostack/ouroboros" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">source on GitHub</a>.</dd></div>
   </dl>
 
@@ -49,15 +49,15 @@ const harness = labelFor('harness')
   <div id="try-v2" class="space-y-4 scroll-mt-24">
     <h2 class="heading-sub">Moving an agent from v1 to v2</h2>
     <p class="text-sm text-mist leading-relaxed">
-      To move an agent you hatched on v1, stop v1 first: the <a href="https://github.com/ourostack/ouroboros/blob/main/docs/migrations/v1-to-v2-cutover.md" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">v1-to-v2 cutover runbook</a> shows how, and how to go back. Then <a href={v2Install} class="text-scale underline underline-offset-2 hover:text-glow transition-colors">install v2</a>.
+      To move an agent you hatched on v1, run these. The <a href="https://github.com/ourostack/ouroboros/blob/main/docs/migrations/v1-to-v2-cutover.md" class="text-scale underline underline-offset-2 hover:text-glow transition-colors">v1-to-v2 cutover runbook</a> has the details, and how to go back.
     </p>
     <p class="text-sm text-mist leading-relaxed">
-      From inside your agent's bundle, <code class="model-code">doctor</code> checks it and names the fix for anything wrong, <code class="model-code">migrate-arc</code> copies v1's memory into SQLite without changing v1's files, <code class="model-code">up</code> starts the daemon, and <code class="model-code">chat</code> opens a conversation in the terminal:
+      <code class="model-code">stop --v1</code> stops every agent on v1. <code class="model-code">migrate-arc</code> installs v2 if it isn't there and copies the agent's v1 memory into SQLite without changing v1's files. <code class="model-code">doctor</code> checks the agent and names the fix for anything wrong, <code class="model-code">up</code> starts your agents again, and <code class="model-code">chat</code> opens a conversation in the terminal:
     </p>
     <pre id="getting-started-v2" class="agent-text">{v2Commands}</pre>
     <div><Button variant="outline" data-copy-target="getting-started-v2" className="btn-ghost !h-auto !py-2 text-sm"><span data-copy-label>Copy</span></Button></div>
     <p class="text-sm text-mist leading-relaxed">
-      Add <code class="model-code">--synthetic</code> to <code class="model-code">up</code> and <code class="model-code">chat</code> to try it with no API key; without one, <code class="model-code">up</code> names the command that stores it. <code class="model-code">ouro-v2 down</code> stops the daemon, and <code class="model-code">ouro-v2 update</code> installs the newest release after checking its SHA-256.
+      If your agent has no API key, <code class="model-code">up</code> names the command that stores it. <code class="model-code">ouro stop --all</code> stops your agents, and <code class="model-code">ouro update</code> installs the newest release. To try v2 with no account and no key, see <a href={v2Install} class="text-scale underline underline-offset-2 hover:text-glow transition-colors">the install steps</a>.
     </p>
   </div>
 
